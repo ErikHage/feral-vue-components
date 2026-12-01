@@ -47,7 +47,7 @@ const initials = computed(() =>
         :size="48"
         :aria-label="`Account: ${props.name}`"
       >
-        <v-avatar color="primary" :size="40" class="text-body-2 font-weight-bold">
+        <v-avatar color="primary" :size="40" class="text-body-medium font-weight-bold">
           {{ initials }}
         </v-avatar>
       </v-btn>
@@ -57,18 +57,18 @@ const initials = computed(() =>
         <v-avatar
           color="primary"
           :size="40"
-          class="text-body-2 font-weight-bold flex-shrink-0"
+          class="text-body-medium font-weight-bold flex-shrink-0"
           aria-hidden="true"
         >
           {{ initials }}
         </v-avatar>
         <div class="fr-app-user-menu__identity">
-          <div class="fr-app-user-menu__name text-body-2 font-weight-bold text-truncate">
+          <div class="fr-app-user-menu__name text-body-medium font-weight-bold text-truncate">
             {{ props.name }}
           </div>
           <div
             v-if="props.detail"
-            class="fr-app-user-menu__detail text-caption text-medium-emphasis text-truncate"
+            class="fr-app-user-menu__detail text-body-small text-medium-emphasis text-truncate"
           >
             {{ props.detail }}
           </div>

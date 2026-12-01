@@ -12,7 +12,7 @@
       class="d-flex flex-column align-center ga-2"
     >
       <fr-app-logo :id="`logo-${size}`" :size="size" />
-      <span class="text-caption text-medium-emphasis">{{ size }}px</span>
+      <span class="text-body-small text-medium-emphasis">{{ size }}px</span>
     </div>
   </div>
   <h3 class="text-body-large mb-2">Beside a title, as the navigation drawer shows it</h3>

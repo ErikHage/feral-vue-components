@@ -57,7 +57,7 @@ describe('FrAppUserMenu', () => {
     );
     expect(button.attributes('style')).toContain('width: 48px');
     expect(avatar.classes()).toEqual(
-      expect.arrayContaining(['bg-primary', 'text-body-2', 'font-weight-bold']),
+      expect.arrayContaining(['bg-primary', 'text-body-medium', 'font-weight-bold']),
     );
     expect(avatar.attributes('style')).toContain('width: 40px');
     expect(card()).toBeNull();

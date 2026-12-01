@@ -157,7 +157,7 @@ function onEscape() {
         <button
           v-else-if="!isRail && section.label"
           type="button"
-          class="fr-app-navigation-drawer__section text-caption font-weight-medium"
+          class="fr-app-navigation-drawer__section text-body-small font-weight-medium"
           :aria-expanded="!isCollapsed(section)"
           :aria-controls="`app-nav-section-${sectionIndex}`"
           @click="toggleSection(section)"

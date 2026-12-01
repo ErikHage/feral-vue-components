@@ -319,7 +319,7 @@ function close() {
       </v-list>
       <div
         v-else
-        class="fr-command-palette__empty pa-4 text-center text-medium-emphasis text-body-2"
+        class="fr-command-palette__empty pa-4 text-center text-medium-emphasis text-body-medium"
       >
         No matches found
       </div>

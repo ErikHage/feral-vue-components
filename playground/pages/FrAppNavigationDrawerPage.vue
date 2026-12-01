@@ -74,7 +74,7 @@ const collapsedSections = ref<string[]>(['Recordkeeping']);
       :mobile="mobile"
     >
       <template #footer="{ rail: isRail }">
-        <div class="pa-4 text-caption text-medium-emphasis text-center">
+        <div class="pa-4 text-body-small text-medium-emphasis text-center">
           {{ isRail ? 'v1' : 'Version 1.0.0' }}
         </div>
       </template>
