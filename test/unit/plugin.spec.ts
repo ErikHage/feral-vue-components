@@ -103,6 +103,7 @@ import {
   FrGrid,
   FrInline,
   FrStack,
+  FrText,
 } from '../../src';
 import { createComponentsPlugin, FeralComponents } from '../../src/plugin';
 import { mountWithVuetify } from './helpers/mount';
@@ -560,6 +561,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-stack.ga-1 > .cell').text()).toBe('Global');
   });
 
+  it('registers FrText globally, so <fr-text> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-text variant="caption">Global</fr-text>');
+
+    expect(wrapper.find('span.fr-text.text-body-small').text()).toBe('Global');
+  });
+
   it.each([
     ['FrAccordion', FrAccordion],
     ['FrAccordionPanel', FrAccordionPanel],
@@ -619,6 +626,7 @@ describe('FeralComponents', () => {
     ['FrGrid', FrGrid],
     ['FrInline', FrInline],
     ['FrStack', FrStack],
+    ['FrText', FrText],
   ])('registers it under the name %s', (name, component) => {
     const app = createApp({ render: () => null }).use(FeralComponents);
 

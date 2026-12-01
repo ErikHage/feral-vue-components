@@ -56,6 +56,7 @@ import type { FrFieldGroup } from './components/FrFieldGroup';
 import type { FrGrid } from './components/FrGrid';
 import type { FrInline } from './components/FrInline';
 import type { FrStack } from './components/FrStack';
+import type { FrText } from './components/FrText';
 
 export { FrAccordion, frAccordionDefaults } from './components/FrAccordion';
 export {
@@ -194,6 +195,13 @@ export {
   type FrInlineJustify,
 } from './components/FrInline';
 export { FrStack, type FrStackAlign, type FrStackGap } from './components/FrStack';
+export {
+  FrText,
+  type FrTextAlign,
+  type FrTextColor,
+  type FrTextVariant,
+  type FrTextWeight,
+} from './components/FrText';
 export { FeralComponents } from './plugin';
 export { createFeralVuetifyOptions, feralDark, feralLight } from './theme';
 export { useToast, type FrToast, type FrToastAction, type FrToastOptions } from './utils/toast';
@@ -259,5 +267,6 @@ declare module 'vue' {
     FrGrid: typeof FrGrid;
     FrInline: typeof FrInline;
     FrStack: typeof FrStack;
+    FrText: typeof FrText;
   }
 }

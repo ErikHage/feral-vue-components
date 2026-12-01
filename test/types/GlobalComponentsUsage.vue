@@ -81,6 +81,7 @@
   <fr-grid :max-columns="2"><div>Global</div></fr-grid>
   <fr-inline justify="space-between" wrap><div>Global</div></fr-inline>
   <fr-stack :max-width="480" grow-last><div>Global</div></fr-stack>
+  <fr-text variant="h3" weight="bold" color="danger" truncate="start">Global</fr-text>
   <fr-form validate-on="submit"><fr-file-field label="In a form" /></fr-form>
   <fr-accordion rounded="xl" variant="inset">
     <fr-accordion-panel title="Global" text="Body" :value="2" />
@@ -186,6 +187,8 @@
   <fr-inline justify="between" />
   <!-- @vue-expect-error max-width is a number or a string -->
   <fr-stack :max-width="true" />
+  <!-- @vue-expect-error not one of the variants -->
+  <fr-text variant="body3" />
   <!-- @vue-expect-error disabled is a boolean -->
   <fr-accordion-panel :disabled="'yes'" />
 </template>
