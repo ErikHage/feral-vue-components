@@ -105,6 +105,7 @@ import {
   FrStack,
   FrText,
   FrCopyField,
+  FrCheckboxGroup,
 } from '../../src';
 import { createComponentsPlugin, FeralComponents } from '../../src/plugin';
 import { mountWithVuetify } from './helpers/mount';
@@ -574,6 +575,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-copy-field .fr-copy-field__text').text()).toBe('Global');
   });
 
+  it('registers FrCheckboxGroup globally, so <fr-checkbox-group> resolves in templates', () => {
+    const wrapper = mountGlobal(`<fr-checkbox-group label="Global" :options="['Basil']" />`);
+
+    expect(wrapper.find('.fr-checkbox-group [role="group"] label').text()).toBe('Basil');
+  });
+
   it.each([
     ['FrAccordion', FrAccordion],
     ['FrAccordionPanel', FrAccordionPanel],
@@ -635,6 +642,7 @@ describe('FeralComponents', () => {
     ['FrStack', FrStack],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
+    ['FrCheckboxGroup', FrCheckboxGroup],
   ])('registers it under the name %s', (name, component) => {
     const app = createApp({ render: () => null }).use(FeralComponents);
 

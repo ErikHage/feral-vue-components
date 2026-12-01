@@ -58,6 +58,7 @@ import type { FrInline } from './components/FrInline';
 import type { FrStack } from './components/FrStack';
 import type { FrText } from './components/FrText';
 import type { FrCopyField } from './components/FrCopyField';
+import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
 
 export { FrAccordion, frAccordionDefaults } from './components/FrAccordion';
 export {
@@ -208,6 +209,7 @@ export {
   type FrTextWeight,
 } from './components/FrText';
 export { FrCopyField } from './components/FrCopyField';
+export { FrCheckboxGroup, type FrCheckboxGroupOption } from './components/FrCheckboxGroup';
 export { FeralComponents } from './plugin';
 export { createFeralVuetifyOptions, feralDark, feralLight } from './theme';
 export { useToast, type FrToast, type FrToastAction, type FrToastOptions } from './utils/toast';
@@ -275,5 +277,6 @@ declare module 'vue' {
     FrStack: typeof FrStack;
     FrText: typeof FrText;
     FrCopyField: typeof FrCopyField;
+    FrCheckboxGroup: typeof FrCheckboxGroup;
   }
 }
