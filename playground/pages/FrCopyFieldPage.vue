@@ -1,0 +1,28 @@
+<template>
+  <h2 class="text-headline-small mb-4">FrCopyField</h2>
+  <p class="text-medium-emphasis mb-6">
+    Custom: text with a button that copies it. On a device that can hover, the button shows when the
+    field is hovered or the button has keyboard focus.
+  </p>
+
+  <h3 class="text-body-large mb-2">Defaults: the whole text</h3>
+  <fr-copy-field id="plain" text="north-bed-2026" class="mb-6" />
+
+  <h3 class="text-body-large mb-2">truncate and tooltip: hover the text for the whole hash</h3>
+  <fr-copy-field
+    id="hash"
+    text="9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    truncate
+    tooltip
+    class="mb-6"
+  />
+
+  <h3 class="text-body-large mb-2">start-length 10, end-length 0</h3>
+  <fr-copy-field
+    id="start-only"
+    text="https://garden.example/plots/north-bed/notes"
+    truncate
+    :start-length="10"
+    :end-length="0"
+  />
+</template>

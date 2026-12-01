@@ -104,6 +104,7 @@ import {
   FrInline,
   FrStack,
   FrText,
+  FrCopyField,
 } from '../../src';
 import { createComponentsPlugin, FeralComponents } from '../../src/plugin';
 import { mountWithVuetify } from './helpers/mount';
@@ -567,6 +568,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('span.fr-text.text-body-small').text()).toBe('Global');
   });
 
+  it('registers FrCopyField globally, so <fr-copy-field> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-copy-field text="Global" />');
+
+    expect(wrapper.find('.fr-copy-field .fr-copy-field__text').text()).toBe('Global');
+  });
+
   it.each([
     ['FrAccordion', FrAccordion],
     ['FrAccordionPanel', FrAccordionPanel],
@@ -627,6 +634,7 @@ describe('FeralComponents', () => {
     ['FrInline', FrInline],
     ['FrStack', FrStack],
     ['FrText', FrText],
+    ['FrCopyField', FrCopyField],
   ])('registers it under the name %s', (name, component) => {
     const app = createApp({ render: () => null }).use(FeralComponents);
 

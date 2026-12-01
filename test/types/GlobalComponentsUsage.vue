@@ -82,6 +82,7 @@
   <fr-inline justify="space-between" wrap><div>Global</div></fr-inline>
   <fr-stack :max-width="480" grow-last><div>Global</div></fr-stack>
   <fr-text variant="h3" weight="bold" color="danger" truncate="start">Global</fr-text>
+  <fr-copy-field text="a1b2c3d4e5f6" truncate tooltip :start-length="4" />
   <fr-form validate-on="submit"><fr-file-field label="In a form" /></fr-form>
   <fr-accordion rounded="xl" variant="inset">
     <fr-accordion-panel title="Global" text="Body" :value="2" />
@@ -189,6 +190,8 @@
   <fr-stack :max-width="true" />
   <!-- @vue-expect-error not one of the variants -->
   <fr-text variant="body3" />
+  <!-- @vue-expect-error text is required -->
+  <fr-copy-field />
   <!-- @vue-expect-error disabled is a boolean -->
   <fr-accordion-panel :disabled="'yes'" />
 </template>

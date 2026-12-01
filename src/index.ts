@@ -57,6 +57,7 @@ import type { FrGrid } from './components/FrGrid';
 import type { FrInline } from './components/FrInline';
 import type { FrStack } from './components/FrStack';
 import type { FrText } from './components/FrText';
+import type { FrCopyField } from './components/FrCopyField';
 
 export { FrAccordion, frAccordionDefaults } from './components/FrAccordion';
 export {
@@ -202,6 +203,7 @@ export {
   type FrTextVariant,
   type FrTextWeight,
 } from './components/FrText';
+export { FrCopyField } from './components/FrCopyField';
 export { FeralComponents } from './plugin';
 export { createFeralVuetifyOptions, feralDark, feralLight } from './theme';
 export { useToast, type FrToast, type FrToastAction, type FrToastOptions } from './utils/toast';
@@ -268,5 +270,6 @@ declare module 'vue' {
     FrInline: typeof FrInline;
     FrStack: typeof FrStack;
     FrText: typeof FrText;
+    FrCopyField: typeof FrCopyField;
   }
 }
