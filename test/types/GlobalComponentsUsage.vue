@@ -180,8 +180,8 @@
   <fr-tooltip :disabled="'yes'" />
   <!-- @vue-expect-error not one of VTreeview's densities -->
   <fr-tree density="tight" />
-  <!-- @vue-expect-error size is 'default' or 'small' -->
-  <fr-field-group size="large" />
+  <!-- @vue-expect-error size is 'small' or 'large' -->
+  <fr-field-group size="default" />
   <!-- @vue-expect-error gap is 'small' or unset -->
   <fr-grid gap="large" />
   <!-- @vue-expect-error not one of the justifications -->

@@ -131,8 +131,10 @@ describe('FrFieldGroup', () => {
   });
 
   it.each([
-    ['default', false, ['text-body-medium', 'font-weight-semibold', 'mb-2']],
-    ['default', true, ['text-body-medium', 'font-weight-semibold', 'mb-1']],
+    [undefined, false, ['text-body-medium', 'font-weight-semibold', 'mb-2']],
+    [undefined, true, ['text-body-medium', 'font-weight-semibold', 'mb-1']],
+    ['large', false, ['text-body-medium', 'font-weight-semibold', 'mb-2']],
+    ['large', true, ['text-body-medium', 'font-weight-semibold', 'mb-1']],
     ['small', false, ['text-body-small', 'font-weight-medium', 'mb-1']],
     ['small', true, ['text-body-small', 'font-weight-medium', 'mb-1']],
   ] as const)('styles a %s label, with description %s, as %j', (size, described, classes) => {
@@ -148,10 +150,37 @@ describe('FrFieldGroup', () => {
     ]);
   });
 
-  it('is default-sized unless told otherwise', () => {
-    const wrapper = mountWithVuetify(FrFieldGroup, { props: { label: 'Time' } });
+  it('takes the label and description ids it is given', () => {
+    const wrapper = mountWithVuetify(FrFieldGroup, {
+      props: {
+        label: 'Crops',
+        description: 'Pick any',
+        labelId: 'crops-label',
+        descriptionId: 'crops-help',
+      },
+    });
 
-    expect(wrapper.find('label').classes()).toContain('text-body-medium');
+    expect(wrapper.find('label').attributes('id')).toBe('crops-label');
+    expect(wrapper.find('p').attributes('id')).toBe('crops-help');
+  });
+
+  it.each([
+    ['primary', 'primary'],
+    ['danger', 'error'],
+  ] as const)('colours the icon %s as Vuetify %s', (iconColor, color) => {
+    const wrapper = mountWithVuetify(FrFieldGroup, {
+      props: { label: 'Time', icon: 'mdi-clock-outline', iconColor },
+    });
+
+    expect(wrapper.findComponent(VIcon).props('color')).toBe(color);
+  });
+
+  it("gives the icon no colour of its own without icon-color, so it takes the label's", () => {
+    const wrapper = mountWithVuetify(FrFieldGroup, {
+      props: { label: 'Time', icon: 'mdi-clock-outline' },
+    });
+
+    expect(wrapper.findComponent(VIcon).props('color')).toBeUndefined();
   });
 
   it('wraps the content in a div with box-id, given one, and not otherwise', () => {

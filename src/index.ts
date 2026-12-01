@@ -187,7 +187,11 @@ export { FrSnackbarQueue, frSnackbarQueueDefaults } from './components/FrSnackba
 export { FrToggle, frToggleDefaults, type FrToggleSlots } from './components/FrToggle';
 export { FrTooltip } from './components/FrTooltip';
 export { FrTree, frTreeDefaults } from './components/FrTree';
-export { FrFieldGroup, type FrFieldGroupSize } from './components/FrFieldGroup';
+export {
+  FrFieldGroup,
+  type FrFieldGroupIconColor,
+  type FrFieldGroupSize,
+} from './components/FrFieldGroup';
 export { FrGrid, type FrGridAlign, type FrGridGap } from './components/FrGrid';
 export {
   FrInline,
