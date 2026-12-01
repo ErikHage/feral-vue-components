@@ -54,6 +54,7 @@ import type { FrTooltip } from './components/FrTooltip';
 import type { FrTree } from './components/FrTree';
 import type { FrFieldGroup } from './components/FrFieldGroup';
 import type { FrGrid } from './components/FrGrid';
+import type { FrInline } from './components/FrInline';
 
 export { FrAccordion, frAccordionDefaults } from './components/FrAccordion';
 export {
@@ -185,6 +186,12 @@ export { FrTooltip } from './components/FrTooltip';
 export { FrTree, frTreeDefaults } from './components/FrTree';
 export { FrFieldGroup, type FrFieldGroupSize } from './components/FrFieldGroup';
 export { FrGrid, type FrGridAlign, type FrGridGap } from './components/FrGrid';
+export {
+  FrInline,
+  type FrInlineAlign,
+  type FrInlineGap,
+  type FrInlineJustify,
+} from './components/FrInline';
 export { FeralComponents } from './plugin';
 export { createFeralVuetifyOptions, feralDark, feralLight } from './theme';
 export { useToast, type FrToast, type FrToastAction, type FrToastOptions } from './utils/toast';
@@ -248,5 +255,6 @@ declare module 'vue' {
     FrTree: typeof FrTree;
     FrFieldGroup: typeof FrFieldGroup;
     FrGrid: typeof FrGrid;
+    FrInline: typeof FrInline;
   }
 }

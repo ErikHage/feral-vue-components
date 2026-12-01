@@ -55,6 +55,7 @@ import { FrTooltip } from './components/FrTooltip';
 import { FrTree } from './components/FrTree';
 import { FrFieldGroup } from './components/FrFieldGroup';
 import { FrGrid } from './components/FrGrid';
+import { FrInline } from './components/FrInline';
 
 export function createComponentsPlugin(components: Record<string, Component>): Plugin {
   return {
@@ -127,4 +128,5 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrTree,
   FrFieldGroup,
   FrGrid,
+  FrInline,
 });

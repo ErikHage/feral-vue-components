@@ -79,6 +79,7 @@
   <fr-tree :items="[{ title: 'Global', value: 1 }]" />
   <fr-field-group label="Global" size="small"><input /></fr-field-group>
   <fr-grid :max-columns="2"><div>Global</div></fr-grid>
+  <fr-inline justify="space-between" wrap><div>Global</div></fr-inline>
   <fr-form validate-on="submit"><fr-file-field label="In a form" /></fr-form>
   <fr-accordion rounded="xl" variant="inset">
     <fr-accordion-panel title="Global" text="Body" :value="2" />
@@ -180,6 +181,8 @@
   <fr-field-group size="large" />
   <!-- @vue-expect-error gap is 'small' or unset -->
   <fr-grid gap="large" />
+  <!-- @vue-expect-error not one of the justifications -->
+  <fr-inline justify="between" />
   <!-- @vue-expect-error disabled is a boolean -->
   <fr-accordion-panel :disabled="'yes'" />
 </template>

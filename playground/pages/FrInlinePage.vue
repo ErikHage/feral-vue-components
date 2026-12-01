@@ -1,0 +1,46 @@
+<script setup lang="ts">
+const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Garlic', 'Peas'];
+</script>
+
+<template>
+  <h2 class="text-headline-small mb-4">FrInline</h2>
+  <p class="text-medium-emphasis mb-6">
+    Custom: lays its children out side by side, 12px apart, centred vertically.
+  </p>
+
+  <h3 class="text-body-large mb-2">Defaults: 12px apart, centred</h3>
+  <fr-inline id="plain" class="mb-6">
+    <fr-avatar color="primary">EH</fr-avatar>
+    <span>North bed</span>
+    <fr-chip text="Sown" />
+  </fr-inline>
+
+  <h3 class="text-body-large mb-2">gap small, align start</h3>
+  <fr-inline id="small" gap="small" align="start" class="mb-6">
+    <fr-sheet border padding="small" style="height: 64px">Tall</fr-sheet>
+    <fr-sheet border padding="small">Short</fr-sheet>
+    <fr-sheet border padding="small">Short</fr-sheet>
+  </fr-inline>
+
+  <h3 class="text-body-large mb-2">justify space-between</h3>
+  <fr-inline id="between" justify="space-between" class="mb-6">
+    <span>Greenhouse</span>
+    <fr-inline gap="small">
+      <fr-btn text="Cancel" variant="text" />
+      <fr-btn text="Save" color="primary" />
+    </fr-inline>
+  </fr-inline>
+
+  <h3 class="text-body-large mb-2">wrap: the chips wrap onto more rows</h3>
+  <fr-inline id="wrapped" wrap gap="small" class="mb-6" style="max-width: 320px">
+    <fr-chip v-for="crop in crops" :key="crop" :text="crop" />
+  </fr-inline>
+
+  <h3 class="text-body-large mb-2">grow: the inner row fills the outer row's spare width</h3>
+  <fr-inline id="grow">
+    <span>Orchard</span>
+    <fr-inline grow justify="end" class="pa-2 border">
+      <fr-btn text="Prune" />
+    </fr-inline>
+  </fr-inline>
+</template>

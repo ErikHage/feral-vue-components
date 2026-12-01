@@ -101,6 +101,7 @@ import {
   FrTree,
   FrFieldGroup,
   FrGrid,
+  FrInline,
 } from '../../src';
 import { createComponentsPlugin, FeralComponents } from '../../src/plugin';
 import { mountWithVuetify } from './helpers/mount';
@@ -544,6 +545,14 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-grid.ga-1 > .cell').text()).toBe('Global');
   });
 
+  it('registers FrInline globally, so <fr-inline> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-inline gap="small"><div class="cell">Global</div></fr-inline>',
+    );
+
+    expect(wrapper.find('.fr-inline.ga-1 > .cell').text()).toBe('Global');
+  });
+
   it.each([
     ['FrAccordion', FrAccordion],
     ['FrAccordionPanel', FrAccordionPanel],
@@ -601,6 +610,7 @@ describe('FeralComponents', () => {
     ['FrTree', FrTree],
     ['FrFieldGroup', FrFieldGroup],
     ['FrGrid', FrGrid],
+    ['FrInline', FrInline],
   ])('registers it under the name %s', (name, component) => {
     const app = createApp({ render: () => null }).use(FeralComponents);
 
