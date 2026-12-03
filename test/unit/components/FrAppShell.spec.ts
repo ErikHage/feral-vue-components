@@ -465,6 +465,61 @@ describe('FrAppShell', () => {
       expect(themeName()).toBe('feralLight');
     });
 
+    it("starts from the app's first theme, whichever it is", () => {
+      const { wrapper, themeName } = mountShell({}, {}, { themes: ['dim', 'light'] });
+
+      expect(menu(wrapper).props('modelValue')).toBe('dim');
+      expect(themeName()).toBe('feralDim');
+    });
+
+    it.each([
+      ['light', 'light'],
+      ['dark', 'dark'],
+    ])("starts as %s in Vuetify's own %s theme, which is not a feral one", (name, picked) => {
+      const { wrapper } = mountShell({}, {}, { theme: { defaultTheme: name } });
+
+      expect(menu(wrapper).props('modelValue')).toBe(picked);
+    });
+
+    it('applies a stored theme that the app lists', () => {
+      localStorage.setItem('garden.theme', 'high-contrast');
+      const { wrapper, themeName } = mountShell({}, {}, { themes: ['dark', 'high-contrast'] });
+
+      expect(menu(wrapper).props('modelValue')).toBe('high-contrast');
+      expect(themeName()).toBe('feralHighContrast');
+    });
+
+    it('ignores a stored feral theme that the app does not list', () => {
+      localStorage.setItem('garden.theme', 'dim');
+      const { wrapper, themeName } = mountShell();
+
+      expect(menu(wrapper).props('modelValue')).toBe('dark');
+      expect(themeName()).toBe('feralDark');
+    });
+
+    it('ignores a stored system theme when the app has no light theme', () => {
+      localStorage.setItem('garden.theme', 'system');
+      const { wrapper, themeName } = mountShell({}, {}, { themes: ['dim', 'dark'] });
+
+      expect(menu(wrapper).props('modelValue')).toBe('dim');
+      expect(themeName()).toBe('feralDim');
+    });
+
+    it("on system, uses the app's first light theme and first dark theme", async () => {
+      const scheme = stubColorScheme(false);
+      const { wrapper, themeName } = mountShell(
+        {},
+        {},
+        { themes: ['high-contrast', 'dark', 'light'] },
+      );
+      menu(wrapper).vm.$emit('update:modelValue', 'system');
+      await nextTick();
+
+      expect(themeName()).toBe('feralHighContrast');
+      scheme.change(true);
+      expect(themeName()).toBe('feralLight');
+    });
+
     it("is dark on system where the device's scheme can't be read", () => {
       vi.stubGlobal('matchMedia', undefined);
       localStorage.setItem('garden.theme', 'system');
@@ -712,6 +767,29 @@ describe('FrAppShell', () => {
 
       palette().vm.$emit('select', items(palette).at(-1));
       expect(themeName()).toBe('feralDark');
+    });
+
+    it('switches to the first theme of the other kind', async () => {
+      const { palette, themeName } = mountShell({}, {}, { themes: ['dim', 'dark', 'light'] });
+      const toggle = () => items(palette).find((item) => item.value === 'toggle-theme')!;
+
+      expect(toggle()).toMatchObject({ title: 'Light theme', icon: 'mdi-white-balance-sunny' });
+      palette().vm.$emit('select', toggle());
+      await nextTick();
+
+      expect(themeName()).toBe('feralLight');
+      expect(toggle()).toMatchObject({ title: 'Dim theme', icon: 'mdi-weather-night' });
+      palette().vm.$emit('select', toggle());
+      await nextTick();
+
+      expect(themeName()).toBe('feralDim');
+      expect(localStorage.getItem('garden.theme')).toBe('dim');
+    });
+
+    it('offers no theme switch when the app has no light theme', () => {
+      const { palette } = mountShell({}, {}, { themes: ['dark', 'dim'] });
+
+      expect(items(palette).map((item) => item.value)).not.toContain('toggle-theme');
     });
 
     it('turns the / shortcut off and on again, keeping the choice', async () => {

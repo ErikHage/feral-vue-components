@@ -30,6 +30,8 @@ import type { FrCommandPaletteSourceItem } from '../FrCommandPalette/types';
 import { FrSnackbarQueue } from '../FrSnackbarQueue';
 import { FrThemeMenu } from '../FrThemeMenu';
 import type { FrThemeMenuValue } from '../FrThemeMenu/options';
+import { feralThemes } from '../../theme';
+import { useFeralThemes, type RegisteredFeralTheme } from '../../theme/registered';
 import {
   isTyping,
   readCollapsedSections,
@@ -116,9 +118,17 @@ const drawerOpen = ref(false);
 const commandPaletteOpen = ref(false);
 const slashShortcut = ref(readSlashShortcut(props.storagePrefix));
 const isDark = computed(() => theme.current.value.dark);
-const storedTheme = readThemePreference(props.storagePrefix);
+const feral = useFeralThemes();
+const storedTheme = readThemePreference(props.storagePrefix, [
+  ...feral.themes.value.map(({ id }) => id),
+  ...(feral.hasSystem.value ? (['system'] as const) : []),
+]);
 /** Until the user picks one, the theme the app started in */
-const themePreference = ref<FrThemeMenuValue>(storedTheme ?? (isDark.value ? 'dark' : 'light'));
+const themePreference = ref<FrThemeMenuValue>(
+  storedTheme ??
+    Object.values(feralThemes).find(({ name }) => name === theme.name.value)?.id ??
+    (isDark.value ? 'dark' : 'light'),
+);
 
 const searchField = useTemplateRef<InstanceType<typeof VTextField>>('searchField');
 const main = useTemplateRef<ComponentPublicInstance>('main');
@@ -132,11 +142,22 @@ const systemLight =
     ? window.matchMedia('(prefers-color-scheme: light)')
     : null;
 
-/** The feral theme a preference shows: `system` follows the device, dark when it can't tell */
+/**
+ * The name of the Vuetify theme that a preference shows. `system` follows the device: the app's
+ * first light theme or first dark theme, dark when it can't tell
+ */
 function themeName(preference: FrThemeMenuValue) {
-  const light = preference === 'system' ? Boolean(systemLight?.matches) : preference === 'light';
-  return light ? 'feralLight' : 'feralDark';
+  if (preference !== 'system') {
+    return feralThemes[preference].name;
+  }
+  const entry = systemLight?.matches ? feral.firstLight.value : feral.firstDark.value;
+  return entry!.name;
 }
+
+/** The theme that the toggle command changes to: the first one of the other kind */
+const toggleTarget = computed<RegisteredFeralTheme | undefined>(() =>
+  isDark.value ? feral.firstLight.value : feral.firstDark.value,
+);
 
 if (storedTheme) {
   theme.change(themeName(storedTheme));
@@ -158,13 +179,15 @@ const commandItems = computed<FrCommandPaletteItem[]>(() => {
   for (const command of props.commands) {
     items.push({ section: 'ACTIONS', ...command, type: 'command' });
   }
-  items.push({
-    value: 'toggle-theme',
-    title: isDark.value ? 'Light theme' : 'Dark theme',
-    icon: isDark.value ? 'mdi-white-balance-sunny' : 'mdi-moon-waning-crescent',
-    section: 'ACTIONS',
-    type: 'action',
-  });
+  if (feral.hasSystem.value) {
+    items.push({
+      value: 'toggle-theme',
+      title: `${toggleTarget.value!.title} theme`,
+      icon: toggleTarget.value!.icon,
+      section: 'ACTIONS',
+      type: 'action',
+    });
+  }
   if (hostSearch.value) {
     items.push({
       value: 'toggle-slash-shortcut',
@@ -279,7 +302,7 @@ function onCommandSelect(picked: FrCommandPaletteItem) {
     result?: FrCommandPaletteSourceItem['result'];
   };
   if (item.type === 'action' && item.value === 'toggle-theme') {
-    applyTheme(isDark.value ? 'light' : 'dark');
+    applyTheme(toggleTarget.value!.id);
   } else if (item.type === 'action') {
     slashShortcut.value = !slashShortcut.value;
     localStorage.setItem(keys.value.slashShortcut, String(slashShortcut.value));

@@ -40,15 +40,48 @@ with `vite-plugin-vuetify`'s auto-import or by passing them in:
 `createFeralVuetifyOptions({ components, directives })`. The `Fr*` components import the Vuetify
 parts they use themselves, so they work either way.
 
-`createFeralVuetifyOptions(overrides?)` returns Vuetify options holding:
+`createFeralVuetifyOptions(options?)` returns Vuetify options holding:
 
-- two themes, `feralDark` (the default) and `feralLight`. Their colours are Vuetify 4.3's own dark
-  and light colours, written out in the library so every app gets the same palette and a Vuetify
-  upgrade can't change it;
+- the feral themes that the app selects with `themes` (see below);
 - the mdi icon set.
 
-Overrides are merged in deeply, so an app changes only what it names, e.g.
+The function merges the other options deeply, so an app changes only what it names, e.g.
 `createFeralVuetifyOptions({ theme: { defaultTheme: 'feralLight' } })`.
+
+### Themes
+
+The library supplies these themes:
+
+| Id              | Vuetify name        | Kind  | Look                                                      |
+| --------------- | ------------------- | ----- | --------------------------------------------------------- |
+| `dark`          | `feralDark`         | dark  | Vuetify 4.3's own dark colours                            |
+| `light`         | `feralLight`        | light | Vuetify 4.3's own light colours                           |
+| `dim`           | `feralDim`          | dark  | Lighter grey-blue surfaces and softer colours than `dark` |
+| `high-contrast` | `feralHighContrast` | dark  | Black background. Each colour has a 7:1 contrast or more  |
+
+The library writes out each palette, so every app gets the same colours and a Vuetify upgrade
+can't change them.
+
+Give `themes` to select the themes that the app uses:
+
+```ts
+createVuetify(createFeralVuetifyOptions({ themes: ['dark', 'light', 'dim'] }));
+```
+
+- The app registers only the themes in the list. If you do not give `themes`, the app gets
+  `['dark', 'light']`.
+- The first theme is the default theme. A `theme.defaultTheme` in the options replaces it.
+- An empty list, or an id that is not in the table, causes an error.
+- The theme menu (in `FrThemeMenu` and `FrAppShell`) shows the themes in the order of the list.
+  Then it shows System.
+- System follows the light or dark setting of the device. It uses the first light theme and the
+  first dark theme in the list. The menu shows System only if the list has a light theme and a
+  dark theme.
+- `FrAppShell` ignores a stored theme that is not in the list, and uses the default theme.
+- The command palette of `FrAppShell` changes to the first theme of the other kind (light or
+  dark). The palette shows this command only if the list has a light theme and a dark theme.
+
+`feralThemes` gives the id, Vuetify name, title, icon and definition of each theme.
 
 ## Components
 

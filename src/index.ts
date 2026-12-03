@@ -179,6 +179,7 @@ export { FrTextField, frTextFieldDefaults } from './components/FrTextField';
 export {
   FrThemeMenu,
   frThemeMenuOptions,
+  frThemeMenuSystemOption,
   type FrThemeMenuOption,
   type FrThemeMenuProps,
   type FrThemeMenuValue,
@@ -211,7 +212,18 @@ export {
 export { FrCopyField } from './components/FrCopyField';
 export { FrCheckboxGroup, type FrCheckboxGroupOption } from './components/FrCheckboxGroup';
 export { FeralComponents } from './plugin';
-export { createFeralVuetifyOptions, feralDark, feralLight } from './theme';
+export {
+  createFeralVuetifyOptions,
+  defaultFeralThemeIds,
+  feralDark,
+  feralDim,
+  feralHighContrast,
+  feralLight,
+  feralThemes,
+  type FeralTheme,
+  type FeralThemeId,
+  type FeralVuetifyOptions,
+} from './theme';
 export { useToast, type FrToast, type FrToastAction, type FrToastOptions } from './utils/toast';
 
 // Types for the components FeralComponents registers, so `<fr-card>` type-checks in templates

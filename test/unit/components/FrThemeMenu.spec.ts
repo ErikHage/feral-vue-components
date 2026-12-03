@@ -1,16 +1,22 @@
 import { flushPromises } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { VMenu } from 'vuetify/components';
-import { FrThemeMenu, frThemeMenuOptions } from '../../../src';
+import { FrThemeMenu, frThemeMenuOptions, type FeralThemeId } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
-function mountTheme(modelValue: string, attrs: Record<string, unknown> = {}) {
-  return mountWithVuetify(FrThemeMenu, {
-    props: { modelValue } as never,
-    attrs,
-    attachTo: document.body,
-  });
+function mountTheme(
+  modelValue: string,
+  attrs: Record<string, unknown> = {},
+  themes?: FeralThemeId[],
+) {
+  return mountWithVuetify(
+    FrThemeMenu,
+    { props: { modelValue } as never, attrs, attachTo: document.body },
+    { themes },
+  );
 }
+
+const titles = () => items().map((item) => item.textContent?.trim());
 
 const list = () => document.querySelector('.v-overlay-container .fr-theme-menu .v-list');
 const items = () => [...(list()?.querySelectorAll<HTMLElement>('.v-list-item') ?? [])];
@@ -33,10 +39,12 @@ describe('FrThemeMenu', () => {
     document.body.innerHTML = '';
   });
 
-  it('offers Light, Dark and System', () => {
+  it('can offer every feral theme and System', () => {
     expect(frThemeMenuOptions.map(({ value, title, icon }) => [value, title, icon])).toEqual([
       ['light', 'Light', 'mdi-white-balance-sunny'],
       ['dark', 'Dark', 'mdi-moon-waning-crescent'],
+      ['dim', 'Dim', 'mdi-weather-night'],
+      ['high-contrast', 'High contrast', 'mdi-contrast-circle'],
       ['system', 'System', 'mdi-monitor'],
     ]);
   });
@@ -44,9 +52,11 @@ describe('FrThemeMenu', () => {
   it.each([
     ['light', 'mdi-white-balance-sunny'],
     ['dark', 'mdi-moon-waning-crescent'],
+    ['dim', 'mdi-weather-night'],
+    ['high-contrast', 'mdi-contrast-circle'],
     ['system', 'mdi-monitor'],
   ])("shows %s's icon on a closed text button named Theme", (value, icon) => {
-    const wrapper = mountTheme(value);
+    const wrapper = mountTheme(value, {}, ['dark', 'light', 'dim', 'high-contrast']);
     const button = wrapper.find('button');
 
     expect(button.find(`.${icon}`).exists()).toBe(true);
@@ -68,7 +78,39 @@ describe('FrThemeMenu', () => {
     warn.mockClear();
   });
 
-  it('opens below at the end onto a menu of the three, the picked one checked and active', async () => {
+  it("shows the app's themes in the order of its list, then System", async () => {
+    await open(mountTheme('dim', {}, ['high-contrast', 'light', 'dim']));
+
+    expect(titles()).toEqual(['High contrast', 'Light', 'Dim', 'System']);
+  });
+
+  it.each([
+    [
+      ['dark', 'dim'],
+      ['Dark', 'Dim'],
+    ],
+    [['light'], ['Light']],
+  ] as const)(
+    'leaves out System when the app has no light theme or no dark theme',
+    async (themes, shown) => {
+      await open(mountTheme(themes[0], {}, [...themes]));
+
+      expect(titles()).toEqual(shown);
+    },
+  );
+
+  it('shows a neutral icon, with a warning, for a feral theme that the app did not register', () => {
+    const wrapper = mountTheme('dim');
+
+    expect(wrapper.find('.mdi-theme-light-dark').exists()).toBe(true);
+    expect(warn).toHaveBeenCalledExactlyOnceWith(
+      '[FrThemeMenu] "dim" is not one of the app\'s themes. Add it to the `themes` option of ' +
+        'createFeralVuetifyOptions',
+    );
+    warn.mockClear();
+  });
+
+  it('opens below at the end onto a menu of the themes, the picked one checked and active', async () => {
     const wrapper = mountTheme('dark');
     await open(wrapper);
 
@@ -89,11 +131,11 @@ describe('FrThemeMenu', () => {
         item.classList.contains('v-list-item--active'),
       ]),
     ).toEqual([
-      ['Light', 'menuitemradio', 'false', false],
       ['Dark', 'menuitemradio', 'true', true],
+      ['Light', 'menuitemradio', 'false', false],
       ['System', 'menuitemradio', 'false', false],
     ]);
-    expect(items()[0]?.querySelector('.mdi-white-balance-sunny')).not.toBeNull();
+    expect(items()[1]?.querySelector('.mdi-white-balance-sunny')).not.toBeNull();
     expect(items()[2]?.querySelector('.mdi-monitor')).not.toBeNull();
   });
 

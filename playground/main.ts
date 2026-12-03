@@ -12,7 +12,15 @@ import App from './App.vue';
 import { routes } from './pages';
 
 createApp(App)
-  .use(createVuetify(createFeralVuetifyOptions({ components, directives })))
+  .use(
+    createVuetify(
+      createFeralVuetifyOptions({
+        themes: ['dark', 'light', 'dim', 'high-contrast'],
+        components,
+        directives,
+      }),
+    ),
+  )
   .use(FeralComponents)
   // Hash history, so any path works without server config
   .use(createRouter({ history: createWebHashHistory(), routes }))
