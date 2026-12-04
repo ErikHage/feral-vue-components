@@ -111,6 +111,23 @@ describe('FrDialog', () => {
     expect(remove).toEqual(expect.arrayContaining(['text-error', 'v-btn--variant-text']));
   });
 
+  it('puts actions-start on the left, before the spacer, and builds the actions for it alone', async () => {
+    await mountOpen(
+      { confirmText: 'Save' },
+      { 'actions-start': () => h(FrBtn, { class: 'delete' }, () => 'Delete') },
+    );
+    const children = [...(card()?.querySelector('.v-card-actions')?.children ?? [])];
+
+    expect(
+      children.map((el) => (el.classList.contains('v-spacer') ? 'spacer' : el.textContent)),
+    ).toEqual(['Delete', 'spacer', 'Cancel', 'Save']);
+    expect(children[0]?.classList).toContain('text-primary');
+
+    document.body.innerHTML = '';
+    await mountOpen({}, { 'actions-start': () => h('button', 'Delete') });
+    expect(card()?.querySelector('.v-card-actions')?.textContent).toBe('Delete');
+  });
+
   it('builds a red Cancel and a primary confirm button, in that order, after the slot', async () => {
     await mountOpen(
       { cancelText: 'Cancel', confirmText: 'Save' },
@@ -126,8 +143,14 @@ describe('FrDialog', () => {
     expect(buttons[2]?.classList).toContain('v-btn--variant-text');
   });
 
-  it('builds the actions for either button alone, without the slot', async () => {
-    await mountOpen({ confirmText: 'OK' });
+  it('brings a Cancel button with confirm-text, unless hide-cancel', async () => {
+    await mountOpen({ confirmText: 'Save' });
+    expect(
+      [...(card()?.querySelectorAll('.v-card-actions .v-btn') ?? [])].map((b) => b.textContent),
+    ).toEqual(['Cancel', 'Save']);
+
+    document.body.innerHTML = '';
+    await mountOpen({ confirmText: 'OK', hideCancel: true });
     expect(
       [...(card()?.querySelectorAll('.v-card-actions .v-btn') ?? [])].map((b) => b.textContent),
     ).toEqual(['OK']);
@@ -139,16 +162,26 @@ describe('FrDialog', () => {
     ).toEqual(['Close']);
   });
 
-  it('closes on Cancel and emits cancel', async () => {
-    const onUpdate = vi.fn();
-    const onCancel = vi.fn();
-    await mountOpen({ cancelText: 'Cancel' }, {}, { 'onUpdate:modelValue': onUpdate, onCancel });
+  it('closes on Cancel, emitting cancel and then close', async () => {
+    const calls: string[] = [];
+    const wrapper = await mountOpen(
+      { cancelText: 'Cancel' },
+      {},
+      {
+        'onUpdate:modelValue': (open: boolean) => {
+          calls.push(`update ${open}`);
+          void wrapper.setProps({ modelValue: open } as never);
+        },
+        onCancel: () => calls.push('cancel'),
+        onClose: () => calls.push('close'),
+      },
+    );
 
     (card()?.querySelector('.fr-dialog__cancel') as HTMLElement).click();
     await nextTick();
+    await nextTick();
 
-    expect(onUpdate).toHaveBeenLastCalledWith(false);
-    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(calls).toEqual(['cancel', 'update false', 'close']);
   });
 
   it('emits confirm and stays open, leaving the caller to close it', async () => {
@@ -253,23 +286,37 @@ describe('FrDialog', () => {
   });
 
   it.each([
-    ['small', 500],
-    ['medium', 600],
-    ['large', 800],
+    ['sm', 420],
+    ['md', 560],
+    ['lg', 800],
+    ['xl', 1140],
   ] as const)('caps a %s dialog at %ipx', async (size, width) => {
     const wrapper = await mountOpen({ size });
 
     expect(wrapper.findComponent(VDialog).props('maxWidth')).toBe(width);
+    expect(wrapper.findComponent(VDialog).props('width')).toBeUndefined();
     expect(frDialogWidths[size]).toBe(width);
   });
 
-  it('is small by default, and max-width overrides the size', async () => {
+  it('is md by default, and max-width overrides the size', async () => {
     const plain = await mountOpen();
-    expect(plain.findComponent(VDialog).props('maxWidth')).toBe(500);
+    expect(plain.findComponent(VDialog).props('maxWidth')).toBe(560);
 
     document.body.innerHTML = '';
-    const wide = await mountOpen({ size: 'large', maxWidth: '50vw' });
+    const wide = await mountOpen({ size: 'lg', maxWidth: '50vw' });
     expect(wide.findComponent(VDialog).props('maxWidth')).toBe('50vw');
+  });
+
+  it('fits its content when auto, capped only by max-width', async () => {
+    const auto = await mountOpen({ size: 'auto' });
+    expect(auto.findComponent(VDialog).props()).toMatchObject({
+      width: 'fit-content',
+      maxWidth: undefined,
+    });
+
+    document.body.innerHTML = '';
+    const capped = await mountOpen({ size: 'auto', maxWidth: 900 });
+    expect(capped.findComponent(VDialog).props('maxWidth')).toBe(900);
   });
 
   it('passes persistent and scrollable to the dialog, off by default', async () => {
@@ -298,5 +345,172 @@ describe('FrDialog', () => {
 
     expect(wrapper.findComponent(VDialog).props('fullscreen')).toBe(true);
     expect(overlay()?.classList).toContain('v-dialog--fullscreen');
+  });
+
+  it('names the dialog by its title block, and lets the title slot replace it', async () => {
+    await mountOpen({ title: 'Edit planting', subtitle: 'Tomato' });
+    const labelledBy = overlay()?.getAttribute('aria-labelledby');
+
+    expect(overlay()?.getAttribute('role')).toBe('dialog');
+    expect(labelledBy).toBeTruthy();
+    expect(document.getElementById(labelledBy!)?.textContent).toBe('Edit plantingTomato');
+    expect(card()?.querySelector('.v-card-title')?.classList).toContain('text-wrap');
+
+    document.body.innerHTML = '';
+    await mountOpen({ title: 'Ignored' }, { title: () => h('strong', 'Slot title') });
+    const slotted = overlay()?.getAttribute('aria-labelledby');
+    expect(document.getElementById(slotted!)?.textContent).toBe('Slot title');
+    expect(card()?.querySelector('.v-card-title')).toBeNull();
+  });
+
+  it('has no accessible name without a title', async () => {
+    await mountOpen({ closable: true });
+
+    expect(overlay()?.hasAttribute('aria-labelledby')).toBe(false);
+    expect(card()?.querySelector('.fr-dialog__title')).toBeNull();
+  });
+
+  it('puts the header slot under the title, above the divider', async () => {
+    await mountOpen(
+      { title: 'Pick a plant', dividers: true },
+      { header: () => h('input', { class: 'search' }) },
+    );
+    const children = [...(card()?.children ?? [])]
+      .map((el) => el.classList[0])
+      .filter((c) => c !== 'v-card__loader' && c !== 'v-card__underlay');
+
+    expect(children).toEqual(['v-card-item', 'fr-dialog__header', 'v-divider', 'v-card-text']);
+    expect(card()?.querySelector('.fr-dialog__header .search')).not.toBeNull();
+    expect(card()?.querySelector('.fr-dialog__header')?.classList).not.toContain('pt-4');
+  });
+
+  it('pads the header slot on top when there is no title above it', async () => {
+    await mountOpen({ dividers: true }, { header: () => h('input') });
+
+    expect(card()?.querySelector('.fr-dialog__header')?.classList).toContain('pt-4');
+    expect(card()?.querySelector('.v-divider')).not.toBeNull();
+  });
+
+  it('gives its buttons ids from its own, and none without one', async () => {
+    await mountOpen({ id: 'edit', closable: true, confirmText: 'Save' });
+
+    expect(card()?.querySelector('.fr-dialog__close')?.id).toBe('edit-close');
+    expect(card()?.querySelector('.fr-dialog__cancel')?.id).toBe('edit-cancel');
+    expect(card()?.querySelector('.fr-dialog__confirm')?.id).toBe('edit-confirm');
+
+    document.body.innerHTML = '';
+    await mountOpen({ closable: true, confirmText: 'Save' });
+    expect(card()?.querySelector('.fr-dialog__close')?.hasAttribute('id')).toBe(false);
+    expect(card()?.querySelector('.fr-dialog__confirm')?.hasAttribute('id')).toBe(false);
+  });
+
+  it('locks itself while the confirm button loads', async () => {
+    const wrapper = await mountOpen({ closable: true, confirmText: 'Save', confirmLoading: true });
+
+    expect(wrapper.findComponent(VDialog).props('persistent')).toBe(true);
+    expect((card()?.querySelector('.fr-dialog__cancel') as HTMLButtonElement).disabled).toBe(true);
+    expect((card()?.querySelector('.fr-dialog__close') as HTMLButtonElement).disabled).toBe(true);
+
+    await wrapper.setProps({ confirmLoading: false } as never);
+    expect(wrapper.findComponent(VDialog).props('persistent')).toBe(false);
+    expect((card()?.querySelector('.fr-dialog__cancel') as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('emits close however it closes, the caller included, and not when opening', async () => {
+    const onClose = vi.fn();
+    const wrapper = mountWithVuetify(FrDialog, {
+      props: { modelValue: false } as never,
+      attrs: { onClose },
+      attachTo: document.body,
+    });
+
+    await wrapper.setProps({ modelValue: true } as never);
+    expect(onClose).not.toHaveBeenCalled();
+
+    await wrapper.setProps({ modelValue: false } as never);
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    await wrapper.setProps({ modelValue: true } as never);
+    wrapper.findComponent(VDialog).vm.$emit('update:modelValue', false);
+    await nextTick();
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it('hands focus back to whatever had it when v-model opened it', async () => {
+    const opener = document.createElement('button');
+    document.body.append(opener);
+    opener.focus();
+    const wrapper = mountWithVuetify(FrDialog, {
+      props: { modelValue: false } as never,
+      attachTo: document.body,
+    });
+    await wrapper.setProps({ modelValue: true } as never);
+    (document.activeElement as HTMLElement).blur();
+
+    await wrapper.setProps({ modelValue: false } as never);
+    wrapper.findComponent(VDialog).vm.$emit('afterLeave');
+
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('leaves focus alone when the caller moved it elsewhere, or the opener is gone', async () => {
+    const opener = document.createElement('button');
+    const elsewhere = document.createElement('input');
+    document.body.append(opener, elsewhere);
+    opener.focus();
+    const wrapper = mountWithVuetify(FrDialog, {
+      props: { modelValue: false } as never,
+      attachTo: document.body,
+    });
+    await wrapper.setProps({ modelValue: true } as never);
+    elsewhere.focus();
+    await wrapper.setProps({ modelValue: false } as never);
+    wrapper.findComponent(VDialog).vm.$emit('afterLeave');
+    expect(document.activeElement).toBe(elsewhere);
+
+    (document.activeElement as HTMLElement).blur();
+    opener.focus();
+    await wrapper.setProps({ modelValue: true } as never);
+    opener.remove();
+    await wrapper.setProps({ modelValue: false } as never);
+    wrapper.findComponent(VDialog).vm.$emit('afterLeave');
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('hands focus back when it is still inside the closed card', async () => {
+    const opener = document.createElement('button');
+    document.body.append(opener);
+    opener.focus();
+    const wrapper = mountWithVuetify(FrDialog, {
+      props: { modelValue: false, confirmText: 'Save' } as never,
+      attachTo: document.body,
+    });
+    await wrapper.setProps({ modelValue: true } as never);
+    (card()?.querySelector('.fr-dialog__confirm') as HTMLElement).focus();
+
+    await wrapper.setProps({ modelValue: false } as never);
+    wrapper.findComponent(VDialog).vm.$emit('afterLeave');
+
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('leaves focus to VDialog when an activator opened it', async () => {
+    const wrapper = mountWithVuetify(FrDialog, {
+      slots: {
+        activator: ({ props }: { props: Record<string, unknown> }) =>
+          h('button', { class: 'open', ...props }, 'Open'),
+      },
+      attachTo: document.body,
+    });
+    const other = document.createElement('button');
+    document.body.append(other);
+    other.focus();
+    await wrapper.find('.open').trigger('click');
+    await nextTick();
+    (document.activeElement as HTMLElement).blur();
+
+    wrapper.findComponent(VDialog).vm.$emit('afterLeave');
+
+    expect(document.activeElement).not.toBe(other);
   });
 });

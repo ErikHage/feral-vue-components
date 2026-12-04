@@ -1,9 +1,10 @@
-/** How wide an FrDialog may grow. `max-width` overrides it */
-export type FrDialogSize = 'small' | 'medium' | 'large';
+/** How wide an FrDialog may grow: a fixed cap, or `auto` to fit its content. `max-width` overrides it */
+export type FrDialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'auto';
 
-/** The max width of each size: the three widths the feral apps' dialogs use */
+/** The max width of each fixed size, in pixels */
 export const frDialogWidths = {
-  small: 500,
-  medium: 600,
-  large: 800,
-} as const satisfies Record<FrDialogSize, number>;
+  sm: 420,
+  md: 560,
+  lg: 800,
+  xl: 1140,
+} as const satisfies Record<Exclude<FrDialogSize, 'auto'>, number>;

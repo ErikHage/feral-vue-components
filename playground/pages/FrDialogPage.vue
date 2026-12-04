@@ -4,24 +4,35 @@ import { ref } from 'vue';
 const editing = ref(false);
 const plantId = ref<number | null>(1);
 const saved = ref('nothing yet');
+const saving = ref(false);
+const picking = ref(false);
+const search = ref('');
+const closes = ref(0);
 const plants = [
   { plantId: 1, friendlyName: 'Tomato' },
   { plantId: 2, friendlyName: 'Basil' },
 ];
 
+// Pretends to save for a second, so the dialog shows its loading lock
 function save() {
-  saved.value = plants.find((p) => p.plantId === plantId.value)?.friendlyName ?? 'none';
-  editing.value = false;
+  saving.value = true;
+  setTimeout(() => {
+    saved.value = plants.find((p) => p.plantId === plantId.value)?.friendlyName ?? 'none';
+    saving.value = false;
+    editing.value = false;
+  }, 1000);
 }
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrDialog</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VDialog</code>, laid out as a card: <code>title</code>, <code>subtitle</code> and a
-    <code>closable</code> button in the header, the default slot as the body,
-    <code>actions</code> at the bottom. <code>size</code> is small (500px), medium (600px) or large
-    (800px).
+    Wraps <code>VDialog</code>, laid out as a card: <code>title</code>, <code>subtitle</code> (or
+    the <code>title</code> slot) and a <code>closable</code> button in the header, a fixed
+    <code>header</code> slot, the default slot as the body, and at the bottom
+    <code>actions-start</code> on the left, <code>actions</code> and the Cancel and confirm buttons
+    <code>confirm-text</code> builds on the right. <code>size</code> is sm (420px), md (560px, the
+    default), lg (800px), xl (1140px) or auto. Closed {{ closes }} times.
   </p>
   <div class="d-flex flex-wrap ga-4">
     <fr-dialog
@@ -31,12 +42,16 @@ function save() {
       closable
       persistent
       dividers
-      cancel-text="Cancel"
       confirm-text="Save"
+      :confirm-loading="saving"
       @confirm="save"
+      @close="closes++"
     >
       <template #activator="{ props }">
         <fr-btn v-bind="props" color="primary" :text="`Edit planting (saved: ${saved})`" />
+      </template>
+      <template #actions-start>
+        <fr-btn color="error" text="Delete" :disabled="saving" />
       </template>
       <fr-autocomplete
         v-model="plantId"
@@ -53,7 +68,7 @@ function save() {
     </fr-dialog>
 
     <fr-dialog
-      v-for="size in ['small', 'medium', 'large'] as const"
+      v-for="size in ['sm', 'md', 'lg', 'xl', 'auto'] as const"
       :key="size"
       :size="size"
       :title="`size=&quot;${size}&quot;`"
@@ -77,6 +92,15 @@ function save() {
       /></template>
       <p v-for="n in 40" :key="n">Line {{ n }} of a long body.</p>
       <template #actions><fr-btn text="Done" /></template>
+    </fr-dialog>
+
+    <fr-btn variant="tonal" text="Opened by v-model" @click="picking = true" />
+    <fr-dialog v-model="picking" title="Pick a plant" closable dividers scrollable>
+      <template #header>
+        <fr-text-field v-model="search" label="Search" hide-details />
+      </template>
+      <p v-for="n in 20" :key="n">Plant {{ n }} {{ search }}</p>
+      <template #actions><fr-btn text="Done" @click="picking = false" /></template>
     </fr-dialog>
   </div>
 </template>

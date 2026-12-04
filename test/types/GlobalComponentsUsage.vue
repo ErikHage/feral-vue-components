@@ -131,7 +131,7 @@
   <fr-container :fluid="'yes'" />
   <!-- @vue-expect-error density is one of VDataTable's densities -->
   <fr-data-table density="not-a-density" />
-  <!-- @vue-expect-error size is small, medium or large -->
+  <!-- @vue-expect-error size is sm, md, lg, xl or auto -->
   <fr-dialog size="huge" />
   <!-- @vue-expect-error not one of VDivider's variants -->
   <fr-divider variant="wavy" />

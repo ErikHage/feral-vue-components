@@ -18,7 +18,7 @@ const open = ref(false);
     subtitle="Tomato"
     closable
     dividers
-    size="large"
+    size="lg"
     max-width="50vw"
     persistent
     scrollable
@@ -26,7 +26,10 @@ const open = ref(false);
     <template #activator="{ props, isActive }">
       <fr-btn v-bind="props" :text="isActive ? 'Open' : 'Edit'" />
     </template>
+    <template #title>Slot title</template>
+    <template #header>Search</template>
     Body
+    <template #actions-start><fr-btn text="Delete" /></template>
     <template #actions><fr-btn text="Save" @click="open = false" /></template>
   </fr-dialog>
 
@@ -36,16 +39,21 @@ const open = ref(false);
     cancel-text="Cancel"
     confirm-text="Delete"
     confirm-color="error"
+    hide-cancel
+    size="auto"
     :confirm-disabled="false"
     :confirm-loading="false"
     @cancel="() => {}"
     @confirm="open = false"
+    @close="() => {}"
   />
 
-  <!-- @vue-expect-error size is small, medium or large -->
-  <fr-dialog size="huge" />
+  <!-- @vue-expect-error size is sm, md, lg, xl or auto -->
+  <fr-dialog size="small" />
   <!-- @vue-expect-error closable is a boolean -->
   <fr-dialog :closable="'yes'" />
+  <!-- @vue-expect-error hide-cancel is a boolean -->
+  <fr-dialog confirm-text="Save" :hide-cancel="'yes'" />
   <!-- @vue-expect-error confirm-disabled is a boolean -->
   <fr-dialog confirm-text="Save" :confirm-disabled="'yes'" />
 </template>
