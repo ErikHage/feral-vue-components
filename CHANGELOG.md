@@ -1,0 +1,83 @@
+# Changelog
+
+All notable changes to `@feral-auth/vue-components` are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the package uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+A major version lists its **breaking changes** first, then the steps to **upgrade from the previous
+major version**. Changes users will see without the app changing anything are listed under
+**Changed**.
+
+## [Unreleased] - 1.0.0
+
+### Breaking changes
+
+- **FrDialog `size`** is now `sm`, `md`, `lg`, `xl` or `auto` (420, 560, 800, 1140px, or
+  `fit-content`), with `md` as the default. It was `small`, `medium` or `large` (500, 600,
+  800px), with `small` as the default. `frDialogWidths` and `FrDialogSize` change to match.
+- **FrDialog shows a Cancel button whenever `confirm-text` is set.** Before, Cancel showed only
+  when `cancel-text` was given. Its label is Vuetify's localized "Cancel" unless `cancel-text`
+  overrides it.
+- **FrDialog's `cancel` event fires before the dialog closes**, and a new `close` event follows
+  it. Before, the dialog closed and then `cancel` fired.
+- **FrDialog's `confirm-loading` locks the dialog**: Cancel and the close button are disabled,
+  and Esc and clicks outside do not close it, until loading stops.
+- **`FrFieldGroupSize`** is now `'small' | 'large'`. `'default'` is gone; leave `size` unset
+  instead. This breaks types only.
+
+### Upgrading from 0.x
+
+1. **FrDialog sizes:** rename `size="small"` to `sm`, or remove it to get `md`. Rename `medium`
+   to `md` and `large` to `lg`. The widths changed too: sm is 420px (small was 500px), and md is
+   560px (medium was 600px).
+2. **FrDialog Cancel:** remove `cancel-text="Cancel"`, because the built-in button already says
+   "Cancel" in the app's locale. Add `hide-cancel` to any dialog with `confirm-text` that must not
+   have a Cancel button.
+3. **FrDialog events:** `@cancel` handlers now run while the dialog is still open. A handler that
+   resets a form or closes the dialog works as before. To run code after any close, including
+   Esc and clicks outside, use `@close`.
+4. **FrDialog while saving:** if the dialog passes `confirm-loading`, remove any code that
+   disabled Cancel or stopped the dialog from closing during the save.
+5. **FrDialog layout:** move buttons that were pushed to the left with CSS into the
+   `actions-start` slot. Move content kept above a scrolling body into the `header` slot.
+6. **FrFieldGroup:** remove `size="default"`, and replace `'default'` in `FrFieldGroupSize` values
+   with `undefined` or `'large'`.
+7. **Themes:** to keep the old menu order (Light first, and Light as the default), pass
+   `themes: ['light', 'dark']` to `createFeralVuetifyOptions`. If the app reads
+   `frThemeMenuOptions`, it now has five entries; `frThemeMenuSystemOption` holds System alone.
+
+### Added
+
+- FrConfirmationDialog: an FrDialog that asks one question. It has a required `title`, a
+  `message` that screen readers read as its description, `auto-close`, and a `cancel` event that
+  fires once whenever the user closes it without confirming.
+- FrDialog: `title`, `header` and `actions-start` slots, `hide-cancel`, a `close` event, and the
+  sizes `xl` and `auto`. Given an `id`, its buttons get `<id>-close`, `<id>-cancel` and
+  `<id>-confirm`.
+- FrCard: an `actions-start` slot for buttons on the left of the action bar.
+- FrInline, FrStack and FrText.
+- FrCopyField: text with a button that copies it.
+- FrCheckboxGroup: a labelled, wrapping row of checkboxes whose v-model is the ticked values.
+- FrFieldGroup: `label-id`, `description-id` and `icon-color` props.
+- Dim and High contrast themes, and a `themes` option on `createFeralVuetifyOptions` that picks
+  which feral themes an app offers, in menu order.
+
+### Changed
+
+- FrDialog's default width grows from 500px to 560px.
+- FrDialog titles and subtitles wrap instead of ending in an ellipsis.
+- FrDialog's title names the dialog for screen readers through `aria-labelledby`.
+- When v-model opens an FrDialog without an activator, focus goes back to the element that had it
+  when the dialog closes.
+- The default theme list is `['dark', 'light']`. The theme menu shows Dark before Light, and a new
+  user starts in Dark. A stored theme that the app does not offer is ignored.
+
+### Fixed
+
+- The app shell's menus, drawer and command palette use Vuetify 4's type classes. The MD2
+  classes they used before have no styles in Vuetify 4.
+
+## [0.6.3] and earlier
+
+Releases before 1.0.0 were not recorded in this file. See the
+[commit history](https://github.com/ErikHage/feral-vue-components/commits/master).
