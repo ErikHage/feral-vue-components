@@ -41,6 +41,7 @@
     <template #item.name="{ item }">{{ item.name }}</template>
   </fr-data-table>
   <fr-dialog title="Global" closable>Body</fr-dialog>
+  <fr-confirmation-dialog title="Delete it?" message="Gone for good" @confirm="() => {}" />
   <fr-divider>or</fr-divider>
   <fr-fade-in><p>Fading</p></fr-fade-in>
   <fr-file-field label="Global" accept=".csv" />
@@ -133,6 +134,8 @@
   <fr-data-table density="not-a-density" />
   <!-- @vue-expect-error size is sm, md, lg, xl or auto -->
   <fr-dialog size="huge" />
+  <!-- @vue-expect-error title is required -->
+  <fr-confirmation-dialog />
   <!-- @vue-expect-error not one of VDivider's variants -->
   <fr-divider variant="wavy" />
   <!-- @vue-expect-error group is a boolean -->

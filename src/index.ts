@@ -18,6 +18,7 @@ import type { FrChipGroup } from './components/FrChipGroup';
 import type { FrCodeBlock } from './components/FrCodeBlock';
 import type { FrCol } from './components/FrCol';
 import type { FrCommandPalette } from './components/FrCommandPalette';
+import type { FrConfirmationDialog } from './components/FrConfirmationDialog';
 import type { FrContainer } from './components/FrContainer';
 import type { FrDataTable } from './components/FrDataTable';
 import type { FrDialog } from './components/FrDialog';
@@ -123,6 +124,7 @@ export {
   type FrDataTableHeaderScope,
   type FrDataTableSlots,
 } from './components/FrDataTable';
+export { FrConfirmationDialog } from './components/FrConfirmationDialog';
 export { FrDialog, frDialogWidths, type FrDialogSize } from './components/FrDialog';
 export { FrDivider } from './components/FrDivider';
 export { FrFadeIn } from './components/FrFadeIn';
@@ -249,6 +251,7 @@ declare module 'vue' {
     FrCodeBlock: typeof FrCodeBlock;
     FrCol: typeof FrCol;
     FrCommandPalette: typeof FrCommandPalette;
+    FrConfirmationDialog: typeof FrConfirmationDialog;
     FrContainer: typeof FrContainer;
     FrDataTable: typeof FrDataTable;
     FrDialog: typeof FrDialog;

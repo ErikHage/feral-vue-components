@@ -19,6 +19,7 @@ import { FrChipGroup } from './components/FrChipGroup';
 import { FrCodeBlock } from './components/FrCodeBlock';
 import { FrCol } from './components/FrCol';
 import { FrCommandPalette } from './components/FrCommandPalette';
+import { FrConfirmationDialog } from './components/FrConfirmationDialog';
 import { FrContainer } from './components/FrContainer';
 import { FrDataTable } from './components/FrDataTable';
 import { FrDialog } from './components/FrDialog';
@@ -96,6 +97,7 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrCodeBlock,
   FrCol,
   FrCommandPalette,
+  FrConfirmationDialog,
   FrContainer,
   FrDataTable,
   FrDialog,

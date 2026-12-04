@@ -65,6 +65,7 @@ import {
   FrCodeBlock,
   FrCol,
   FrCommandPalette,
+  FrConfirmationDialog,
   FrContainer,
   FrDataTable,
   FrDialog,
@@ -329,6 +330,12 @@ describe('FeralComponents', () => {
     const wrapper = mountGlobal('<fr-dialog title="Global">Body</fr-dialog>');
 
     expect(wrapper.findComponent(VDialog).exists()).toBe(true);
+  });
+
+  it('registers FrConfirmationDialog globally, so <fr-confirmation-dialog> resolves', () => {
+    const wrapper = mountGlobal('<fr-confirmation-dialog title="Delete it?" />');
+
+    expect(wrapper.findComponent(FrDialog).exists()).toBe(true);
   });
 
   it('registers FrDivider globally, so <fr-divider> resolves in templates', () => {
@@ -602,6 +609,7 @@ describe('FeralComponents', () => {
     ['FrCodeBlock', FrCodeBlock],
     ['FrCol', FrCol],
     ['FrCommandPalette', FrCommandPalette],
+    ['FrConfirmationDialog', FrConfirmationDialog],
     ['FrContainer', FrContainer],
     ['FrDataTable', FrDataTable],
     ['FrDialog', FrDialog],
