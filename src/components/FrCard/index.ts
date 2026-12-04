@@ -17,6 +17,8 @@ export interface FrCardSlots {
   default?: () => VNode[];
   /** Buttons along the bottom, pushed to the right */
   actions?: () => VNode[];
+  /** Buttons along the bottom, on the left */
+  'actions-start'?: () => VNode[];
 }
 
 export interface FrCardOwnProps {
@@ -26,8 +28,8 @@ export interface FrCardOwnProps {
 
 /**
  * A Vuetify VCard with the feral defaults and its own slots: `title`, `prepend` and `append`
- * beside it, the body as the default slot (padded, unless `flush`), and `actions`, whose buttons
- * are primary text buttons unless they say otherwise. It accepts every VCard prop and event
+ * beside it, the body as the default slot (padded, unless `flush`), `actions` on the right of the
+ * bottom bar and `actions-start` on its left, whose buttons are primary text buttons unless they say otherwise. It accepts every VCard prop and event
  */
 export const FrCard = FrCardComponent as unknown as new () => {
   $props: VCardProps & FrCardOwnProps;

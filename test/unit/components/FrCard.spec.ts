@@ -161,6 +161,23 @@ describe('FrCard', () => {
     expect(actions.find('button').text()).toBe('Save');
   });
 
+  it('puts actions-start before the spacer, and builds the actions for it alone', () => {
+    const wrapper = mountWithVuetify(FrCard, {
+      slots: {
+        'actions-start': () => h('button', { class: 'delete' }, 'Delete'),
+        actions: () => h('button', { class: 'save' }, 'Save'),
+      },
+    });
+    const children = [...wrapper.find('.v-card-actions').element.children];
+
+    expect(children.map((el) => el.classList[0])).toEqual(['delete', 'v-spacer', 'save']);
+
+    const alone = mountWithVuetify(FrCard, {
+      slots: { 'actions-start': () => h(FrBtn, () => 'Delete') },
+    });
+    expect(alone.find('.v-card-actions .v-btn').classes()).toContain('text-primary');
+  });
+
   it('makes the buttons in actions primary text buttons, unless they say otherwise', () => {
     const wrapper = mountWithVuetify(FrCard, {
       slots: {

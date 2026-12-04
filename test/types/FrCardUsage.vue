@@ -21,6 +21,7 @@ import { FrCard } from '../../src';
     <template #append>Menu</template>
     Body
     <template #actions>Save</template>
+    <template #actions-start>Delete</template>
   </fr-card>
 
   <!-- @vue-expect-error flush is on or off -->

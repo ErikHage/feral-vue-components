@@ -41,7 +41,8 @@ const props = defineProps({
   Slots are FrCard's own, so content never needs a Vuetify component around it. prepend and append
   are passed on only when given: VCardItem draws that side for any slot it is handed, and the slot
   replaces the side's icon and avatar props. The body goes in a VCardText, padded to line up with
-  the title, unless flush. Buttons in actions are primary unless they say otherwise
+  the title, unless flush. actions-start sits on the left of the action bar, actions on the
+  right; buttons in either are primary unless they say otherwise
 -->
 <template>
   <v-card class="fr-card" v-bind="frCardDefaults">
@@ -77,9 +78,10 @@ const props = defineProps({
     <v-card-text v-else-if="$slots.default">
       <slot />
     </v-card-text>
-    <v-card-actions v-if="$slots.actions">
-      <v-spacer />
+    <v-card-actions v-if="$slots.actions || $slots['actions-start']">
       <v-defaults-provider :defaults="frCardActionsDefaults">
+        <slot name="actions-start" />
+        <v-spacer />
         <slot name="actions" />
       </v-defaults-provider>
     </v-card-actions>
