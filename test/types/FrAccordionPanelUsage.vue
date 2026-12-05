@@ -1,21 +1,24 @@
 <!--
   Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get
-  VExpansionPanel's props on an imported FrAccordionPanel, and its own slots.
+  FrAccordionPanel's own props and slots on an imported FrAccordionPanel.
   GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
-import { FrAccordionPanel } from '../../src';
+import { FrAccordion, FrAccordionPanel } from '../../src';
 </script>
 
 <template>
-  <v-expansion-panels>
-    <fr-accordion-panel title="Imported" value="a" :disabled="false" expand-icon="mdi-plus">
+  <fr-accordion>
+    <fr-accordion-panel id="seeds" title="Imported" text="Body" :value="1" :disabled="false">
       <template #title="{ expanded }">{{ expanded ? 'Open' : 'Closed' }}</template>
-      <template #actions="{ expandIcon }">{{ expandIcon }}</template>
       Body
     </fr-accordion-panel>
 
     <!-- @vue-expect-error title is a string -->
     <fr-accordion-panel :title="42" />
-  </v-expansion-panels>
+    <fr-accordion-panel>
+      <!-- @vue-expect-error the title slot gets only expanded -->
+      <template #title="{ expandIcon }">{{ expandIcon }}</template>
+    </fr-accordion-panel>
+  </fr-accordion>
 </template>

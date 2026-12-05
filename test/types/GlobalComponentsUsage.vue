@@ -199,6 +199,6 @@
   <fr-copy-field />
   <!-- @vue-expect-error label-icon-color is a tone -->
   <fr-checkbox-group label-icon-color="neutral" />
-  <!-- @vue-expect-error disabled is a boolean -->
+  <!-- @vue-expect-error a panel's disabled is a boolean -->
   <fr-accordion-panel :disabled="'yes'" />
 </template>

@@ -70,6 +70,9 @@ major version**. Changes users will see without the app changing anything are li
   `elevation` and `rounded` from the caller are ignored. Other VExpansionPanels props still reach
   it but are no longer typed, and its default slot no longer gets `{ prev, next }`.
   `frAccordionDefaults` is removed.
+- **FrAccordionPanel has its own props:** `title`, `text`, `value`, `disabled` and `id`. Other
+  VExpansionPanel props still reach it but are no longer typed. The `actions` slot is gone, and
+  the `title` slot gets only `{ expanded }`, which is all `FrAccordionPanelTitleScope` now holds.
 
 ### Upgrading from 0.x
 
@@ -117,6 +120,8 @@ major version**. Changes users will see without the app changing anything are li
     `:clearable="false"` to keep it unclearable.
 14. **FrAccordion:** remove `variant`, `elevation` and `rounded`, and any use of
     `frAccordionDefaults`. Add `density="compact"` for a long list of panels.
+15. **FrAccordionPanel:** move anything in the `actions` slot into the `title` slot, and read
+    only `expanded` in the `title` slot.
 
 ### Added
 
@@ -160,6 +165,8 @@ major version**. Changes users will see without the app changing anything are li
   on hover.
 - FrAccordion: `density="compact"`, for short titles that keep their height when opened, and the
   `FrAccordionDensity` type.
+- FrAccordionPanel: given an `id`, its title row gets `<id>-header`. A title slot laid out in
+  columns spans the row up to the expand icon.
 
 ### Changed
 

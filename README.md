@@ -95,7 +95,7 @@ caller passes wins.
 | Component          | Wraps                            | Slots                                                                | Defaults                                                                                     |
 | ------------------ | -------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `FrAccordion`      | `VExpansionPanels`               | default, holding the panels                                          | `FrCard`'s look, fixed: raised (`elevation="2"`), `rounded="lg"`                             |
-| `FrAccordionPanel` | `VExpansionPanel`                | `title`, `actions`, default                                          | none: it takes its look from `FrAccordion`                                                   |
+| `FrAccordionPanel` | `VExpansionPanel`                | `title`, default                                                     | none: it takes its look from `FrAccordion`                                                   |
 | `FrAlert`          | `VAlert`                         | `title`, default, `append`                                           | `variant="tonal"`, `density="compact"`, `rounded="lg"`                                       |
 | `FrAutocomplete`   | `FrFieldGroup` + `VAutocomplete` | `option`                                                             | as `FrTextField`; menu `<id>-menu`                                                           |
 | `FrAvatar`         | `VAvatar`                        | default, `badge`                                                     | none: it stays Vuetify's circle                                                              |
@@ -744,9 +744,12 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAle
   lists. Its look is `FrCard`'s and is fixed: a caller's `variant`, `elevation` or `rounded` is
   ignored.
 
-- **`FrAccordionPanel`**: `title` falls back to the `title` prop, `actions` replaces the expand
-  icon, and the body is the default slot, falling back to `text`. It carries no defaults because
-  `FrAccordion` hands its own down to its panels.
+- **`FrAccordionPanel`**: one panel of an `FrAccordion`. Its props are `title`, `text`, `value`
+  (what the accordion's `v-model` holds while it is open; without one it goes by position),
+  `disabled` and `id`, which gives its title row `<id>-header`. The `title` slot falls back to the
+  `title` prop and gets `{ expanded }`; it spans the row up to the expand icon. The body is the
+  default slot, falling back to `text`. Other `VExpansionPanel` props (`expand-icon`, `eager`...)
+  still work but are not typed. It carries no look of its own: `FrAccordion` gives it one.
 
 ```vue
 <fr-accordion>
