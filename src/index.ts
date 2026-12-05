@@ -190,7 +190,7 @@ export { FrTimeline, type FrTimelineDate, type FrTimelineDayScope } from './comp
 export { FrSnackbarQueue, frSnackbarQueueDefaults } from './components/FrSnackbarQueue';
 export { FrToggle, frToggleDefaults, type FrToggleSlots } from './components/FrToggle';
 export { FrTooltip } from './components/FrTooltip';
-export { FrTree, frTreeDefaults } from './components/FrTree';
+export { FrTree, type FrTreeItem, type FrTreeSize, type FrTreeValue } from './components/FrTree';
 export {
   FrFieldGroup,
   type FrFieldGroupIconColor,

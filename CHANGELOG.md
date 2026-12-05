@@ -24,6 +24,11 @@ major version**. Changes users will see without the app changing anything are li
   and Esc and clicks outside do not close it, until loading stops.
 - **`FrFieldGroupSize`** is now `'small' | 'large'`. `'default'` is gone; leave `size` unset
   instead. This breaks types only.
+- **FrTree is no longer a VTreeview wrapper.** It has its own props: `items`, `item-title`,
+  `item-value`, `item-children`, `label`, `size` and `v-model`, the current item's value. It
+  passes on no slots, and VTreeview props such as `selectable`, `open-on-click`, `search` and
+  `v-model:opened` are no longer typed. `item-value` defaults to `id`, not `value`.
+  `frTreeDefaults` is removed.
 
 ### Upgrading from 0.x
 
@@ -45,6 +50,9 @@ major version**. Changes users will see without the app changing anything are li
 7. **Themes:** to keep the old menu order (Light first, and Light as the default), pass
    `themes: ['light', 'dark']` to `createFeralVuetifyOptions`. If the app reads
    `frThemeMenuOptions`, it now has five entries; `frThemeMenuSystemOption` holds System alone.
+8. **FrTree:** bind the current item with `v-model` instead of `v-model:activated`, which held
+   an array. Give items an `id`, or set `item-value`. Move anything drawn in its slots into the
+   items' titles. Remove any use of `frTreeDefaults`.
 
 ### Added
 
@@ -61,6 +69,9 @@ major version**. Changes users will see without the app changing anything are li
 - FrFieldGroup: `label-id`, `description-id` and `icon-color` props.
 - Dim and High contrast themes, and a `themes` option on `createFeralVuetifyOptions` that picks
   which feral themes an app offers, in menu order.
+- FrTree: `v-model` for the current item, `label` for its accessible name, `size="small"` for
+  compact rows, and `FrTreeItem`, `FrTreeValue` and `FrTreeSize` types. Clicking the current
+  item again keeps it, and a current item set from outside has its branches opened.
 
 ### Changed
 
@@ -71,6 +82,8 @@ major version**. Changes users will see without the app changing anything are li
   when the dialog closes.
 - The default theme list is `['dark', 'light']`. The theme menu shows Dark before Light, and a new
   user starts in Dark. A stored theme that the app does not offer is ignored.
+- FrTree rows are the standard height unless `size="small"`. They were compact. The current
+  item is shown in the primary colour.
 
 ### Fixed
 

@@ -142,7 +142,7 @@ caller passes wins.
 | `FrTimeline`       | built from Fr parts           | `day`, `actions`, `empty`                                            | none                                                                                         |
 | `FrToggle`         | `VSwitch`                     | `label`, `prepend`, `append`, `thumb`, `track-true`...               | `density="compact"`                                                                          |
 | `FrTooltip`        | `VTooltip`                    | `activator`, default, in place of `text`                             | none                                                                                         |
-| `FrTree`           | `VTreeview`                   | `title`, `prepend`, `append`, `toggle`, `item`...                    | `density="compact"`                                                                          |
+| `FrTree`           | `VTreeview`                   | none                                                                 | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`                   |
 
 Use them by name, or everywhere once `FeralComponents` is installed:
 
@@ -160,7 +160,7 @@ import { FrCard } from '@feral-auth/vue-components';
 ```
 
 The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAccordionDefaults`, `frAlertDefaults`,
-`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frTextareaDefaults`, `frTextFieldDefaults`, `frToggleDefaults`, `frTreeDefaults`), for anything that needs to match them.
+`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frTextareaDefaults`, `frTextFieldDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
   props. The body is the default slot, inside a `VCardText`, so it is padded to line up with the
@@ -644,17 +644,15 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
   </fr-tooltip>
   ```
 
-- **`FrTree`**: `items` with `children`, shown as rows that open to show their children, compact
-  by default as `FrList` is. Its slots are passed on only when given, and get the item, typed by
-  the items given: `prepend`, `title`, `subtitle` and `append` for a row's parts, `toggle` for its
-  open arrow, `header` and `footer` around a branch, `item` for a whole leaf row, `divider` and
-  `subheader`, and `no-data`, shown when a `search` matches nothing. `v-model:opened`,
-  `v-model:activated`, `selectable`, `open-on-click` and the rest pass through.
+- **`FrTree`**: items nested under one another, each opening by its arrow to show its children.
+  Clicking an item makes it the current one, held by `v-model` (`null` for none); clicking it
+  again keeps it. When `v-model` points at an item inside shut branches, they open so it shows.
+  `item-title` (default `title`), `item-value` (default `id`) and `item-children` (default
+  `children`) name the keys read from each item. `label` names the tree for assistive tech, and
+  `size="small"` gives compact rows. It has no slots.
 
   ```vue
-  <fr-tree v-model:opened="opened" :items="plots" item-value="id" open-on-click>
-    <template #append="{ item }">{{ item.crop }}</template>
-  </fr-tree>
+  <fr-tree v-model="article" :items="articles" label="Knowledge base" size="small" />
   ```
 
 - **`FrFieldGroup`**: a label above a field, with an optional `icon`, a `required` asterisk

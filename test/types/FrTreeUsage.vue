@@ -1,36 +1,21 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VTreeview's
-  props on an imported FrTree, and its slots typed by the items given. GlobalComponentsUsage.vue
-  covers the global registration
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrTree's own
+  props on an imported FrTree. GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
 import { ref } from 'vue';
-import { FrTree } from '../../src';
+import { FrTree, type FrTreeItem, type FrTreeValue } from '../../src';
 
-interface Plot {
-  id: number;
-  title: string;
-  crop?: string;
-  children?: Plot[];
-}
-
-const plots: Plot[] = [{ id: 1, title: 'North bed', children: [{ id: 11, title: 'Row 1' }] }];
-const opened = ref<number[]>([]);
+const plots: FrTreeItem[] = [{ id: 1, title: 'North bed', children: [{ id: 11, title: 'Row 1' }] }];
+const current = ref<FrTreeValue | null>(null);
 </script>
 
 <template>
-  <fr-tree v-model:opened="opened" :items="plots" item-value="id" open-on-click>
-    <template #title="{ item }">{{ item.title }}</template>
-    <template #append="{ item }">{{ item.crop ?? '' }}</template>
-    <template #no-data>No plots</template>
-  </fr-tree>
+  <fr-tree v-model="current" :items="plots" label="Plots" size="small" />
+  <fr-tree :items="plots" item-title="name" item-value="key" item-children="rows" />
 
-  <fr-tree :items="plots" item-value="id">
-    <template #title="{ item }">
-      <!-- @vue-expect-error items are Plot, which has no name -->
-      {{ item.name }}
-    </template>
-  </fr-tree>
-  <!-- @vue-expect-error not one of VTreeview's densities -->
-  <fr-tree density="tight" />
+  <!-- @vue-expect-error size is 'small' or unset -->
+  <fr-tree size="large" />
+  <!-- @vue-expect-error the current item's value is a string or a number -->
+  <fr-tree :model-value="{ id: 1 }" />
 </template>

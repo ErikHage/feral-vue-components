@@ -1,43 +1,91 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue';
+import type { PropType } from 'vue';
 import { VTreeview } from 'vuetify/components/VTreeview';
-import { frTreeDefaults } from './defaults';
+import type { FrTreeItem, FrTreeSize, FrTreeValue } from './types';
 
 defineOptions({ name: 'FrTree' });
 
-/**
- * The slots FrTree passes on, each only when given: the parts of each row, the rows themselves,
- * and what shows when there are none. Not default, which VTreeview's types leave out: given one,
- * it renders that in place of the rows built from items
- */
-const slotNames = [
-  'prepend',
-  'title',
-  'subtitle',
-  'append',
-  'toggle',
-  'header',
-  'footer',
-  'item',
-  'divider',
-  'subheader',
-  'no-data',
-];
+// Items nested under one another, each opening to show its children; picking one makes it the
+// current item
+const props = defineProps({
+  items: { type: Array as PropType<FrTreeItem[]>, default: () => [] },
+  /** The key of an item's title */
+  itemTitle: { type: String, default: 'title' },
+  /** The key of an item's value, which v-model holds for the current item */
+  itemValue: { type: String, default: 'id' },
+  /** The key of an item's children, an array of items like it */
+  itemChildren: { type: String, default: 'children' },
+  /** What the tree holds, for assistive tech, such as Knowledge base */
+  label: { type: String, default: undefined },
+  /** 'small' for compact rows; unset, the standard height */
+  size: {
+    type: String as PropType<FrTreeSize>,
+    default: undefined,
+    validator: (value: string) => ['small'].includes(value),
+  },
+});
 
-function forwarded(slots: Record<string, unknown>): string[] {
-  return slotNames.filter((name) => name in slots);
+/** The current item's value, or null for none. Without v-model, the tree keeps its own */
+const model = defineModel<FrTreeValue | null>();
+
+defineSlots<Record<never, never>>();
+
+/** Which branches are open, by value */
+const opened = ref<unknown[]>([]);
+
+/** The values of the branches above the item with this value, outermost first, or null */
+function ancestorsOf(items: FrTreeItem[], value: FrTreeValue): unknown[] | null {
+  for (const item of items) {
+    if (item[props.itemValue] === value) {
+      return [];
+    }
+    const children = item[props.itemChildren];
+    const below = Array.isArray(children) ? ancestorsOf(children as FrTreeItem[], value) : null;
+    if (below) {
+      return [item[props.itemValue], ...below];
+    }
+  }
+  return null;
+}
+
+// A current item set from outside may sit inside shut branches: open them, so it shows
+watch(
+  [model, () => props.items],
+  ([value, items]) => {
+    const ancestors = value === null || value === undefined ? null : ancestorsOf(items, value);
+    const shut = ancestors?.filter((ancestor) => !opened.value.includes(ancestor)) ?? [];
+    if (shut.length) {
+      opened.value = [...opened.value, ...shut];
+    }
+  },
+  { immediate: true },
+);
+
+function pick(values: unknown) {
+  model.value = (values as FrTreeValue[])[0] ?? null;
 }
 </script>
 
 <!--
-  The caller's attributes (items, item-title, item-value, v-model:opened, v-model:activated,
-  selectable, open-on-click...) fall through onto VTreeview after the defaults, so the caller
-  wins. Each slot is passed on only when given: VTreeview draws its own title, toggle, divider and
-  no-data row for any it isn't handed, and renders an item slot in place of the whole row
+  One VTreeview, activatable and mandatory: clicking an item makes it the current one, and
+  clicking it again keeps it. The arrow opens a branch. The caller's other attributes (id,
+  class...) fall through onto it
 -->
 <template>
-  <v-treeview class="fr-tree" v-bind="frTreeDefaults">
-    <template v-for="name in forwarded($slots)" #[name]="scope">
-      <slot :name="name" v-bind="scope" />
-    </template>
-  </v-treeview>
+  <v-treeview
+    v-model:opened="opened"
+    class="fr-tree"
+    :items="items"
+    :item-title="itemTitle"
+    :item-value="itemValue"
+    :item-children="itemChildren"
+    :activated="model === undefined || model === null ? [] : [model]"
+    :density="size === 'small' ? 'compact' : undefined"
+    :aria-label="label"
+    activatable
+    mandatory
+    color="primary"
+    @update:activated="pick"
+  />
 </template>

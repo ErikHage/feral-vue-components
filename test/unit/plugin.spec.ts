@@ -538,7 +538,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrTree globally, so <fr-tree> resolves in templates', () => {
-    const wrapper = mountGlobal(`<fr-tree :items="[{ title: 'Global', value: 1 }]" />`);
+    const wrapper = mountGlobal(`<fr-tree :items="[{ id: 1, title: 'Global' }]" />`);
 
     expect(wrapper.findComponent(VTreeview).exists()).toBe(true);
     expect(wrapper.find('.fr-tree .v-list-item-title').text()).toBe('Global');

@@ -1,13 +1,12 @@
-import type { VTreeview } from 'vuetify/components/VTreeview';
 import FrTreeComponent from './FrTree.vue';
 
-export { frTreeDefaults } from './defaults';
+export type { FrTreeItem, FrTreeSize, FrTreeValue } from './types';
 
 /**
- * A Vuetify VTreeview, compact by default: `items` with `children`, shown as rows that open to
- * show their children. Its slots (`prepend`, `title`, `subtitle`, `append`, `toggle`, `header`,
- * `footer`, `item`, `divider`, `subheader`, `no-data`) are passed on only when given, and get the
- * item, typed by the items given. It accepts everything VTreeview does, so it is typed as
- * VTreeview
+ * Items nested under one another, each opening to show its children. Picking one makes it the
+ * current item, held by v-model (null for none); picking it again keeps it. A current item set
+ * from outside has its branches opened, so it shows. `item-title`, `item-value` (default `id`)
+ * and `item-children` name the keys read from each item; `label` names the tree for assistive
+ * tech; `size="small"` gives compact rows
  */
-export const FrTree = FrTreeComponent as unknown as typeof VTreeview;
+export const FrTree = FrTreeComponent;

@@ -77,7 +77,7 @@
   <fr-snackbar-queue :model-value="['Global']" timeout="2000" />
   <fr-toggle :model-value="true" label="Global" />
   <fr-tooltip text="Global" location="end" />
-  <fr-tree :items="[{ title: 'Global', value: 1 }]" />
+  <fr-tree :items="[{ id: 1, title: 'Global' }]" label="Global" size="small" />
   <fr-field-group label="Global" size="small"><input /></fr-field-group>
   <fr-grid :max-columns="2"><div>Global</div></fr-grid>
   <fr-inline justify="space-between" wrap><div>Global</div></fr-inline>
@@ -182,8 +182,8 @@
   <fr-toggle density="tight" />
   <!-- @vue-expect-error disabled is a boolean -->
   <fr-tooltip :disabled="'yes'" />
-  <!-- @vue-expect-error not one of VTreeview's densities -->
-  <fr-tree density="tight" />
+  <!-- @vue-expect-error size is 'small' or unset -->
+  <fr-tree size="large" />
   <!-- @vue-expect-error size is 'small' or 'large' -->
   <fr-field-group size="default" />
   <!-- @vue-expect-error gap is 'small' or unset -->
