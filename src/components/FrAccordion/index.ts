@@ -1,11 +1,10 @@
-import type { VExpansionPanels } from 'vuetify/components/VExpansionPanel';
 import FrAccordionComponent from './FrAccordion.vue';
 
-export { frAccordionDefaults } from './defaults';
+export type { FrAccordionDensity } from './types';
 
 /**
- * A Vuetify VExpansionPanels with the feral defaults, meant to hold FrAccordionPanels. It accepts
- * everything VExpansionPanels does (props, events and slots, all passed straight through), so it
- * is typed as VExpansionPanels
+ * FrAccordionPanels that each open to show their content, in FrCard's look. Opening one closes
+ * the others, unless `multiple`. v-model holds the open panel's value (an array with
+ * `multiple`); without it the accordion keeps its own. `density="compact"` suits long lists
  */
-export const FrAccordion = FrAccordionComponent as unknown as typeof VExpansionPanels;
+export const FrAccordion = FrAccordionComponent;

@@ -87,14 +87,14 @@
   <fr-checkbox-group label="Crops" :options="['Basil', { label: 'Leek', value: 2 }]" />
   <fr-date-range-field label="Season" :model-value="['2026-03-01', '2026-10-31']" clearable />
   <fr-form validate-on="submit"><fr-file-field label="In a form" /></fr-form>
-  <fr-accordion rounded="xl" variant="inset">
+  <fr-accordion density="compact" multiple>
     <fr-accordion-panel title="Global" text="Body" :value="2" />
   </fr-accordion>
 
   <!-- @vue-expect-error not one of VCard's variants -->
   <fr-card variant="not-a-variant" />
-  <!-- @vue-expect-error not one of VExpansionPanels' variants -->
-  <fr-accordion variant="not-a-variant" />
+  <!-- @vue-expect-error density is 'compact' or unset -->
+  <fr-accordion density="comfortable" />
   <!-- @vue-expect-error size is a number of pixels -->
   <fr-app-logo size="large" />
   <!-- @vue-expect-error name is required -->

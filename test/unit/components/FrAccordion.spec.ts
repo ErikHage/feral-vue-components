@@ -1,12 +1,17 @@
-import { h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import { VExpansionPanel, VExpansionPanels } from 'vuetify/components';
-import { FrAccordion, FrAccordionPanel, frAccordionDefaults } from '../../../src';
+import { FrAccordion, FrAccordionPanel } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 const panels = () => [
   h(FrAccordionPanel, { title: 'Seeds', text: 'Sow in March', value: 'seeds' }),
   h(FrAccordionPanel, { title: 'Harvest', text: 'Pick in August', value: 'harvest' }),
 ];
+
+const open = (wrapper: ReturnType<typeof mountWithVuetify>) =>
+  wrapper
+    .findAllComponents(VExpansionPanel)
+    .map((panel) => panel.classes('v-expansion-panel--active'));
 
 describe('FrAccordion', () => {
   let warn: ReturnType<typeof vi.spyOn>;
@@ -29,58 +34,93 @@ describe('FrAccordion', () => {
     );
   });
 
-  it('applies the feral defaults', () => {
-    const accordion = mountWithVuetify(FrAccordion).findComponent(VExpansionPanels);
-
-    expect(accordion.props()).toMatchObject({ variant: 'default', elevation: 2, rounded: 'lg' });
-    expect(frAccordionDefaults).toEqual({ variant: 'default', elevation: 2, rounded: 'lg' });
-  });
-
-  it.each([
-    ['variant', 'popout'],
-    ['elevation', 0],
-    ['rounded', 0],
-  ] as const)('lets the caller override %s', (prop, value) => {
-    const accordion = mountWithVuetify(FrAccordion, { props: { [prop]: value } }).findComponent(
-      VExpansionPanels,
-    );
-
-    expect(accordion.props(prop)).toBe(value);
-  });
-
-  it.each([
-    [undefined, 'elevation-2'],
-    [0, 'elevation-0'],
-  ])('hands elevation %s down to its FrAccordionPanels', (elevation, expected) => {
+  it('looks like an FrCard: raised and rounded, its panels raised too, whatever the caller passes', () => {
     const wrapper = mountWithVuetify(FrAccordion, {
-      props: elevation === undefined ? {} : { elevation },
+      attrs: { variant: 'popout', elevation: 0, rounded: 0 },
       slots: { default: panels },
     });
 
-    for (const shadow of wrapper.findAll('.v-expansion-panel__shadow')) {
-      expect(shadow.classes()).toContain(expected);
+    expect(wrapper.findComponent(VExpansionPanels).props()).toMatchObject({
+      variant: 'default',
+      elevation: 2,
+      rounded: 'lg',
+    });
+    const shadows = wrapper.findAll('.v-expansion-panel__shadow');
+    expect(shadows).toHaveLength(2);
+    for (const shadow of shadows) {
+      expect(shadow.classes()).toContain('elevation-2');
     }
-    expect(wrapper.findAll('.v-expansion-panel__shadow')).toHaveLength(2);
+  });
+
+  it("keeps Vuetify's rows unless compact, which keeps a title's height when it opens", () => {
+    const plain = mountWithVuetify(FrAccordion, { slots: { default: panels } });
+    expect(plain.classes()).not.toContain('fr-accordion--compact');
+    expect(plain.findComponent(VExpansionPanels).props('static')).toBe(false);
+    plain.unmount();
+
+    const compact = mountWithVuetify(FrAccordion, {
+      props: { density: 'compact' },
+      slots: { default: panels },
+    });
+    expect(compact.classes()).toContain('fr-accordion--compact');
+    expect(compact.find('.v-expansion-panel-title').classes()).toContain(
+      'v-expansion-panel-title--static',
+    );
   });
 
   it('opens its panels from v-model and emits the change', async () => {
     const onUpdate = vi.fn();
     const wrapper = mountWithVuetify(FrAccordion, {
-      props: { modelValue: 'seeds' },
-      attrs: { 'onUpdate:modelValue': onUpdate },
+      props: { modelValue: 'seeds', 'onUpdate:modelValue': onUpdate },
       slots: { default: panels },
     });
-    const [seeds, harvest] = wrapper.findAllComponents(VExpansionPanel);
 
-    expect(seeds?.classes()).toContain('v-expansion-panel--active');
-    await harvest?.find('.v-expansion-panel-title').trigger('click');
+    expect(open(wrapper)).toEqual([true, false]);
+    await wrapper.findAll('.v-expansion-panel-title')[1]?.trigger('click');
 
     expect(onUpdate).toHaveBeenLastCalledWith('harvest');
   });
 
-  it('opens several panels at once with multiple', async () => {
+  it('keeps its own open panel without v-model', async () => {
+    const wrapper = mountWithVuetify(FrAccordion, { slots: { default: panels } });
+
+    expect(open(wrapper)).toEqual([false, false]);
+    await wrapper.findAll('.v-expansion-panel-title')[0]?.trigger('click');
+    expect(open(wrapper)).toEqual([true, false]);
+    await wrapper.findAll('.v-expansion-panel-title')[1]?.trigger('click');
+    expect(open(wrapper)).toEqual([false, true]);
+  });
+
+  // The spec this was ported from fell back to the last panel opened when v-model became null
+  it('closes every panel when v-model is set to null', async () => {
+    const value = ref<unknown>(null);
+    const Host = defineComponent({
+      render: () =>
+        h(
+          FrAccordion,
+          {
+            modelValue: value.value,
+            'onUpdate:modelValue': (next: unknown) => (value.value = next),
+          },
+          { default: panels },
+        ),
+    });
+    const wrapper = mountWithVuetify(Host);
+
+    await wrapper.findAll('.v-expansion-panel-title')[0]?.trigger('click');
+    expect(value.value).toBe('seeds');
+    expect(open(wrapper)).toEqual([true, false]);
+
+    value.value = null;
+    await wrapper.vm.$nextTick();
+
+    expect(open(wrapper)).toEqual([false, false]);
+  });
+
+  it('opens several panels at once with multiple, v-model an array', async () => {
+    const onUpdate = vi.fn();
     const wrapper = mountWithVuetify(FrAccordion, {
-      props: { multiple: true },
+      props: { multiple: true, 'onUpdate:modelValue': onUpdate },
       slots: { default: panels },
     });
 
@@ -88,7 +128,8 @@ describe('FrAccordion', () => {
       await title.trigger('click');
     }
 
-    expect(wrapper.findAll('.v-expansion-panel--active')).toHaveLength(2);
+    expect(open(wrapper)).toEqual([true, true]);
+    expect(onUpdate).toHaveBeenLastCalledWith(['seeds', 'harvest']);
   });
 
   it('passes through attributes and classes', () => {
@@ -100,25 +141,5 @@ describe('FrAccordion', () => {
       expect.arrayContaining(['v-expansion-panels', 'fr-accordion', 'plot-accordion']),
     );
     expect(wrapper.attributes()).toMatchObject({ 'data-test': 'accordion', id: 'plot' });
-  });
-
-  it("forwards the default slot's scoped props", async () => {
-    let next: (() => void) | undefined;
-    const onUpdate = vi.fn();
-    const wrapper = mountWithVuetify(FrAccordion, {
-      props: { modelValue: 'seeds', mandatory: true },
-      attrs: { 'onUpdate:modelValue': onUpdate },
-      slots: {
-        default: (scope: { next: () => void }) => {
-          next = scope.next;
-          return panels();
-        },
-      },
-    });
-
-    next?.();
-    await wrapper.vm.$nextTick();
-
-    expect(onUpdate).toHaveBeenLastCalledWith('harvest');
   });
 });

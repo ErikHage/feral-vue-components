@@ -65,6 +65,11 @@ major version**. Changes users will see without the app changing anything are li
   and `size`. It is clearable by default, its icon sits inside the field, and its `v-model` is
   `null` (or `[]` with `multiple`) once cleared. The `selection` slot and `chips` are gone.
   `frFileFieldDefaults` and `FrFileFieldSelectionScope` are removed.
+- **FrAccordion is no longer a VExpansionPanels wrapper.** Its own props are `v-model`,
+  `multiple` and `density` (`'compact'` or unset). Its look is FrCard's and is fixed: `variant`,
+  `elevation` and `rounded` from the caller are ignored. Other VExpansionPanels props still reach
+  it but are no longer typed, and its default slot no longer gets `{ prev, next }`.
+  `frAccordionDefaults` is removed.
 
 ### Upgrading from 0.x
 
@@ -110,6 +115,8 @@ major version**. Changes users will see without the app changing anything are li
     or an array with `multiple`. Move the icon from `prepend-icon` to `icon`, and remove
     `chips`, the `selection` slot and any use of `frFileFieldDefaults`. Add
     `:clearable="false"` to keep it unclearable.
+14. **FrAccordion:** remove `variant`, `elevation` and `rounded`, and any use of
+    `frAccordionDefaults`. Add `density="compact"` for a long list of panels.
 
 ### Added
 
@@ -151,6 +158,8 @@ major version**. Changes users will see without the app changing anything are li
   `show-size`, `width` and `focus()`. It says "Choose a file" (or "Choose files") until a file is
   chosen, and shows a chosen name too long for the field ending in an ellipsis, with every name
   on hover.
+- FrAccordion: `density="compact"`, for short titles that keep their height when opened, and the
+  `FrAccordionDensity` type.
 
 ### Changed
 

@@ -1,18 +1,71 @@
 <script setup lang="ts">
+import type { PropType, VNode } from 'vue';
 import { VExpansionPanels } from 'vuetify/components/VExpansionPanel';
-import { frAccordionDefaults } from './defaults';
+import type { FrAccordionDensity } from './types';
 
-defineOptions({ name: 'FrAccordion' });
+// The caller's attributes are bound before the look, so the look wins over them
+defineOptions({ name: 'FrAccordion', inheritAttrs: false });
+
+// FrAccordionPanels that each open to show their content. Opening one closes the others, unless
+// multiple
+defineProps({
+  /** Several panels open at once; v-model is then an array of their values */
+  multiple: { type: Boolean, default: false },
+  /**
+   * 'compact' suits long lists of panels: shorter titles that keep their height when opened.
+   * Unset, Vuetify's own rows
+   */
+  density: {
+    type: String as PropType<FrAccordionDensity>,
+    default: undefined,
+    validator: (value: string) => ['compact'].includes(value),
+  },
+});
+
+/**
+ * The open panel's value, or with multiple an array of them. Without v-model, the accordion keeps
+ * its own; set it to null (or []) to close every panel
+ */
+const model = defineModel<unknown>();
+
+defineSlots<{
+  /** The FrAccordionPanels */
+  default?: () => VNode[];
+}>();
 </script>
 
 <!--
-  The caller's attributes fall through onto VExpansionPanels after the defaults, so the caller wins.
-  Its one slot holds the panels, and passes on { prev, next } from VExpansionPanels
+  One VExpansionPanels in FrCard's look: raised, rounded, its panels apart when opened. The
+  caller's other attributes (id, class...) are bound onto it first
 -->
 <template>
-  <v-expansion-panels class="fr-accordion" v-bind="frAccordionDefaults">
-    <template #default="scope">
-      <slot v-bind="scope" />
-    </template>
+  <v-expansion-panels
+    v-bind="$attrs"
+    v-model="model"
+    class="fr-accordion"
+    :class="{ 'fr-accordion--compact': density === 'compact' }"
+    :multiple="multiple"
+    :static="density === 'compact'"
+    variant="default"
+    :elevation="2"
+    rounded="lg"
+  >
+    <slot />
   </v-expansion-panels>
 </template>
+
+<style>
+.fr-accordion--compact .v-expansion-panel-title {
+  min-height: 40px;
+  padding: 4px 16px;
+}
+
+.fr-accordion--compact .v-expansion-panel-text__wrapper {
+  padding: 4px 16px 12px;
+}
+
+.fr-accordion--compact .v-expansion-panel--active:not(:first-child),
+.fr-accordion--compact .v-expansion-panel--active + .v-expansion-panel {
+  margin-top: 4px;
+}
+</style>

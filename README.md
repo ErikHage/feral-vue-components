@@ -94,7 +94,7 @@ caller passes wins.
 
 | Component          | Wraps                            | Slots                                                                | Defaults                                                                                     |
 | ------------------ | -------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `FrAccordion`      | `VExpansionPanels`               | default, holding the panels                                          | `variant="default"`, `elevation="2"`, `rounded="lg"`                                         |
+| `FrAccordion`      | `VExpansionPanels`               | default, holding the panels                                          | `FrCard`'s look, fixed: raised (`elevation="2"`), `rounded="lg"`                             |
 | `FrAccordionPanel` | `VExpansionPanel`                | `title`, `actions`, default                                          | none: it takes its look from `FrAccordion`                                                   |
 | `FrAlert`          | `VAlert`                         | `title`, default, `append`                                           | `variant="tonal"`, `density="compact"`, `rounded="lg"`                                       |
 | `FrAutocomplete`   | `FrFieldGroup` + `VAutocomplete` | `option`                                                             | as `FrTextField`; menu `<id>-menu`                                                           |
@@ -160,7 +160,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAccordionDefaults`, `frAlertDefaults`,
+The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAlertDefaults`,
 `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
@@ -736,6 +736,13 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
     <plot-details />
   </fr-grid>
   ```
+
+- **`FrAccordion`**: holds `FrAccordionPanel`s, each opening to show its content; opening one
+  closes the others unless `multiple`. `v-model` is the open panel's `value` (an array with
+  `multiple`, and `null` or `[]` closes them all); without it the accordion keeps its own.
+  `density="compact"` gives short titles (40px) that keep their height when opened, for long
+  lists. Its look is `FrCard`'s and is fixed: a caller's `variant`, `elevation` or `rounded` is
+  ignored.
 
 - **`FrAccordionPanel`**: `title` falls back to the `title` prop, `actions` replaces the expand
   icon, and the body is the default slot, falling back to `text`. It carries no defaults because

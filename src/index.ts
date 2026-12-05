@@ -62,7 +62,7 @@ import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import type { FrDateRangeField } from './components/FrDateRangeField';
 
-export { FrAccordion, frAccordionDefaults } from './components/FrAccordion';
+export { FrAccordion, type FrAccordionDensity } from './components/FrAccordion';
 export {
   FrAccordionPanel,
   type FrAccordionPanelSlots,
