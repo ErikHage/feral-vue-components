@@ -186,6 +186,9 @@ major version**. Changes users will see without the app changing anything are li
   types.
 - FrAvatar: `alt` for its picture, `square`, `icon-size`, the colour tones (`neutral` is a soft
   grey), and the `FrAvatarColor` and `FrAvatarSize` types.
+- FrFab: a floating action button, fixed in a corner of the window clear of the app bar and the
+  navigation drawer, with a required `icon` and `label`, `extended`, `color`, `location` and
+  `v-model`, and the `FrFabColor` and `FrFabLocation` types.
 
 ### Changed
 

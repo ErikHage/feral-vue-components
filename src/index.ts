@@ -23,6 +23,7 @@ import type { FrContainer } from './components/FrContainer';
 import type { FrDataTable } from './components/FrDataTable';
 import type { FrDialog } from './components/FrDialog';
 import type { FrDivider } from './components/FrDivider';
+import type { FrFab } from './components/FrFab';
 import type { FrFadeIn } from './components/FrFadeIn';
 import type { FrFileField } from './components/FrFileField';
 import type { FrForm } from './components/FrForm';
@@ -128,6 +129,7 @@ export {
 export { FrConfirmationDialog } from './components/FrConfirmationDialog';
 export { FrDialog, frDialogWidths, type FrDialogSize } from './components/FrDialog';
 export { FrDivider } from './components/FrDivider';
+export { FrFab, type FrFabColor, type FrFabLocation } from './components/FrFab';
 export { FrFadeIn } from './components/FrFadeIn';
 export { FrFileField } from './components/FrFileField';
 export { FrForm, type FrFormSlotScope, type FrFormValidationResult } from './components/FrForm';
@@ -264,6 +266,7 @@ declare module 'vue' {
     FrDataTable: typeof FrDataTable;
     FrDialog: typeof FrDialog;
     FrDivider: typeof FrDivider;
+    FrFab: typeof FrFab;
     FrFadeIn: typeof FrFadeIn;
     FrFileField: typeof FrFileField;
     FrForm: typeof FrForm;

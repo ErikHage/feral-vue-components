@@ -70,6 +70,7 @@ import {
   FrDataTable,
   FrDialog,
   FrDivider,
+  FrFab,
   FrFadeIn,
   FrFileField,
   FrForm,
@@ -344,6 +345,12 @@ describe('FeralComponents', () => {
 
     expect(wrapper.findComponent(VDivider).exists()).toBe(true);
     expect(wrapper.find('.v-divider__content').text()).toBe('or');
+  });
+
+  it('registers FrFab globally, so <fr-fab> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-fab icon="mdi-plus" label="Add a plot" />');
+
+    expect(wrapper.find('.fr-fab').attributes('aria-label')).toBe('Add a plot');
   });
 
   it('registers FrFadeIn globally, so <fr-fade-in> resolves in templates', () => {
@@ -621,6 +628,7 @@ describe('FeralComponents', () => {
     ['FrDataTable', FrDataTable],
     ['FrDialog', FrDialog],
     ['FrDivider', FrDivider],
+    ['FrFab', FrFab],
     ['FrFadeIn', FrFadeIn],
     ['FrFileField', FrFileField],
     ['FrForm', FrForm],

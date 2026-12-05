@@ -24,6 +24,7 @@ import { FrContainer } from './components/FrContainer';
 import { FrDataTable } from './components/FrDataTable';
 import { FrDialog } from './components/FrDialog';
 import { FrDivider } from './components/FrDivider';
+import { FrFab } from './components/FrFab';
 import { FrFadeIn } from './components/FrFadeIn';
 import { FrFileField } from './components/FrFileField';
 import { FrForm } from './components/FrForm';
@@ -103,6 +104,7 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrDataTable,
   FrDialog,
   FrDivider,
+  FrFab,
   FrFadeIn,
   FrFileField,
   FrForm,

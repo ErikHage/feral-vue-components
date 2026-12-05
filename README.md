@@ -113,6 +113,7 @@ caller passes wins.
 | `FrDateRangeField` | `FrTextField` + `VMenu`          | none                                                                 | a calendar icon; presets beside the calendar                                                 |
 | `FrDialog`         | `VDialog` + `VCard`              | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                                               |
 | `FrDivider`        | `VDivider`                       | default, in the middle of the line                                   | none                                                                                         |
+| `FrFab`            | `VBtn`, fixed in a corner        | none                                                                 | large, raised, `rounded="lg"`, primary; 24px from the corner                                 |
 | `FrFadeIn`         | `VFadeTransition`                | default, what fades                                                  | `appear`: it fades in on first render too                                                    |
 | `FrFieldGroup`     | a `<label>` + content            | `description`, default, the field(s)                                 | `size="default"`                                                                             |
 | `FrFileField`      | `FrFieldGroup` + `VFileInput`    | none                                                                 | as `FrTextField`; a paperclip icon; clearable                                                |
@@ -329,6 +330,13 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
 - **`FrDivider`**: a plain line, or, with something in its default slot, a line split around it
   (`<fr-divider>or</fr-divider>`). It sets no defaults; `vertical`, `inset`, `thickness`,
   `variant` and the rest pass through.
+
+- **`FrFab`**: a floating action button, fixed in a corner of the window (`location`:
+  `bottom-end`, the default, `bottom-start`, `top-end` or `top-start`), 24px clear of the app bar
+  and the navigation drawer, whose space it reads from the `v-main` it sits in. `icon` and
+  `label` are required: the label names the button for screen readers, and `extended` shows it
+  beside the icon. `color` takes a tone or a hue (primary by default). `v-model` shows and hides
+  it, scaling in and out. Its id and click handler land on the button.
 
 - **`FrFadeIn`**: Vuetify's fade transition with `appear`, so its content fades in when it first
   renders, not only when it toggles with `v-if`. `:appear="false"`, `mode`, `group` and the rest
