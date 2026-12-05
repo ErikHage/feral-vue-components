@@ -1,28 +1,38 @@
 <script setup lang="ts">
-const crumbs = [
-  { title: 'Home', href: '#/fr-breadcrumbs' },
-  { title: 'Plantings', href: '#/fr-breadcrumbs' },
-  { title: 'Tomato' },
+import type { FrBreadcrumbItem } from '../../src';
+
+const trail: FrBreadcrumbItem[] = [
+  { title: 'Components', to: '/fr-accordion' },
+  { title: 'Links', href: '#/fr-btn' },
+  { title: 'FrBreadcrumbs' },
+];
+
+const long: FrBreadcrumbItem[] = [
+  { title: 'Garden', to: '/fr-accordion' },
+  { title: 'North bed', to: '/fr-alert' },
+  { title: 'Row 3', to: '/fr-avatar' },
+  { title: 'Heirloom tomatoes', to: '/fr-badge' },
+  { title: 'Brandywine, sown in March' },
 ];
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrBreadcrumbs</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VBreadcrumbs</code>. Its dividers are chevrons unless you pass <code>divider</code>,
-    shown as text, or fill the <code>divider</code> slot, which gets the item before it and its
-    index. The last item is disabled, as in Vuetify.
+    The trail to the current page, as a "Breadcrumb" nav landmark. Each of <code>items</code> is
+    <code>{ title, to }</code>, <code>{ title, href }</code> or <code>{ title }</code>; the last is
+    the current page. Compact, on one line, with chevrons between the items, and flush with the
+    content beneath it. The app bar above shows one too.
   </p>
-  <h3 class="text-body-large">Default: chevrons</h3>
-  <fr-breadcrumbs :items="crumbs" />
-  <h3 class="text-body-large mt-4">divider="/"</h3>
-  <fr-breadcrumbs :items="crumbs" divider="/" />
-  <h3 class="text-body-large mt-4">Divider slot</h3>
-  <fr-breadcrumbs :items="crumbs">
-    <template #divider="{ index }">
-      <span class="text-medium-emphasis text-body-small">{{ index + 1 }} →</span>
-    </template>
-  </fr-breadcrumbs>
-  <h3 class="text-body-large mt-4">VBreadcrumbs props: icon, color, density compact</h3>
-  <fr-breadcrumbs :items="crumbs" icon="mdi-sprout" color="primary" density="compact" />
+  <fr-stack>
+    <fr-breadcrumbs id="trail" :items="trail" />
+    <fr-breadcrumbs
+      id="disabled"
+      :items="[{ title: 'Disabled', href: '#/', disabled: true }, { title: 'Here' }]"
+    />
+    <h3 class="text-body-large">Too long for 280px: cut off at the edge</h3>
+    <div class="d-flex" style="width: 280px; outline: 1px dashed currentColor">
+      <fr-breadcrumbs id="long" :items="long" />
+    </div>
+  </fr-stack>
 </template>

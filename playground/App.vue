@@ -111,12 +111,7 @@ function onCommand(value: string) {
     @command="onCommand"
   >
     <template #toolbar-start>
-      <fr-breadcrumbs
-        :items="crumbs"
-        density="compact"
-        class="pa-0 text-no-wrap overflow-hidden"
-        style="min-width: 0"
-      />
+      <fr-breadcrumbs :items="crumbs" />
     </template>
     <router-view />
     <template #footer>

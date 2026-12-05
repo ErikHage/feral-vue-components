@@ -101,7 +101,7 @@ caller passes wins.
 | `FrAvatar`         | `VAvatar`                        | default, in place of `image`, `icon` or `text`                       | a see-through circle; `square` rounds it `lg`                                                |
 | `FrBackToTop`      | `FrFab`                          | none                                                                 | an arrow up, bottom-end; shown past 400px                                                    |
 | `FrBadge`          | `VBadge`                         | default, what it sits on                                             | `color="danger"`; inline when it wraps nothing                                               |
-| `FrBreadcrumbs`    | `VBreadcrumbs`                   | `divider`                                                            | dividers are chevrons, not `/`                                                               |
+| `FrBreadcrumbs`    | a `<nav>` + `VBreadcrumbs`       | none                                                                 | compact, one line, chevrons, flush with the content                                          |
 | `FrBtn`            | `VBtn`                           | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
 | `FrCard`           | `VCard`                          | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
 | `FrCheckbox`       | `VCheckbox`                      | `label`                                                              | `density="compact"`                                                                          |
@@ -220,10 +220,13 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   gently, unless the viewer prefers reduced motion. Screen readers read its content, or `label`
   in its place, such as "3 unread".
 
-- **`FrBreadcrumbs`**: every divider is a chevron (`$next`, chevron-right in mdi) unless you
-  pass `divider` (shown as text) or fill the `divider` slot, which gets the item before it (typed
-  from `items`) and its index. VBreadcrumbs' `item`, `title` and `prepend` slots are not
-  forwarded; `icon` still adds a leading icon.
+- **`FrBreadcrumbs`**: the trail to the current page, as a `<nav>` landmark named "Breadcrumb".
+  Each of `items` is `{ title, to }` (a route location), `{ title, href }` or `{ title }`, and
+  `disabled` stops one being a link. The last item is the current page (`aria-current="page"`),
+  and the others match their route exactly, so a crumb is never mistaken for the page. It is
+  compact and in the body type, with chevrons between the items, starts flush with the content
+  beneath it, and stays on one line: in a toolbar it shrinks to the space it is given, and a trail
+  too long for it is cut off at the edge.
 
 - **`FrBtn`**: the label is the default slot, in place of `text` (or `icon`), and `prepend` and
   `append` replace `prepend-icon` and `append-icon`. Its defaults are `color="primary"` and

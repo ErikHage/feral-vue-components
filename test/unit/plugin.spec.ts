@@ -264,7 +264,9 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrBreadcrumbs globally, so <fr-breadcrumbs> resolves in templates', () => {
-    const wrapper = mountGlobal(`<fr-breadcrumbs :items="['Home', 'Tomato']" />`);
+    const wrapper = mountGlobal(
+      `<fr-breadcrumbs :items="[{ title: 'Home', href: '/' }, { title: 'Tomato' }]" />`,
+    );
 
     expect(wrapper.findComponent(VBreadcrumbs).exists()).toBe(true);
     expect(wrapper.find('.fr-breadcrumbs .v-breadcrumbs-divider .mdi-chevron-right').exists()).toBe(

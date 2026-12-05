@@ -30,7 +30,7 @@
   <fr-back-to-top :threshold="200" label="Top" />
   <fr-fab icon="mdi-plus" label="Add a plot" location="top-start" extended />
   <fr-badge :content="3">Inbox</fr-badge>
-  <fr-breadcrumbs :items="['Home', 'Tomato']" />
+  <fr-breadcrumbs :items="[{ title: 'Home', href: '/' }, { title: 'Tomato' }]" />
   <fr-btn text="Save" color="primary" />
   <fr-checkbox label="Climbing" />
   <fr-chip text="Tomato" />
@@ -121,8 +121,8 @@
   <fr-avatar size="huge" />
   <!-- @vue-expect-error a badge's max is a number -->
   <fr-badge :content="120" max="99" />
-  <!-- @vue-expect-error density is one of VBreadcrumbs' densities -->
-  <fr-breadcrumbs density="not-a-density" />
+  <!-- @vue-expect-error breadcrumb items are objects with a title -->
+  <fr-breadcrumbs :items="['Home', 'Tomato']" />
   <!-- @vue-expect-error not one of VBtn's variants -->
   <fr-btn variant="not-a-variant" />
   <!-- @vue-expect-error density is one of VCheckbox's densities -->

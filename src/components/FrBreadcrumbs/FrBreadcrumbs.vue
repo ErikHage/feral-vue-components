@@ -1,25 +1,66 @@
 <script setup lang="ts">
+import { computed, type PropType } from 'vue';
 import { VBreadcrumbs } from 'vuetify/components/VBreadcrumbs';
 import { VIcon } from 'vuetify/components/VIcon';
+import type { FrBreadcrumbItem } from './types';
 
 defineOptions({ name: 'FrBreadcrumbs' });
 
-// Declared so FrBreadcrumbs decides what a divider shows: VBreadcrumbs' own default is '/'
-const props = defineProps<{ divider?: string }>();
+// The trail to the current page. Each item is { title, to } (a route location) or
+// { title, href }; an item with neither, or with disabled, is not a link (such as the current
+// page)
+const props = defineProps({
+  items: { type: Array as PropType<readonly FrBreadcrumbItem[]>, required: true },
+});
+
+defineSlots<Record<never, never>>();
+
+// The last item is the current page; the others are only matched exactly, so a route a crumb
+// leads to is not mistaken for the current page
+const trail = computed(() =>
+  props.items.map((item, index) =>
+    index === props.items.length - 1 ? { ...item, active: true } : { ...item, exact: true },
+  ),
+);
 </script>
 
 <!--
-  The caller's other attributes (items, color, density...) fall through onto VBreadcrumbs. Every
-  divider is FrBreadcrumbs' own: the divider slot, else the divider prop as text, else a chevron
-  ($next, chevron-right in the mdi set createFeralVuetifyOptions configures)
+  A nav landmark around one VBreadcrumbs, on one line: a trail too long for its space is cut off
+  at the edge. The caller's attributes (id, class...) land on the nav
 -->
 <template>
-  <v-breadcrumbs class="fr-breadcrumbs">
-    <template #divider="scope">
-      <slot name="divider" v-bind="scope">
-        <template v-if="props.divider != null">{{ props.divider }}</template>
-        <v-icon v-else icon="$next" />
-      </slot>
-    </template>
-  </v-breadcrumbs>
+  <nav class="fr-breadcrumbs" aria-label="Breadcrumb">
+    <v-breadcrumbs
+      :items="trail"
+      density="compact"
+      class="fr-breadcrumbs__trail text-body-medium font-weight-medium"
+    >
+      <template #divider>
+        <v-icon icon="$next" size="small" class="text-medium-emphasis" />
+      </template>
+    </v-breadcrumbs>
+  </nav>
 </template>
+
+<style>
+/* It shrinks to the space it is given, in a toolbar say, rather than pushing past it */
+.fr-breadcrumbs {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The trail starts flush with the page's content beneath it, not inset by Vuetify's padding */
+.fr-breadcrumbs__trail.v-breadcrumbs {
+  flex-wrap: nowrap;
+  padding-inline: 0;
+  white-space: nowrap;
+}
+
+.fr-breadcrumbs__trail > .v-breadcrumbs-item:first-child {
+  padding-inline-start: 0;
+}
+
+.fr-breadcrumbs__trail .v-breadcrumbs-divider {
+  padding: 0 2px;
+}
+</style>

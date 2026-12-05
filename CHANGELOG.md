@@ -86,6 +86,10 @@ major version**. Changes users will see without the app changing anything are li
   tone, a hue or a registered colour), `hidden`, `pulse` and `label`. The `badge` slot is gone.
   Other VBadge props, such as `location` or `icon`, still reach it but are no longer typed.
   `FrBadgeSlots` is removed.
+- **FrBreadcrumbs is no longer a VBreadcrumbs wrapper.** It is a `<nav>` landmark around one, and
+  its one prop is `items`, required, each `{ title, to?, href?, disabled? }`: plain strings are no
+  longer items. The `divider` prop and slot are gone, and other VBreadcrumbs props, such as
+  `density`, are ignored. Class and style land on the `<nav>`. `FrBreadcrumbsSlots` is removed.
 
 ### Upgrading from 0.x
 
@@ -142,6 +146,9 @@ major version**. Changes users will see without the app changing anything are li
     `square`. A `color` such as `error` becomes the tone `danger`.
 18. **FrBadge:** put what the `badge` slot showed in `content`. Replace `color="error"` with
     `danger`, the default, and `v-model` with `hidden`.
+19. **FrBreadcrumbs:** remove `density="compact"`, `class="pa-0 text-no-wrap overflow-hidden"`
+    and `style="min-width: 0"`, which it now does itself. Turn string items into `{ title }`, and
+    remove any `divider` prop or slot.
 
 ### Added
 
@@ -199,6 +206,7 @@ major version**. Changes users will see without the app changing anything are li
   has scrolled past `threshold` pixels, with a `label` ("Back to top").
 - FrBadge: `hidden`, `pulse`, `label` for screen readers, and the `FrBadgeColor` type. Wrapping
   nothing, it sits inline.
+- FrBreadcrumbs: a "Breadcrumb" nav landmark, and the `FrBreadcrumbItem` type.
 
 ### Changed
 
@@ -214,6 +222,9 @@ major version**. Changes users will see without the app changing anything are li
 - FrAlert is the standard height unless `size="small"`. It was compact.
 - FrBadge is `danger` by default, not Vuetify's primary, and a `content` of 0, `null` or `''`
   hides it.
+- FrBreadcrumbs stays on one line, shrinking in a toolbar and cutting off a trail too long for
+  it, and starts flush with the content beneath it. Its last item is always the current page, and
+  the others match their route exactly.
 
 ### Fixed
 
