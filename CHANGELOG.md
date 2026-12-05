@@ -78,6 +78,10 @@ major version**. Changes users will see without the app changing anything are li
   `icon`, `closable` and `v-model`, and it emits `close`. The `append` slot is now `action`.
   Its look is fixed: `variant`, `density` and `rounded` from the caller are ignored. Other VAlert
   props still reach it but are no longer typed. `frAlertDefaults` and `FrAlertSlots` are removed.
+- **FrAvatar is no longer a VAvatar wrapper.** Its props are `image`, `alt`, `icon`,
+  `icon-size`, `text`, `color` (a tone, a hue or a registered colour), `size` and `square`. The
+  `badge` prop and slot are gone, and a caller's `rounded` is ignored. Other VAvatar props still
+  reach it but are no longer typed. `FrAvatarSlots` is removed.
 
 ### Upgrading from 0.x
 
@@ -130,6 +134,8 @@ major version**. Changes users will see without the app changing anything are li
 16. **FrAlert:** replace `type="error"` with `type="danger"`, including a type chosen at run time,
     such as one a store keeps. Rename the `append` slot to `action`. Remove `variant`, `density`
     and `rounded`, and any use of `frAlertDefaults`. Add `size="small"` to keep an alert compact.
+17. **FrAvatar:** wrap an avatar that had `badge` in an `FrBadge`. Replace `rounded` with
+    `square`. A `color` such as `error` becomes the tone `danger`.
 
 ### Added
 
@@ -178,6 +184,8 @@ major version**. Changes users will see without the app changing anything are li
 - FrAlert: `live`, which screen readers read out as the alert appears (off makes it a note),
   `size="small"`, a `close` event, a typed `v-model`, and the `FrAlertType` and `FrAlertSize`
   types.
+- FrAvatar: `alt` for its picture, `square`, `icon-size`, the colour tones (`neutral` is a soft
+  grey), and the `FrAvatarColor` and `FrAvatarSize` types.
 
 ### Changed
 

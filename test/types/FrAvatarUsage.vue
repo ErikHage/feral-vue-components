@@ -1,22 +1,21 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VAvatar's props
-  on an imported FrAvatar, and its own slots. GlobalComponentsUsage.vue covers the global
-  registration
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrAvatar's own
+  props on an imported FrAvatar. GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
-import { FrAvatar } from '../../src';
+import { FrAvatar, type FrAvatarColor, type FrAvatarSize } from '../../src';
+
+const color: FrAvatarColor = 'neutral';
+const size: FrAvatarSize = '8';
 </script>
 
 <template>
-  <fr-avatar image="/plot.png" size="large" color="primary" badge>
-    EH
-    <template #badge>3</template>
-  </fr-avatar>
+  <fr-avatar image="/plot.png" alt="Plot" :size="40" :color="color" square />
+  <fr-avatar icon="mdi-sprout" :icon-size="18" size="x-large" color="my-brand" />
+  <fr-avatar :text="7" :size="size">EH</fr-avatar>
 
-  <!-- @vue-expect-error not one of VAvatar's variants -->
-  <fr-avatar variant="not-a-variant" />
-  <fr-avatar>
-    <!-- @vue-expect-error FrAvatar's slots are its own: there is no title slot -->
-    <template #title>Nope</template>
-  </fr-avatar>
+  <!-- @vue-expect-error size is pixels or a named size -->
+  <fr-avatar size="huge" />
+  <!-- @vue-expect-error square is a boolean -->
+  <fr-avatar square="yes" />
 </template>

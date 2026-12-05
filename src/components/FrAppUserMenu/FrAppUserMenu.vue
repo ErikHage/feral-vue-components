@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, mergeProps, type VNode } from 'vue';
-import { VAvatar } from 'vuetify/components/VAvatar';
 import { VBtn } from 'vuetify/components/VBtn';
 import { VCard } from 'vuetify/components/VCard';
 import { VDivider } from 'vuetify/components/VDivider';
 import { VList } from 'vuetify/components/VList';
 import { VMenu } from 'vuetify/components/VMenu';
+import { FrAvatar } from '../FrAvatar';
 
 defineOptions({ name: 'FrAppUserMenu', inheritAttrs: false });
 
@@ -47,21 +47,23 @@ const initials = computed(() =>
         :size="48"
         :aria-label="`Account: ${props.name}`"
       >
-        <v-avatar color="primary" :size="40" class="text-body-medium font-weight-bold">
-          {{ initials }}
-        </v-avatar>
+        <fr-avatar
+          color="primary"
+          :size="40"
+          :text="initials"
+          class="text-body-medium font-weight-bold"
+        />
       </v-btn>
     </template>
     <v-card min-width="260" max-width="320" elevation="8" rounded="lg" class="fr-app-user-menu">
       <div class="fr-app-user-menu__header">
-        <v-avatar
+        <fr-avatar
           color="primary"
           :size="40"
+          :text="initials"
           class="text-body-medium font-weight-bold flex-shrink-0"
           aria-hidden="true"
-        >
-          {{ initials }}
-        </v-avatar>
+        />
         <div class="fr-app-user-menu__identity">
           <div class="fr-app-user-menu__name text-body-medium font-weight-bold text-truncate">
             {{ props.name }}

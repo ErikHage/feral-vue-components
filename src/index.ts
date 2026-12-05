@@ -94,7 +94,7 @@ export {
   type FrAutocompleteProps,
   type FrAutocompleteSlots,
 } from './components/FrAutocomplete';
-export { FrAvatar, type FrAvatarSlots } from './components/FrAvatar';
+export { FrAvatar, type FrAvatarColor, type FrAvatarSize } from './components/FrAvatar';
 export { FrBadge, type FrBadgeSlots } from './components/FrBadge';
 export { FrBreadcrumbs, type FrBreadcrumbsSlots } from './components/FrBreadcrumbs';
 export { FrBtn, frBtnDefaults, type FrBtnSlots } from './components/FrBtn';

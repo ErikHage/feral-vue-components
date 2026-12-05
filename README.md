@@ -98,7 +98,7 @@ caller passes wins.
 | `FrAccordionPanel` | `VExpansionPanel`                | `title`, default                                                     | none: it takes its look from `FrAccordion`                                                   |
 | `FrAlert`          | `VAlert`                         | `title`, default, `action`                                           | tonal, `rounded="lg"`, fixed; standard height unless `size="small"`                          |
 | `FrAutocomplete`   | `FrFieldGroup` + `VAutocomplete` | `option`                                                             | as `FrTextField`; menu `<id>-menu`                                                           |
-| `FrAvatar`         | `VAvatar`                        | default, `badge`                                                     | none: it stays Vuetify's circle                                                              |
+| `FrAvatar`         | `VAvatar`                        | default, in place of `image`, `icon` or `text`                       | a see-through circle; `square` rounds it `lg`                                                |
 | `FrBadge`          | `VBadge`                         | default, `badge`                                                     | none                                                                                         |
 | `FrBreadcrumbs`    | `VBreadcrumbs`                   | `divider`                                                            | dividers are chevrons, not `/`                                                               |
 | `FrBtn`            | `VBtn`                           | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
@@ -198,9 +198,12 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   />
   ```
 
-- **`FrAvatar`**: the default slot is what it shows (initials, say), in place of its `image`,
-  `icon` or `text`, and `badge` fills the badge that the `badge` prop adds, which is a dot
-  without it. It sets no defaults: `rounded="lg"`, as on the others, would square off the circle.
+- **`FrAvatar`**: a circle holding a picture (`image`, with an `alt` that is empty unless you
+  describe it, so a picture beside a name is not read out twice), an `icon` (sized by
+  `icon-size`), short `text` such as initials, or the default slot, in that order. `color` takes a
+  tone or a hue, and its content takes the matching contrasting colour; `neutral` is a soft grey
+  fill. `size` is pixels or a named size (`x-small` to `x-large`), and `square` rounds its corners
+  instead (`rounded="lg"`). For a badge, wrap it in an `FrBadge`.
 
 - **`FrBadge`**: the default slot is what the badge sits on (an icon, a button), and `badge` is
   the badge's own content, in place of its `content` or `icon`. It sets no defaults.

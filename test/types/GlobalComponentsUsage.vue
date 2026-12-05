@@ -111,8 +111,8 @@
   <fr-alert type="error" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
   <fr-autocomplete size="x-large" />
-  <!-- @vue-expect-error not one of VAvatar's variants -->
-  <fr-avatar variant="not-a-variant" />
+  <!-- @vue-expect-error an avatar size is pixels or a named size -->
+  <fr-avatar size="huge" />
   <!-- @vue-expect-error content is a number or a string -->
   <fr-badge :content="{ count: 3 }" />
   <!-- @vue-expect-error density is one of VBreadcrumbs' densities -->

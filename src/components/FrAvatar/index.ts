@@ -1,21 +1,11 @@
-import type { VNode } from 'vue';
-import type { VAvatar } from 'vuetify/components/VAvatar';
 import FrAvatarComponent from './FrAvatar.vue';
 
-type VAvatarProps = InstanceType<typeof VAvatar>['$props'];
-
-export interface FrAvatarSlots {
-  /** What the avatar shows, initials say, in place of its `image`, `icon` or `text` */
-  default?: () => VNode[];
-  /** The badge's content, a count say, when `badge` is set. Without it the badge is a dot */
-  badge?: () => VNode[];
-}
+export type { FrAvatarColor, FrAvatarSize } from './types';
 
 /**
- * A Vuetify VAvatar with its own slots: what it shows as the default slot, and `badge`. It
- * accepts every VAvatar prop. It sets no defaults, so it stays Vuetify's circle
+ * A circle, or with `square` a rounded square, holding a picture (`image`, described by `alt`), an
+ * icon, short `text` such as initials, or the default slot. `color` takes a tone or a hue (neutral
+ * is a soft grey), and its content takes the matching contrasting colour. `size` is pixels or a
+ * named size. For a badge, wrap it in an FrBadge
  */
-export const FrAvatar = FrAvatarComponent as unknown as new () => {
-  $props: VAvatarProps;
-  $slots: FrAvatarSlots;
-};
+export const FrAvatar = FrAvatarComponent;
