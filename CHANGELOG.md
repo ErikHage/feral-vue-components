@@ -82,6 +82,10 @@ major version**. Changes users will see without the app changing anything are li
   `icon-size`, `text`, `color` (a tone, a hue or a registered colour), `size` and `square`. The
   `badge` prop and slot are gone, and a caller's `rounded` is ignored. Other VAvatar props still
   reach it but are no longer typed. `FrAvatarSlots` is removed.
+- **FrBadge is no longer a VBadge wrapper.** Its props are `content`, `max`, `dot`, `color` (a
+  tone, a hue or a registered colour), `hidden`, `pulse` and `label`. The `badge` slot is gone.
+  Other VBadge props, such as `location` or `icon`, still reach it but are no longer typed.
+  `FrBadgeSlots` is removed.
 
 ### Upgrading from 0.x
 
@@ -136,6 +140,8 @@ major version**. Changes users will see without the app changing anything are li
     and `rounded`, and any use of `frAlertDefaults`. Add `size="small"` to keep an alert compact.
 17. **FrAvatar:** wrap an avatar that had `badge` in an `FrBadge`. Replace `rounded` with
     `square`. A `color` such as `error` becomes the tone `danger`.
+18. **FrBadge:** put what the `badge` slot showed in `content`. Replace `color="error"` with
+    `danger`, the default, and `v-model` with `hidden`.
 
 ### Added
 
@@ -191,6 +197,8 @@ major version**. Changes users will see without the app changing anything are li
   `v-model`, and the `FrFabColor` and `FrFabLocation` types.
 - FrBackToTop: a floating button that scrolls a long page back to its top, shown once the page
   has scrolled past `threshold` pixels, with a `label` ("Back to top").
+- FrBadge: `hidden`, `pulse`, `label` for screen readers, and the `FrBadgeColor` type. Wrapping
+  nothing, it sits inline.
 
 ### Changed
 
@@ -204,6 +212,8 @@ major version**. Changes users will see without the app changing anything are li
 - FrTree rows are the standard height unless `size="small"`. They were compact. The current
   item is shown in the primary colour.
 - FrAlert is the standard height unless `size="small"`. It was compact.
+- FrBadge is `danger` by default, not Vuetify's primary, and a `content` of 0, `null` or `''`
+  hides it.
 
 ### Fixed
 

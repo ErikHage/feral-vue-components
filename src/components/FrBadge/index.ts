@@ -1,21 +1,11 @@
-import type { VNode } from 'vue';
-import type { VBadge } from 'vuetify/components/VBadge';
 import FrBadgeComponent from './FrBadge.vue';
 
-type VBadgeProps = InstanceType<typeof VBadge>['$props'];
-
-export interface FrBadgeSlots {
-  /** What the badge sits on: an icon, an avatar, a button */
-  default?: () => VNode[];
-  /** The badge's own content, in place of its `content` or `icon` */
-  badge?: () => VNode[];
-}
+export type { FrBadgeColor } from './types';
 
 /**
- * A Vuetify VBadge with its own slots: what it sits on as the default slot, and `badge`. It
- * accepts every VBadge prop. It sets no defaults
+ * A count or dot on the corner of what it wraps (its default slot), or inline when it wraps
+ * nothing. `content` of 0, null or '' hides it unless it is a `dot`; counts above `max` show as
+ * `99+`. `color` is danger by default; `pulse` draws the eye, unless the viewer prefers reduced
+ * motion; `label` says what it counts for assistive tech, such as "3 unread"
  */
-export const FrBadge = FrBadgeComponent as unknown as new () => {
-  $props: VBadgeProps;
-  $slots: FrBadgeSlots;
-};
+export const FrBadge = FrBadgeComponent;

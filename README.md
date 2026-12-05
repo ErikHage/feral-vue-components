@@ -100,7 +100,7 @@ caller passes wins.
 | `FrAutocomplete`   | `FrFieldGroup` + `VAutocomplete` | `option`                                                             | as `FrTextField`; menu `<id>-menu`                                                           |
 | `FrAvatar`         | `VAvatar`                        | default, in place of `image`, `icon` or `text`                       | a see-through circle; `square` rounds it `lg`                                                |
 | `FrBackToTop`      | `FrFab`                          | none                                                                 | an arrow up, bottom-end; shown past 400px                                                    |
-| `FrBadge`          | `VBadge`                         | default, `badge`                                                     | none                                                                                         |
+| `FrBadge`          | `VBadge`                         | default, what it sits on                                             | `color="danger"`; inline when it wraps nothing                                               |
 | `FrBreadcrumbs`    | `VBreadcrumbs`                   | `divider`                                                            | dividers are chevrons, not `/`                                                               |
 | `FrBtn`            | `VBtn`                           | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
 | `FrCard`           | `VCard`                          | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
@@ -213,8 +213,12 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   motion, then moves focus to the page's `<main>`, so the next Tab starts from the top. Other
   attributes, such as `location` or `id`, reach the button.
 
-- **`FrBadge`**: the default slot is what the badge sits on (an icon, a button), and `badge` is
-  the badge's own content, in place of its `content` or `icon`. It sets no defaults.
+- **`FrBadge`**: a count or a dot on the corner of what it wraps (its default slot: an icon, an
+  `FrAvatar`, a button), or inline beside text when it wraps nothing. A `content` of 0, `null` or
+  `''` hides it unless it is a `dot`, and `hidden` hides it whatever its content. Counts above
+  `max` show as `99+`. `color` is a tone or a hue, `danger` by default. `pulse` makes it pulse
+  gently, unless the viewer prefers reduced motion. Screen readers read its content, or `label`
+  in its place, such as "3 unread".
 
 - **`FrBreadcrumbs`**: every divider is a chevron (`$next`, chevron-right in mdi) unless you
   pass `divider` (shown as text) or fill the `divider` slot, which gets the item before it (typed

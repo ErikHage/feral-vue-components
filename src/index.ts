@@ -98,7 +98,7 @@ export {
 } from './components/FrAutocomplete';
 export { FrAvatar, type FrAvatarColor, type FrAvatarSize } from './components/FrAvatar';
 export { FrBackToTop } from './components/FrBackToTop';
-export { FrBadge, type FrBadgeSlots } from './components/FrBadge';
+export { FrBadge, type FrBadgeColor } from './components/FrBadge';
 export { FrBreadcrumbs, type FrBreadcrumbsSlots } from './components/FrBreadcrumbs';
 export { FrBtn, frBtnDefaults, type FrBtnSlots } from './components/FrBtn';
 export {

@@ -119,8 +119,8 @@
   <fr-fab icon="mdi-plus" />
   <!-- @vue-expect-error an avatar size is pixels or a named size -->
   <fr-avatar size="huge" />
-  <!-- @vue-expect-error content is a number or a string -->
-  <fr-badge :content="{ count: 3 }" />
+  <!-- @vue-expect-error a badge's max is a number -->
+  <fr-badge :content="120" max="99" />
   <!-- @vue-expect-error density is one of VBreadcrumbs' densities -->
   <fr-breadcrumbs density="not-a-density" />
   <!-- @vue-expect-error not one of VBtn's variants -->
