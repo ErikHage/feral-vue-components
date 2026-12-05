@@ -1,13 +1,12 @@
-import type { VTextField } from 'vuetify/components/VTextField';
 import FrTextFieldComponent from './FrTextField.vue';
 
-export { frTextFieldDefaults } from './defaults';
+export type { FrTextFieldType } from './types';
 
 /**
- * A Vuetify VTextField with the feral field defaults: solo, compact, rounded. It accepts every
- * VTextField prop and event; its icons come from props, as its slots are not passed on
+ * A one-line field in the feral look (solo, rounded, compact; `size="large"` for comfortable),
+ * with its `label`, `description` and `required` mark above it. `rules` and `required` validate
+ * it; `error` and `invalid` mark it; `hint`, `prefix`, `suffix`, `icon` and `end-icon` (which
+ * emits `end-icon-click`) sit around the value. The `action` slot goes beside the input. Other
+ * attributes go on to the input, and class and style on the labelled group
  */
-export const FrTextField = FrTextFieldComponent as unknown as new () => {
-  $props: InstanceType<typeof VTextField>['$props'];
-  $slots: Record<never, never>;
-};
+export const FrTextField = FrTextFieldComponent;

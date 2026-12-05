@@ -177,7 +177,8 @@ export {
   type FrTabsValue,
 } from './components/FrTabs';
 export { FrTextarea, frTextareaDefaults } from './components/FrTextarea';
-export { FrTextField, frTextFieldDefaults } from './components/FrTextField';
+export { FrTextField, type FrTextFieldType } from './components/FrTextField';
+export type { FrFieldRule, FrFieldSize } from './utils/field-labelling';
 export {
   FrThemeMenu,
   frThemeMenuOptions,

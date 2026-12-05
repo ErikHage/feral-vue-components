@@ -137,7 +137,7 @@ caller passes wins.
 | `FrSpinner`        | `VProgressCircular`           | default, in the middle, given `value`                                | `indeterminate`, unless given a value                                                        |
 | `FrTable`          | `VTable`                      | `top`, `actions`, `caption`, default, the rows, `bottom`             | `density="compact"`; a padded header bar                                                     |
 | `FrTabs`           | `VTabs`                       | default, below the tabs, given the selected `tab`                    | `color="primary"`, `fixed-tabs`                                                              |
-| `FrTextField`      | `VTextField`                  | none                                                                 | `variant="solo"`, `density="compact"`, `rounded="lg"`                                        |
+| `FrTextField`      | `FrFieldGroup` + `VTextField` | `action`                                                             | solo, compact, rounded; label above                                                          |
 | `FrTextarea`       | `VTextarea`                   | none                                                                 | `variant="solo"`, `density="compact"`, `rounded="lg"`                                        |
 | `FrTimeline`       | built from Fr parts           | `day`, `actions`, `empty`                                            | none                                                                                         |
 | `FrToggle`         | `VSwitch`                     | `label`, `prepend`, `append`, `thumb`, `track-true`...               | `density="compact"`                                                                          |
@@ -160,7 +160,7 @@ import { FrCard } from '@feral-auth/vue-components';
 ```
 
 The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAccordionDefaults`, `frAlertDefaults`,
-`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frTextareaDefaults`, `frTextFieldDefaults`, `frToggleDefaults`), for anything that needs to match them.
+`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frTextareaDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
   props. The body is the default slot, inside a `VCardText`, so it is padded to line up with the
@@ -570,18 +570,24 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
   </fr-tabs>
   ```
 
-- **`FrTextField`**: a one-line field in the feral field look, as `FrSelect`'s: solo, compact,
-  rounded. Every VTextField prop and event passes through (`type`, `rules`, `clearable`,
-  `counter`, `@click:append`...). Its icons come from props (`prepend-inner-icon`,
-  `append-inner-icon`, `append-icon`); VTextField's slots are not passed on.
+- **`FrTextField`**: a one-line field with its `label` above it (through `FrFieldGroup`), and an
+  optional `description`, `label-icon` and `label-icon-color` there too. It is solo, rounded and
+  compact; `size="large"` makes it comfortable, and `size="small"` (or `label-size="small"`) makes
+  the label small. `required` says "This field is required" under it once it is left empty, and
+  `rules` (`FrFieldRule[]`) run after that. `error` shows a message and `invalid` marks it without
+  one. `hint`, `prefix`, `suffix`, `icon` and `end-icon` (which emits `end-icon-click`) sit
+  around the value, and the `action` slot holds a button beside it. `width` holds it at a width.
+  Given an `id`, the input takes it and `<id>-box` wraps the field. Class and style go on the
+  labelled group; other attributes, such as `counter`, go on to VTextField.
 
   ```vue
   <fr-text-field
     v-model="password"
     label="Password"
+    required
     :type="shown ? 'text' : 'password'"
-    :append-inner-icon="shown ? 'mdi-eye' : 'mdi-eye-off'"
-    @click:append-inner="shown = !shown"
+    :end-icon="shown ? 'mdi-eye' : 'mdi-eye-off'"
+    @end-icon-click="shown = !shown"
   />
   ```
 

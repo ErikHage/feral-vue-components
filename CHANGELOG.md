@@ -29,6 +29,15 @@ major version**. Changes users will see without the app changing anything are li
   passes on no slots, and VTreeview props such as `selectable`, `open-on-click`, `search` and
   `v-model:opened` are no longer typed. `item-value` defaults to `id`, not `value`.
   `frTreeDefaults` is removed.
+- **FrTextField is no longer a VTextField wrapper.** Its `label` sits above the field instead of
+  inside it, and it has its own props: `label`, `description`, `label-icon`, `label-icon-color`,
+  `label-size`, `width`, `v-model`, `type`, `min`, `max`, `placeholder`, `hint`,
+  `persistent-hint`, `error`, `invalid`, `prefix`, `suffix`, `icon`, `end-icon`, `clearable`,
+  `disabled`, `readonly`, `required`, `rules`, `id` and `size`. Other VTextField props, such as
+  `counter`, still reach the field but are no longer typed. The field is always solo, rounded and
+  compact (comfortable with `size="large"`): `variant`, `density` and `hide-details` from the
+  caller are ignored. Class and style land on the labelled group, not the VTextField.
+  `frTextFieldDefaults` is removed.
 
 ### Upgrading from 0.x
 
@@ -53,6 +62,12 @@ major version**. Changes users will see without the app changing anything are li
 8. **FrTree:** bind the current item with `v-model` instead of `v-model:activated`, which held
    an array. Give items an `id`, or set `item-value`. Move anything drawn in its slots into the
    items' titles. Remove any use of `frTreeDefaults`.
+9. **FrTextField:** labels move above the field by themselves. Replace `prepend-inner-icon` with
+   `icon`, and `append-inner-icon` or `append-icon` with `end-icon`, listening to
+   `@end-icon-click` instead of `@click:append-inner` or `@click:append`. Remove `hide-details`,
+   `variant` and `density`: a field with no message takes no space under it, and `size="large"`
+   gives the taller field. Use `required` in place of a rule that only checks for a value.
+   `rules` works as before. Remove any use of `frTextFieldDefaults`.
 
 ### Added
 
@@ -72,6 +87,11 @@ major version**. Changes users will see without the app changing anything are li
 - FrTree: `v-model` for the current item, `label` for its accessible name, `size="small"` for
   compact rows, and `FrTreeItem`, `FrTreeValue` and `FrTreeSize` types. Clicking the current
   item again keeps it, and a current item set from outside has its branches opened.
+- FrTextField: a `description` under the label, a `required` mark and check ("This field is
+  required"), `error` and `invalid`, `prefix`, an `action` slot beside the input, `width`, a
+  `focus()` method, and the `FrTextFieldType`, `FrFieldRule` and `FrFieldSize` types. Given an
+  `id`, `<id>-box` wraps the field. The input is described by the description and its messages,
+  and gets `aria-invalid` and `aria-required`.
 
 ### Changed
 

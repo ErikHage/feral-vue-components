@@ -97,7 +97,7 @@ function save() {
     <fr-btn variant="tonal" text="Opened by v-model" @click="picking = true" />
     <fr-dialog v-model="picking" title="Pick a plant" closable dividers scrollable>
       <template #header>
-        <fr-text-field v-model="search" label="Search" hide-details />
+        <fr-text-field v-model="search" label="Search" />
       </template>
       <p v-for="n in 20" :key="n">Plant {{ n }} {{ search }}</p>
       <template #actions><fr-btn text="Done" @click="picking = false" /></template>
