@@ -176,7 +176,7 @@ export {
   type FrTabsSlotScope,
   type FrTabsValue,
 } from './components/FrTabs';
-export { FrTextarea, frTextareaDefaults } from './components/FrTextarea';
+export { FrTextarea } from './components/FrTextarea';
 export { FrTextField, type FrTextFieldType } from './components/FrTextField';
 export type { FrFieldRule, FrFieldSize } from './utils/field-labelling';
 export {

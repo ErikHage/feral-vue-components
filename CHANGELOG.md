@@ -38,6 +38,13 @@ major version**. Changes users will see without the app changing anything are li
   compact (comfortable with `size="large"`): `variant`, `density` and `hide-details` from the
   caller are ignored. Class and style land on the labelled group, not the VTextField.
   `frTextFieldDefaults` is removed.
+- **FrTextarea is no longer a VTextarea wrapper.** Like FrTextField, its `label` sits above the
+  field, and it has its own props: the same label props, `v-model`, `rows`, `auto-grow`,
+  `placeholder`, `hint`, `persistent-hint`, `error`, `invalid`, `disabled`, `readonly`,
+  `required`, `rules`, `id` and `size`. Other VTextarea props, such as `counter`, still reach the
+  field but are no longer typed. Its look is fixed as FrTextField's, and class and style land on
+  the labelled group. It starts 3 rows tall instead of Vuetify's 5. `frTextareaDefaults` is
+  removed.
 
 ### Upgrading from 0.x
 
@@ -68,6 +75,9 @@ major version**. Changes users will see without the app changing anything are li
    `variant` and `density`: a field with no message takes no space under it, and `size="large"`
    gives the taller field. Use `required` in place of a rule that only checks for a value.
    `rules` works as before. Remove any use of `frTextFieldDefaults`.
+10. **FrTextarea:** labels move above the field by themselves. Remove `variant`, `density` and
+    `hide-details`, as for FrTextField, and any use of `frTextareaDefaults`. It now starts 3
+    rows tall, not Vuetify's 5: add `:rows="5"` to keep a taller field.
 
 ### Added
 
@@ -92,6 +102,8 @@ major version**. Changes users will see without the app changing anything are li
   `focus()` method, and the `FrTextFieldType`, `FrFieldRule` and `FrFieldSize` types. Given an
   `id`, `<id>-box` wraps the field. The input is described by the description and its messages,
   and gets `aria-invalid` and `aria-required`.
+- FrTextarea: the same label, description, required mark and check, `error`, `invalid`, `width`
+  and `focus()` as FrTextField.
 
 ### Changed
 

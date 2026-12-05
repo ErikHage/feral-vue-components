@@ -1,6 +1,9 @@
+import { flushPromises } from '@vue/test-utils';
 import { VTextarea } from 'vuetify/components';
-import { FrTextarea, frTextareaDefaults } from '../../../src';
+import { FrFieldGroup, FrTextarea } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
+
+type FrTextareaExposed = { focus: () => void };
 
 describe('FrTextarea', () => {
   let warn: ReturnType<typeof vi.spyOn>;
@@ -14,60 +17,127 @@ describe('FrTextarea', () => {
     warn.mockRestore();
   });
 
-  it('renders exactly one VTextarea, marked fr-textarea', () => {
+  const textarea = (wrapper: ReturnType<typeof mountWithVuetify>) => wrapper.find('textarea');
+
+  it('is an FrFieldGroup marked fr-textarea around exactly one VTextarea', () => {
     const wrapper = mountWithVuetify(FrTextarea);
 
+    expect(wrapper.findComponent(FrFieldGroup).exists()).toBe(true);
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['field-group', 'fr-textarea', 'field-group--field']),
+    );
     expect(wrapper.findAllComponents(VTextarea)).toHaveLength(1);
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-textarea', 'fr-textarea']));
   });
 
-  it('applies the feral field defaults', () => {
-    const field = mountWithVuetify(FrTextarea).findComponent(VTextarea);
+  it('puts its label and description above the field, pointing at the textarea', () => {
+    const wrapper = mountWithVuetify(FrTextarea, {
+      props: { label: 'Notes', id: 'notes', description: 'Anything worth keeping' },
+    });
 
-    expect(field.props()).toMatchObject({ variant: 'solo', density: 'compact', rounded: 'lg' });
-    expect(frTextareaDefaults).toEqual({ variant: 'solo', density: 'compact', rounded: 'lg' });
+    expect(wrapper.find('label').attributes('for')).toBe('notes');
+    expect(textarea(wrapper).attributes('id')).toBe('notes');
+    expect(wrapper.find('#notes-box textarea').exists()).toBe(true);
+    expect(textarea(wrapper).attributes('aria-describedby')).toBe(
+      'notes-description notes-messages',
+    );
+    expect(wrapper.findComponent(VTextarea).props('label')).toBeUndefined();
   });
 
   it.each([
-    ['variant', 'outlined'],
-    ['density', 'comfortable'],
-    ['rounded', 0],
-  ] as const)('lets the caller override %s', (prop, value) => {
-    const field = mountWithVuetify(FrTextarea, { props: { [prop]: value } }).findComponent(
-      VTextarea,
-    );
+    [undefined, 'compact'],
+    ['small', 'compact'],
+    ['large', 'comfortable'],
+  ] as const)('with size %s, is solo, rounded and %s', (size, density) => {
+    const field = mountWithVuetify(FrTextarea, { props: { size } }).findComponent(VTextarea);
 
-    expect(field.props(prop)).toBe(value);
+    expect(field.props()).toMatchObject({ variant: 'solo', rounded: 'lg', density });
+  });
+
+  it('starts three rows tall, or as many as given, and grows when asked', () => {
+    const plain = mountWithVuetify(FrTextarea).findComponent(VTextarea);
+    const grown = mountWithVuetify(FrTextarea, {
+      props: { rows: 5, autoGrow: true },
+    }).findComponent(VTextarea);
+
+    expect(plain.props()).toMatchObject({ rows: 3, autoGrow: false });
+    expect(grown.props()).toMatchObject({ rows: 5, autoGrow: true });
+  });
+
+  it('puts class and style on the group and the other attributes on the textarea', () => {
+    const wrapper = mountWithVuetify(FrTextarea, {
+      attrs: { class: 'notes', style: 'margin: 4px', maxlength: 200 },
+    });
+
+    expect(wrapper.classes()).toContain('notes');
+    expect(wrapper.attributes('style')).toContain('margin: 4px');
+    expect(textarea(wrapper).attributes('maxlength')).toBe('200');
   });
 
   it('reports what is typed through v-model', async () => {
-    const onUpdate = vi.fn();
-    const wrapper = mountWithVuetify(FrTextarea, { attrs: { 'onUpdate:modelValue': onUpdate } });
+    const wrapper = mountWithVuetify(FrTextarea, { props: { modelValue: 'Sowed' } });
 
-    await wrapper.find('textarea').setValue('Tomato');
+    expect((textarea(wrapper).element as HTMLTextAreaElement).value).toBe('Sowed');
+    await textarea(wrapper).setValue('Watered');
 
-    expect(onUpdate).toHaveBeenLastCalledWith('Tomato');
+    expect(wrapper.emitted('update:modelValue')).toEqual([['Watered']]);
   });
 
-  it('passes VTextarea props through', () => {
+  it('shows the placeholder and the hint', () => {
     const wrapper = mountWithVuetify(FrTextarea, {
-      props: { label: 'Name', modelValue: 'Basil', prependInnerIcon: 'mdi-leaf', counter: true },
+      props: { placeholder: 'What happened', hint: 'Kept with the day', persistentHint: true },
     });
 
-    expect(wrapper.find('label').text()).toBe('Name');
-    expect((wrapper.find('textarea').element as HTMLInputElement | HTMLTextAreaElement).value).toBe(
-      'Basil',
-    );
-    expect(wrapper.find('.v-field__prepend-inner .mdi-leaf').exists()).toBe(true);
-    expect(wrapper.find('.v-counter').text()).toBe('5');
+    expect(textarea(wrapper).attributes('placeholder')).toBe('What happened');
+    expect(wrapper.find('.v-messages').text()).toBe('Kept with the day');
   });
 
-  it('passes through attributes and classes', () => {
+  it('shows an error message, or marks it invalid without one', () => {
+    const message = mountWithVuetify(FrTextarea, { props: { error: 'Too long' } });
+    const bare = mountWithVuetify(FrTextarea, { props: { invalid: true } });
+
+    expect(message.find('.v-messages').text()).toBe('Too long');
+    expect(textarea(message).attributes('aria-invalid')).toBe('true');
+    expect(bare.find('.v-input--error').exists()).toBe(true);
+    expect(textarea(bare).attributes('aria-invalid')).toBe('true');
+  });
+
+  it('says a required field is required once emptied, then runs the given rules', async () => {
     const wrapper = mountWithVuetify(FrTextarea, {
-      attrs: { class: 'name-field', 'data-test': 'field' },
+      props: {
+        label: 'Notes',
+        required: true,
+        rules: [(value: string) => value.length <= 3 || 'Too long'],
+        modelValue: 'Abc',
+      },
     });
 
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-textarea', 'name-field']));
-    expect(wrapper.attributes('data-test')).toBe('field');
+    expect(textarea(wrapper).attributes('aria-required')).toBe('true');
+    await textarea(wrapper).setValue('');
+    await wrapper.setProps({ modelValue: '' });
+    await flushPromises();
+    expect(wrapper.find('.v-messages').text()).toBe('This field is required');
+
+    await textarea(wrapper).setValue('Abcd');
+    await wrapper.setProps({ modelValue: 'Abcd' });
+    await flushPromises();
+    expect(wrapper.find('.v-messages').text()).toBe('Too long');
+  });
+
+  it('disables or locks the textarea', () => {
+    expect(
+      textarea(mountWithVuetify(FrTextarea, { props: { disabled: true } })).attributes('disabled'),
+    ).toBeDefined();
+    expect(
+      textarea(mountWithVuetify(FrTextarea, { props: { readonly: true } })).attributes('readonly'),
+    ).toBeDefined();
+  });
+
+  it('exposes focus, which moves focus into the textarea', () => {
+    const wrapper = mountWithVuetify(FrTextarea, { attachTo: document.body });
+
+    (wrapper.vm as unknown as FrTextareaExposed).focus();
+
+    expect(document.activeElement).toBe(textarea(wrapper).element);
+    wrapper.unmount();
   });
 });

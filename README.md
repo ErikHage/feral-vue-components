@@ -138,7 +138,7 @@ caller passes wins.
 | `FrTable`          | `VTable`                      | `top`, `actions`, `caption`, default, the rows, `bottom`             | `density="compact"`; a padded header bar                                                     |
 | `FrTabs`           | `VTabs`                       | default, below the tabs, given the selected `tab`                    | `color="primary"`, `fixed-tabs`                                                              |
 | `FrTextField`      | `FrFieldGroup` + `VTextField` | `action`                                                             | solo, compact, rounded; label above                                                          |
-| `FrTextarea`       | `VTextarea`                   | none                                                                 | `variant="solo"`, `density="compact"`, `rounded="lg"`                                        |
+| `FrTextarea`       | `FrFieldGroup` + `VTextarea`  | none                                                                 | as `FrTextField`; `rows="3"`                                                                 |
 | `FrTimeline`       | built from Fr parts           | `day`, `actions`, `empty`                                            | none                                                                                         |
 | `FrToggle`         | `VSwitch`                     | `label`, `prepend`, `append`, `thumb`, `track-true`...               | `density="compact"`                                                                          |
 | `FrTooltip`        | `VTooltip`                    | `activator`, default, in place of `text`                             | none                                                                                         |
@@ -160,7 +160,7 @@ import { FrCard } from '@feral-auth/vue-components';
 ```
 
 The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAccordionDefaults`, `frAlertDefaults`,
-`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frTextareaDefaults`, `frToggleDefaults`), for anything that needs to match them.
+`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
   props. The body is the default slot, inside a `VCardText`, so it is padded to line up with the
@@ -591,8 +591,11 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
   />
   ```
 
-- **`FrTextarea`**: a field of several lines, in the same look as `FrTextField`. `rows`,
-  `auto-grow`, `counter` and VTextarea's other props pass through; its slots are not passed on.
+- **`FrTextarea`**: a field of several lines, in `FrTextField`'s look and with its label above
+  it in the same way. It takes the same `label`, `description`, `label-icon`, `required`, `rules`,
+  `error`, `invalid`, `hint`, `size`, `width` and `id` props, with `rows` (3 by default) and
+  `auto-grow`. Class and style go on the labelled group; other attributes, such as `counter`, go
+  on to VTextarea.
 
 - **`FrTimeline`**: a column of the days that have records, newest first, beside the shown
   day's records, with Older and Newer buttons either side of its heading. Modelled on

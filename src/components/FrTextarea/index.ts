@@ -1,13 +1,9 @@
-import type { VTextarea } from 'vuetify/components/VTextarea';
 import FrTextareaComponent from './FrTextarea.vue';
 
-export { frTextareaDefaults } from './defaults';
-
 /**
- * A Vuetify VTextarea with the feral field defaults: solo, compact, rounded. It accepts every
- * VTextarea prop and event; its icons come from props, as its slots are not passed on
+ * A field of several lines, in FrTextField's look and with its label above it in the same way:
+ * `label`, `description`, `required`, `rules`, `error`, `invalid`, `hint`, `size`, `width`.
+ * `rows` (default 3) sets its starting height, and `auto-grow` lets it grow with the text. Other
+ * attributes, such as `counter`, go on to the textarea, and class and style on the labelled group
  */
-export const FrTextarea = FrTextareaComponent as unknown as new () => {
-  $props: InstanceType<typeof VTextarea>['$props'];
-  $slots: Record<never, never>;
-};
+export const FrTextarea = FrTextareaComponent;
