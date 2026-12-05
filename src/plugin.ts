@@ -9,6 +9,7 @@ import { FrAppShell } from './components/FrAppShell';
 import { FrAppUserMenu } from './components/FrAppUserMenu';
 import { FrAutocomplete } from './components/FrAutocomplete';
 import { FrAvatar } from './components/FrAvatar';
+import { FrBackToTop } from './components/FrBackToTop';
 import { FrBadge } from './components/FrBadge';
 import { FrBreadcrumbs } from './components/FrBreadcrumbs';
 import { FrBtn } from './components/FrBtn';
@@ -89,6 +90,7 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrAppUserMenu,
   FrAutocomplete,
   FrAvatar,
+  FrBackToTop,
   FrBadge,
   FrBreadcrumbs,
   FrBtn,

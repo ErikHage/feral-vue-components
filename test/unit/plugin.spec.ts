@@ -55,6 +55,7 @@ import {
   FrAppUserMenu,
   FrAutocomplete,
   FrAvatar,
+  FrBackToTop,
   FrBadge,
   FrBreadcrumbs,
   FrBtn,
@@ -246,6 +247,13 @@ describe('FeralComponents', () => {
 
     expect(wrapper.findComponent(VAvatar).exists()).toBe(true);
     expect(wrapper.find('.fr-avatar').text()).toBe('EH');
+  });
+
+  it('registers FrBackToTop globally, so <fr-back-to-top> resolves in templates', async () => {
+    const wrapper = mountGlobal('<div><fr-back-to-top :threshold="-1" /></div>');
+    await nextTick();
+
+    expect(wrapper.find('.fr-back-to-top').attributes('aria-label')).toBe('Back to top');
   });
 
   it('registers FrBadge globally, so <fr-badge> resolves in templates', () => {
@@ -613,6 +621,7 @@ describe('FeralComponents', () => {
     ['FrAppUserMenu', FrAppUserMenu],
     ['FrAutocomplete', FrAutocomplete],
     ['FrAvatar', FrAvatar],
+    ['FrBackToTop', FrBackToTop],
     ['FrBadge', FrBadge],
     ['FrBreadcrumbs', FrBreadcrumbs],
     ['FrBtn', FrBtn],

@@ -189,6 +189,8 @@ major version**. Changes users will see without the app changing anything are li
 - FrFab: a floating action button, fixed in a corner of the window clear of the app bar and the
   navigation drawer, with a required `icon` and `label`, `extended`, `color`, `location` and
   `v-model`, and the `FrFabColor` and `FrFabLocation` types.
+- FrBackToTop: a floating button that scrolls a long page back to its top, shown once the page
+  has scrolled past `threshold` pixels, with a `label` ("Back to top").
 
 ### Changed
 

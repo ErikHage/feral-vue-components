@@ -8,6 +8,7 @@ import type { FrAppSettingsMenu } from './components/FrAppSettingsMenu';
 import type { FrAppUserMenu } from './components/FrAppUserMenu';
 import type { FrAutocomplete } from './components/FrAutocomplete';
 import type { FrAvatar } from './components/FrAvatar';
+import type { FrBackToTop } from './components/FrBackToTop';
 import type { FrBadge } from './components/FrBadge';
 import type { FrBreadcrumbs } from './components/FrBreadcrumbs';
 import type { FrBtn } from './components/FrBtn';
@@ -96,6 +97,7 @@ export {
   type FrAutocompleteSlots,
 } from './components/FrAutocomplete';
 export { FrAvatar, type FrAvatarColor, type FrAvatarSize } from './components/FrAvatar';
+export { FrBackToTop } from './components/FrBackToTop';
 export { FrBadge, type FrBadgeSlots } from './components/FrBadge';
 export { FrBreadcrumbs, type FrBreadcrumbsSlots } from './components/FrBreadcrumbs';
 export { FrBtn, frBtnDefaults, type FrBtnSlots } from './components/FrBtn';
@@ -251,6 +253,7 @@ declare module 'vue' {
     FrAppUserMenu: typeof FrAppUserMenu;
     FrAutocomplete: typeof FrAutocomplete;
     FrAvatar: typeof FrAvatar;
+    FrBackToTop: typeof FrBackToTop;
     FrBadge: typeof FrBadge;
     FrBreadcrumbs: typeof FrBreadcrumbs;
     FrBtn: typeof FrBtn;

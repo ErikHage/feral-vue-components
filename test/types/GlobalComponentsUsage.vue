@@ -27,6 +27,7 @@
   <fr-theme-menu id="theme" model-value="system" />
   <fr-autocomplete :options="['Tomato', 'Basil']" label="Global" />
   <fr-avatar text="EH" size="small" />
+  <fr-back-to-top :threshold="200" label="Top" />
   <fr-fab icon="mdi-plus" label="Add a plot" location="top-start" extended />
   <fr-badge :content="3">Inbox</fr-badge>
   <fr-breadcrumbs :items="['Home', 'Tomato']" />
@@ -112,6 +113,8 @@
   <fr-alert type="error" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
   <fr-autocomplete size="x-large" />
+  <!-- @vue-expect-error threshold is a number of pixels -->
+  <fr-back-to-top threshold="200" />
   <!-- @vue-expect-error a FAB's label is required -->
   <fr-fab icon="mdi-plus" />
   <!-- @vue-expect-error an avatar size is pixels or a named size -->
