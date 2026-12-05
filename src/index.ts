@@ -68,7 +68,7 @@ export {
   type FrAccordionPanelSlots,
   type FrAccordionPanelTitleScope,
 } from './components/FrAccordionPanel';
-export { FrAlert, frAlertDefaults, type FrAlertSlots } from './components/FrAlert';
+export { FrAlert, type FrAlertSize, type FrAlertType } from './components/FrAlert';
 export { FrAppLogo, type FrAppLogoProps } from './components/FrAppLogo';
 export {
   FrAppNavigationDrawer,

@@ -1,7 +1,11 @@
 import { h } from 'vue';
 import { VAlert, VAlertTitle } from 'vuetify/components';
-import { FrAlert, frAlertDefaults } from '../../../src';
+import { FrAlert } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
+
+// VAlert's root is a transition. Test Utils stubs those, and the stub would keep the attributes;
+// a real Transition hands them on to the alert, so these mounts use the real one
+const realTransition = { global: { stubs: { transition: false } } };
 
 describe('FrAlert', () => {
   let warn: ReturnType<typeof vi.spyOn>;
@@ -15,28 +19,59 @@ describe('FrAlert', () => {
     warn.mockRestore();
   });
 
-  it('renders exactly one VAlert, marked fr-alert', () => {
+  it('renders exactly one VAlert, marked fr-alert, in the body type', () => {
     const wrapper = mountWithVuetify(FrAlert);
 
     expect(wrapper.findAllComponents(VAlert)).toHaveLength(1);
-    expect(wrapper.find('.v-alert').classes()).toContain('fr-alert');
+    expect(wrapper.find('.v-alert').classes()).toEqual(
+      expect.arrayContaining(['fr-alert', 'text-body-medium']),
+    );
   });
 
-  it('applies the feral defaults', () => {
-    const alert = mountWithVuetify(FrAlert).findComponent(VAlert);
+  it('is tonal, rounded and the standard height, whatever the caller passes', () => {
+    const alert = mountWithVuetify(FrAlert, {
+      attrs: { variant: 'outlined', rounded: 0, density: 'compact' },
+    }).findComponent(VAlert);
 
-    expect(alert.props()).toMatchObject({ variant: 'tonal', density: 'compact', rounded: 'lg' });
-    expect(frAlertDefaults).toEqual({ variant: 'tonal', density: 'compact', rounded: 'lg' });
+    expect(alert.props()).toMatchObject({ variant: 'tonal', rounded: 'lg', density: 'default' });
+  });
+
+  it('is compact with size="small"', () => {
+    const alert = mountWithVuetify(FrAlert, { props: { size: 'small' } }).findComponent(VAlert);
+
+    expect(alert.props('density')).toBe('compact');
   });
 
   it.each([
-    ['variant', 'outlined'],
-    ['density', 'default'],
-    ['rounded', 0],
-  ] as const)('lets the caller override %s', (prop, value) => {
-    const alert = mountWithVuetify(FrAlert, { props: { [prop]: value } }).findComponent(VAlert);
+    [undefined, 'info', 'text-info'],
+    ['success', 'success', 'text-success'],
+    ['info', 'info', 'text-info'],
+    ['warning', 'warning', 'text-warning'],
+    ['danger', 'error', 'text-error'],
+  ] as const)('draws type %s as Vuetify %s', (type, vuetifyType, colour) => {
+    const wrapper = mountWithVuetify(FrAlert, { props: type ? { type } : {} });
 
-    expect(alert.props(prop)).toBe(value);
+    expect(wrapper.findComponent(VAlert).props('type')).toBe(vuetifyType);
+    expect(wrapper.find('.v-alert').classes()).toContain(colour);
+    expect(wrapper.find('.v-alert__prepend .v-icon').exists()).toBe(true);
+  });
+
+  it('shows the given icon in place of the type icon', () => {
+    const wrapper = mountWithVuetify(FrAlert, { props: { type: 'danger', icon: 'mdi-sprout' } });
+
+    expect(wrapper.find('.v-alert__prepend .mdi-sprout').exists()).toBe(true);
+  });
+
+  it('is read out as it appears unless live is off, when it is a note', () => {
+    const live = mountWithVuetify(FrAlert, { props: { text: 'Frost' }, ...realTransition });
+    expect(live.find('.v-alert').attributes('role')).toBe('alert');
+    live.unmount();
+
+    const note = mountWithVuetify(FrAlert, {
+      props: { text: 'Frost', live: false },
+      ...realTransition,
+    });
+    expect(note.find('.v-alert').attributes('role')).toBe('note');
   });
 
   it('renders the title and text props once each', () => {
@@ -69,56 +104,61 @@ describe('FrAlert', () => {
     expect(wrapper.text()).not.toContain('Prop');
   });
 
-  it('puts the append slot beside the message, before the close button', () => {
+  it('puts the action slot beside the message, before the close button', () => {
     const wrapper = mountWithVuetify(FrAlert, {
       props: { text: 'Frost', closable: true },
-      slots: { append: () => h('button', { class: 'undo' }, 'Undo') },
+      slots: { action: () => h('button', { class: 'retry' }, 'Retry') },
     });
-    const alert = wrapper.find('.v-alert').element;
-    const append = alert.querySelector('.v-alert__append');
+    const append = wrapper.find('.v-alert').element.querySelector('.v-alert__append');
 
-    expect(append?.querySelector('.undo')?.textContent).toBe('Undo');
+    expect(append?.querySelector('.retry')?.textContent).toBe('Retry');
     expect(append?.nextElementSibling?.classList).toContain('v-alert__close');
   });
 
-  it('renders no append area without the append slot', () => {
-    const wrapper = mountWithVuetify(FrAlert, { props: { text: 'Frost' } });
-
-    expect(wrapper.find('.v-alert__append').exists()).toBe(false);
-  });
-
-  it('passes VAlert props through', () => {
+  it('renders no action area without the action slot, and ignores an append slot', () => {
     const wrapper = mountWithVuetify(FrAlert, {
-      props: { type: 'warning', closable: true, text: 'Frost' },
+      props: { text: 'Frost' },
+      slots: { append: () => h('span', { class: 'old' }, 'Old') },
     });
 
-    expect(wrapper.find('.v-alert').classes()).toContain('text-warning');
-    expect(wrapper.find('.v-alert__prepend .v-icon').exists()).toBe(true);
-    expect(wrapper.find('.v-alert__close').exists()).toBe(true);
+    expect(wrapper.find('.v-alert__append').exists()).toBe(false);
+    expect(wrapper.find('.old').exists()).toBe(false);
   });
 
-  it('closes through v-model', async () => {
+  it('has no close button unless closable', () => {
+    expect(mountWithVuetify(FrAlert).find('.v-alert__close').exists()).toBe(false);
+  });
+
+  it('hides itself and emits close and v-model false when its close button is clicked', async () => {
     const onUpdate = vi.fn();
     const wrapper = mountWithVuetify(FrAlert, {
-      props: { closable: true, text: 'Frost' },
-      attrs: { 'onUpdate:modelValue': onUpdate },
+      props: { closable: true, text: 'Frost', 'onUpdate:modelValue': onUpdate },
     });
 
     await wrapper.find('.v-alert__close button').trigger('click');
 
+    expect(wrapper.emitted('close')).toHaveLength(1);
     expect(onUpdate).toHaveBeenLastCalledWith(false);
+    expect(wrapper.find('.v-alert').exists()).toBe(false);
+  });
+
+  it('shows and hides through v-model', async () => {
+    const wrapper = mountWithVuetify(FrAlert, { props: { text: 'Frost', modelValue: false } });
+    expect(wrapper.find('.v-alert').exists()).toBe(false);
+
+    await wrapper.setProps({ modelValue: true });
+    expect(wrapper.find('.v-alert').exists()).toBe(true);
   });
 
   it('passes through attributes and classes', () => {
-    // VAlert's root is a transition. Test Utils stubs those, and the stub would keep the
-    // attributes; a real Transition hands them on to the alert, so this test uses the real one
     const wrapper = mountWithVuetify(FrAlert, {
-      attrs: { class: 'plot-alert', 'data-test': 'alert', id: 'plot' },
-      global: { stubs: { transition: false } },
+      attrs: { class: 'plot-alert', 'data-test': 'alert', id: 'plot', 'max-width': 600 },
+      ...realTransition,
     });
     const alert = wrapper.find('.v-alert');
 
     expect(alert.classes()).toEqual(expect.arrayContaining(['fr-alert', 'plot-alert']));
     expect(alert.attributes()).toMatchObject({ 'data-test': 'alert', id: 'plot' });
+    expect(alert.attributes('style')).toContain('max-width: 600px');
   });
 });

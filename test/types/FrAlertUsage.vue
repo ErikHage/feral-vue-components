@@ -1,25 +1,37 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VAlert's props on
-  an imported FrAlert, and its own slots. GlobalComponentsUsage.vue covers the global registration
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrAlert's own
+  props and slots on an imported FrAlert. GlobalComponentsUsage.vue covers the global
+  registration
 -->
 <script setup lang="ts">
 import { ref } from 'vue';
-import { FrAlert } from '../../src';
+import { FrAlert, type FrAlertSize, type FrAlertType } from '../../src';
 
 const shown = ref(true);
+const type: FrAlertType = 'danger';
+const size: FrAlertSize = 'small';
 </script>
 
 <template>
-  <fr-alert v-model="shown" title="Imported" type="warning" closable>
+  <fr-alert
+    v-model="shown"
+    title="Imported"
+    :type="type"
+    :size="size"
+    icon="mdi-sprout"
+    :live="false"
+    closable
+    @close="shown = false"
+  >
     <template #title>Slot title</template>
     Body
-    <template #append>Undo</template>
+    <template #action>Retry</template>
   </fr-alert>
 
-  <!-- @vue-expect-error not one of VAlert's types -->
-  <fr-alert type="not-a-type" />
-  <fr-alert>
-    <!-- @vue-expect-error FrAlert's slots are its own: VAlert's close slot is not one of them -->
-    <template #close>Shut</template>
-  </fr-alert>
+  <!-- @vue-expect-error danger, not Vuetify's error -->
+  <fr-alert type="error" />
+  <!-- @vue-expect-error size is 'small' or unset -->
+  <fr-alert size="large" />
+  <!-- @vue-expect-error v-model is a boolean -->
+  <fr-alert model-value="shown" />
 </template>

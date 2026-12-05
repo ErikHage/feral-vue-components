@@ -96,7 +96,7 @@ caller passes wins.
 | ------------------ | -------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `FrAccordion`      | `VExpansionPanels`               | default, holding the panels                                          | `FrCard`'s look, fixed: raised (`elevation="2"`), `rounded="lg"`                             |
 | `FrAccordionPanel` | `VExpansionPanel`                | `title`, default                                                     | none: it takes its look from `FrAccordion`                                                   |
-| `FrAlert`          | `VAlert`                         | `title`, default, `append`                                           | `variant="tonal"`, `density="compact"`, `rounded="lg"`                                       |
+| `FrAlert`          | `VAlert`                         | `title`, default, `action`                                           | tonal, `rounded="lg"`, fixed; standard height unless `size="small"`                          |
 | `FrAutocomplete`   | `FrFieldGroup` + `VAutocomplete` | `option`                                                             | as `FrTextField`; menu `<id>-menu`                                                           |
 | `FrAvatar`         | `VAvatar`                        | default, `badge`                                                     | none: it stays Vuetify's circle                                                              |
 | `FrBadge`          | `VBadge`                         | default, `badge`                                                     | none                                                                                         |
@@ -160,7 +160,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAlertDefaults`,
+The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
 `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
@@ -170,10 +170,14 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAle
   icon there can take a colour (`<fr-icon color="primary" icon="mdi-star" />`). `actions` lines its
   content up on the right, and its buttons are text buttons in the theme's primary unless they say
   otherwise: give a destructive one `color="error"`. VCard's own slots (`loader`, `image`, `text`...) are not forwarded.
-- **`FrAlert`**: `title` falls back to the `title` prop, the message is the default slot, falling
-  back to `text`, and `append` sits beside it on the right, before the close button. VAlert's
-  `prepend` and `close` slots are not forwarded; its props (`type`, `icon`, `closable`,
-  `v-model`...) all work.
+- **`FrAlert`**: a message in a tinted, rounded box. `type` is `success`, `info` (the default),
+  `warning` or `danger`, which sets its colour and icon; `icon` replaces the icon. `title` and
+  `text` give its content, or the `title` slot and the default slot; `action` sits beside the
+  message on the right, before the close button, for a Retry button, say. `closable` adds a close
+  button that hides the alert (`v-model`, `true` by default) and emits `close`. `live` (on by
+  default) has screen readers read it out as it appears; turn it off for a note that is part of
+  the page from the start. `size="small"` makes it compact. Its look is fixed: a caller's
+  `variant`, `density` or `rounded` is ignored.
 - **`FrAutocomplete`**: a field that narrows its `options` as you type, with its label above
   it as `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`,
   `size`, `width` and `id` props. It reads options as `FrSelect` does. `option-group` heads its

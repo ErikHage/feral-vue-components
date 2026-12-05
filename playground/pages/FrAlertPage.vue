@@ -2,49 +2,56 @@
 import { ref } from 'vue';
 
 const shown = ref(true);
+const closes = ref(0);
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrAlert</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VAlert</code>. Defaults: <code>variant="tonal"</code>, <code>rounded="lg"</code>.
-    Its slots are its own: <code>title</code>, falling back to the <code>title</code> prop, and the
-    message as the default slot, falling back to <code>text</code>, and <code>append</code>, beside
-    it on the right.
+    A message in a tinted, rounded box, coloured by its <code>type</code>: success, info, warning or
+    danger. Its slots are <code>title</code> and the message as the default slot, falling back to
+    the <code>title</code> and <code>text</code> props, and <code>action</code>, beside it on the
+    right. <code>size="small"</code> makes it compact; <code>live</code> (on by default) has screen
+    readers read it out as it appears.
   </p>
   <div class="d-flex flex-column ga-4">
-    <fr-alert title="Defaults" text="An alert with nothing overridden." />
+    <fr-alert id="plain" title="Defaults" text="type info, the standard height." />
     <fr-alert
-      v-for="type in ['success', 'info', 'warning', 'error'] as const"
+      v-for="type in ['success', 'info', 'warning', 'danger'] as const"
+      :id="`type-${type}`"
       :key="type"
       :type="type"
       :title="type"
       :text="`type=&quot;${type}&quot;`"
     />
-    <fr-alert type="warning">
+    <fr-alert id="small" type="warning" size="small" text='size="small": compact.' />
+    <fr-alert id="note" :live="false" title="A note" text="live off: role note, not alert." />
+    <fr-alert id="icon" type="success" icon="mdi-sprout" text="icon replaces the type's own." />
+    <fr-alert id="slots" type="warning">
       <template #title>Title slot: <em class="ml-1">frost tonight</em></template>
       The message is the default slot, so anything can go here.
     </fr-alert>
-    <fr-alert type="success" title="Append slot" text="Beside the message, on the right." closable>
-      <template #append>
-        <fr-btn variant="text" text="Undo" />
+    <fr-alert id="action" type="danger" title="Couldn't load the plots" closable>
+      The action slot sits on the right, before the close button.
+      <template #action>
+        <fr-btn variant="text" color="error" text="Retry" />
       </template>
     </fr-alert>
     <fr-alert
+      id="closable"
       v-model="shown"
-      type="info"
       title="Closable, with v-model"
-      text="Close it, then bring it back with the button below."
+      :text="`Close it, then bring it back below. Closed ${closes} times.`"
       closable
+      @close="closes++"
     />
     <div>
-      <fr-btn :disabled="shown" text="Show the closable alert again" @click="shown = true" />
+      <fr-btn
+        id="show-again"
+        :disabled="shown"
+        text="Show the closable alert again"
+        @click="shown = true"
+      />
     </div>
-    <fr-alert
-      title="Overridden"
-      text="variant outlined, rounded 0: the caller's props win over the defaults."
-      variant="outlined"
-      rounded="0"
-    />
   </div>
 </template>

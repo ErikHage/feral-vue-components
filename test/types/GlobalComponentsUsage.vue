@@ -107,8 +107,8 @@
   <fr-app-shell title="Global" active-view="home" :sections="[]" />
   <!-- @vue-expect-error an item needs a title -->
   <fr-command-palette :items="[{ value: 'home' }]" />
-  <!-- @vue-expect-error not one of VAlert's types -->
-  <fr-alert type="not-a-type" />
+  <!-- @vue-expect-error danger, not error -->
+  <fr-alert type="error" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
   <fr-autocomplete size="x-large" />
   <!-- @vue-expect-error not one of VAvatar's variants -->

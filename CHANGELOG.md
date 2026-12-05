@@ -73,6 +73,11 @@ major version**. Changes users will see without the app changing anything are li
 - **FrAccordionPanel has its own props:** `title`, `text`, `value`, `disabled` and `id`. Other
   VExpansionPanel props still reach it but are no longer typed. The `actions` slot is gone, and
   the `title` slot gets only `{ expanded }`, which is all `FrAccordionPanelTitleScope` now holds.
+- **FrAlert is no longer a VAlert wrapper.** Its `type` is `success`, `info`, `warning` or
+  `danger`: `error` is now `danger`. Its own props are `type`, `title`, `text`, `live`, `size`,
+  `icon`, `closable` and `v-model`, and it emits `close`. The `append` slot is now `action`.
+  Its look is fixed: `variant`, `density` and `rounded` from the caller are ignored. Other VAlert
+  props still reach it but are no longer typed. `frAlertDefaults` and `FrAlertSlots` are removed.
 
 ### Upgrading from 0.x
 
@@ -122,6 +127,9 @@ major version**. Changes users will see without the app changing anything are li
     `frAccordionDefaults`. Add `density="compact"` for a long list of panels.
 15. **FrAccordionPanel:** move anything in the `actions` slot into the `title` slot, and read
     only `expanded` in the `title` slot.
+16. **FrAlert:** replace `type="error"` with `type="danger"`, including a type chosen at run time,
+    such as one a store keeps. Rename the `append` slot to `action`. Remove `variant`, `density`
+    and `rounded`, and any use of `frAlertDefaults`. Add `size="small"` to keep an alert compact.
 
 ### Added
 
@@ -167,6 +175,9 @@ major version**. Changes users will see without the app changing anything are li
   `FrAccordionDensity` type.
 - FrAccordionPanel: given an `id`, its title row gets `<id>-header`. A title slot laid out in
   columns spans the row up to the expand icon.
+- FrAlert: `live`, which screen readers read out as the alert appears (off makes it a note),
+  `size="small"`, a `close` event, a typed `v-model`, and the `FrAlertType` and `FrAlertSize`
+  types.
 
 ### Changed
 
@@ -179,6 +190,7 @@ major version**. Changes users will see without the app changing anything are li
   user starts in Dark. A stored theme that the app does not offer is ignored.
 - FrTree rows are the standard height unless `size="small"`. They were compact. The current
   item is shown in the primary colour.
+- FrAlert is the standard height unless `size="small"`. It was compact.
 
 ### Fixed
 
