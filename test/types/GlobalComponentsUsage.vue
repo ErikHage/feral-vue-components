@@ -85,6 +85,7 @@
   <fr-text variant="h3" weight="bold" color="danger" truncate="start">Global</fr-text>
   <fr-copy-field text="a1b2c3d4e5f6" truncate tooltip :start-length="4" />
   <fr-checkbox-group label="Crops" :options="['Basil', { label: 'Leek', value: 2 }]" />
+  <fr-date-range-field label="Season" :model-value="['2026-03-01', '2026-10-31']" clearable />
   <fr-form validate-on="submit"><fr-file-field label="In a form" /></fr-form>
   <fr-accordion rounded="xl" variant="inset">
     <fr-accordion-panel title="Global" text="Body" :value="2" />

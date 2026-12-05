@@ -60,6 +60,7 @@ import type { FrStack } from './components/FrStack';
 import type { FrText } from './components/FrText';
 import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
+import type { FrDateRangeField } from './components/FrDateRangeField';
 
 export { FrAccordion, frAccordionDefaults } from './components/FrAccordion';
 export {
@@ -214,6 +215,11 @@ export {
 } from './components/FrText';
 export { FrCopyField } from './components/FrCopyField';
 export { FrCheckboxGroup, type FrCheckboxGroupOption } from './components/FrCheckboxGroup';
+export {
+  FrDateRangeField,
+  type FrDateRange,
+  type FrDateRangePreset,
+} from './components/FrDateRangeField';
 export { FeralComponents } from './plugin';
 export {
   createFeralVuetifyOptions,
@@ -294,5 +300,6 @@ declare module 'vue' {
     FrText: typeof FrText;
     FrCopyField: typeof FrCopyField;
     FrCheckboxGroup: typeof FrCheckboxGroup;
+    FrDateRangeField: typeof FrDateRangeField;
   }
 }

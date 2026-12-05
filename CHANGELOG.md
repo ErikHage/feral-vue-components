@@ -104,6 +104,9 @@ major version**. Changes users will see without the app changing anything are li
   and gets `aria-invalid` and `aria-required`.
 - FrTextarea: the same label, description, required mark and check, `error`, `invalid`, `width`
   and `focus()` as FrTextField.
+- FrDateRangeField: a field showing a range of days, picked from a calendar or from `presets`,
+  with v-model `[start, end]` as YYYY-MM-DD days. It has `min`, `max`, `clearable` and
+  FrTextField's label props, and exports the `FrDateRange` and `FrDateRangePreset` types.
 
 ### Changed
 

@@ -110,6 +110,7 @@ caller passes wins.
 | `FrCol`            | `VCol`                        | default, the content                                                 | none                                                                                         |
 | `FrContainer`      | `VContainer`                  | default, the content                                                 | `fluid`                                                                                      |
 | `FrDataTable`      | `VDataTable`                  | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                                            |
+| `FrDateRangeField` | `FrTextField` + `VMenu`       | none                                                                 | a calendar icon; presets beside the calendar                                                 |
 | `FrDialog`         | `VDialog` + `VCard`           | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                                               |
 | `FrDivider`        | `VDivider`                    | default, in the middle of the line                                   | none                                                                                         |
 | `FrFadeIn`         | `VFadeTransition`             | default, what fades                                                  | `appear`: it fades in on first render too                                                    |
@@ -258,6 +259,20 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
       <fr-btn icon="mdi-pencil" variant="text" size="small" @click="edit(item)" />
     </template>
   </fr-data-table>
+  ```
+
+- **`FrDateRangeField`**: a field showing a range of days in the app's locale (Dec 1, 2026 –
+  Dec 5, 2026), picked from a calendar that opens under it. The first click starts the range,
+  the second ends it and closes the calendar, and closing it after one click makes that day the
+  whole range. Its v-model is `[start, end]` as YYYY-MM-DD days, or `[]`. `presets`
+  (`FrDateRangePreset[]`, `{ label, range }`) sit beside the calendar, or above it on narrow
+  screens; `min` and `max` bound the calendar and turn off presets outside them. It takes
+  `FrTextField`'s label props, `required`, `clearable`, `error`, `invalid`, `size` and `icon`.
+  Given an `id`, the calendar is `<id>-menu`, its days `<id>-day-<YYYY-MM-DD>` and the presets
+  `<id>-preset-<n>`.
+
+  ```vue
+  <fr-date-range-field v-model="period" label="Report period" :presets="presets" clearable />
   ```
 
 - **`FrDialog`**: a `VDialog` laid out as a card. Its props:

@@ -61,6 +61,7 @@ import { FrStack } from './components/FrStack';
 import { FrText } from './components/FrText';
 import { FrCopyField } from './components/FrCopyField';
 import { FrCheckboxGroup } from './components/FrCheckboxGroup';
+import { FrDateRangeField } from './components/FrDateRangeField';
 
 export function createComponentsPlugin(components: Record<string, Component>): Plugin {
   return {
@@ -139,4 +140,5 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrText,
   FrCopyField,
   FrCheckboxGroup,
+  FrDateRangeField,
 });
