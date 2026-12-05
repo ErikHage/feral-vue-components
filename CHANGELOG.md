@@ -45,6 +45,26 @@ major version**. Changes users will see without the app changing anything are li
   field but are no longer typed. Its look is fixed as FrTextField's, and class and style land on
   the labelled group. It starts 3 rows tall instead of Vuetify's 5. `frTextareaDefaults` is
   removed.
+- **FrSelect is no longer a VSelect wrapper.** Like FrTextField, its `label` sits above the
+  field, its look is fixed, and class and style land on the labelled group. Its options are
+  `options`, read through `option-label` and `option-value` (`label` and `value` by default),
+  not `items`, `item-title` and `item-value`. It has its own props: the label props, `v-model`,
+  `options`, `option-label`, `option-value`, `option-description`, `option-disabled`,
+  `return-object`, `multiple`, `chips`, `removable-chips`, `empty-text`, `placeholder`, `hint`,
+  `persistent-hint`, `icon`, `clearable`, `loading`, `disabled`, `readonly`, `error`, `invalid`,
+  `required`, `rules`, `id` and `size`. Its slots are `option` and `selection`, which get the
+  option as `option`; `item` and `no-data` are gone. `frSelectDefaults` is removed.
+- **FrAutocomplete is no longer a VAutocomplete wrapper.** It changes as FrSelect does, with
+  the same props apart from `selection`, and adds `option-group`, `filter`, `allow-custom` and
+  `has-more`, and the `search` and `load-more` events. Its one slot is `option`.
+  `frAutocompleteDefaults` is removed.
+- **FrFileField is no longer a VFileInput wrapper.** Its `label` sits above the field, its look
+  is fixed, and class and style land on the labelled group. It has its own props: the label
+  props, `v-model`, `accept`, `multiple`, `placeholder`, `hint`, `persistent-hint`, `error`,
+  `invalid`, `icon`, `show-size`, `clearable`, `disabled`, `readonly`, `required`, `rules`, `id`
+  and `size`. It is clearable by default, its icon sits inside the field, and its `v-model` is
+  `null` (or `[]` with `multiple`) once cleared. The `selection` slot and `chips` are gone.
+  `frFileFieldDefaults` and `FrFileFieldSelectionScope` are removed.
 
 ### Upgrading from 0.x
 
@@ -78,6 +98,18 @@ major version**. Changes users will see without the app changing anything are li
 10. **FrTextarea:** labels move above the field by themselves. Remove `variant`, `density` and
     `hide-details`, as for FrTextField, and any use of `frTextareaDefaults`. It now starts 3
     rows tall, not Vuetify's 5: add `:rows="5"` to keep a taller field.
+11. **FrSelect:** rename `:items` to `:options`, `item-title` to `option-label` and `item-value`
+    to `option-value`. An `:item-props` function that sets `title`, `subtitle` or `disabled`
+    becomes `:option-label`, `:option-description` and `:option-disabled` functions. Remove
+    `hide-details`, `variant` and `density`, and replace a class that only sets a width with
+    `width`. Move content from the `item` slot to `option`, which gets `{ option, index }`, and
+    replace the `no-data` slot with `empty-text`. Remove any use of `frSelectDefaults`.
+12. **FrAutocomplete:** as FrSelect: `:options`, `option-label`, `option-value`, the `option`
+    slot and `empty-text`. Remove any use of `frAutocompleteDefaults`.
+13. **FrFileField:** a `:rules` function now gets the same shape as `v-model`: a `File` or `null`,
+    or an array with `multiple`. Move the icon from `prepend-icon` to `icon`, and remove
+    `chips`, the `selection` slot and any use of `frFileFieldDefaults`. Add
+    `:clearable="false"` to keep it unclearable.
 
 ### Added
 
@@ -107,6 +139,18 @@ major version**. Changes users will see without the app changing anything are li
 - FrDateRangeField: a field showing a range of days, picked from a calendar or from `presets`,
   with v-model `[start, end]` as YYYY-MM-DD days. It has `min`, `max`, `clearable` and
   FrTextField's label props, and exports the `FrDateRange` and `FrDateRangePreset` types.
+- FrSelect: options read through a key or a function (`option-label`, `option-description`,
+  `option-disabled`), `removable-chips`, `empty-text`, `hint`, `required`, `rules`, `error`,
+  `invalid`, `width`, `focus()`, and `option` and `selection` slots typed by the options. It
+  exports the `FrSelectProps`, `FrOptionReader` and `FrOptionSlotScope` types. Given an `id`, its
+  menu is `<id>-menu`.
+- FrAutocomplete: FrSelect's props, with `option-group` for headed sections, `filter`,
+  `allow-custom` (typed text that matches no option), and `has-more` with a `load-more` event and
+  a `search` event for options fetched as the viewer goes. It exports `FrAutocompleteProps`.
+- FrFileField: FrTextField's label props, `required`, `rules`, `error`, `invalid`, `hint`,
+  `show-size`, `width` and `focus()`. It says "Choose a file" (or "Choose files") until a file is
+  chosen, and shows a chosen name too long for the field ending in an ellipsis, with every name
+  on hover.
 
 ### Changed
 
@@ -124,6 +168,9 @@ major version**. Changes users will see without the app changing anything are li
 
 - The app shell's menus, drawer and command palette use Vuetify 4's type classes. The MD2
   classes they used before have no styles in Vuetify 4.
+- The clear button of FrTextField and FrDateRangeField is named "Clear" and the field's label
+  for screen readers. It was named "Clear " alone, because the label sits above the field,
+  where Vuetify does not see it.
 
 ## [0.6.3] and earlier
 

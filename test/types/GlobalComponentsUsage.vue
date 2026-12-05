@@ -25,7 +25,7 @@
   <fr-app-settings-menu id="settings"><fr-list-item title="Global" /></fr-app-settings-menu>
   <fr-app-user-menu name="Ada Lovelace" detail="Admin" />
   <fr-theme-menu id="theme" model-value="system" />
-  <fr-autocomplete :items="['Tomato', 'Basil']" label="Global" />
+  <fr-autocomplete :options="['Tomato', 'Basil']" label="Global" />
   <fr-avatar text="EH" size="small" />
   <fr-badge :content="3">Inbox</fr-badge>
   <fr-breadcrumbs :items="['Home', 'Tomato']" />
@@ -55,7 +55,7 @@
   <fr-page title="Global" :max-width="1200">Content</fr-page>
   <fr-page-title title="Global" tag="h2" />
   <fr-progress-bar :model-value="40" color="success" />
-  <fr-select :items="['Weekly']" label="Global" />
+  <fr-select :options="['Weekly']" label="Global" />
   <fr-skeleton type="heading, paragraph" />
   <fr-slider :model-value="40" label="Global" />
   <fr-spacer tag="span" />
@@ -109,8 +109,8 @@
   <fr-command-palette :items="[{ value: 'home' }]" />
   <!-- @vue-expect-error not one of VAlert's types -->
   <fr-alert type="not-a-type" />
-  <!-- @vue-expect-error not one of VAutocomplete's variants -->
-  <fr-autocomplete variant="not-a-variant" />
+  <!-- @vue-expect-error size is 'small', 'large' or unset -->
+  <fr-autocomplete size="x-large" />
   <!-- @vue-expect-error not one of VAvatar's variants -->
   <fr-avatar variant="not-a-variant" />
   <!-- @vue-expect-error content is a number or a string -->
@@ -141,8 +141,8 @@
   <fr-divider variant="wavy" />
   <!-- @vue-expect-error group is a boolean -->
   <fr-fade-in :group="'yes'" />
-  <!-- @vue-expect-error not one of VFileInput's variants -->
-  <fr-file-field variant="not-a-variant" />
+  <!-- @vue-expect-error size is 'small', 'large' or unset -->
+  <fr-file-field size="x-large" />
   <!-- @vue-expect-error v-model is the form's validity: a boolean or null -->
   <fr-form :model-value="'yes'" />
   <!-- @vue-expect-error start is a boolean -->
@@ -159,8 +159,8 @@
   <fr-menu :open-on-hover="'yes'" />
   <!-- @vue-expect-error indeterminate is a boolean -->
   <fr-progress-bar :indeterminate="'yes'" />
-  <!-- @vue-expect-error not one of VSelect's variants -->
-  <fr-select variant="not-a-variant" />
+  <!-- @vue-expect-error size is 'small', 'large' or unset -->
+  <fr-select size="x-large" />
   <!-- @vue-expect-error loading is a boolean -->
   <fr-skeleton :loading="'yes'" />
   <!-- @vue-expect-error not one of VSlider's densities -->

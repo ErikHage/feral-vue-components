@@ -10,6 +10,7 @@ import {
   LABEL_PROPS,
   useFieldLabelling,
 } from '../../utils/field-labelling';
+import { FieldClearIcon } from '../../utils/field-clear';
 import { requiredRules } from '../../utils/required-rules';
 import type { FrTextFieldType } from './types';
 
@@ -135,6 +136,9 @@ defineExpose({
         >
           {{ prefix }}
         </span>
+      </template>
+      <template v-if="clearable" #clear="{ props: clearActions }">
+        <field-clear-icon :label="label" :actions="clearActions" />
       </template>
       <template v-if="$slots.action" #append>
         <slot name="action" />

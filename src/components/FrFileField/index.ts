@@ -1,26 +1,10 @@
-import type { VNode } from 'vue';
-import type { VFileInput } from 'vuetify/components/VFileInput';
 import FrFileFieldComponent from './FrFileField.vue';
 
-export { frFileFieldDefaults } from './defaults';
-
-type VFileInputInstance = InstanceType<typeof VFileInput>;
-
-/** What the selection slot gets: the chosen files' names and their total size */
-export type FrFileFieldSelectionScope = Parameters<
-  NonNullable<VFileInputInstance['$slots']['selection']>
->[0];
-
-export interface FrFileFieldSlots {
-  /** How the chosen files show in the field, in place of their names or chips */
-  selection?: (scope: FrFileFieldSelectionScope) => VNode[];
-}
-
 /**
- * A Vuetify VFileInput with the feral field defaults and its own `selection` slot. It accepts
- * every VFileInput prop and event
+ * A field for choosing files from the viewer's machine, in the feral look, with its `label`,
+ * `description` and `required` mark above it. `v-model` is the chosen File or null, or an array
+ * with `multiple`; `accept` limits the types offered. Until a file is chosen the field says
+ * "Choose a file" (`placeholder` changes it), and a chosen name too long for the field ends in an
+ * ellipsis. Other attributes go on to the native input, and class and style on the labelled group
  */
-export const FrFileField = FrFileFieldComponent as unknown as new () => {
-  $props: VFileInputInstance['$props'];
-  $slots: FrFileFieldSlots;
-};
+export const FrFileField = FrFileFieldComponent;

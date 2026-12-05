@@ -1,73 +1,115 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import type { FrFieldRule } from '../../src';
 
 const plants = [
-  { plantId: 1, friendlyName: 'Tomato', family: 'Nightshade' },
-  { plantId: 2, friendlyName: 'Basil', family: 'Mint' },
-  { plantId: 3, friendlyName: 'Pepper', family: 'Nightshade' },
-  { plantId: 4, friendlyName: 'Squash', family: 'Gourd' },
+  { plantId: 1, friendlyName: 'Tomato', family: 'Nightshade', sold: false },
+  { plantId: 2, friendlyName: 'Basil', family: 'Mint', sold: true },
+  { plantId: 3, friendlyName: 'Pepper', family: 'Nightshade', sold: false },
+  { plantId: 4, friendlyName: 'Squash', family: 'Gourd', sold: false },
 ];
 const plantId = ref<number | null>(null);
-const slotted = ref<number | null>(null);
-const several = ref<number[]>([1, 2]);
+const slotted = ref<number | null>(3);
+const several = ref<number[]>([1, 3]);
+const scale = ref('1x');
+const notSquash: FrFieldRule[] = [(value: number) => value !== 4 || 'Squash is out of season'];
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrSelect</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VSelect</code>. Defaults: <code>variant="solo"</code>,
-    <code>density="compact"</code>, <code>rounded="lg"</code>. Its slots are its own:
-    <code>item</code>, whose content goes in a list row it renders and which gets your own item, and
-    <code>no-data</code>.
+    Picks from a menu of <code>options</code>, with its label above it through
+    <code>FrFieldGroup</code>. Options are plain values, or objects read through
+    <code>option-label</code> and <code>option-value</code>, each a key or a function.
+    <code>option-description</code> and <code>option-disabled</code> do the same for the line under
+    each label and for options that can't be chosen.
   </p>
   <fr-row>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Props only (selected: {{ plantId ?? 'none' }})</h3>
       <fr-select
+        id="plant"
         v-model="plantId"
-        :items="plants"
-        item-title="friendlyName"
-        item-value="plantId"
-        label="Select Plant"
+        :options="plants"
+        option-label="friendlyName"
+        option-value="plantId"
+        option-description="family"
+        option-disabled="sold"
+        :label="`Plant (v-model: ${plantId})`"
+        description="Basil is sold out"
+        label-icon="mdi-sprout"
+        label-icon-color="success"
+        placeholder="Pick a plant"
+        :rules="notSquash"
+        required
         clearable
       />
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Item slot (selected: {{ slotted ?? 'none' }})</h3>
       <fr-select
         v-model="slotted"
-        :items="plants"
-        item-title="friendlyName"
-        item-value="plantId"
-        label="Select Plant"
+        :options="plants"
+        :option-label="(plant) => `${plant.friendlyName} (${plant.family})`"
+        option-value="plantId"
+        label="Option and selection slots"
+        hint="The slots get your own option"
+        persistent-hint
       >
-        <template #item="{ item }">
-          <strong>{{ item.friendlyName }}</strong>
-          <span class="text-medium-emphasis ml-2">{{ item.family }}</span>
+        <template #option="{ option }">
+          <strong>{{ option.friendlyName }}</strong>
+          <span class="text-medium-emphasis ms-2">{{ option.family }}</span>
+        </template>
+        <template #selection="{ option }">
+          <span>{{ option.friendlyName }}</span>
         </template>
       </fr-select>
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">No-data slot (open it)</h3>
-      <fr-select :items="[]" label="Nothing to find">
-        <template #no-data>
-          <span class="text-medium-emphasis">No plants yet. Add one first.</span>
-        </template>
-      </fr-select>
-    </fr-col>
-    <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Overridden: outlined, comfortable, multiple chips</h3>
       <fr-select
         v-model="several"
-        :items="plants"
-        item-title="friendlyName"
-        item-value="plantId"
-        label="Plants"
-        variant="outlined"
-        density="comfortable"
+        :options="plants"
+        option-label="friendlyName"
+        option-value="plantId"
+        label="Several, as removable chips"
         multiple
         chips
+        removable-chips
       />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-select :options="[]" label="Nothing to pick" empty-text="No plants yet. Add one first." />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-select label="Sold out" :options="plants" error="Nothing left to plant" />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-select label="Loading" :options="[]" loading icon="mdi-leaf" />
+    </fr-col>
+    <fr-col cols="12">
+      <fr-inline align="end" wrap>
+        <fr-select
+          v-model="scale"
+          label="Small"
+          :options="['1x', '2x', '4x']"
+          size="small"
+          width="140"
+        />
+        <fr-select v-model="scale" label="Unset" :options="['1x', '2x', '4x']" width="140" />
+        <fr-select
+          v-model="scale"
+          label="Large"
+          :options="['1x', '2x', '4x']"
+          size="large"
+          width="140"
+        />
+        <fr-select
+          v-model="scale"
+          label="Disabled"
+          :options="['1x', '2x', '4x']"
+          disabled
+          width="140"
+        />
+        <fr-text-field label="Beside a text field" width="180" />
+      </fr-inline>
     </fr-col>
   </fr-row>
 </template>

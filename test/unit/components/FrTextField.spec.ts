@@ -226,6 +226,14 @@ describe('FrTextField', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([['Tomato'], [null]]);
   });
 
+  it('names its clear button from the label above the field', () => {
+    const wrapper = mountWithVuetify(FrTextField, {
+      props: { label: 'Name', modelValue: 'Basil', clearable: true },
+    });
+
+    expect(wrapper.find('.v-field__clearable .v-icon').attributes('aria-label')).toBe('Clear Name');
+  });
+
   it('shows the value, placeholder, hint, type and limits', () => {
     const wrapper = mountWithVuetify(FrTextField, {
       props: {

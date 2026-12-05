@@ -1,32 +1,35 @@
 import type { VNode } from 'vue';
-import type { VAutocomplete } from 'vuetify/components/VAutocomplete';
 import FrAutocompleteComponent from './FrAutocomplete.vue';
+import type { FrOptionFieldProps, FrOptionSlotScope } from '../../utils/field-options';
 
-export { frAutocompleteDefaults } from './defaults';
-
-type VAutocompleteProps = InstanceType<typeof VAutocomplete>['$props'];
-
-export interface FrAutocompleteSlots<Item> {
-  /** One row of the list: the content goes in the row's title. Gets the caller's own item */
-  item?: (scope: { item: Item; index: number }) => VNode[];
-  /** Shown in the list when nothing matches, in place of `no-data-text` */
-  'no-data'?: () => VNode[];
+export interface FrAutocompleteSlots<Option> {
+  /** An option's row in the menu: the content goes where its label would */
+  option?: (scope: FrOptionSlotScope<Option>) => VNode[];
 }
 
-type FrAutocompleteProps<Items extends readonly unknown[]> = Omit<VAutocompleteProps, 'items'> & {
-  items?: Items;
-};
+/** FrAutocomplete's props, with the option readers and filter typed by the options given */
+export interface FrAutocompleteProps<Option> extends FrOptionFieldProps<Option> {
+  optionGroup?: string;
+  filter?: (text: string, option: Option) => boolean;
+  allowCustom?: boolean;
+  hasMore?: boolean;
+  onSearch?: (text: string) => void;
+  onLoadMore?: () => void;
+}
 
 /**
- * A Vuetify VAutocomplete with the feral defaults and its own slots: `item`, whose content goes in
- * a list row FrAutocomplete renders, and `no-data`. It accepts every VAutocomplete prop and
- * event, and types the item slot with the items given
+ * A field that narrows its `options` as the viewer types, in the feral look, with its `label`,
+ * `description` and `required` mark above it. It reads options as FrSelect does, and adds
+ * `option-group` for headed sections, `filter` for its own matching, `allow-custom` for typed
+ * text, and `has-more` with `load-more` and `search` for options fetched as the viewer goes. The
+ * `option` slot gets the caller's own option. Other attributes go on to the input, and class and
+ * style on the labelled group; the menu is `<id>-menu`
  */
-export const FrAutocomplete = FrAutocompleteComponent as unknown as new <
-  Items extends readonly unknown[] = readonly unknown[],
->(
-  props: FrAutocompleteProps<Items>,
+export const FrAutocomplete = FrAutocompleteComponent as unknown as new <Option = unknown>(
+  props: FrAutocompleteProps<Option>,
 ) => {
-  $props: FrAutocompleteProps<Items>;
-  $slots: FrAutocompleteSlots<Items[number]>;
+  $props: FrAutocompleteProps<Option>;
+  $slots: FrAutocompleteSlots<Option>;
+  /** Moves focus into the field */
+  focus: () => void;
 };

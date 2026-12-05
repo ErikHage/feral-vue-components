@@ -92,58 +92,58 @@ root carries a class named after it (`fr-card`, `fr-accordion-panel`...) to styl
 The wrapper's defaults are structural (how it looks, never how it behaves), and anything the
 caller passes wins.
 
-| Component          | Wraps                         | Slots                                                                | Defaults                                                                                     |
-| ------------------ | ----------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `FrAccordion`      | `VExpansionPanels`            | default, holding the panels                                          | `variant="default"`, `elevation="2"`, `rounded="lg"`                                         |
-| `FrAccordionPanel` | `VExpansionPanel`             | `title`, `actions`, default                                          | none: it takes its look from `FrAccordion`                                                   |
-| `FrAlert`          | `VAlert`                      | `title`, default, `append`                                           | `variant="tonal"`, `density="compact"`, `rounded="lg"`                                       |
-| `FrAutocomplete`   | `VAutocomplete`               | `item`, `no-data`                                                    | `variant="solo"`, `density="compact"`, `rounded="lg"`                                        |
-| `FrAvatar`         | `VAvatar`                     | default, `badge`                                                     | none: it stays Vuetify's circle                                                              |
-| `FrBadge`          | `VBadge`                      | default, `badge`                                                     | none                                                                                         |
-| `FrBreadcrumbs`    | `VBreadcrumbs`                | `divider`                                                            | dividers are chevrons, not `/`                                                               |
-| `FrBtn`            | `VBtn`                        | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
-| `FrCard`           | `VCard`                       | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
-| `FrCheckbox`       | `VCheckbox`                   | `label`                                                              | `density="compact"`                                                                          |
-| `FrChip`           | `VChip`                       | default, `prepend`, `append`                                         | none: it stays Vuetify's pill                                                                |
-| `FrChipGroup`      | `VChipGroup`                  | default, holding the chips                                           | none                                                                                         |
-| `FrCodeBlock`      | a `<pre>`                     | default, the code                                                    | padded, rounded, faint theme background                                                      |
-| `FrCol`            | `VCol`                        | default, the content                                                 | none                                                                                         |
-| `FrContainer`      | `VContainer`                  | default, the content                                                 | `fluid`                                                                                      |
-| `FrDataTable`      | `VDataTable`                  | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                                            |
-| `FrDateRangeField` | `FrTextField` + `VMenu`       | none                                                                 | a calendar icon; presets beside the calendar                                                 |
-| `FrDialog`         | `VDialog` + `VCard`           | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                                               |
-| `FrDivider`        | `VDivider`                    | default, in the middle of the line                                   | none                                                                                         |
-| `FrFadeIn`         | `VFadeTransition`             | default, what fades                                                  | `appear`: it fades in on first render too                                                    |
-| `FrFieldGroup`     | a `<label>` + content         | `description`, default, the field(s)                                 | `size="default"`                                                                             |
-| `FrFileField`      | `VFileInput`                  | `selection`                                                          | `variant="solo"`, `density="compact"`, `rounded="lg"`                                        |
-| `FrGrid`           | a CSS grid `<div>`            | default, each child a cell                                           | 240px columns, 12px gap, stretched                                                           |
-| `FrForm`           | `VForm`                       | default, the fields, given the form's state                          | none: it never submits the page                                                              |
-| `FrIcon`           | `VIcon`                       | default, the icon's name                                             | none                                                                                         |
-| `FrIconBtn`        | `VBtn` with `icon`            | none                                                                 | `variant="text"`, `size="small"`                                                             |
-| `FrImage`          | `VImg`                        | default, `placeholder`, `error`, `sources`                           | none                                                                                         |
-| `FrList`           | `VList`                       | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                                          |
-| `FrListHeader`     | `VListSubheader`              | default, the heading's text                                          | none                                                                                         |
-| `FrListItem`       | `VListItem`                   | `prepend`, `title`, `subtitle`, default, `append`                    | none                                                                                         |
-| `FrMenu`           | `VMenu`                       | `activator`, default, the menu                                       | none                                                                                         |
-| `FrPage`           | `FrContainer` + `FrPageTitle` | `actions`, default                                                   | fluid; the title 24px above the content                                                      |
-| `FrPageTitle`      | a `<div>` + an `<h1>`         | `actions`                                                            | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                                      |
-| `FrProgressBar`    | `VProgressLinear`             | default, over the bar, given `value`                                 | none                                                                                         |
-| `FrRow`            | `VRow`                        | default, the columns                                                 | `spacing="default"`: gutters, and the `fr-row` class                                         |
-| `FrSelect`         | `VSelect`                     | `item`, `no-data`                                                    | `variant="solo"`, `density="compact"`, `rounded="lg"`                                        |
-| `FrSkeleton`       | `VSkeletonLoader`             | default, shown once not `loading`                                    | none                                                                                         |
-| `FrSlider`         | `VSlider`                     | `label`, `prepend`, `append`, `thumb-label`, `tick-label`            | `density="compact"`                                                                          |
-| `FrSnackbarQueue`  | `VSnackbarQueue`              | `text`, `header`, `actions`, `item`, given the message               | `rounded="lg"`, `closable`                                                                   |
-| `FrSpacer`         | `VSpacer`                     | default, rarely used                                                 | none                                                                                         |
-| `FrSheet`          | `VSheet`                      | default, the content                                                 | `rounded="lg"`, `padding="default"` (16px)                                                   |
-| `FrSpinner`        | `VProgressCircular`           | default, in the middle, given `value`                                | `indeterminate`, unless given a value                                                        |
-| `FrTable`          | `VTable`                      | `top`, `actions`, `caption`, default, the rows, `bottom`             | `density="compact"`; a padded header bar                                                     |
-| `FrTabs`           | `VTabs`                       | default, below the tabs, given the selected `tab`                    | `color="primary"`, `fixed-tabs`                                                              |
-| `FrTextField`      | `FrFieldGroup` + `VTextField` | `action`                                                             | solo, compact, rounded; label above                                                          |
-| `FrTextarea`       | `FrFieldGroup` + `VTextarea`  | none                                                                 | as `FrTextField`; `rows="3"`                                                                 |
-| `FrTimeline`       | built from Fr parts           | `day`, `actions`, `empty`                                            | none                                                                                         |
-| `FrToggle`         | `VSwitch`                     | `label`, `prepend`, `append`, `thumb`, `track-true`...               | `density="compact"`                                                                          |
-| `FrTooltip`        | `VTooltip`                    | `activator`, default, in place of `text`                             | none                                                                                         |
-| `FrTree`           | `VTreeview`                   | none                                                                 | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`                   |
+| Component          | Wraps                            | Slots                                                                | Defaults                                                                                     |
+| ------------------ | -------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `FrAccordion`      | `VExpansionPanels`               | default, holding the panels                                          | `variant="default"`, `elevation="2"`, `rounded="lg"`                                         |
+| `FrAccordionPanel` | `VExpansionPanel`                | `title`, `actions`, default                                          | none: it takes its look from `FrAccordion`                                                   |
+| `FrAlert`          | `VAlert`                         | `title`, default, `append`                                           | `variant="tonal"`, `density="compact"`, `rounded="lg"`                                       |
+| `FrAutocomplete`   | `FrFieldGroup` + `VAutocomplete` | `option`                                                             | as `FrTextField`; menu `<id>-menu`                                                           |
+| `FrAvatar`         | `VAvatar`                        | default, `badge`                                                     | none: it stays Vuetify's circle                                                              |
+| `FrBadge`          | `VBadge`                         | default, `badge`                                                     | none                                                                                         |
+| `FrBreadcrumbs`    | `VBreadcrumbs`                   | `divider`                                                            | dividers are chevrons, not `/`                                                               |
+| `FrBtn`            | `VBtn`                           | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
+| `FrCard`           | `VCard`                          | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
+| `FrCheckbox`       | `VCheckbox`                      | `label`                                                              | `density="compact"`                                                                          |
+| `FrChip`           | `VChip`                          | default, `prepend`, `append`                                         | none: it stays Vuetify's pill                                                                |
+| `FrChipGroup`      | `VChipGroup`                     | default, holding the chips                                           | none                                                                                         |
+| `FrCodeBlock`      | a `<pre>`                        | default, the code                                                    | padded, rounded, faint theme background                                                      |
+| `FrCol`            | `VCol`                           | default, the content                                                 | none                                                                                         |
+| `FrContainer`      | `VContainer`                     | default, the content                                                 | `fluid`                                                                                      |
+| `FrDataTable`      | `VDataTable`                     | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                                            |
+| `FrDateRangeField` | `FrTextField` + `VMenu`          | none                                                                 | a calendar icon; presets beside the calendar                                                 |
+| `FrDialog`         | `VDialog` + `VCard`              | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                                               |
+| `FrDivider`        | `VDivider`                       | default, in the middle of the line                                   | none                                                                                         |
+| `FrFadeIn`         | `VFadeTransition`                | default, what fades                                                  | `appear`: it fades in on first render too                                                    |
+| `FrFieldGroup`     | a `<label>` + content            | `description`, default, the field(s)                                 | `size="default"`                                                                             |
+| `FrFileField`      | `FrFieldGroup` + `VFileInput`    | none                                                                 | as `FrTextField`; a paperclip icon; clearable                                                |
+| `FrGrid`           | a CSS grid `<div>`               | default, each child a cell                                           | 240px columns, 12px gap, stretched                                                           |
+| `FrForm`           | `VForm`                          | default, the fields, given the form's state                          | none: it never submits the page                                                              |
+| `FrIcon`           | `VIcon`                          | default, the icon's name                                             | none                                                                                         |
+| `FrIconBtn`        | `VBtn` with `icon`               | none                                                                 | `variant="text"`, `size="small"`                                                             |
+| `FrImage`          | `VImg`                           | default, `placeholder`, `error`, `sources`                           | none                                                                                         |
+| `FrList`           | `VList`                          | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                                          |
+| `FrListHeader`     | `VListSubheader`                 | default, the heading's text                                          | none                                                                                         |
+| `FrListItem`       | `VListItem`                      | `prepend`, `title`, `subtitle`, default, `append`                    | none                                                                                         |
+| `FrMenu`           | `VMenu`                          | `activator`, default, the menu                                       | none                                                                                         |
+| `FrPage`           | `FrContainer` + `FrPageTitle`    | `actions`, default                                                   | fluid; the title 24px above the content                                                      |
+| `FrPageTitle`      | a `<div>` + an `<h1>`            | `actions`                                                            | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                                      |
+| `FrProgressBar`    | `VProgressLinear`                | default, over the bar, given `value`                                 | none                                                                                         |
+| `FrRow`            | `VRow`                           | default, the columns                                                 | `spacing="default"`: gutters, and the `fr-row` class                                         |
+| `FrSelect`         | `FrFieldGroup` + `VSelect`       | `option`, `selection`                                                | as `FrTextField`; menu `<id>-menu`                                                           |
+| `FrSkeleton`       | `VSkeletonLoader`                | default, shown once not `loading`                                    | none                                                                                         |
+| `FrSlider`         | `VSlider`                        | `label`, `prepend`, `append`, `thumb-label`, `tick-label`            | `density="compact"`                                                                          |
+| `FrSnackbarQueue`  | `VSnackbarQueue`                 | `text`, `header`, `actions`, `item`, given the message               | `rounded="lg"`, `closable`                                                                   |
+| `FrSpacer`         | `VSpacer`                        | default, rarely used                                                 | none                                                                                         |
+| `FrSheet`          | `VSheet`                         | default, the content                                                 | `rounded="lg"`, `padding="default"` (16px)                                                   |
+| `FrSpinner`        | `VProgressCircular`              | default, in the middle, given `value`                                | `indeterminate`, unless given a value                                                        |
+| `FrTable`          | `VTable`                         | `top`, `actions`, `caption`, default, the rows, `bottom`             | `density="compact"`; a padded header bar                                                     |
+| `FrTabs`           | `VTabs`                          | default, below the tabs, given the selected `tab`                    | `color="primary"`, `fixed-tabs`                                                              |
+| `FrTextField`      | `FrFieldGroup` + `VTextField`    | `action`                                                             | solo, compact, rounded; label above                                                          |
+| `FrTextarea`       | `FrFieldGroup` + `VTextarea`     | none                                                                 | as `FrTextField`; `rows="3"`                                                                 |
+| `FrTimeline`       | built from Fr parts              | `day`, `actions`, `empty`                                            | none                                                                                         |
+| `FrToggle`         | `VSwitch`                        | `label`, `prepend`, `append`, `thumb`, `track-true`...               | `density="compact"`                                                                          |
+| `FrTooltip`        | `VTooltip`                       | `activator`, default, in place of `text`                             | none                                                                                         |
+| `FrTree`           | `VTreeview`                      | none                                                                 | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`                   |
 
 Use them by name, or everywhere once `FeralComponents` is installed:
 
@@ -161,7 +161,7 @@ import { FrCard } from '@feral-auth/vue-components';
 ```
 
 The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAccordionDefaults`, `frAlertDefaults`,
-`frAutocompleteDefaults`, `frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frFileFieldDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSelectDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+`frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
   props. The body is the default slot, inside a `VCardText`, so it is padded to line up with the
@@ -174,15 +174,24 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
   back to `text`, and `append` sits beside it on the right, before the close button. VAlert's
   `prepend` and `close` slots are not forwarded; its props (`type`, `icon`, `closable`,
   `v-model`...) all work.
-- **`FrAutocomplete`**: `item` fills one row of the list, and gets your own item (typed from
-  `items`) and its index; FrAutocomplete renders the row around it, so selecting still works.
-  `no-data` replaces `no-data-text` when nothing matches. VAutocomplete's other slots (`chip`,
-  `selection`, `prepend-item`...) are not forwarded; its props all work.
+- **`FrAutocomplete`**: a field that narrows its `options` as you type, with its label above
+  it as `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`,
+  `size`, `width` and `id` props. It reads options as `FrSelect` does. `option-group` heads its
+  options in sections, each shown only while one of its options matches; `filter` replaces the
+  matching, given the typed text and your option; `allow-custom` keeps typed text that matches no
+  option. For options fetched as the viewer goes, it emits `search` with the typed text, and with
+  `has-more` shows a spinner at the end of the menu that emits `load-more` once seen. The
+  `option` slot gets your own option (typed from `options`).
 
   ```vue
-  <fr-autocomplete v-model="plantId" :items="plants" item-title="friendlyName" item-value="plantId">
-    <template #item="{ item }">{{ item.friendlyName }} ({{ item.family }})</template>
-  </fr-autocomplete>
+  <fr-autocomplete
+    v-model="plantId"
+    :options="plants"
+    option-label="friendlyName"
+    option-value="plantId"
+    option-group="family"
+    label="Plant"
+  />
   ```
 
 - **`FrAvatar`**: the default slot is what it shows (initials, say), in place of its `image`,
@@ -319,10 +328,12 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
   pass through. It renders no element of its own, so it adds no `fr-*` class; that would land on
   your element.
 
-- **`FrFileField`**: the feral field look (as `FrAutocomplete`'s), and a `selection` slot for how
-  the chosen files show in the field, given their `fileNames`, `totalBytes` and
-  `totalBytesReadable`. Without the slot, VFileInput shows their names (or chips, with `chips`).
-  Note that without `multiple`, `v-model` is a single `File`, not an array.
+- **`FrFileField`**: a field for choosing files, with its label above it as `FrTextField`'s, and
+  the same label, `required`, `rules`, `error`, `invalid`, `hint`, `size`, `width` and `id`
+  props. `v-model` is the chosen `File` or `null`, or an array with `multiple`, and `rules` get
+  the same shape. `accept` limits the types offered. It says "Choose a file" until one is chosen
+  (`placeholder` changes that), shows the chosen names on one line ending in an ellipsis, with
+  every name on hover, and is clearable unless `:clearable="false"`. `show-size` adds each size.
 
 - **`FrForm`**: a form that never submits the page. Submitting it (Enter in a field, or a button
   with `type="submit"`) validates its fields and emits `submit` with `{ valid, errors }`, whether
@@ -483,14 +494,25 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`, `frAcc
   passing them to VCol, which deprecates them in Vuetify 4. `order` has a class for 0 to 12,
   `first` and `last`. Every other VCol prop (`cols`, `md`, `offset`...) passes through.
 
-- **`FrSelect`**: the feral field look and the same slots as `FrAutocomplete`: `item` fills one
-  row of the list and gets your own item (typed from `items`) and its index, with FrSelect
-  rendering the row around it so selecting still works; `no-data` replaces `no-data-text` when
-  there are no items. VSelect's other slots (`chip`, `selection`, `prepend-item`...) are not
-  forwarded; its props all work, `return-object`, `multiple` and `chips` among them.
+- **`FrSelect`**: a field that picks from a menu of `options`, with its label above it as
+  `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`, `icon`,
+  `size`, `width` and `id` props. Options are plain values, or objects read through
+  `option-label` and `option-value`. `option-label`, `option-description` (a line under each
+  label) and `option-disabled` each take a key or a function of the option. `return-object`
+  models the whole option, and `multiple`, `chips` and `removable-chips` pick several.
+  `empty-text` replaces Vuetify's message when there are no options. The `option` slot fills an
+  option's row and `selection` shows a chosen option in the field; both get your own option
+  (typed from `options`). Its menu is `<id>-menu`, labelled by the label above the field.
 
   ```vue
-  <fr-select v-model="activityType" :items="activityTypes" label="Activity type" clearable />
+  <fr-select
+    v-model="roleId"
+    :options="roles"
+    :option-label="(role) => `${role.scope}/${role.title}`"
+    option-value="roleId"
+    label="Role"
+    required
+  />
   ```
 
 - **`FrSkeleton`**: grey shapes standing in for content still loading; `type` says which

@@ -237,7 +237,7 @@ describe('FeralComponents', () => {
     const wrapper = mountGlobal('<fr-autocomplete label="Global" />');
 
     expect(wrapper.findComponent(VAutocomplete).exists()).toBe(true);
-    expect(wrapper.find('.v-autocomplete').classes()).toContain('fr-autocomplete');
+    expect(wrapper.find('.fr-autocomplete label').text()).toBe('Global');
   });
 
   it('registers FrAvatar globally, so <fr-avatar> resolves in templates', () => {

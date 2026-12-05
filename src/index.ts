@@ -91,7 +91,7 @@ export {
 } from './components/FrAppUserMenu';
 export {
   FrAutocomplete,
-  frAutocompleteDefaults,
+  type FrAutocompleteProps,
   type FrAutocompleteSlots,
 } from './components/FrAutocomplete';
 export { FrAvatar, type FrAvatarSlots } from './components/FrAvatar';
@@ -129,12 +129,7 @@ export { FrConfirmationDialog } from './components/FrConfirmationDialog';
 export { FrDialog, frDialogWidths, type FrDialogSize } from './components/FrDialog';
 export { FrDivider } from './components/FrDivider';
 export { FrFadeIn } from './components/FrFadeIn';
-export {
-  FrFileField,
-  frFileFieldDefaults,
-  type FrFileFieldSelectionScope,
-  type FrFileFieldSlots,
-} from './components/FrFileField';
+export { FrFileField } from './components/FrFileField';
 export { FrForm, type FrFormSlotScope, type FrFormValidationResult } from './components/FrForm';
 export { FrIcon } from './components/FrIcon';
 export { FrIconBtn, frIconBtnDefaults } from './components/FrIconBtn';
@@ -163,7 +158,13 @@ export {
   type FrRowJustify,
   type FrRowSpacing,
 } from './components/FrRow';
-export { FrSelect, frSelectDefaults, type FrSelectSlots } from './components/FrSelect';
+export {
+  FrSelect,
+  type FrOptionReader,
+  type FrOptionSlotScope,
+  type FrSelectProps,
+  type FrSelectSlots,
+} from './components/FrSelect';
 export { FrSkeleton } from './components/FrSkeleton';
 export { FrSlider, frSliderDefaults, type FrSliderSlots } from './components/FrSlider';
 export { FrSpacer } from './components/FrSpacer';
