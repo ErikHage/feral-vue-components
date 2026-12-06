@@ -34,6 +34,7 @@ import { FrForm } from './components/FrForm';
 import { FrIcon } from './components/FrIcon';
 import { FrIconBtn } from './components/FrIconBtn';
 import { FrImage } from './components/FrImage';
+import { FrImageGallery } from './components/FrImageGallery';
 import { FrList } from './components/FrList';
 import { FrListHeader } from './components/FrListHeader';
 import { FrListItem } from './components/FrListItem';
@@ -117,6 +118,7 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrIcon,
   FrIconBtn,
   FrImage,
+  FrImageGallery,
   FrList,
   FrListHeader,
   FrListItem,

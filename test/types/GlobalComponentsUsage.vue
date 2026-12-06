@@ -52,6 +52,7 @@
   <fr-icon size="small">mdi-sprout</fr-icon>
   <fr-icon-btn icon="mdi-pencil" label="Edit" />
   <fr-image src="/logo.png" alt="Logo" max-width="250" />
+  <fr-image-gallery :images="[{ src: '/logo.png', caption: 'Logo' }]" label="Logos" />
   <fr-list lines="two">Rows</fr-list>
   <fr-list-header sticky>Herbs</fr-list-header>
   <fr-list-item title="Basil" prepend-icon="mdi-leaf" to="/plants/2" />
@@ -161,6 +162,8 @@
   <fr-icon :start="'yes'" />
   <!-- @vue-expect-error cover is a boolean -->
   <fr-image :cover="'yes'" />
+  <!-- @vue-expect-error a gallery's aspect ratio is a number, width over height -->
+  <fr-image-gallery :images="[]" label="Logos" aspect-ratio="4:3" />
   <!-- @vue-expect-error not one of VList's densities -->
   <fr-list density="tight" />
   <!-- @vue-expect-error sticky is a boolean -->

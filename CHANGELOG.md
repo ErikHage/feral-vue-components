@@ -249,6 +249,9 @@ major version**. Changes users will see without the app changing anything are li
   stripe down its start edge), `fill`, `width` and `sticky`; the `title-end` and `header-end`
   slots; the `FrCardVariant` and `FrCardPadding` types. Cards one after another are 12px apart.
 - FrInline, FrStack and FrText.
+- FrImageGallery: a grid of photo thumbnails; picking one opens it whole in a dialog with its
+  caption, "n of m", and Previous and Next buttons and arrow keys. Its `FrImageGalleryImage`
+  type.
 - FrText: `to`, which renders the app's RouterLink, so a link in a sentence navigates without
   reloading the page.
 - FrCopyField: text with a button that copies it.

@@ -461,6 +461,21 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   <fr-image :src="logo" alt="Logo" max-width="500" class="mx-auto" />
   ```
 
+- **`FrImageGallery`**: a grid of photo thumbnails (`images`, each `{ src, caption }`), cropped
+  to `aspect-ratio` (1, square) and at least `min-thumb-width` wide (160px). Each thumbnail is a
+  button named by its caption, which shows in a tooltip. Picking one opens the photo whole in an
+  `FrDialog` (`lg`) titled `label`, with the caption under it and "n of m" between Previous and
+  Next buttons; the Left and Right arrow keys step too, and both wrap at the ends. Closing hands
+  focus back to the thumbnail. `label` (required) also names the grid as a list. It never
+  collapses: put it in an `FrAccordionPanel` to hide it.
+
+  ```vue
+  <fr-image-gallery
+    :images="[{ src: '/coop.jpg', caption: 'The finished coop' }]"
+    label="Chickens"
+  />
+  ```
+
 - **`FrList`**: a list, compact by default. Write its rows in the default slot (`FrListItem`,
   `FrListHeader`, `FrDivider`), or give it `items` and let it build them. Rows built from `items`
   take the `title`, `subtitle`, `prepend` and `append` slots, each given its `item` (typed by the

@@ -33,6 +33,7 @@ import type { FrForm } from './components/FrForm';
 import type { FrIcon } from './components/FrIcon';
 import type { FrIconBtn } from './components/FrIconBtn';
 import type { FrImage } from './components/FrImage';
+import type { FrImageGallery } from './components/FrImageGallery';
 import type { FrList } from './components/FrList';
 import type { FrListHeader } from './components/FrListHeader';
 import type { FrListItem } from './components/FrListItem';
@@ -142,6 +143,7 @@ export { FrForm, type FrFormSlotScope, type FrFormValidationResult } from './com
 export { FrIcon } from './components/FrIcon';
 export { FrIconBtn } from './components/FrIconBtn';
 export { FrImage } from './components/FrImage';
+export { FrImageGallery, type FrImageGalleryImage } from './components/FrImageGallery';
 export {
   FrList,
   frListDefaults,
@@ -282,6 +284,7 @@ declare module 'vue' {
     FrIcon: typeof FrIcon;
     FrIconBtn: typeof FrIconBtn;
     FrImage: typeof FrImage;
+    FrImageGallery: typeof FrImageGallery;
     FrList: typeof FrList;
     FrListHeader: typeof FrListHeader;
     FrListItem: typeof FrListItem;

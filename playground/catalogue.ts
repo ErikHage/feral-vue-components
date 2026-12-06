@@ -50,6 +50,7 @@ const catalogue: CatalogueSection[] = [
       FrCodeBlock: 'mdi-code-braces',
       FrIcon: 'mdi-shape-outline',
       FrImage: 'mdi-image-outline',
+      FrImageGallery: 'mdi-image-multiple-outline',
       FrAvatar: 'mdi-account-box-outline',
       FrBadge: 'mdi-bell-badge-outline',
       FrChip: 'mdi-label-outline',
