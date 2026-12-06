@@ -104,7 +104,7 @@ caller passes wins.
 | `FrBreadcrumbs`    | a `<nav>` + `VBreadcrumbs`       | none                                                                 | compact, one line, chevrons, flush with the content                                          |
 | `FrBtn`            | `VBtn`                           | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
 | `FrCard`           | `VCard`                          | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
-| `FrCheckbox`       | `VCheckbox`                      | `label`                                                              | `density="compact"`                                                                          |
+| `FrCheckbox`       | `VCheckbox`                      | `label`                                                              | compact, primary, fixed; a message takes space only when shown                               |
 | `FrChip`           | `VChip`                          | default, `prepend`, `append`                                         | none: it stays Vuetify's pill                                                                |
 | `FrChipGroup`      | `VChipGroup`                     | default, holding the chips                                           | none                                                                                         |
 | `FrCodeBlock`      | a `<pre>`                        | default, the code                                                    | padded, rounded, faint theme background                                                      |
@@ -234,10 +234,14 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   for another job (`color="error"` to delete), or `color="default"` for a neutral one, as in an app
   bar. An icon button (`icon` set) skips both and stays a neutral circle. VBtn's `loader` slot is not forwarded; `loading` still works.
 
-- **`FrCheckbox`**: the `label` slot is the label's content, in place of the `label` prop (a link,
-  say); it still sits in the checkbox's own `<label>`, so clicking it still toggles. Its only
-  default is `density="compact"`, the feral fields' density. VCheckbox's other slots (`input`,
-  `prepend`, `append`, `details`...) are not forwarded.
+- **`FrCheckbox`**: a compact, primary checkbox. `v-model` is a boolean, or an array that
+  `value` is added to when ticked and taken out of when not. `label` names it, or the `label`
+  slot (a link, say), which still sits in the checkbox's own `<label>`, so clicking it still
+  toggles. `description` is a line of help under it. `required` says "This field is required"
+  once it is left unticked and makes an enclosing form invalid; `error` shows a message in its
+  place and `invalid` marks it invalid without one. `indeterminate`, `id` (on the input),
+  `disabled` and `readonly` work as on VCheckbox. Its look is fixed: a caller's `density` or
+  `color` is ignored.
 
 - **`FrChip`**: the label is the default slot, in place of `text`, and gets the chip's selection
   state (`isSelected`, `toggle`...) inside a chip group; `prepend` and `append` replace their icon

@@ -1,6 +1,6 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VCheckbox's
-  props on an imported FrCheckbox, v-model included, and its own label slot.
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrCheckbox's own
+  props, v-model included, and its label slot on an imported FrCheckbox.
   GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
@@ -12,15 +12,24 @@ const picked = ref<number[]>([]);
 </script>
 
 <template>
-  <fr-checkbox v-model="climbing" label="Climbing" :disabled="false" />
-  <fr-checkbox v-model="picked" :value="3" color="primary">
+  <fr-checkbox
+    id="climbing"
+    v-model="climbing"
+    label="Climbing"
+    description="Needs a trellis"
+    error="Pick one"
+    indeterminate
+    invalid
+    required
+    disabled
+    readonly
+  />
+  <fr-checkbox v-model="picked" :value="3">
     <template #label>Planting <strong>3</strong></template>
   </fr-checkbox>
 
-  <!-- @vue-expect-error density is one of VCheckbox's densities -->
-  <fr-checkbox density="not-a-density" />
-  <fr-checkbox>
-    <!-- @vue-expect-error FrCheckbox's slots are its own: VCheckbox's input slot is not one -->
-    <template #input>Nope</template>
-  </fr-checkbox>
+  <!-- @vue-expect-error a checkbox's v-model is a boolean or an array -->
+  <fr-checkbox model-value="ticked" />
+  <!-- @vue-expect-error indeterminate is a boolean -->
+  <fr-checkbox indeterminate="partly" />
 </template>

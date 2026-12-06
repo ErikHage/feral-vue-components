@@ -103,7 +103,6 @@ function valueOf(option: FrCheckboxGroupOption) {
         :value="valueOf(option)"
         :label="String(labelOf(option))"
         :disabled="disabled"
-        hide-details
         @update:model-value="(value: unknown) => emit('update:modelValue', value as unknown[])"
       />
       <slot name="append" />

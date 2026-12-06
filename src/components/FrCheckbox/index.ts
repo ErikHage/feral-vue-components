@@ -1,21 +1,9 @@
-import type { VNode } from 'vue';
-import type { VCheckbox } from 'vuetify/components/VCheckbox';
 import FrCheckboxComponent from './FrCheckbox.vue';
 
-export { frCheckboxDefaults } from './defaults';
-
-type VCheckboxProps = InstanceType<typeof VCheckbox>['$props'];
-
-export interface FrCheckboxSlots {
-  /** The label's content, in place of the `label` prop: a link, say. It stays clickable */
-  label?: () => VNode[];
-}
-
 /**
- * A Vuetify VCheckbox with the feral defaults and its own `label` slot. It accepts every
- * VCheckbox prop and event
+ * A compact, primary checkbox with its own props: `v-model` (a boolean, or an array that `value`
+ * goes into), `label` or the `label` slot, `description` under it, `indeterminate`, `id`,
+ * `disabled`, `readonly`, `error`, `invalid` and `required`. A message under it takes space only
+ * while there is one
  */
-export const FrCheckbox = FrCheckboxComponent as unknown as new () => {
-  $props: VCheckboxProps;
-  $slots: FrCheckboxSlots;
-};
+export const FrCheckbox = FrCheckboxComponent;

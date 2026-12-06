@@ -1,5 +1,5 @@
 import { h } from 'vue';
-import { VCheckbox, VIcon } from 'vuetify/components';
+import { VIcon } from 'vuetify/components';
 import { FrCheckboxGroup } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
@@ -44,7 +44,7 @@ describe('FrCheckboxGroup', () => {
     );
   });
 
-  it("ticks the options in v-model, and hides each checkbox's details", () => {
+  it('ticks the options in v-model, and leaves no space under each checkbox', () => {
     const wrapper = mountGroup({ modelValue: ['Leek'] });
 
     expect(inputs(wrapper).map((input) => (input.element as HTMLInputElement).checked)).toEqual([
@@ -52,8 +52,8 @@ describe('FrCheckboxGroup', () => {
       true,
       false,
     ]);
-    for (const checkbox of wrapper.findAllComponents(VCheckbox)) {
-      expect(checkbox.props('hideDetails')).toBe(true);
+    for (const details of wrapper.findAll('.v-input__details')) {
+      expect(details.classes()).toContain('v-input__details--hidden');
     }
   });
 

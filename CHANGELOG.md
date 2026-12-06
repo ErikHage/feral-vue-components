@@ -90,6 +90,12 @@ major version**. Changes users will see without the app changing anything are li
   its one prop is `items`, required, each `{ title, to?, href?, disabled? }`: plain strings are no
   longer items. The `divider` prop and slot are gone, and other VBreadcrumbs props, such as
   `density`, are ignored. Class and style land on the `<nav>`. `FrBreadcrumbsSlots` is removed.
+- **FrCheckbox is no longer a VCheckbox wrapper.** Its props are `v-model`, `value`, `label`,
+  `description`, `indeterminate`, `id`, `disabled`, `readonly`, `error`, `invalid` and
+  `required`, and its one slot is `label`. Its look is fixed: compact and primary, with
+  `hide-details="auto"`, so a caller's `density`, `color` or `hide-details` is ignored. Other
+  VCheckbox props, such as `rules`, still reach it but are no longer typed. `frCheckboxDefaults`
+  and `FrCheckboxSlots` are removed.
 
 ### Upgrading from 0.x
 
@@ -149,6 +155,9 @@ major version**. Changes users will see without the app changing anything are li
 19. **FrBreadcrumbs:** remove `density="compact"`, `class="pa-0 text-no-wrap overflow-hidden"`
     and `style="min-width: 0"`, which it now does itself. Turn string items into `{ title }`, and
     remove any `divider` prop or slot.
+20. **FrCheckbox:** remove `density`, `color` and `hide-details`. Replace a `hint` with
+    `description`, and a rule that only checks the box is ticked with `required`. Remove any use
+    of `frCheckboxDefaults`.
 
 ### Added
 
@@ -207,6 +216,9 @@ major version**. Changes users will see without the app changing anything are li
 - FrBadge: `hidden`, `pulse`, `label` for screen readers, and the `FrBadgeColor` type. Wrapping
   nothing, it sits inline.
 - FrBreadcrumbs: a "Breadcrumb" nav landmark, and the `FrBreadcrumbItem` type.
+- FrCheckbox: `description`, a line of help under the label; `required`, which says "This field
+  is required" once it is left unticked; and `error` and `invalid`. The input gets
+  `aria-invalid` and `aria-required`.
 
 ### Changed
 

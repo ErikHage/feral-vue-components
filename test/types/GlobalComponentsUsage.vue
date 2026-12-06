@@ -125,8 +125,8 @@
   <fr-breadcrumbs :items="['Home', 'Tomato']" />
   <!-- @vue-expect-error not one of VBtn's variants -->
   <fr-btn variant="not-a-variant" />
-  <!-- @vue-expect-error density is one of VCheckbox's densities -->
-  <fr-checkbox density="not-a-density" />
+  <!-- @vue-expect-error a checkbox's description is text -->
+  <fr-checkbox :description="3" />
   <!-- @vue-expect-error not one of VChip's variants -->
   <fr-chip variant="not-a-variant" />
   <!-- @vue-expect-error not one of VChipGroup's variants -->
