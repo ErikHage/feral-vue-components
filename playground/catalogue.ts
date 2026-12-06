@@ -62,6 +62,7 @@ const catalogue: CatalogueSection[] = [
     components: {
       FrBtn: 'mdi-gesture-tap-button',
       FrIconBtn: 'mdi-gesture-tap',
+      FrButtonGroup: 'mdi-view-column-outline',
       FrFab: 'mdi-plus-circle-outline',
       FrBackToTop: 'mdi-arrow-up-circle-outline',
     },

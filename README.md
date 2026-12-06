@@ -103,6 +103,7 @@ caller passes wins.
 | `FrBadge`          | `VBadge`                            | default, what it sits on                                             | `color="danger"`; inline when it wraps nothing                                               |
 | `FrBreadcrumbs`    | a `<nav>` + `VBreadcrumbs`          | none                                                                 | compact, one line, chevrons, flush with the content                                          |
 | `FrBtn`            | `VBtn`                              | default, `icon`                                                      | primary, filled, raised, `rounded="lg"`, fixed; text in action bars                          |
+| `FrButtonGroup`    | `VBtnGroup`                         | default, the `FrBtn`s                                                | divided, `rounded="lg"`, as tall as a lone `FrBtn`; flat buttons                             |
 | `FrCard`           | `VCard`                             | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
 | `FrCheckbox`       | `VCheckbox`                         | `label`                                                              | compact, primary, fixed; a message takes space only when shown                               |
 | `FrChip`           | `VChip`                             | default, in place of `label`                                         | a tonal pill, standard size, neutral unless `color` is set; fixed                            |
@@ -240,6 +241,12 @@ The defaults are exported too (`frCardDefaults`, `frContainerDefaults`, `frDataT
   `disabled`, `href`, `target`, `to` and `type` do what they say; `type` is bound only when set, so
   a button in a form is not a submit button. In an `FrCard`'s or `FrDialog`'s actions it is a text
   button unless it sets `variant`. Its look is fixed: a caller's `rounded` or `density` is ignored.
+
+- **`FrButtonGroup`**: related `FrBtn`s joined into one bar, such as a session's Reset, Disconnect
+  and Suspend. `label` (required) names the group for screen readers. The buttons are divided, the
+  group's corners round its ends, and each button keeps its own `color` and `variant` but loses
+  its shadow. It is as tall as a lone `FrBtn` beside it, or a large one with `size="large"`;
+  `full-width` fills its row, sharing it evenly between the buttons.
 
 - **`FrCheckbox`**: a compact, primary checkbox. `v-model` is a boolean, or an array that
   `value` is added to when ticked and taken out of when not. `label` names it, or the `label`

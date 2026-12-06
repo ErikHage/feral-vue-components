@@ -287,6 +287,9 @@ major version**. Changes users will see without the app changing anything are li
   `FrBtnVariant` and `FrBtnSize` types. An icon button with no `aria-label` warns while
   developing.
 - FrIconBtn: typed `color`, `size` and `disabled`.
+- FrButtonGroup: related FrBtns joined into one divided bar with rounded ends, named by a required
+  `label`, as tall as a lone FrBtn (or a large one with `size="large"`), and `full-width` to
+  share its row evenly between the buttons.
 
 ### Changed
 

@@ -261,6 +261,15 @@ describe('FrBtn', () => {
     expect(wrapper.find('.v-btn').classes()).toContain('v-btn--variant-flat');
   });
 
+  it('is square inside a square context', () => {
+    const wrapper = mountWithVuetify(FrBtnContextProvider, {
+      props: { square: true },
+      slots: { default: () => h(FrBtn, { label: 'Save' }) },
+    });
+
+    expect(wrapper.findComponent(VBtn).props('rounded')).toBe(0);
+  });
+
   it('renders nothing from an empty context', () => {
     expect(mountWithVuetify(FrBtnContextProvider).html()).toBe('');
   });

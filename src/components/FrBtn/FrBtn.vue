@@ -164,8 +164,9 @@ onMounted(() => {
 </script>
 
 <!--
-  One VBtn, rounded lg, maybe inside an FrBadge (which wraps the whole button, so the badge sits
-  on its corner) and a field-height box. The caller's attributes (id, aria-label, @click...) go on
+  One VBtn, rounded lg (square in an FrButtonGroup, whose own corners round its ends), maybe
+  inside an FrBadge (which wraps the whole button, so the badge sits on its corner) and a
+  field-height box. The caller's attributes (id, aria-label, @click...) go on
   the VBtn first. VBtn draws its icon prop only without a default slot, so the slot is passed on
   only when there is content
 -->
@@ -182,7 +183,7 @@ onMounted(() => {
         :color="vuetifyColor(props.color)"
         :variant="vuetifyVariant"
         :size="props.size ?? 'default'"
-        rounded="lg"
+        :rounded="context.square ? 0 : 'lg'"
         :icon="iconOnly ? (props.icon ?? true) : false"
         :density="iconOnly ? 'comfortable' : 'default'"
         :prepend-icon="!iconOnly && props.iconPosition === 'start' ? props.icon : undefined"

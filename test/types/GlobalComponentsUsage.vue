@@ -32,6 +32,7 @@
   <fr-badge :content="3">Inbox</fr-badge>
   <fr-breadcrumbs :items="[{ title: 'Home', href: '/' }, { title: 'Tomato' }]" />
   <fr-btn label="Save" color="primary" />
+  <fr-button-group label="Actions"><fr-btn label="Save" /></fr-button-group>
   <fr-checkbox label="Climbing" />
   <fr-chip label="Tomato" />
   <fr-chip-group :options="['Tall', 'Short']" wrap />
@@ -125,6 +126,8 @@
   <fr-breadcrumbs :items="['Home', 'Tomato']" />
   <!-- @vue-expect-error a button's variant is filled, tonal or text -->
   <fr-btn variant="not-a-variant" />
+  <!-- @vue-expect-error a button group is large or standard -->
+  <fr-button-group label="Actions" size="small" />
   <!-- @vue-expect-error a checkbox's description is text -->
   <fr-checkbox :description="3" />
   <!-- @vue-expect-error a chip's variant is tonal, filled or text -->
