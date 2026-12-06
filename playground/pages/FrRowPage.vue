@@ -16,20 +16,19 @@ const justify = ref<'start' | 'center' | 'end' | 'space-between' | 'space-around
   </p>
   <fr-row class="mb-2" align="center">
     <fr-col cols="auto">
-      <fr-chip-group v-model="spacing" mandatory color="primary">
-        <fr-chip value="default" label="spacing: default" />
-        <fr-chip value="none" label="spacing: none" />
-      </fr-chip-group>
+      <fr-chip-group
+        v-model="spacing"
+        :options="['default', 'none']"
+        :option-label="(value) => `spacing: ${value}`"
+        emphasize-selected
+      />
     </fr-col>
     <fr-col cols="auto">
-      <fr-chip-group v-model="justify" mandatory color="primary">
-        <fr-chip
-          v-for="j in ['start', 'center', 'end', 'space-between', 'space-around']"
-          :key="j"
-          :value="j"
-          :label="j"
-        />
-      </fr-chip-group>
+      <fr-chip-group
+        v-model="justify"
+        :options="['start', 'center', 'end', 'space-between', 'space-around']"
+        emphasize-selected
+      />
     </fr-col>
   </fr-row>
   <fr-row :spacing="spacing" :justify="justify" class="mb-6">

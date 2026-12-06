@@ -296,7 +296,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrChipGroup globally, so <fr-chip-group> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-chip-group column><fr-chip label="Tall" /></fr-chip-group>');
+    const wrapper = mountGlobal(`<fr-chip-group :options="['Tall']" />`);
 
     expect(wrapper.findComponent(VChipGroup).exists()).toBe(true);
     expect(wrapper.find('.fr-chip-group .fr-chip').text()).toBe('Tall');

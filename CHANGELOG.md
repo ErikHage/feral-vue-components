@@ -104,6 +104,13 @@ major version**. Changes users will see without the app changing anything are li
   `closable` or `filter`, still reach it but are no longer typed. The `prepend` and `append`
   slots are gone, and the default slot no longer gets the chip's selection state.
   `FrChipScope` and `FrChipSlots` are removed.
+- **FrChipGroup is built from options.** It no longer holds chips in its default slot: it draws a
+  chip for each of its `options` (required), read through `option-label`, `option-value`,
+  `option-color` and `option-icon`, and its one slot is `option`. Its props are `v-model`,
+  `options`, the four readers, `id-prefix`, `clearable`, `multiple`, `wrap` (in place of
+  `column`), `emphasize-selected` and `size`. One chip is always picked unless `clearable`.
+  `column`, `mandatory` and the chips' `variant` and `filter` are fixed; other VChipGroup props
+  still reach it but are no longer typed.
 
 ### Upgrading from 0.x
 
@@ -172,6 +179,11 @@ major version**. Changes users will see without the app changing anything are li
     `prepend-icon` with `icon`, and `label` (square corners) with `square`. Replace `closable`
     and `@click:close` with `removable` and `@remove`, and drop the chip from the list in the
     handler. Move content from the `prepend` slot into the default slot.
+22. **FrChipGroup:** replace the chips in its slot with `:options`, and the chip's text and value
+    with `option-label` and `option-value`. Rename `column` to `wrap`, and remove `color`,
+    `variant`, `filter` and `mandatory`; add `clearable` to let the last chip be unpicked. A
+    group of clickable chips that picks nothing, as in feral-authentication's three, becomes an
+    `FrInline` holding the `FrChip`s.
 
 ### Added
 
@@ -237,6 +249,10 @@ major version**. Changes users will see without the app changing anything are li
   whose close button is named "Remove" and the label and moves focus on to the next chip; and the
   `FrChipColor`, `FrChipVariant` and `FrChipSize` types. With an `@click` it is announced as a
   button, and a link opening in a new tab gets `rel="noopener noreferrer"`.
+- FrChipGroup: `option-color` and `option-icon` for each option's colour and icon,
+  `emphasize-selected`, `id-prefix`, `aria-pressed` on each chip, and the `FrChipGroupProps`,
+  `FrChipGroupSize` and `FrChipGroupSlots` types, with the option readers and the `option` slot
+  typed by `options`.
 
 ### Changed
 

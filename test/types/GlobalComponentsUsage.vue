@@ -34,7 +34,7 @@
   <fr-btn text="Save" color="primary" />
   <fr-checkbox label="Climbing" />
   <fr-chip label="Tomato" />
-  <fr-chip-group column><fr-chip label="Tall" /></fr-chip-group>
+  <fr-chip-group :options="['Tall', 'Short']" wrap />
   <fr-code-block>npm test</fr-code-block>
   <fr-container fluid>
     <fr-row spacing="none"><fr-col cols="6">Global</fr-col></fr-row>
@@ -129,8 +129,8 @@
   <fr-checkbox :description="3" />
   <!-- @vue-expect-error a chip's variant is tonal, filled or text -->
   <fr-chip variant="not-a-variant" />
-  <!-- @vue-expect-error not one of VChipGroup's variants -->
-  <fr-chip-group variant="not-a-variant" />
+  <!-- @vue-expect-error chips in a group are x-small, small or large -->
+  <fr-chip-group :options="['Tall']" size="tag" />
   <!-- @vue-expect-error align-self is one of VCol's alignments -->
   <fr-col align-self="sideways" />
   <!-- @vue-expect-error spacing is 'default' or 'none' -->
