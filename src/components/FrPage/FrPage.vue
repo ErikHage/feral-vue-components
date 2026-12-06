@@ -20,7 +20,8 @@ defineSlots<{
 
 <!--
   A page: an FrContainer (fluid), then an FrPageTitle given a title, then the content. The caller's
-  attributes (max-width, :fluid="false", class...) fall through onto the container
+  attributes (max-width, :fluid="false", class...) fall through onto the container. On a phone the
+  page has no side padding, so cards run to the edges of the window
 -->
 <template>
   <fr-container class="fr-page">
@@ -32,3 +33,23 @@ defineSlots<{
     <slot />
   </fr-container>
 </template>
+
+<!--
+  Below Vuetify's sm breakpoint (600px), the page drops VContainer's 16px a side, and the title is
+  inset by FrCard's default padding (24px), so it lines up with the content of the cards below it.
+  In Vuetify's components layer, after VContainer's own rule: a caller's utility classes (px-4)
+  still win
+-->
+<style>
+@layer vuetify-components {
+  @media (max-width: 599.98px) {
+    .fr-page {
+      padding-inline: 0;
+    }
+
+    .fr-page > .fr-page-title {
+      padding-inline: 24px;
+    }
+  }
+}
+</style>

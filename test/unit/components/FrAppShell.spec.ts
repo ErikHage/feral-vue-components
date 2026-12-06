@@ -134,6 +134,14 @@ describe('FrAppShell', () => {
       expect(wrapper.find('#app-nav-toggle').exists()).toBe(false);
     });
 
+    it('pads the view at the sides from sm up, and not at all on a phone', () => {
+      const { wrapper } = mountShell();
+
+      expect(wrapper.find('.fr-app-shell__content').classes()).toEqual(
+        expect.arrayContaining(['px-0', 'px-sm-8']),
+      );
+    });
+
     it('focuses the view from its skip link', async () => {
       const { wrapper } = mountShell();
       const skip = wrapper.find('a.fr-app-shell__skip-link');

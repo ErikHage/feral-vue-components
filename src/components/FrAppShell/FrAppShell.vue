@@ -451,7 +451,8 @@ onBeforeUnmount(() => {
     </v-app-bar>
 
     <v-main id="app-main" ref="main" tabindex="-1" class="fr-app-shell__main">
-      <v-container fluid class="px-8 pb-8 pt-0">
+      <!-- No side padding on a phone (below sm, 600px), where 32px a side wastes the width -->
+      <v-container fluid class="fr-app-shell__content px-0 px-sm-8 pb-8 pt-0">
         <slot :active-view="activeView" />
       </v-container>
       <v-footer

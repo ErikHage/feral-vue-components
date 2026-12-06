@@ -230,6 +230,10 @@ major version**. Changes users will see without the app changing anything are li
     default slot, `variant="elevated"` and `elevation` with `raised`, and remove `rounded`,
     `density` and any use of `frCardDefaults` and `FrCardSlots`. A card that should still float,
     such as one in a menu, takes `raised`.
+27. **Phone padding:** remove CSS that took away the side padding of the shell or of FrPage
+    below 600px, or that inset an FrPageTitle (voracious-appetite-app's 15 lines in `App.vue`).
+    A page that is not an FrPage, and has text outside a card, needs its own inline padding on
+    a phone.
 
 ### Added
 
@@ -322,6 +326,9 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Changed
 
+- On a phone (below 600px), FrAppShell and FrPage leave no space at the sides, so cards run to
+  the edges of the window. FrPage's title is inset 24px, in line with the content of FrCards
+  below it. The shell kept 32px a side and FrPage 16px.
 - An FrText that is a link (`as="a"`, or `to`) is in the primary colour and always underlined.
   It used to keep the colour of the text around it, underlined only on hover.
 - FrIconBtn and FrDialog's close button have FrBtn's rounded corners, not a circle.

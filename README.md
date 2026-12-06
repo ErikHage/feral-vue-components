@@ -532,7 +532,9 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
 
 - **`FrPage`**: a whole page: a fluid `FrContainer`, then an `FrPageTitle` given a `title` (with the
   `actions` slot beside it), then the default slot across the full width, 24px below the title.
-  VContainer's props (`max-width`, `:fluid="false"`) go to the container.
+  VContainer's props (`max-width`, `:fluid="false"`) go to the container. On a phone (below
+  600px) neither the page nor `FrAppShell` leaves space at the sides: cards run to the edges of
+  the window, and the title is inset 24px, in line with their content. Keep text in cards there.
 
   ```vue
   <fr-page title="Manage Plants">
