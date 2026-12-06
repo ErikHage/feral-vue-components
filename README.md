@@ -105,6 +105,7 @@ caller passes wins.
 | `FrBtn`            | `VBtn`                              | default, `icon`                                                      | primary, filled, raised, `rounded="lg"`, fixed; text in action bars        |
 | `FrButtonGroup`    | `VBtnGroup`                         | default, the `FrBtn`s                                                | divided, `rounded="lg"`, as tall as a lone `FrBtn`; flat buttons           |
 | `FrCard`           | `VCard`                             | `title`, `title-end`, `header-end`, default, `actions`...            | flat, `rounded="lg"`, padded 24px, fixed; text action buttons              |
+| `FrChartFrame`     | a `<div>`                           | default, the chart; `summary`                                        | full width at `height`; an image named by `label`                          |
 | `FrCheckbox`       | `VCheckbox`                         | `label`                                                              | compact, primary, fixed; a message takes space only when shown             |
 | `FrChip`           | `VChip`                             | default, in place of `label`                                         | a tonal pill, standard size, neutral unless `color` is set; fixed          |
 | `FrChipGroup`      | `VChipGroup` + a `VChip` per option | `option`                                                             | small tonal filter chips; one always picked unless `clearable`             |
@@ -258,6 +259,12 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   group's corners round its ends, and each button keeps its own `color` and `variant` but loses
   its shadow. It is as tall as a lone `FrBtn` beside it, or a large one with `size="large"`;
   `full-width` fills its row, sharing it evenly between the buttons.
+
+- **`FrChartFrame`**: holds a chart that fills its parent, such as Chart.js with
+  `maintainAspectRatio: false`, at a fixed `height` (pixels, required) and the full width of what
+  holds it. `label` makes it an image named by that text, such as "Latency over the last hour,
+  p99 under 2ms", for those who cannot see the chart; the `summary` slot holds the figures behind
+  it, such as a small table, which only screen readers get, read after the label.
 
 - **`FrCheckbox`**: a compact, primary checkbox. `v-model` is a boolean, or an array that
   `value` is added to when ticked and taken out of when not. `label` names it, or the `label`

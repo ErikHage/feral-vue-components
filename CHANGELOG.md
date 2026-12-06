@@ -312,6 +312,8 @@ major version**. Changes users will see without the app changing anything are li
 - FrCodeBlock: `max-height`, past which it scrolls; `label`, which names it and puts it in the
   tab order; and `copyable`, a copy button in its corner that shows and announces whether the
   copy worked.
+- FrChartFrame: holds a chart that fills it at a fixed `height` and the full width; `label`
+  names it as an image, and the `summary` slot gives screen readers the figures behind it.
 - FrButtonGroup: related FrBtns joined into one divided bar with rounded ends, named by a required
   `label`, as tall as a lone FrBtn (or a large one with `size="large"`), and `full-width` to
   share its row evenly between the buttons.

@@ -15,6 +15,7 @@ import { FrBreadcrumbs } from './components/FrBreadcrumbs';
 import { FrBtn } from './components/FrBtn';
 import { FrButtonGroup } from './components/FrButtonGroup';
 import { FrCard } from './components/FrCard';
+import { FrChartFrame } from './components/FrChartFrame';
 import { FrCheckbox } from './components/FrCheckbox';
 import { FrChip } from './components/FrChip';
 import { FrChipGroup } from './components/FrChipGroup';
@@ -97,6 +98,7 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrBtn,
   FrButtonGroup,
   FrCard,
+  FrChartFrame,
   FrCheckbox,
   FrChip,
   FrChipGroup,

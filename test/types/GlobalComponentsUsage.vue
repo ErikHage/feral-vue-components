@@ -37,6 +37,7 @@
   <fr-chip label="Tomato" />
   <fr-chip-group :options="['Tall', 'Short']" wrap />
   <fr-code-block>npm test</fr-code-block>
+  <fr-chart-frame :height="200" label="Latency" />
   <fr-container fluid>
     <fr-row spacing="none"><fr-col cols="6">Global</fr-col></fr-row>
   </fr-container>
@@ -128,6 +129,8 @@
   <fr-btn variant="not-a-variant" />
   <!-- @vue-expect-error a button group is large or standard -->
   <fr-button-group label="Actions" size="small" />
+  <!-- @vue-expect-error a chart frame's height is pixels, a number -->
+  <fr-chart-frame height="200px" />
   <!-- @vue-expect-error a checkbox's description is text -->
   <fr-checkbox :description="3" />
   <!-- @vue-expect-error a chip's variant is tonal, filled or text -->

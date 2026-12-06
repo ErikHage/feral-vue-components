@@ -14,6 +14,7 @@ import type { FrBreadcrumbs } from './components/FrBreadcrumbs';
 import type { FrBtn } from './components/FrBtn';
 import type { FrButtonGroup } from './components/FrButtonGroup';
 import type { FrCard } from './components/FrCard';
+import type { FrChartFrame } from './components/FrChartFrame';
 import type { FrCheckbox } from './components/FrCheckbox';
 import type { FrChip } from './components/FrChip';
 import type { FrChipGroup } from './components/FrChipGroup';
@@ -104,6 +105,7 @@ export { FrBreadcrumbs, type FrBreadcrumbItem } from './components/FrBreadcrumbs
 export { FrBtn, type FrBtnColor, type FrBtnSize, type FrBtnVariant } from './components/FrBtn';
 export { FrButtonGroup } from './components/FrButtonGroup';
 export { FrCard, type FrCardPadding, type FrCardVariant } from './components/FrCard';
+export { FrChartFrame } from './components/FrChartFrame';
 export { FrCheckbox } from './components/FrCheckbox';
 export { FrChip, type FrChipColor, type FrChipSize, type FrChipVariant } from './components/FrChip';
 export {
@@ -261,6 +263,7 @@ declare module 'vue' {
     FrBtn: typeof FrBtn;
     FrButtonGroup: typeof FrButtonGroup;
     FrCard: typeof FrCard;
+    FrChartFrame: typeof FrChartFrame;
     FrCheckbox: typeof FrCheckbox;
     FrChip: typeof FrChip;
     FrChipGroup: typeof FrChipGroup;
