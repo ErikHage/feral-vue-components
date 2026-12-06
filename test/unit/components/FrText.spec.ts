@@ -1,3 +1,4 @@
+import { createMemoryHistory, createRouter } from 'vue-router';
 import { FrText } from '../../../src';
 import { TYPE_SCALE } from '../../../src/utils/type-scale';
 import { mountWithVuetify } from '../helpers/mount';
@@ -6,6 +7,22 @@ type Wrapper = ReturnType<typeof mountWithVuetify>;
 
 function mountText(props: Record<string, unknown> = {}, attrs: Record<string, unknown> = {}) {
   return mountWithVuetify(FrText, { props, attrs, slots: { default: () => 'North bed' } });
+}
+
+/** An FrText in an app with a router, which has a /plots route */
+async function mountRouted(props: Record<string, unknown>, attrs: Record<string, unknown> = {}) {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: ['/', '/plots'].map((path) => ({ path, component: { render: () => null } })),
+  });
+  await router.push('/');
+  const wrapper = mountWithVuetify(FrText, {
+    props,
+    attrs,
+    slots: { default: () => 'North bed' },
+    global: { plugins: [router] },
+  });
+  return { wrapper, router };
 }
 
 // What the style binding resolves to, read off the rendered vnode: jsdom's CSS parser drops
@@ -154,13 +171,78 @@ describe('FrText', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 
-  it('leaves an a link as a link, in the colour of the text around it', () => {
+  it("runs a caller's keydown listener as well as a link's own", async () => {
+    const onKeydown = vi.fn();
+    const wrapper = mountText({ link: true }, { onKeydown });
+
+    await wrapper.trigger('keydown', { key: 'Enter' });
+    expect(onKeydown).toHaveBeenCalledOnce();
+  });
+
+  it('leaves an a link as a link, styled as an anchor', () => {
     const wrapper = mountText({ as: 'a', link: true }, { href: '/plots' });
 
     expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.attributes('href')).toBe('/plots');
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-text--link', 'fr-text--anchor']));
     expect(wrapper.attributes('role')).toBeUndefined();
     expect(wrapper.attributes('tabindex')).toBeUndefined();
+  });
+
+  describe('with to', () => {
+    it('renders the router link, an anchor that navigates without a reload', async () => {
+      const { wrapper, router } = await mountRouted({ to: '/plots' });
+
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.attributes('href')).toBe('/plots');
+      expect(wrapper.text()).toBe('North bed');
+      expect(wrapper.classes()).toEqual(
+        expect.arrayContaining(['fr-text', 'text-body-large', 'fr-text--anchor']),
+      );
+
+      await wrapper.trigger('click');
+      await router.isReady();
+      await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/plots'));
+    });
+
+    it('wins over as, and does not act as a button with link', async () => {
+      const { wrapper } = await mountRouted({ to: { path: '/plots' }, as: 'span', link: true });
+
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.attributes('href')).toBe('/plots');
+      expect(wrapper.attributes('role')).toBeUndefined();
+    });
+
+    it('makes the anchor a box to truncate it', async () => {
+      const { wrapper } = await mountRouted({ to: '/plots', truncate: true });
+
+      expect(wrapper.classes()).toContain('fr-text--box');
+    });
+
+    it("passes on the caller's attributes but not an href, warning that to wins", async () => {
+      const { wrapper } = await mountRouted(
+        { to: '/plots' },
+        { href: '/elsewhere', class: 'mb-2', 'data-test': 'link' },
+      );
+
+      expect(wrapper.attributes('href')).toBe('/plots');
+      expect(wrapper.attributes('data-test')).toBe('link');
+      expect(wrapper.classes()).toEqual(expect.arrayContaining(['mb-2', 'fr-text--anchor']));
+      expect(warn).toHaveBeenCalledOnce();
+      expect(warn.mock.calls[0]![0]).toContain('both `to` and `href`');
+      warn.mockClear();
+    });
+
+    it('renders plain text, warning, when the app has no router', () => {
+      const wrapper = mountText({ to: '/plots' });
+
+      expect(wrapper.element.tagName).toBe('P');
+      expect(wrapper.attributes('href')).toBeUndefined();
+      expect(wrapper.classes()).not.toContain('fr-text--anchor');
+      expect(warn).toHaveBeenCalledOnce();
+      expect(warn.mock.calls[0]![0]).toContain('no RouterLink');
+      warn.mockClear();
+    });
   });
 
   it("passes through attributes, merging its classes and style with the caller's", () => {

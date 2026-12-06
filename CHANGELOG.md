@@ -245,6 +245,8 @@ major version**. Changes users will see without the app changing anything are li
   stripe down its start edge), `fill`, `width` and `sticky`; the `title-end` and `header-end`
   slots; the `FrCardVariant` and `FrCardPadding` types. Cards one after another are 12px apart.
 - FrInline, FrStack and FrText.
+- FrText: `to`, which renders the app's RouterLink, so a link in a sentence navigates without
+  reloading the page.
 - FrCopyField: text with a button that copies it.
 - FrCheckboxGroup: a labelled, wrapping row of checkboxes whose v-model is the ticked values.
 - FrFieldGroup: `label-id`, `description-id` and `icon-color` props.
@@ -320,6 +322,8 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Changed
 
+- An FrText that is a link (`as="a"`, or `to`) is in the primary colour and always underlined.
+  It used to keep the colour of the text around it, underlined only on hover.
 - FrIconBtn and FrDialog's close button have FrBtn's rounded corners, not a circle.
 - FrCodeBlock wraps long lines instead of scrolling sideways, in a fixed-width font at 0.8rem on
   a fainter, bordered panel. Its look moved from an inline style to CSS in Vuetify's components

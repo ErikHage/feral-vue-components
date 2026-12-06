@@ -1,11 +1,25 @@
 <script setup lang="ts">
-import { computed, type PropType, type VNode } from 'vue';
+import {
+  computed,
+  mergeProps,
+  onMounted,
+  type PropType,
+  resolveDynamicComponent,
+  useAttrs,
+  type VNode,
+  warn,
+} from 'vue';
+import type { VBtn } from 'vuetify/components/VBtn';
 import { isColor, vuetifyColor } from '../../utils/colors';
 import { pressableAttrs } from '../../utils/pressable';
 import { TYPE_SCALE } from '../../utils/type-scale';
 import type { FrTextAlign, FrTextColor, FrTextVariant, FrTextWeight } from './types';
 
-defineOptions({ name: 'FrText' });
+type RouteTo = InstanceType<typeof VBtn>['$props']['to'];
+
+// The attributes are bound by hand, so a routed text can leave out a caller's href, which would
+// replace the one RouterLink makes
+defineOptions({ name: 'FrText', inheritAttrs: false });
 
 /** The elements that are inline, so need to be a box before they can truncate or have a width */
 const INLINE_TAGS = ['span', 'a'];
@@ -19,6 +33,11 @@ const props = defineProps({
   },
   /** The element to render as, in place of the variant's: 'span' for body text within a line */
   as: { type: String, default: undefined },
+  /**
+   * A route to go to, as RouterLink's `to`: it renders as the router's link (an a), so the app
+   * navigates without reloading the page. It wins over `as` and `href`
+   */
+  to: { type: [String, Object] as PropType<RouteTo>, default: undefined },
   /** How heavy the letters are, in place of the variant's weight */
   weight: {
     type: String as PropType<FrTextWeight>,
@@ -76,7 +95,16 @@ defineSlots<{
   default?: () => VNode[];
 }>();
 
+const attrs = useAttrs();
+
+// The app's RouterLink, found the way Vuetify finds it, so the library needs no router of its
+// own: a string means the app has none
+const routerLink = resolveDynamicComponent('RouterLink');
+const routed = computed(() => props.to !== undefined && typeof routerLink !== 'string');
+
 const tag = computed(() => props.as || TYPE_SCALE[props.variant].tag);
+// RouterLink renders an a, so a routed text is styled as one
+const isAnchor = computed(() => routed.value || tag.value === 'a');
 
 // The colour Vuetify draws it in: danger is error, contrast is white, and neutral is no colour
 const textColor = computed(() => vuetifyColor(props.color));
@@ -98,7 +126,7 @@ const classes = computed(() => [
   props.truncate && 'text-truncate',
   props.truncate === 'start' && 'fr-text--truncate-start',
   props.lines !== undefined && 'fr-text--clamped',
-  INLINE_TAGS.includes(tag.value) &&
+  (isAnchor.value || INLINE_TAGS.includes(tag.value)) &&
     (props.truncate || props.maxWidth !== undefined) &&
     'fr-text--box',
   props.uppercase && 'text-uppercase',
@@ -109,19 +137,52 @@ const classes = computed(() => [
   props.tabular && 'fr-text--tabular',
   props.breakWords && 'text-break',
   props.keepLines && 'text-pre-wrap',
-  // a link keeps the color of the text around it rather than the browser's link blue.
-  tag.value === 'a' && 'fr-text--anchor',
+  // a link in the primary colour, always underlined, so it shows as a link without a hover
+  isAnchor.value && 'fr-text--anchor',
 ]);
 
-const attrs = computed(() => (props.link && tag.value !== 'a' ? pressableAttrs() : {}));
+const pressable = computed(() => (props.link && !isAnchor.value ? pressableAttrs() : {}));
+
+// Functions, not computeds: useAttrs is not reactive, so these run on each render instead
+/** The caller's attributes without href */
+function linkAttrs() {
+  return Object.fromEntries(Object.entries(attrs).filter(([name]) => name !== 'href'));
+}
+/** The caller's attributes, with a link's own; a caller's keydown listener runs as well */
+function textAttrs() {
+  return mergeProps(attrs, pressable.value);
+}
+
+// Vue drops warn from production builds
+onMounted(() => {
+  if (props.to === undefined) {
+    return;
+  }
+  if (!routed.value) {
+    warn('FrText has `to` but the app has no RouterLink, so it renders as plain text.');
+  } else if (attrs.href !== undefined) {
+    warn('FrText has both `to` and `href`; `to` wins.');
+  }
+});
 </script>
 
 <!--
-  The default slot's text, styled by the props, in the variant's element or the one `as` names.
-  The caller's attributes fall through onto it; its classes and style merge with these
+  The default slot's text, styled by the props, in the variant's element or the one `as` names,
+  or in the app's RouterLink given `to`. The caller's attributes land on it; its classes and style
+  merge with these. A RouterLink is not handed the caller's href, which would replace its own
 -->
 <template>
-  <component :is="tag" :class="classes" :style="style" v-bind="attrs">
+  <component
+    :is="routerLink"
+    v-if="routed"
+    v-bind="linkAttrs()"
+    :to="props.to"
+    :class="classes"
+    :style="style"
+  >
+    <slot />
+  </component>
+  <component :is="tag" v-else v-bind="textAttrs()" :class="classes" :style="style">
     <slot />
   </component>
 </template>
@@ -164,8 +225,9 @@ const attrs = computed(() => (props.link && tag.value !== 'a' ? pressableAttrs()
   }
 
   .fr-text--anchor {
-    color: inherit;
-    text-decoration: none;
+    color: rgb(var(--v-theme-primary));
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   .fr-text--truncate-start {

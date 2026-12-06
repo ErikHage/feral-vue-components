@@ -718,6 +718,17 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   `auto-grow`. Class and style go on the labelled group; other attributes, such as `counter`, go
   on to VTextarea.
 
+- **`FrText`**: text in a step of the type scale (`variant`, `body1` by default), rendered as that
+  step's element unless `as` names another (`span` within a line). `weight`, `muted`, `color`,
+  `align`, `truncate`, `lines` and `max-width` style it. `to` makes it the app's `RouterLink`, so
+  a link in a sentence navigates without reloading the page; an `a` (`to`, or `as="a"` with an
+  `href`) is in the primary colour and always underlined, so it reads as a link without a hover.
+  `link` on any other element makes it act as a button.
+
+  ```vue
+  <fr-text>Plant out once the <fr-text as="span" to="/frost-dates">last frost</fr-text> passes.</fr-text>
+  ```
+
 - **`FrTimeline`**: a column of the days that have records, newest first, beside the shown
   day's records, with Older and Newer buttons either side of its heading. Modelled on
   vigilant-harvest-app's DayTimeline. Give it `records` and `dateOf`, which returns a record's

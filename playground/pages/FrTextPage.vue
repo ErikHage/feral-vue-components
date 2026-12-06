@@ -54,6 +54,11 @@ const clicks = ref(0);
     <fr-text id="pressable" as="span" link color="primary" @click="clicks++">
       A span link (clicked {{ clicks }})
     </fr-text>
-    <fr-text id="anchor" as="a" link color="primary" href="#/fr-text">An a link</fr-text>
+    <fr-text id="anchor" as="a" href="#/fr-text">An a link</fr-text>
   </fr-inline>
+  <fr-text id="routed" class="mt-3">
+    In a sentence, a
+    <fr-text id="route-link" as="span" to="/fr-image">route link to FrImage</fr-text>
+    navigates without reloading the page.
+  </fr-text>
 </template>
