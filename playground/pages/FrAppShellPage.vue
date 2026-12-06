@@ -133,7 +133,7 @@ const views = `<!-- Links without \`to\` or \`href\` are views the app switches 
       <fr-btn
         id="toast-undo"
         class="mr-2 mb-2"
-        text="Toast with Undo"
+        label="Toast with Undo"
         @click="
           toast.show('Deleted the basil', {
             action: { label: 'Undo', onClick: () => toast.success('Restored the basil') },
@@ -143,8 +143,8 @@ const views = `<!-- Links without \`to\` or \`href\` are views the app switches 
       <fr-btn
         id="toast-danger"
         class="mb-2"
-        color="error"
-        text="Danger toast"
+        color="danger"
+        label="Danger toast"
         @click="toast.danger('Could not save')"
       />
     </fr-col>

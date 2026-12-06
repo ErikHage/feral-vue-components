@@ -9,12 +9,12 @@ import {
   VCardText,
   VCardTitle,
 } from 'vuetify/components/VCard';
-import { VDefaultsProvider } from 'vuetify/components/VDefaultsProvider';
 import { VDialog } from 'vuetify/components/VDialog';
 import { VDivider } from 'vuetify/components/VDivider';
 import { VSpacer } from 'vuetify/components/VGrid';
-import { FrBtn } from '../FrBtn';
-import { frCardActionsDefaults } from '../FrCard/defaults';
+import { FrBtn, type FrBtnColor } from '../FrBtn';
+import { FrBtnContextProvider } from '../FrBtn/context';
+import { FrIconBtn } from '../FrIconBtn';
 import { frDialogWidths, type FrDialogSize } from './size';
 
 defineOptions({ name: 'FrDialog' });
@@ -46,14 +46,14 @@ const props = withDefaults(
     confirmText?: string;
     /**
      * The Cancel button's text, "Cancel" by default. Given without `confirm-text`, it adds a Cancel
-     * button alone. Cancel closes the dialog and emits cancel. It is in the theme's error colour, or
-     * neutral when the confirm button already is, so a dialog never has two red buttons
+     * button alone. Cancel closes the dialog and emits cancel. It is in the danger colour, or neutral
+     * when the confirm button already is, so a dialog never has two red buttons
      */
     cancelText?: string;
     /** Leaves out the Cancel button that comes with `confirm-text` */
     hideCancel?: boolean;
-    /** The confirm button's colour: the theme's primary unless, say, it deletes (`error`) */
-    confirmColor?: string;
+    /** The confirm button's colour: primary unless, say, it deletes (`danger`) */
+    confirmColor?: FrBtnColor;
     /** Disables the confirm button, until the form is valid, say */
     confirmDisabled?: boolean;
     /**
@@ -186,13 +186,11 @@ function cancel() {
           </slot>
         </div>
         <template v-if="props.closable" #append>
-          <fr-btn
+          <fr-icon-btn
             :id="childId('close')"
             class="fr-dialog__close"
             icon="$close"
-            variant="text"
-            size="small"
-            :aria-label="t('$vuetify.close')"
+            :label="t('$vuetify.close')"
             :disabled="props.confirmLoading"
             @click="model = false"
           />
@@ -212,7 +210,7 @@ function cancel() {
       <template v-if="hasActions">
         <v-divider v-if="props.dividers" />
         <v-card-actions>
-          <v-defaults-provider :defaults="frCardActionsDefaults">
+          <fr-btn-context-provider variant="text">
             <slot name="actions-start" />
             <v-spacer />
             <slot name="actions" />
@@ -220,8 +218,8 @@ function cancel() {
               v-if="hasCancel"
               :id="childId('cancel')"
               class="fr-dialog__cancel"
-              :color="props.confirmColor === 'error' ? 'default' : 'error'"
-              :text="props.cancelText ?? t('$vuetify.confirmEdit.cancel')"
+              :color="props.confirmColor === 'danger' ? 'neutral' : 'danger'"
+              :label="props.cancelText ?? t('$vuetify.confirmEdit.cancel')"
               :disabled="props.confirmLoading"
               @click="cancel"
             />
@@ -230,12 +228,12 @@ function cancel() {
               :id="childId('confirm')"
               class="fr-dialog__confirm"
               :color="props.confirmColor"
-              :text="props.confirmText"
+              :label="props.confirmText"
               :disabled="props.confirmDisabled"
               :loading="props.confirmLoading"
               @click="emit('confirm')"
             />
-          </v-defaults-provider>
+          </fr-btn-context-provider>
         </v-card-actions>
       </template>
     </v-card>

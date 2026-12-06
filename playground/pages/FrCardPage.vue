@@ -18,11 +18,11 @@
       <fr-card title="With actions" subtitle="body and actions slots" prepend-icon="mdi-sprout">
         <p class="px-4 pb-4">The body is the default slot.</p>
         <template #actions-start>
-          <fr-btn color="error" text="Delete" />
+          <fr-btn color="danger" label="Delete" />
         </template>
         <template #actions>
-          <fr-btn text="Cancel" />
-          <fr-btn color="primary" text="Save" />
+          <fr-btn label="Cancel" />
+          <fr-btn color="primary" label="Save" />
         </template>
       </fr-card>
     </v-col>

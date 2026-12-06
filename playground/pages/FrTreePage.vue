@@ -43,8 +43,8 @@ const article = ref<FrTreeValue | null>(null);
       </h3>
       <fr-tree id="plots" v-model="plot" :items="plots" label="Plots" />
       <fr-inline class="mt-2">
-        <fr-btn id="pick-bench" text="Pick Bench" @click="plot = 21" />
-        <fr-btn id="pick-none" text="Pick none" @click="plot = null" />
+        <fr-btn id="pick-bench" label="Pick Bench" @click="plot = 21" />
+        <fr-btn id="pick-none" label="Pick none" @click="plot = null" />
       </fr-inline>
     </fr-col>
     <fr-col cols="12" md="6">

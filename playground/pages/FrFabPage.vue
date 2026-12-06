@@ -23,8 +23,8 @@ const clicks = ref(0);
         v-for="corner in locations"
         :id="`corner-${corner}`"
         :key="corner"
-        :variant="corner === location ? 'elevated' : 'outlined'"
-        :text="corner"
+        :variant="corner === location ? 'filled' : 'tonal'"
+        :label="corner"
         @click="location = corner"
       />
     </fr-inline>

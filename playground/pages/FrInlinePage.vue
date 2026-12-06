@@ -26,8 +26,8 @@ const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Ga
   <fr-inline id="between" justify="space-between" class="mb-6">
     <span>Greenhouse</span>
     <fr-inline gap="small">
-      <fr-btn text="Cancel" variant="text" />
-      <fr-btn text="Save" color="primary" />
+      <fr-btn label="Cancel" variant="text" />
+      <fr-btn label="Save" color="primary" />
     </fr-inline>
   </fr-inline>
 
@@ -40,7 +40,7 @@ const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Ga
   <fr-inline id="grow">
     <span>Orchard</span>
     <fr-inline grow justify="end" class="pa-2 border">
-      <fr-btn text="Prune" />
+      <fr-btn label="Prune" />
     </fr-inline>
   </fr-inline>
 </template>

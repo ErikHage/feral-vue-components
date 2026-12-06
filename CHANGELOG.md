@@ -111,6 +111,22 @@ major version**. Changes users will see without the app changing anything are li
   `column`), `emphasize-selected` and `size`. One chip is always picked unless `clearable`.
   `column`, `mandatory` and the chips' `variant` and `filter` are fixed; other VChipGroup props
   still reach it but are no longer typed.
+- **FrBtn is no longer a VBtn wrapper.** Its props are `label` (in place of `text`), `color`
+  (`primary`, the default, `neutral`, `success`, `info`, `warning`, `danger` or `contrast`),
+  `variant` (`filled`, the default, `tonal` or `text`), `flat`, `size` (`x-small`, `small` or
+  `large`), `icon` and `icon-position` (in place of `prepend-icon` and `append-icon`), `loading`,
+  `disabled`, `full-width` (in place of `block`), `field-height`, `align`, `badge`, `badge-max`,
+  `badge-color`, `badge-label`, `href`, `target`, `to` and `type`. Its slots are the default slot
+  and `icon`; `prepend` and `append` are gone. Its look is fixed: a caller's `rounded` or
+  `density` is ignored, and an icon button is rounded like any other, not a circle. Other VBtn
+  props still reach it but are no longer typed. `frBtnDefaults` and `FrBtnSlots` are removed.
+- **FrIconBtn is built on FrBtn.** Its props are `icon`, `label`, `color` (one of FrBtn's,
+  `neutral` by default), `size` (`small` by default) and `disabled`. It is always a text button,
+  and its corners are FrBtn's. `frIconBtnDefaults` is removed.
+- **FrDialog's and FrConfirmationDialog's `confirm-color`** takes FrBtn's colours: `error` is now
+  `danger`.
+- **`frCardActionsDefaults` is removed.** FrCard's and FrDialog's action bars make the FrBtns in
+  them text buttons themselves; a raw `v-btn` there is no longer made primary.
 
 ### Upgrading from 0.x
 
@@ -184,6 +200,18 @@ major version**. Changes users will see without the app changing anything are li
     `variant`, `filter` and `mandatory`; add `clearable` to let the last chip be unpicked. A
     group of clickable chips that picks nothing, as in feral-authentication's three, becomes an
     `FrInline` holding the `FrChip`s.
+23. **FrBtn:** rename `text` to `label`, `block` to `full-width`, and `prepend-icon` to `icon`;
+    replace `append-icon` with `icon` and `icon-position="end"`. Replace `color="error"` with
+    `danger`, and `color="default"`, `black` or `grey` with `neutral`; a hue such as `green` or
+    `blue` becomes a tone. Replace `size="xs"` with `x-small`, `variant="flat"` with `flat`,
+    `variant="outlined"` with `tonal`, and `variant="elevated"` with the default. Move content
+    from the `prepend` slot into the default slot, and remove `density`, `rounded` and any use of
+    `frBtnDefaults`. Buttons that set no colour stay primary.
+24. **FrIconBtn:** replace `color="error"` with `danger`, and remove `variant` and any use of
+    `frIconBtnDefaults`.
+25. **FrDialog and FrConfirmationDialog:** replace `confirm-color="error"` with `danger`. Use
+    `FrBtn` for buttons in their actions, and in FrCard's, rather than a raw `v-btn`, which is no
+    longer made primary there. Remove any use of `frCardActionsDefaults`.
 
 ### Added
 
@@ -253,9 +281,18 @@ major version**. Changes users will see without the app changing anything are li
   `emphasize-selected`, `id-prefix`, `aria-pressed` on each chip, and the `FrChipGroupProps`,
   `FrChipGroupSize` and `FrChipGroupSlots` types, with the option readers and the `option` slot
   typed by `options`.
+- FrBtn: `neutral` and `contrast` colours, `flat`, `icon-position`, `full-width`, `field-height`
+  (exactly as tall as a labelled field beside it), `align="start"` (content at the start, long
+  text ending in an ellipsis), a `badge` on its corner through FrBadge, and the `FrBtnColor`,
+  `FrBtnVariant` and `FrBtnSize` types. An icon button with no `aria-label` warns while
+  developing.
+- FrIconBtn: typed `color`, `size` and `disabled`.
 
 ### Changed
 
+- FrIconBtn and FrDialog's close button have FrBtn's rounded corners, not a circle.
+- FrCopyField's failed state and FrTimeline's Older and Newer buttons use FrBtn's colours; they
+  look the same.
 - FrDialog's default width grows from 500px to 560px.
 - FrDialog titles and subtitles wrap instead of ending in an ellipsis.
 - FrDialog's title names the dialog for screen readers through `aria-labelledby`.

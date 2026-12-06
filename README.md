@@ -102,7 +102,7 @@ caller passes wins.
 | `FrBackToTop`      | `FrFab`                             | none                                                                 | an arrow up, bottom-end; shown past 400px                                                    |
 | `FrBadge`          | `VBadge`                            | default, what it sits on                                             | `color="danger"`; inline when it wraps nothing                                               |
 | `FrBreadcrumbs`    | a `<nav>` + `VBreadcrumbs`          | none                                                                 | compact, one line, chevrons, flush with the content                                          |
-| `FrBtn`            | `VBtn`                              | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
+| `FrBtn`            | `VBtn`                              | default, `icon`                                                      | primary, filled, raised, `rounded="lg"`, fixed; text in action bars                          |
 | `FrCard`           | `VCard`                             | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
 | `FrCheckbox`       | `VCheckbox`                         | `label`                                                              | compact, primary, fixed; a message takes space only when shown                               |
 | `FrChip`           | `VChip`                             | default, in place of `label`                                         | a tonal pill, standard size, neutral unless `color` is set; fixed                            |
@@ -121,7 +121,7 @@ caller passes wins.
 | `FrGrid`           | a CSS grid `<div>`                  | default, each child a cell                                           | 240px columns, 12px gap, stretched                                                           |
 | `FrForm`           | `VForm`                             | default, the fields, given the form's state                          | none: it never submits the page                                                              |
 | `FrIcon`           | `VIcon`                             | default, the icon's name                                             | none                                                                                         |
-| `FrIconBtn`        | `VBtn` with `icon`                  | none                                                                 | `variant="text"`, `size="small"`                                                             |
+| `FrIconBtn`        | `FrBtn` with `icon`                 | none                                                                 | text, neutral, small; `label` names it                                                       |
 | `FrImage`          | `VImg`                              | default, `placeholder`, `error`, `sources`                           | none                                                                                         |
 | `FrList`           | `VList`                             | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                                          |
 | `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | none                                                                                         |
@@ -157,21 +157,20 @@ import { FrCard } from '@feral-auth/vue-components';
 <template>
   <fr-card title="Harvest" subtitle="Tomatoes">
     <p>Three kilos this week.</p>
-    <template #actions><fr-btn text="Save" /></template>
+    <template #actions><fr-btn label="Save" /></template>
   </fr-card>
 </template>
 ```
 
-The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
-`frBtnDefaults`, `frCheckboxDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frIconBtnDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+The defaults are exported too (`frCardDefaults`, `frContainerDefaults`, `frDataTableDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: the `title` slot replaces the title and subtitle, which otherwise come from their
   props. The body is the default slot, inside a `VCardText`, so it is padded to line up with the
   title (16px). `flush` puts it straight against the card's edges instead, for a table or a list. `prepend` and `append` sit either side of the title,
   each passed on only when given, and replace that side's `*-icon` and `*-avatar` props, so an
   icon there can take a colour (`<fr-icon color="primary" icon="mdi-star" />`). `actions` lines its
-  content up on the right, and its buttons are text buttons in the theme's primary unless they say
-  otherwise: give a destructive one `color="error"`. VCard's own slots (`loader`, `image`, `text`...) are not forwarded.
+  content up on the right, and the `FrBtn`s in it are text buttons, primary unless they say
+  otherwise: give a destructive one `color="danger"`. VCard's own slots (`loader`, `image`, `text`...) are not forwarded.
 - **`FrAlert`**: a message in a tinted, rounded box. `type` is `success`, `info` (the default),
   `warning` or `danger`, which sets its colour and icon; `icon` replaces the icon. `title` and
   `text` give its content, or the `title` slot and the default slot; `action` sits beside the
@@ -228,11 +227,19 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   beneath it, and stays on one line: in a toolbar it shrinks to the space it is given, and a trail
   too long for it is cut off at the edge.
 
-- **`FrBtn`**: the label is the default slot, in place of `text` (or `icon`), and `prepend` and
-  `append` replace `prepend-icon` and `append-icon`. Its defaults are `color="primary"` and
-  `rounded="lg"`: it stays Vuetify's elevated button, in the theme's primary. Give it another colour
-  for another job (`color="error"` to delete), or `color="default"` for a neutral one, as in an app
-  bar. An icon button (`icon` set) skips both and stays a neutral circle. VBtn's `loader` slot is not forwarded; `loading` still works.
+- **`FrBtn`**: a button in the feral look: primary, filled and raised, rounded `lg`. `label` is
+  its text, or the default slot in its place. `color` is `primary` (the default), `neutral`,
+  `success`, `info`, `warning`, `danger` or `contrast` (for a button on a coloured surface);
+  `variant` is `filled`, `tonal` or `text`; `flat` takes the shadow off a filled button; `size` is
+  `x-small`, `small` or `large`. `icon` sits before the label, or after it with
+  `icon-position="end"`; an icon with no label makes an icon button, which needs an `aria-label`
+  (it warns while developing). `full-width` fills its row; `align="start"` lines its content up at
+  the start and ends long text in an ellipsis; `field-height` makes it exactly as tall as a
+  labelled field beside it. `badge` puts a count (or, `true`, a dot) on its corner through
+  `FrBadge`, with `badge-max`, `badge-color` (`danger` by default) and `badge-label`. `loading`,
+  `disabled`, `href`, `target`, `to` and `type` do what they say; `type` is bound only when set, so
+  a button in a form is not a submit button. In an `FrCard`'s or `FrDialog`'s actions it is a text
+  button unless it sets `variant`. Its look is fixed: a caller's `rounded` or `density` is ignored.
 
 - **`FrCheckbox`**: a compact, primary checkbox. `v-model` is a boolean, or an array that
   `value` is added to when ticked and taken out of when not. `label` names it, or the `label`
@@ -307,7 +314,7 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
     item-value="userId"
     :loading="loading"
   >
-    <template #actions><fr-btn color="primary" text="Add" @click="add" /></template>
+    <template #actions><fr-btn color="primary" label="Add" @click="add" /></template>
     <template #item.actions="{ item }">
       <fr-btn icon="mdi-pencil" variant="text" size="small" @click="edit(item)" />
     </template>
@@ -336,15 +343,15 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
     overrides it.
   - `dividers` puts a divider under the header and above the actions.
   - `persistent` and `scrollable` go to the dialog, both off by default; `id` goes on the card.
-  - `cancel-text` adds a Cancel button in the theme's error colour, neutral when the confirm
-    button is already `error`, which closes the dialog and emits `cancel`. `confirm-text` adds a confirm button, last on the right, which emits
+  - `cancel-text` adds a Cancel button in the danger colour, neutral when the confirm
+    button is already `danger`, which closes the dialog and emits `cancel`. `confirm-text` adds a confirm button, last on the right, which emits
     `confirm` and leaves the dialog open for you to close once the work is done. It is primary
-    unless `confirm-color` says otherwise (`error` to delete), and takes `confirm-disabled` and
+    unless `confirm-color`, one of `FrBtn`'s colours, says otherwise (`danger` to delete), and takes `confirm-disabled` and
     `confirm-loading`. Every feral dialog's buttons then look the same.
 
   Its slots: `activator` (bind its `props` onto your button), the body as the default slot,
   inside the card's text, and `actions`, pushed to the right, before Cancel and the confirm
-  button. Its buttons are primary text buttons unless they say otherwise. Other `VDialog` props
+  button. The `FrBtn`s there are text buttons unless they say otherwise. Other `VDialog` props
   (`fullscreen`, `transition`...) pass through.
 
   ```vue
@@ -357,9 +364,9 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
     persistent
     @confirm="save().then(() => (open = false))"
   >
-    <template #activator="{ props }"><fr-btn v-bind="props" text="Edit" /></template>
+    <template #activator="{ props }"><fr-btn v-bind="props" label="Edit" /></template>
     <fr-autocomplete v-model="plantId" :items="plants" label="Plant" />
-    <template #actions><fr-btn text="Reset" @click="reset" /></template>
+    <template #actions><fr-btn label="Reset" @click="reset" /></template>
   </fr-dialog>
   ```
 
@@ -396,7 +403,7 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   ```vue
   <fr-form ref="form" v-model="valid" @submit="({ valid }) => valid && save()">
     <fr-autocomplete v-model="plantId" :items="plants" label="Plant" :rules="[required]" />
-    <fr-btn type="submit" text="Save" :disabled="valid === false" />
+    <fr-btn type="submit" label="Save" :disabled="valid === false" />
   </fr-form>
   ```
 
@@ -408,8 +415,9 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
 
 - **`FrIconBtn`**: a button showing only an icon, as an edit or delete in a table's row. `icon`
   and `label` are both required: `label` names the button for screen readers (`Edit Tomato`), since
-  the icon says nothing to them. It is small, text and neutral by default, a real button that
-  Enter and Space press, and takes VBtn's other props (`color`, `disabled`, `to`...) and `@click`.
+  the icon says nothing to them. It is an `FrBtn`, so it has the same corners: a text button,
+  neutral and small unless `color` (one of `FrBtn`'s) and `size` say otherwise, and `disabled`. A
+  real button that Enter and Space press, it passes `to`, `id` and `@click` on to the `FrBtn`.
 
   ```vue
   <template #item.actions="{ item }">
@@ -503,7 +511,7 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
 
   ```vue
   <fr-page title="Manage Plants">
-    <template #actions><fr-btn text="Add" @click="add" /></template>
+    <template #actions><fr-btn label="Add" @click="add" /></template>
     <fr-card flush><fr-data-table :headers="headers" :items="plants" /></fr-card>
   </fr-page>
   ```
@@ -596,9 +604,9 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
 
   ```vue
   <div class="d-flex">
-    <fr-btn text="Back" />
+    <fr-btn label="Back" />
     <fr-spacer />
-    <fr-btn color="primary" text="Save" />
+    <fr-btn color="primary" label="Save" />
   </div>
   ```
 

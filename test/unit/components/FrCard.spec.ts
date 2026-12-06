@@ -1,6 +1,6 @@
 import { h } from 'vue';
 import { VBtn, VCard, VCardItem } from 'vuetify/components';
-import { FrBtn, FrCard, frCardActionsDefaults, frCardDefaults } from '../../../src';
+import { FrBtn, FrCard, frCardDefaults } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 describe('FrCard', () => {
@@ -183,16 +183,15 @@ describe('FrCard', () => {
       slots: {
         actions: () => [
           h(FrBtn, { class: 'save' }, () => 'Save'),
-          h(FrBtn, { class: 'delete', color: 'error', variant: 'flat' }, () => 'Delete'),
+          h(FrBtn, { class: 'delete', color: 'danger', variant: 'filled' }, () => 'Delete'),
         ],
       },
     });
     const [save, remove] = wrapper.findAllComponents(VBtn).map((b) => b.classes());
 
     expect(save).toEqual(expect.arrayContaining(['text-primary', 'v-btn--variant-text']));
-    expect(remove).toEqual(expect.arrayContaining(['bg-error', 'v-btn--variant-flat']));
+    expect(remove).toEqual(expect.arrayContaining(['bg-error', 'v-btn--variant-elevated']));
     expect(remove).not.toContain('text-primary');
-    expect(frCardActionsDefaults).toEqual({ VBtn: { color: 'primary' } });
   });
 
   // A plain VBtn, since an FrBtn is primary anywhere: what's checked is that the actions' defaults

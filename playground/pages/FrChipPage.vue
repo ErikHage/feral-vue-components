@@ -72,6 +72,6 @@ const clicks = ref(0);
       removable
       @remove="crops = crops.filter((other) => other !== crop)"
     />
-    <fr-btn v-if="!crops.length" size="small" text="Bring them back" @click="crops = [...CROPS]" />
+    <fr-btn v-if="!crops.length" size="small" label="Bring them back" @click="crops = [...CROPS]" />
   </div>
 </template>

@@ -28,7 +28,7 @@ const one = ref<string | null>('harvest');
         <fr-accordion-panel value="harvest" title="Harvest" text="Pick in August." />
         <fr-accordion-panel value="compost" title="Compost" text="Turn it monthly." />
       </fr-accordion>
-      <fr-btn id="close-all" class="mt-2" size="small" text="Close all" @click="one = null" />
+      <fr-btn id="close-all" class="mt-2" size="small" label="Close all" @click="one = null" />
     </v-col>
     <v-col cols="12" md="6">
       <h3 class="text-body-large mb-2">multiple ({{ open.join(', ') || 'none' }})</h3>

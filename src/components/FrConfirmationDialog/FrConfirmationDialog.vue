@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId, type VNode } from 'vue';
+import type { FrBtnColor } from '../FrBtn';
 import { FrDialog, type FrDialogSize } from '../FrDialog';
 
 defineOptions({ name: 'FrConfirmationDialog' });
@@ -16,8 +17,8 @@ const props = withDefaults(
     confirmText?: string;
     /** The Cancel button's text, "Cancel" by default */
     cancelText?: string;
-    /** The confirm button's colour: the theme's primary unless, say, it deletes (`error`) */
-    confirmColor?: string;
+    /** The confirm button's colour: primary unless, say, it deletes (`danger`) */
+    confirmColor?: FrBtnColor;
     /** Disables the confirm button */
     confirmDisabled?: boolean;
     /** Shows the confirm button loading and keeps the dialog from closing until it stops */

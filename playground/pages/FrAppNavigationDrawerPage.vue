@@ -52,8 +52,8 @@ const collapsedSections = ref<string[]>(['Recordkeeping']);
     <fr-btn
       v-if="mobile"
       id="open"
-      :text="open ? 'Close' : 'Open'"
-      prepend-icon="mdi-menu"
+      :label="open ? 'Close' : 'Open'"
+      icon="mdi-menu"
       @click="open = !open"
     />
     <span class="text-medium-emphasis">

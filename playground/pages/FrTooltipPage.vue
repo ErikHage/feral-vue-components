@@ -26,7 +26,7 @@ const rail = ref(true);
       <h3 class="text-body-large mb-2">Default slot in place of text, on top</h3>
       <fr-tooltip location="top">
         <template #activator="{ props }">
-          <fr-btn id="copy" v-bind="props" prepend-icon="mdi-content-copy" text="Copy link" />
+          <fr-btn id="copy" v-bind="props" icon="mdi-content-copy" label="Copy link" />
         </template>
         <span id="rich">Copy to clipboard: <kbd>ctrl</kbd>+<kbd>c</kbd></span>
       </fr-tooltip>

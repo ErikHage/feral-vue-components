@@ -49,7 +49,7 @@ const count = ref(3);
     </div>
   </div>
   <fr-inline class="mt-8">
-    <fr-btn id="more" text="One more" @click="count++" />
-    <fr-btn id="clear" variant="outlined" text="Read them all (0 hides it)" @click="count = 0" />
+    <fr-btn id="more" label="One more" @click="count++" />
+    <fr-btn id="clear" variant="tonal" label="Read them all (0 hides it)" @click="count = 0" />
   </fr-inline>
 </template>

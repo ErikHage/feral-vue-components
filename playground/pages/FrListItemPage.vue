@@ -42,7 +42,7 @@ const selected = ref<string[]>([]);
           <template #append>
             <fr-btn
               :icon="item.pendingRemove ? 'mdi-close' : 'mdi-delete'"
-              :color="item.pendingRemove ? undefined : 'error'"
+              :color="item.pendingRemove ? 'neutral' : 'danger'"
               :aria-label="item.pendingRemove ? 'Keep' : 'Remove'"
               variant="text"
               size="small"

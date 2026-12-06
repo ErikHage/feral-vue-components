@@ -8,9 +8,9 @@
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">Between a form's buttons</h3>
       <div id="bar" class="d-flex pa-2 border rounded-lg">
-        <fr-btn id="back" variant="text" text="Back" />
+        <fr-btn id="back" variant="text" label="Back" />
         <fr-spacer id="bar-spacer" />
-        <fr-btn id="save" color="primary" text="Save" />
+        <fr-btn id="save" color="primary" label="Save" />
       </div>
     </fr-col>
     <fr-col cols="12" md="6">

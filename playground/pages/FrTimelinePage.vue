@@ -38,8 +38,8 @@ const edited = ref('');
           id="edit"
           size="small"
           color="warning"
-          prepend-icon="mdi-pencil"
-          :text="`Edit ${records.length}`"
+          icon="mdi-pencil"
+          :label="`Edit ${records.length}`"
           @click="edited = shown"
         />
       </template>

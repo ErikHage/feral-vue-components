@@ -38,7 +38,7 @@ const open = ref(false);
     title="Delete planting"
     cancel-text="Cancel"
     confirm-text="Delete"
-    confirm-color="error"
+    confirm-color="danger"
     hide-cancel
     size="auto"
     :confirm-disabled="false"

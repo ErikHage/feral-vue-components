@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const snippet = `<fr-card title="Harvest" subtitle="Tomatoes">
   <p class="px-4">Three kilos this week.</p>
-  <template #actions><fr-btn text="Save" /></template>
+  <template #actions><fr-btn label="Save" /></template>
 </fr-card>`;
 </script>
 

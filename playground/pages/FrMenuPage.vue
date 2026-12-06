@@ -33,13 +33,13 @@ const hovered = ref(false);
       </h3>
       <fr-menu v-model="open" :close-on-content-click="false" location="end">
         <template #activator="{ props, isActive }">
-          <fr-btn v-bind="props" :text="isActive ? 'Hide filters' : 'Filters'" />
+          <fr-btn v-bind="props" :label="isActive ? 'Hide filters' : 'Filters'" />
         </template>
         <template #default="{ isActive }">
           <fr-card id="filters" title="Filters" min-width="250">
             <div class="px-4"><fr-checkbox label="Only this year" hide-details /></div>
             <template #actions>
-              <fr-btn text="Done" @click="isActive.value = false" />
+              <fr-btn label="Done" @click="isActive.value = false" />
             </template>
           </fr-card>
         </template>

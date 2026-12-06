@@ -102,7 +102,7 @@ describe('FrDialog', () => {
     const wrapper = await mountOpen(
       {},
       {
-        actions: () => [h(FrBtn, () => 'Save'), h(FrBtn, { color: 'error' }, () => 'Delete')],
+        actions: () => [h(FrBtn, () => 'Save'), h(FrBtn, { color: 'danger' }, () => 'Delete')],
       },
     );
     const [save, remove] = wrapper.findAllComponents(VBtn).map((b) => b.classes());
@@ -199,7 +199,7 @@ describe('FrDialog', () => {
   it('colours, disables and loads the confirm button as told', async () => {
     const onConfirm = vi.fn();
     await mountOpen(
-      { confirmText: 'Delete', confirmColor: 'error', confirmDisabled: true },
+      { confirmText: 'Delete', confirmColor: 'danger', confirmDisabled: true },
       {},
       { onConfirm },
     );
@@ -216,7 +216,7 @@ describe('FrDialog', () => {
   });
 
   it('makes Cancel neutral when the confirm button is red', async () => {
-    await mountOpen({ cancelText: 'Cancel', confirmText: 'Delete', confirmColor: 'error' });
+    await mountOpen({ cancelText: 'Cancel', confirmText: 'Delete', confirmColor: 'danger' });
     const cancel = card()?.querySelector('.fr-dialog__cancel');
 
     expect(cancel?.classList).not.toContain('text-error');

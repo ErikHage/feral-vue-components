@@ -25,7 +25,7 @@ const frost = ref(true);
         label="I want to delete this item"
         hide-details
       />
-      <fr-btn color="error" text="Delete" :disabled="!confirmed" />
+      <fr-btn color="danger" label="Delete" :disabled="!confirmed" />
     </fr-col>
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">

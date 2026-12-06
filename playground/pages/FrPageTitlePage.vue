@@ -8,15 +8,15 @@
   <h3 class="text-body-large mb-2">With actions</h3>
   <fr-page-title id="with-actions" title="Manage Plants" tag="h2" class="mb-6">
     <template #actions>
-      <fr-btn text="Add" />
-      <fr-btn text="Refresh" color="default" />
+      <fr-btn label="Add" />
+      <fr-btn label="Refresh" color="neutral" />
     </template>
   </fr-page-title>
   <h3 class="text-body-large mb-2">Title only</h3>
   <fr-page-title title="Harvests" tag="h2" class="mb-6" />
   <h3 class="text-body-large mb-2">FrPage: a fluid container, its title, then the content</h3>
   <fr-page title="Activity Schedules" class="border rounded-lg">
-    <template #actions><fr-btn text="Create" /></template>
+    <template #actions><fr-btn label="Create" /></template>
     <fr-card title="A card in the page">The content runs the full width.</fr-card>
   </fr-page>
 </template>

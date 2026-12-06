@@ -48,10 +48,10 @@ function save() {
       @close="closes++"
     >
       <template #activator="{ props }">
-        <fr-btn v-bind="props" color="primary" :text="`Edit planting (saved: ${saved})`" />
+        <fr-btn v-bind="props" color="primary" :label="`Edit planting (saved: ${saved})`" />
       </template>
       <template #actions-start>
-        <fr-btn color="error" text="Delete" :disabled="saving" />
+        <fr-btn color="danger" label="Delete" :disabled="saving" />
       </template>
       <fr-autocomplete
         v-model="plantId"
@@ -63,7 +63,7 @@ function save() {
     </fr-dialog>
 
     <fr-dialog title="No v-model" closable>
-      <template #activator="{ props }"><fr-btn v-bind="props" text="Activator only" /></template>
+      <template #activator="{ props }"><fr-btn v-bind="props" label="Activator only" /></template>
       Opened by its activator, closed by its close button or by clicking outside.
     </fr-dialog>
 
@@ -75,7 +75,7 @@ function save() {
       closable
     >
       <template #activator="{ props }"
-        ><fr-btn v-bind="props" variant="tonal" :text="size"
+        ><fr-btn v-bind="props" variant="tonal" :label="size"
       /></template>
       A {{ size }} dialog.
     </fr-dialog>
@@ -88,19 +88,19 @@ function save() {
       closable
     >
       <template #activator="{ props }"
-        ><fr-btn v-bind="props" variant="tonal" text="Scrollable"
+        ><fr-btn v-bind="props" variant="tonal" label="Scrollable"
       /></template>
       <p v-for="n in 40" :key="n">Line {{ n }} of a long body.</p>
-      <template #actions><fr-btn text="Done" /></template>
+      <template #actions><fr-btn label="Done" /></template>
     </fr-dialog>
 
-    <fr-btn variant="tonal" text="Opened by v-model" @click="picking = true" />
+    <fr-btn variant="tonal" label="Opened by v-model" @click="picking = true" />
     <fr-dialog v-model="picking" title="Pick a plant" closable dividers scrollable>
       <template #header>
         <fr-text-field v-model="search" label="Search" />
       </template>
       <p v-for="n in 20" :key="n">Plant {{ n }} {{ search }}</p>
-      <template #actions><fr-btn text="Done" @click="picking = false" /></template>
+      <template #actions><fr-btn label="Done" @click="picking = false" /></template>
     </fr-dialog>
   </div>
 </template>

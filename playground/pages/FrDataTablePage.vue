@@ -82,7 +82,7 @@ function reload() {
     </template>
     <template #loading>Fetching users…</template>
   </fr-data-table>
-  <fr-btn class="mb-6" size="small" text="Reload (shows the loading slot)" @click="reload" />
+  <fr-btn class="mb-6" size="small" label="Reload (shows the loading slot)" @click="reload" />
   <h3 class="text-body-large mb-2">No items: the no-data slot</h3>
   <fr-data-table :headers="headers" :items="[]">
     <template #no-data>No users yet. Invite one first.</template>

@@ -1,6 +1,7 @@
 import { h } from 'vue';
-import { VBtn, VIcon } from 'vuetify/components';
-import { FrBtn, frBtnDefaults } from '../../../src';
+import { VBadge, VBtn } from 'vuetify/components';
+import { FrBtn } from '../../../src';
+import { FrBtnContextProvider } from '../../../src/components/FrBtn/context';
 import { mountWithVuetify } from '../helpers/mount';
 
 describe('FrBtn', () => {
@@ -15,142 +16,272 @@ describe('FrBtn', () => {
     warn.mockRestore();
   });
 
+  const btnOf = (wrapper: ReturnType<typeof mountWithVuetify>) => wrapper.findComponent(VBtn);
+
   it('renders exactly one VBtn, marked fr-btn', () => {
-    const wrapper = mountWithVuetify(FrBtn);
+    const wrapper = mountWithVuetify(FrBtn, { props: { label: 'Save' } });
 
     expect(wrapper.findAllComponents(VBtn)).toHaveLength(1);
+    expect(wrapper.element.tagName).toBe('BUTTON');
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-btn', 'fr-btn']));
   });
 
-  it("applies the feral defaults, keeping Vuetify's elevated variant", () => {
-    const btn = mountWithVuetify(FrBtn).findComponent(VBtn);
+  it('is primary, filled and raised, rounded lg, at the standard size', () => {
+    const btn = btnOf(mountWithVuetify(FrBtn, { props: { label: 'Save' } }));
 
-    expect(btn.props()).toMatchObject({ color: 'primary', rounded: 'lg', variant: 'elevated' });
-    expect(btn.classes()).toContain('bg-primary');
-    expect(frBtnDefaults).toEqual({ color: 'primary', rounded: 'lg' });
+    expect(btn.props()).toMatchObject({
+      color: 'primary',
+      variant: 'elevated',
+      rounded: 'lg',
+      size: 'default',
+      density: 'default',
+      block: false,
+    });
   });
 
-  it('lets the caller override color', () => {
-    const btn = mountWithVuetify(FrBtn, { props: { color: 'error' } }).findComponent(VBtn);
-
-    expect(btn.classes()).toContain('bg-error');
-    expect(btn.classes()).not.toContain('bg-primary');
-  });
-
-  it('is neutral given color="default", which names no theme colour', () => {
-    const btn = mountWithVuetify(FrBtn, { props: { color: 'default' } }).findComponent(VBtn);
-
-    expect(btn.classes()).not.toContain('bg-primary');
-    expect(btn.attributes('style') ?? '').not.toContain('background');
+  it('shows the label, or the default slot in its place', () => {
+    expect(mountWithVuetify(FrBtn, { props: { label: 'Save' } }).text()).toBe('Save');
+    expect(
+      mountWithVuetify(FrBtn, {
+        props: { label: 'Prop' },
+        slots: { default: () => h('strong', 'Slot') },
+      }).html(),
+    ).toContain('<strong>Slot</strong>');
   });
 
   it.each([
-    ['an icon name', 'mdi-sprout'],
-    ['bare, as <fr-btn icon>', ''],
-    ['true', true],
-  ])("keeps an icon button Vuetify's circle, with icon %s", (_, icon) => {
-    const btn = mountWithVuetify(FrBtn, { attrs: { icon } }).findComponent(VBtn);
-
-    expect(btn.props('rounded')).toBeUndefined();
-    expect(btn.props('color')).toBeUndefined();
-    expect(btn.classes()).toContain('v-btn--icon');
-  });
-
-  it('rounds a button whose icon is false like any other', () => {
-    const btn = mountWithVuetify(FrBtn, { attrs: { icon: false } }).findComponent(VBtn);
-
-    expect(btn.props('rounded')).toBe('lg');
-  });
-
-  it('lets the caller round an icon button too', () => {
-    const btn = mountWithVuetify(FrBtn, {
-      attrs: { icon: 'mdi-sprout', rounded: 'lg' },
-    }).findComponent(VBtn);
-
-    expect(btn.props('rounded')).toBe('lg');
-  });
-
-  it('lets the caller override rounded', () => {
-    const btn = mountWithVuetify(FrBtn, { props: { rounded: 0 } }).findComponent(VBtn);
-
-    expect(btn.props('rounded')).toBe(0);
-  });
-
-  it('shows the text prop without a default slot', () => {
-    const wrapper = mountWithVuetify(FrBtn, { props: { text: 'Save' } });
-
-    expect(wrapper.find('.v-btn__content').text()).toBe('Save');
-  });
-
-  it('shows the icon prop without a default slot', () => {
-    const wrapper = mountWithVuetify(FrBtn, { props: { icon: 'mdi-sprout' } });
-
-    expect(wrapper.find('.v-btn__content').findComponent(VIcon).exists()).toBe(true);
-  });
-
-  it('shows the default slot in place of the text', () => {
-    const wrapper = mountWithVuetify(FrBtn, {
-      props: { text: 'Prop' },
-      slots: { default: () => h('b', { class: 'label' }, 'Save') },
-    });
-
-    expect(wrapper.find('.v-btn__content .label').text()).toBe('Save');
-    expect(wrapper.text()).not.toContain('Prop');
-  });
-
-  it.each(['prepend', 'append'] as const)('shows the %s icon prop without the slot', (side) => {
-    const wrapper = mountWithVuetify(FrBtn, { props: { [`${side}Icon`]: 'mdi-sprout' } });
-
-    expect(wrapper.find(`.v-btn__${side} .mdi-sprout`).exists()).toBe(true);
-  });
-
-  it.each(['prepend', 'append'] as const)('shows the %s slot in place of its icon', (side) => {
-    const wrapper = mountWithVuetify(FrBtn, {
-      props: { [`${side}Icon`]: 'mdi-sprout', text: 'Save' },
-      slots: { [side]: () => h('span', { class: 'mark' }, '*') },
-    });
-
-    expect(wrapper.find(`.v-btn__${side} .mark`).text()).toBe('*');
-    expect(wrapper.find(`.v-btn__${side} .v-icon`).exists()).toBe(false);
-  });
-
-  it('renders no prepend or append area without an icon or slot', () => {
-    const wrapper = mountWithVuetify(FrBtn, { props: { text: 'Save' } });
-
-    expect(wrapper.find('.v-btn__prepend').exists()).toBe(false);
-    expect(wrapper.find('.v-btn__append').exists()).toBe(false);
-  });
-
-  it('passes VBtn props through', () => {
-    const wrapper = mountWithVuetify(FrBtn, {
-      props: { text: 'Save', color: 'primary', size: 'small', variant: 'text', disabled: true },
-    });
-
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining([
-        'text-primary',
-        'v-btn--size-small',
-        'v-btn--variant-text',
-        'v-btn--disabled',
-      ]),
+    ['neutral', undefined],
+    ['success', 'success'],
+    ['info', 'info'],
+    ['warning', 'warning'],
+    ['danger', 'error'],
+    ['contrast', 'white'],
+  ] as const)('draws color %s in Vuetify colour %s', (color, vuetify) => {
+    expect(btnOf(mountWithVuetify(FrBtn, { props: { color, label: 'Go' } })).props('color')).toBe(
+      vuetify,
     );
+  });
+
+  it.each([
+    [{}, 'elevated'],
+    [{ flat: true }, 'flat'],
+    [{ variant: 'tonal' }, 'tonal'],
+    [{ variant: 'text' }, 'text'],
+    [{ variant: 'text', flat: true }, 'text'],
+  ] as const)('draws %o as Vuetify variant %s', (props, vuetify) => {
+    expect(
+      btnOf(mountWithVuetify(FrBtn, { props: { label: 'Go', ...props } })).props('variant'),
+    ).toBe(vuetify);
+  });
+
+  it.each(['x-small', 'small', 'large'] as const)('passes size %s on', (size) => {
+    expect(btnOf(mountWithVuetify(FrBtn, { props: { size, label: 'Go' } })).props('size')).toBe(
+      size,
+    );
+  });
+
+  it('puts the icon before the label, or after it with icon-position end', () => {
+    const start = mountWithVuetify(FrBtn, { props: { icon: 'mdi-content-save', label: 'Save' } });
+    const end = mountWithVuetify(FrBtn, {
+      props: { icon: 'mdi-chevron-right', iconPosition: 'end', label: 'Next' },
+    });
+
+    expect(btnOf(start).props()).toMatchObject({
+      prependIcon: 'mdi-content-save',
+      appendIcon: undefined,
+      icon: false,
+    });
+    expect(start.find('.v-btn__prepend .mdi-content-save').exists()).toBe(true);
+    expect(btnOf(end).props()).toMatchObject({
+      prependIcon: undefined,
+      appendIcon: 'mdi-chevron-right',
+    });
+  });
+
+  it('is an icon button, comfortable and rounded lg, with an icon and no text', () => {
+    const wrapper = mountWithVuetify(FrBtn, {
+      props: { icon: 'mdi-sprout' },
+      attrs: { 'aria-label': 'Sprout' },
+    });
+
+    expect(btnOf(wrapper).props()).toMatchObject({
+      icon: 'mdi-sprout',
+      density: 'comfortable',
+      rounded: 'lg',
+      color: 'primary',
+      prependIcon: undefined,
+    });
+    expect(wrapper.classes()).toContain('v-btn--icon');
+    expect(wrapper.attributes('aria-label')).toBe('Sprout');
+  });
+
+  it('is an icon button with the icon slot in place of the icon prop', () => {
+    const wrapper = mountWithVuetify(FrBtn, {
+      attrs: { 'aria-labelledby': 'elsewhere' },
+      slots: { icon: () => h('span', { class: 'custom-icon' }, '🌱') },
+    });
+
+    expect(btnOf(wrapper).props('icon')).toBe(true);
+    expect(wrapper.find('.custom-icon').exists()).toBe(true);
+  });
+
+  it('warns about an icon button that nothing names', () => {
+    warn.mockImplementation(() => {});
+    mountWithVuetify(FrBtn, { props: { icon: 'mdi-sprout' } });
+    mountWithVuetify(FrBtn, { slots: { icon: () => '🌱' } });
+
+    expect(String(warn.mock.calls[0]?.[0])).toContain(
+      'FrBtn with icon mdi-sprout has no label or aria-label',
+    );
+    expect(String(warn.mock.calls[1]?.[0])).toContain('FrBtn with icon (slot) has no label');
+    warn.mockReset();
+  });
+
+  it('passes loading, disabled, full-width, href, target and to on', () => {
+    const btn = btnOf(
+      mountWithVuetify(FrBtn, {
+        props: {
+          label: 'Go',
+          loading: true,
+          disabled: true,
+          fullWidth: true,
+          href: 'https://example.com',
+          target: '_blank',
+        },
+      }),
+    );
+
+    expect(btn.props()).toMatchObject({
+      loading: true,
+      disabled: true,
+      block: true,
+      href: 'https://example.com',
+    });
+    expect(btn.attributes('target')).toBe('_blank');
+  });
+
+  it('binds type only when set, so a button in a form stays type="button"', () => {
+    expect(mountWithVuetify(FrBtn, { props: { label: 'Go' } }).attributes('type')).toBe('button');
+    expect(
+      mountWithVuetify(FrBtn, { props: { label: 'Go', type: 'submit' } }).attributes('type'),
+    ).toBe('submit');
+  });
+
+  it('lines its content up at the start with align start', () => {
+    const wrapper = mountWithVuetify(FrBtn, { props: { label: 'Go', align: 'start' } });
+
+    expect(wrapper.classes()).toContain('fr-btn--start');
+    expect(wrapper.find('.v-btn__content > .fr-btn__label').classes()).toContain('text-truncate');
+    expect(wrapper.find('.fr-btn__label').text()).toBe('Go');
+    expect(mountWithVuetify(FrBtn, { props: { label: 'Go' } }).classes()).not.toContain(
+      'fr-btn--start',
+    );
+  });
+
+  it('sits under a blank line as tall as a field label with field-height', () => {
+    const wrapper = mountWithVuetify(FrBtn, {
+      props: { label: 'Search', fieldHeight: true },
+      attrs: { id: 'search' },
+    });
+    const spacer = wrapper.find('.fr-btn-field > span');
+
+    expect(wrapper.classes()).toContain('fr-btn-field');
+    expect(spacer.attributes('aria-hidden')).toBe('true');
+    expect(spacer.element.textContent).toBe(' ');
+    expect(spacer.classes()).toEqual(
+      expect.arrayContaining(['text-body-medium', 'font-weight-semibold', 'mb-2']),
+    );
+    expect(wrapper.find('#search').classes()).toContain('fr-btn--field-height');
+  });
+
+  it('wraps the button in a counting badge, its attributes still on the button', () => {
+    const wrapper = mountWithVuetify(FrBtn, {
+      props: { label: 'Inbox', badge: 120, badgeMax: 99, badgeColor: 'info', badgeLabel: 'unread' },
+      attrs: { id: 'inbox' },
+    });
+    const badge = wrapper.findComponent(VBadge);
+
+    expect(badge.props()).toMatchObject({ content: '99+', color: 'info', dot: false });
+    expect(wrapper.classes()).toContain('fr-btn-badge');
+    expect(wrapper.find('#inbox').classes()).toContain('fr-btn');
+  });
+
+  it('shows a dot badge for badge true, in danger by default', () => {
+    const badge = mountWithVuetify(FrBtn, { props: { label: 'Inbox', badge: true } }).findComponent(
+      VBadge,
+    );
+
+    expect(badge.props()).toMatchObject({ dot: true, color: 'error' });
+  });
+
+  it('stretches the badge with full-width and field-height', () => {
+    const wrapper = mountWithVuetify(FrBtn, {
+      props: { label: 'Filters', badge: 2, fullWidth: true, fieldHeight: true },
+    });
+
+    expect(wrapper.find('.fr-btn-badge').classes()).toEqual(
+      expect.arrayContaining(['fr-btn-badge--block', 'fr-btn-badge--stretch']),
+    );
+  });
+
+  it('has no badge for badge false or unset', () => {
+    expect(
+      mountWithVuetify(FrBtn, { props: { label: 'Go' } })
+        .findComponent(VBadge)
+        .exists(),
+    ).toBe(false);
+    expect(
+      mountWithVuetify(FrBtn, { props: { label: 'Go', badge: false } })
+        .findComponent(VBadge)
+        .exists(),
+    ).toBe(false);
+  });
+
+  it('takes its variant from an action bar, unless it says otherwise', () => {
+    const wrapper = mountWithVuetify(FrBtnContextProvider, {
+      props: { variant: 'text' },
+      slots: {
+        default: () => [
+          h(FrBtn, { class: 'save', label: 'Save' }),
+          h(FrBtn, { class: 'delete', label: 'Delete', variant: 'filled' }),
+        ],
+      },
+    });
+
+    expect(wrapper.find('.save').classes()).toContain('v-btn--variant-text');
+    expect(wrapper.find('.delete').classes()).toContain('v-btn--variant-elevated');
+  });
+
+  it('is flat inside a flat context', () => {
+    const wrapper = mountWithVuetify(FrBtnContextProvider, {
+      props: { flat: true },
+      slots: { default: () => h(FrBtn, { label: 'Save' }) },
+    });
+
+    expect(wrapper.find('.v-btn').classes()).toContain('v-btn--variant-flat');
+  });
+
+  it('renders nothing from an empty context', () => {
+    expect(mountWithVuetify(FrBtnContextProvider).html()).toBe('');
   });
 
   it('emits click to the caller', async () => {
     const onClick = vi.fn();
-    const wrapper = mountWithVuetify(FrBtn, { props: { text: 'Save' }, attrs: { onClick } });
+    const wrapper = mountWithVuetify(FrBtn, { props: { label: 'Go' }, attrs: { onClick } });
 
     await wrapper.trigger('click');
 
     expect(onClick).toHaveBeenCalledOnce();
   });
 
-  it('passes through attributes and classes', () => {
+  it("keeps its look over the caller's attributes, and passes the rest through", () => {
     const wrapper = mountWithVuetify(FrBtn, {
-      attrs: { class: 'plot-btn', 'data-test': 'btn', id: 'plot' },
+      props: { label: 'Go' },
+      attrs: { rounded: 0, density: 'compact', class: 'go', 'data-test': 'go', id: 'go' },
     });
 
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-btn', 'fr-btn', 'plot-btn']));
-    expect(wrapper.attributes()).toMatchObject({ 'data-test': 'btn', id: 'plot' });
+    expect(btnOf(wrapper).props()).toMatchObject({ rounded: 'lg', density: 'default' });
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-btn', 'go']));
+    expect(wrapper.attributes()).toMatchObject({ 'data-test': 'go', id: 'go' });
   });
 });

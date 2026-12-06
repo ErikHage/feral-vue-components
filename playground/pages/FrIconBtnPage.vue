@@ -26,10 +26,10 @@ const pressed = ref('nothing yet');
       </div>
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Overridden: color="error", size="default", disabled</h3>
+      <h3 class="text-body-large mb-2">Overridden: color="danger", size="large", disabled</h3>
       <div class="d-flex align-center ga-1 pa-2 border rounded-lg">
-        <fr-icon-btn icon="mdi-delete" label="Delete" color="error" />
-        <fr-icon-btn icon="mdi-sprout" label="Grow" size="default" />
+        <fr-icon-btn id="delete-danger" icon="mdi-delete" label="Delete" color="danger" />
+        <fr-icon-btn id="grow-large" icon="mdi-sprout" label="Grow" size="large" />
         <fr-icon-btn icon="mdi-pencil" label="Edit" disabled />
       </div>
     </fr-col>

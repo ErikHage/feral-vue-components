@@ -27,7 +27,7 @@ const loading = ref(true);
         <fr-btn
           size="small"
           variant="text"
-          :text="loading ? 'Finish loading' : 'Load again'"
+          :label="loading ? 'Finish loading' : 'Load again'"
           @click="loading = !loading"
         />
       </h3>

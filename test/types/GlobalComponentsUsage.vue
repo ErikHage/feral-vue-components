@@ -31,7 +31,7 @@
   <fr-fab icon="mdi-plus" label="Add a plot" location="top-start" extended />
   <fr-badge :content="3">Inbox</fr-badge>
   <fr-breadcrumbs :items="[{ title: 'Home', href: '/' }, { title: 'Tomato' }]" />
-  <fr-btn text="Save" color="primary" />
+  <fr-btn label="Save" color="primary" />
   <fr-checkbox label="Climbing" />
   <fr-chip label="Tomato" />
   <fr-chip-group :options="['Tall', 'Short']" wrap />
@@ -123,7 +123,7 @@
   <fr-badge :content="120" max="99" />
   <!-- @vue-expect-error breadcrumb items are objects with a title -->
   <fr-breadcrumbs :items="['Home', 'Tomato']" />
-  <!-- @vue-expect-error not one of VBtn's variants -->
+  <!-- @vue-expect-error a button's variant is filled, tonal or text -->
   <fr-btn variant="not-a-variant" />
   <!-- @vue-expect-error a checkbox's description is text -->
   <fr-checkbox :description="3" />

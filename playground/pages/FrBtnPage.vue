@@ -3,6 +3,7 @@ import { ref } from 'vue';
 
 const clicks = ref(0);
 const loading = ref(false);
+const unread = ref(3);
 
 function load() {
   loading.value = true;
@@ -13,29 +14,80 @@ function load() {
 <template>
   <h2 class="text-headline-small mb-4">FrBtn</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VBtn</code>. Default: <code>rounded="lg"</code>; it stays Vuetify's elevated button.
-    Its slots are its own: the label as the default slot, in place of <code>text</code>, and
-    <code>prepend</code> and <code>append</code>, in place of their icons.
+    A button in the feral look: primary, filled and raised, rounded <code>lg</code>, unless
+    <code>color</code>, <code>variant</code>, <code>flat</code> or <code>size</code> say otherwise.
+    In an FrCard's or FrDialog's actions it is a text button unless <code>variant</code> is set.
   </p>
+  <h3 class="text-body-large mb-2">Colours</h3>
   <div class="d-flex flex-wrap align-center ga-4 mb-6">
-    <fr-btn text="Default" />
-    <fr-btn color="primary" text="Primary" />
-    <fr-btn color="error" text="Error" />
-    <fr-btn color="primary" size="small" text="Small" />
-    <fr-btn variant="text" text="Text variant" />
-    <fr-btn variant="tonal" color="primary" text="Tonal" />
-    <fr-btn color="primary" rounded="0" text="rounded 0" />
+    <fr-btn id="btn-default" label="Default" />
+    <fr-btn
+      v-for="color in ['neutral', 'success', 'info', 'warning', 'danger']"
+      :id="`btn-${color}`"
+      :key="color"
+      :color="color"
+      :label="color"
+    />
+    <div class="bg-primary pa-2 rounded-lg">
+      <fr-btn id="btn-contrast" color="contrast" variant="tonal" label="Contrast on primary" />
+    </div>
   </div>
-  <div class="d-flex flex-wrap align-center ga-4">
-    <fr-btn color="primary" prepend-icon="mdi-content-save" text="Prepend icon" />
-    <fr-btn color="primary" append-icon="mdi-chevron-right" text="Append icon" />
+  <h3 class="text-body-large mb-2">Variants, flat and sizes</h3>
+  <div class="d-flex flex-wrap align-center ga-4 mb-6">
+    <fr-btn id="btn-flat" flat label="Flat" />
+    <fr-btn id="btn-tonal" variant="tonal" label="Tonal" />
+    <fr-btn id="btn-text" variant="text" label="Text" />
+    <fr-btn id="btn-text-neutral" variant="text" color="neutral" label="Neutral text" />
+    <fr-btn size="x-small" label="x-small" />
+    <fr-btn size="small" label="small" />
+    <fr-btn size="large" label="large" />
+  </div>
+  <h3 class="text-body-large mb-2">Icons, slots, loading, links</h3>
+  <div class="d-flex flex-wrap align-center ga-4 mb-6">
+    <fr-btn id="btn-icon-start" icon="mdi-content-save" label="Save" />
+    <fr-btn id="btn-icon-end" icon="mdi-chevron-right" icon-position="end" label="Next" />
     <fr-btn color="success" @click="clicks++">
       Default slot: <strong class="ml-1">{{ clicks }} clicks</strong>
     </fr-btn>
-    <fr-btn color="secondary" text="Prepend slot">
-      <template #prepend><span class="text-title-large">🌱</span></template>
-    </fr-btn>
-    <fr-btn icon="mdi-sprout" color="primary" aria-label="Sprout" />
-    <fr-btn color="primary" :loading="loading" text="Loading" @click="load" />
+    <fr-btn id="btn-icon-only" icon="mdi-sprout" aria-label="Sprout" />
+    <fr-btn id="btn-loading" :loading="loading" label="Loading" @click="load" />
+    <fr-btn disabled label="Disabled" />
+    <fr-btn id="btn-link" href="https://vuetifyjs.com" target="_blank" label="A link" />
+    <fr-btn to="/fr-card" variant="tonal" label="To FrCard" />
+  </div>
+  <h3 class="text-body-large mb-2">Badges</h3>
+  <div class="d-flex flex-wrap align-center ga-6 mb-6">
+    <fr-btn
+      id="btn-badge"
+      icon="mdi-bell-outline"
+      aria-label="Notifications"
+      :badge="unread"
+      :badge-max="99"
+      badge-label="unread"
+      color="neutral"
+      variant="tonal"
+    />
+    <fr-btn id="btn-badge-dot" label="Inbox" :badge="true" />
+    <fr-btn id="btn-badge-max" label="Many" :badge="120" :badge-max="99" badge-color="info" />
+    <fr-btn label="One more" variant="text" @click="unread++" />
+    <fr-btn label="Read all (0 hides it)" variant="text" @click="unread = 0" />
+  </div>
+  <h3 class="text-body-large mb-2">full-width, align start, field-height</h3>
+  <div style="max-width: 320px" class="mb-4">
+    <fr-btn id="btn-full" full-width label="Full width" />
+    <fr-btn
+      id="btn-start"
+      class="mt-2"
+      full-width
+      align="start"
+      variant="tonal"
+      icon="mdi-sprout"
+      label="A long choice that lines up at the start and ends in an ellipsis"
+    />
+  </div>
+  <div class="d-flex align-start ga-4">
+    <fr-text-field label="Search" placeholder="Tomato" width="240" />
+    <fr-btn id="btn-field" field-height icon="mdi-magnify" label="Search" />
+    <fr-btn id="btn-field-badge" field-height :badge="2" variant="tonal" label="Filters" />
   </div>
 </template>

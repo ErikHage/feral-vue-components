@@ -29,7 +29,7 @@ function startUpload() {
           id="more"
           size="small"
           variant="text"
-          text="+10"
+          label="+10"
           @click="progress = Math.min(100, progress + 10)"
         />
       </h3>
@@ -41,7 +41,7 @@ function startUpload() {
       <h3 class="text-body-large mb-2">
         model-value, undefined until it arrives (uploaded:
         <span id="uploaded">{{ uploaded }}</span>)
-        <fr-btn id="upload" size="small" variant="text" text="Upload" @click="startUpload" />
+        <fr-btn id="upload" size="small" variant="text" label="Upload" @click="startUpload" />
       </h3>
       <fr-spinner id="late" :model-value="uploaded" size="64" color="success" />
     </fr-col>

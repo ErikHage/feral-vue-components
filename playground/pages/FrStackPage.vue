@@ -21,7 +21,7 @@ const tasks = [
   <fr-stack id="plain" :max-width="480" class="mb-6">
     <fr-text-field label="Plot" />
     <fr-text-field label="Crop" />
-    <fr-btn text="Save" color="primary" />
+    <fr-btn label="Save" color="primary" />
   </fr-stack>
 
   <h3 class="text-body-large mb-2">gap small, align start</h3>

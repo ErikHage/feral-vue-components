@@ -1,5 +1,5 @@
 import { VBtn } from 'vuetify/components';
-import { FrIconBtn, frIconBtnDefaults } from '../../../src';
+import { FrIconBtn } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 const edit = { icon: 'mdi-pencil', label: 'Edit Tomato' };
@@ -34,25 +34,29 @@ describe('FrIconBtn', () => {
     expect(wrapper.text()).toBe('');
   });
 
-  it('applies the feral defaults: small, text, neutral', () => {
+  it("is small, text and neutral, with FrBtn's corners", () => {
     const btn = mountWithVuetify(FrIconBtn, { props: edit }).findComponent(VBtn);
 
-    expect(btn.props()).toMatchObject({ variant: 'text', size: 'small' });
+    expect(btn.props()).toMatchObject({ variant: 'text', size: 'small', rounded: 'lg' });
     expect(btn.props('color')).toBeUndefined();
-    expect(frIconBtnDefaults).toEqual({ variant: 'text', size: 'small' });
+    expect(btn.classes()).toContain('fr-btn');
   });
 
-  it.each([
-    ['variant', 'tonal'],
-    ['size', 'default'],
-    ['color', 'error'],
-  ] as const)('lets the caller override %s', (prop, value) => {
+  it('takes a colour and a size', () => {
     const btn = mountWithVuetify(FrIconBtn, {
-      props: edit,
-      attrs: { [prop]: value },
+      props: { ...edit, color: 'danger', size: 'large' },
     }).findComponent(VBtn);
 
-    expect(btn.props(prop)).toBe(value);
+    expect(btn.props()).toMatchObject({ color: 'error', size: 'large' });
+  });
+
+  it('stays a text button whatever variant the caller passes', () => {
+    const btn = mountWithVuetify(FrIconBtn, {
+      props: edit,
+      attrs: { variant: 'tonal' },
+    }).findComponent(VBtn);
+
+    expect(btn.props('variant')).toBe('text');
   });
 
   it('emits click to the caller, and not when disabled', async () => {
@@ -62,7 +66,7 @@ describe('FrIconBtn', () => {
     await wrapper.trigger('click');
     expect(onClick).toHaveBeenCalledTimes(1);
 
-    await wrapper.setProps({ disabled: true } as never);
+    await wrapper.setProps({ disabled: true });
     await wrapper.trigger('click');
     expect(onClick).toHaveBeenCalledTimes(1);
   });

@@ -13,8 +13,8 @@
   <fr-divider class="my-4" :thickness="3" variant="dashed" color="primary" />
   <h3 class="text-body-large mb-2">Vertical, between buttons</h3>
   <div class="d-flex align-center ga-2" style="height: 36px">
-    <fr-btn variant="text" text="Edit" />
+    <fr-btn variant="text" label="Edit" />
     <fr-divider vertical />
-    <fr-btn variant="text" text="Delete" />
+    <fr-btn variant="text" label="Delete" />
   </div>
 </template>

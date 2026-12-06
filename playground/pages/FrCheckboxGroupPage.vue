@@ -49,7 +49,7 @@ const pickedPlots = ref<string[]>([]);
   >
     <template #append>
       <fr-btn
-        text="All"
+        label="All"
         variant="text"
         size="small"
         @click="pickedPlots = plots.map((plot) => plot.id)"

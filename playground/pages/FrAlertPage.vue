@@ -34,7 +34,7 @@ const closes = ref(0);
     <fr-alert id="action" type="danger" title="Couldn't load the plots" closable>
       The action slot sits on the right, before the close button.
       <template #action>
-        <fr-btn variant="text" color="error" text="Retry" />
+        <fr-btn variant="text" color="danger" label="Retry" />
       </template>
     </fr-alert>
     <fr-alert
@@ -49,7 +49,7 @@ const closes = ref(0);
       <fr-btn
         id="show-again"
         :disabled="shown"
-        text="Show the closable alert again"
+        label="Show the closable alert again"
         @click="shown = true"
       />
     </div>

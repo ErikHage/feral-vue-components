@@ -25,10 +25,10 @@ const form = useTemplateRef<InstanceType<typeof FrForm>>('form');
       </h3>
       <fr-form ref="form" v-model="valid" @submit="(result) => (lastSubmit = result)">
         <fr-checkbox v-model="watered" label="The bed is watered" :rules="[required]" />
-        <fr-btn type="submit" color="primary" text="Save" class="mr-2" />
-        <fr-btn variant="text" text="Validate" class="mr-2" @click="form?.validate()" />
-        <fr-btn variant="text" text="Reset" class="mr-2" @click="form?.reset()" />
-        <fr-btn variant="text" text="Clear errors" @click="form?.resetValidation()" />
+        <fr-btn type="submit" color="primary" label="Save" class="mr-2" />
+        <fr-btn variant="text" label="Validate" class="mr-2" @click="form?.validate()" />
+        <fr-btn variant="text" label="Reset" class="mr-2" @click="form?.reset()" />
+        <fr-btn variant="text" label="Clear errors" @click="form?.resetValidation()" />
       </fr-form>
       <p class="mt-4">
         Last submit: <code id="last-submit">{{ lastSubmit ?? 'none' }}</code>
@@ -39,7 +39,7 @@ const form = useTemplateRef<InstanceType<typeof FrForm>>('form');
       <fr-form validate-on="submit">
         <template #default="{ isValid, errors }">
           <fr-autocomplete :items="['Bed 1', 'Bed 2']" label="Plot" :rules="[required]" />
-          <fr-btn type="submit" text="Check" />
+          <fr-btn type="submit" label="Check" />
           <p class="mt-2 text-medium-emphasis">
             isValid: {{ String(isValid) }}, {{ errors.length }} errors
           </p>

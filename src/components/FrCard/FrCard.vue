@@ -8,9 +8,9 @@ import {
   VCardText,
   VCardTitle,
 } from 'vuetify/components/VCard';
-import { VDefaultsProvider } from 'vuetify/components/VDefaultsProvider';
 import { VSpacer } from 'vuetify/components/VGrid';
-import { frCardActionsDefaults, frCardDefaults } from './defaults';
+import { FrBtnContextProvider } from '../FrBtn/context';
+import { frCardDefaults } from './defaults';
 
 type VCardItemProps = InstanceType<typeof VCardItem>['$props'];
 
@@ -79,11 +79,11 @@ const props = defineProps({
       <slot />
     </v-card-text>
     <v-card-actions v-if="$slots.actions || $slots['actions-start']">
-      <v-defaults-provider :defaults="frCardActionsDefaults">
+      <fr-btn-context-provider variant="text">
         <slot name="actions-start" />
         <v-spacer />
         <slot name="actions" />
-      </v-defaults-provider>
+      </fr-btn-context-provider>
     </v-card-actions>
   </v-card>
 </template>

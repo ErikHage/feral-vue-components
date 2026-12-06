@@ -275,7 +275,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrBtn globally, so <fr-btn> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-btn text="Save" />');
+    const wrapper = mountGlobal('<fr-btn label="Save" />');
 
     expect(wrapper.findComponent(VBtn).exists()).toBe(true);
     expect(wrapper.find('.fr-btn').text()).toBe('Save');

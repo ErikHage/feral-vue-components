@@ -14,7 +14,7 @@ const STATES = {
   copied: { icon: 'mdi-check', color: 'success', label: 'Copied', announce: 'Copied' },
   failed: {
     icon: 'mdi-alert-circle-outline',
-    color: 'error',
+    color: 'danger',
     label: 'Copy failed',
     announce: 'Copy failed',
   },

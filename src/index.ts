@@ -100,13 +100,8 @@ export { FrAvatar, type FrAvatarColor, type FrAvatarSize } from './components/Fr
 export { FrBackToTop } from './components/FrBackToTop';
 export { FrBadge, type FrBadgeColor } from './components/FrBadge';
 export { FrBreadcrumbs, type FrBreadcrumbItem } from './components/FrBreadcrumbs';
-export { FrBtn, frBtnDefaults, type FrBtnSlots } from './components/FrBtn';
-export {
-  FrCard,
-  frCardActionsDefaults,
-  frCardDefaults,
-  type FrCardSlots,
-} from './components/FrCard';
+export { FrBtn, type FrBtnColor, type FrBtnSize, type FrBtnVariant } from './components/FrBtn';
+export { FrCard, frCardDefaults, type FrCardSlots } from './components/FrCard';
 export { FrCheckbox } from './components/FrCheckbox';
 export { FrChip, type FrChipColor, type FrChipSize, type FrChipVariant } from './components/FrChip';
 export {
@@ -141,7 +136,7 @@ export { FrFadeIn } from './components/FrFadeIn';
 export { FrFileField } from './components/FrFileField';
 export { FrForm, type FrFormSlotScope, type FrFormValidationResult } from './components/FrForm';
 export { FrIcon } from './components/FrIcon';
-export { FrIconBtn, frIconBtnDefaults } from './components/FrIconBtn';
+export { FrIconBtn } from './components/FrIconBtn';
 export { FrImage } from './components/FrImage';
 export {
   FrList,

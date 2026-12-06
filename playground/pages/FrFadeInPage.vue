@@ -12,8 +12,8 @@ const key = ref(0);
     first renders, as well as when it toggles.
   </p>
   <div class="d-flex ga-2 mb-4">
-    <fr-btn :text="shown ? 'Hide' : 'Show'" @click="shown = !shown" />
-    <fr-btn variant="tonal" text="Remount (fades in on render)" @click="key++" />
+    <fr-btn :label="shown ? 'Hide' : 'Show'" @click="shown = !shown" />
+    <fr-btn variant="tonal" label="Remount (fades in on render)" @click="key++" />
   </div>
   <div style="min-height: 140px">
     <fr-fade-in :key="key">

@@ -2,7 +2,7 @@ import type { VNode } from 'vue';
 import type { VCard } from 'vuetify/components/VCard';
 import FrCardComponent from './FrCard.vue';
 
-export { frCardActionsDefaults, frCardDefaults } from './defaults';
+export { frCardDefaults } from './defaults';
 
 type VCardProps = InstanceType<typeof VCard>['$props'];
 

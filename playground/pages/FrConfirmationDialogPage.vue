@@ -37,7 +37,7 @@ function remove() {
       @cancel="note('cancel')"
     >
       <template #activator="{ props }">
-        <fr-btn v-bind="props" variant="tonal" text="Auto-close" />
+        <fr-btn v-bind="props" variant="tonal" label="Auto-close" />
       </template>
     </fr-confirmation-dialog>
 
@@ -46,14 +46,14 @@ function remove() {
       title="Delete the map?"
       subtitle="Garden"
       confirm-text="Delete"
-      confirm-color="error"
+      confirm-color="danger"
       :auto-close="false"
       :confirm-loading="deleting"
       @confirm="remove"
       @cancel="note('cancel')"
     >
       <template #activator="{ props }">
-        <fr-btn v-bind="props" color="error" text="Delete, with loading" />
+        <fr-btn v-bind="props" color="danger" label="Delete, with loading" />
       </template>
       Its <strong>beds and plantings</strong> go with it. This can't be undone.
     </fr-confirmation-dialog>

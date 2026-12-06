@@ -76,7 +76,7 @@ function onSelect(item: FrCommandPaletteItem) {
     <code>gar pl</code>, <code>acsch</code> or <code>basil</code>.
   </p>
   <div class="d-flex align-center ga-4">
-    <fr-btn id="open-palette" text="Open" prepend-icon="mdi-magnify" @click="open = true" />
+    <fr-btn id="open-palette" label="Open" icon="mdi-magnify" @click="open = true" />
     <span class="text-medium-emphasis"
       >picked <span id="picked">{{ picked }}</span></span
     >

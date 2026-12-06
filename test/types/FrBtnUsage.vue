@@ -1,27 +1,48 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VBtn's props on
-  an imported FrBtn, and its own slots. GlobalComponentsUsage.vue covers the global registration
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrBtn's own
+  props and slots on an imported FrBtn. GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
-import { FrBtn } from '../../src';
+import { FrBtn, type FrBtnColor, type FrBtnSize, type FrBtnVariant } from '../../src';
+
+const color: FrBtnColor = 'danger';
+const size: FrBtnSize = 'small';
+const variant: FrBtnVariant = 'tonal';
 </script>
 
 <template>
   <fr-btn
-    color="primary"
-    size="small"
-    prepend-icon="mdi-content-save"
-    :loading="false"
+    label="Save"
+    :color="color"
+    :size="size"
+    :variant="variant"
+    flat
+    icon="mdi-content-save"
+    icon-position="end"
+    loading
+    disabled
+    full-width
+    field-height
+    align="start"
+    :badge="3"
+    :badge-max="99"
+    badge-color="info"
+    badge-label="unread"
+    href="https://example.com"
+    target="_blank"
+    :to="{ name: 'home' }"
+    type="submit"
     @click="() => {}"
   >
-    Save
-    <template #append>!</template>
+    Save <strong>now</strong>
   </fr-btn>
+  <fr-btn aria-label="Sprout"><template #icon>🌱</template></fr-btn>
+  <fr-btn :badge="true" label="Inbox" />
 
-  <!-- @vue-expect-error not one of VBtn's variants -->
-  <fr-btn variant="not-a-variant" />
-  <fr-btn>
-    <!-- @vue-expect-error FrBtn's slots are its own: VBtn's loader slot is not one of them -->
-    <template #loader>Wait</template>
-  </fr-btn>
+  <!-- @vue-expect-error error is Vuetify's name: a button is danger -->
+  <fr-btn color="error" />
+  <!-- @vue-expect-error outlined is not a button variant -->
+  <fr-btn variant="outlined" />
+  <!-- @vue-expect-error icon-position is start or end -->
+  <fr-btn icon-position="left" />
 </template>

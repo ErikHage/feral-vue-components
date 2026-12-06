@@ -112,9 +112,9 @@ watch(
         <div class="d-flex flex-wrap justify-space-between align-center ga-2">
           <fr-btn
             variant="tonal"
-            color="default"
-            prepend-icon="mdi-chevron-left"
-            text="Older"
+            color="neutral"
+            icon="mdi-chevron-left"
+            label="Older"
             :disabled="!olderDay"
             @click="model = olderDay"
           />
@@ -124,9 +124,10 @@ watch(
           </div>
           <fr-btn
             variant="tonal"
-            color="default"
-            append-icon="mdi-chevron-right"
-            text="Newer"
+            color="neutral"
+            icon="mdi-chevron-right"
+            icon-position="end"
+            label="Newer"
             :disabled="!newerDay"
             @click="model = newerDay"
           />
