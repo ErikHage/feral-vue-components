@@ -4,11 +4,11 @@ import { useRoute } from 'vue-router';
 import { useDisplay } from 'vuetify';
 import {
   useToast,
-  type FrAppNavigationSection,
   type FrAppShellCommand,
   type FrCommandPaletteSource,
 } from '../src';
 import { componentPages } from './pages';
+import { buildSections } from './catalogue';
 import { shellOptions } from './shell';
 
 const route = useRoute();
@@ -16,41 +16,8 @@ const toast = useToast();
 // The shell's small-screen breakpoint, where the toolbar has room for the page's name alone
 const { smAndDown } = useDisplay();
 
-/** The app-shell parts get a section of their own, ahead of the other components */
-const appShellParts = new Set([
-  'FrAppShell',
-  'FrAppLogo',
-  'FrAppNavigationDrawer',
-  'FrAppSettingsMenu',
-  'FrAppUserMenu',
-  'FrCommandPalette',
-  'FrThemeMenu',
-]);
-
-const sections: FrAppNavigationSection[] = [
-  {
-    label: 'APP SHELL',
-    items: componentPages
-      .filter((page) => appShellParts.has(page.name))
-      .map((page) => ({
-        value: page.name,
-        title: page.name,
-        icon: 'mdi-application-outline',
-        to: page.path,
-      })),
-  },
-  {
-    label: 'COMPONENTS',
-    items: componentPages
-      .filter((page) => !appShellParts.has(page.name))
-      .map((page) => ({
-        value: page.name,
-        title: page.name,
-        icon: 'mdi-puzzle-outline',
-        to: page.path,
-      })),
-  },
-];
+/** Like components share a section, in the catalogue's order */
+const sections = buildSections(componentPages);
 
 const commands: FrAppShellCommand[] = [
   { value: 'toast', title: 'Show a toast', icon: 'mdi-message-outline' },
@@ -82,7 +49,7 @@ const crumbs = computed(() => {
   if (!section) return [];
   if (smAndDown.value) return [{ title: activeView.value }];
   return [
-    { title: section.label === 'APP SHELL' ? 'App shell' : 'Components', to: section.items[0]!.to },
+    { title: section.title, to: section.items[0]!.to },
     { title: activeView.value },
   ];
 });
