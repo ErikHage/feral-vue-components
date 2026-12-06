@@ -12,7 +12,7 @@ const tags = ref<string[]>([]);
 <template>
   <fr-chip-group v-model="tags" multiple column color="primary" filter>
     <template #default="{ isSelected }">
-      <fr-chip value="tall" :text="isSelected('tall') ? 'Tall!' : 'Tall'" />
+      <fr-chip value="tall" :label="isSelected('tall') ? 'Tall!' : 'Tall'" />
     </template>
   </fr-chip-group>
 

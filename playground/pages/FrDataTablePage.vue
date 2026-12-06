@@ -61,7 +61,7 @@ function reload() {
     class="elevation-1 mb-2"
   >
     <template #item.role="{ value }">
-      <fr-chip size="small" :color="value === 'admin' ? 'primary' : undefined" :text="value" />
+      <fr-chip size="small" :color="value === 'admin' ? 'primary' : undefined" :label="value" />
     </template>
     <template #header.plantings="{ column }">🌱 {{ column.title }}</template>
     <template #item.actions="{ item }">

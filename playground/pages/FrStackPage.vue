@@ -26,9 +26,9 @@ const tasks = [
 
   <h3 class="text-body-large mb-2">gap small, align start</h3>
   <fr-stack id="small" gap="small" align="start" class="mb-6">
-    <fr-chip text="Sown" />
-    <fr-chip text="Growing" />
-    <fr-chip text="Harvested" />
+    <fr-chip label="Sown" />
+    <fr-chip label="Growing" />
+    <fr-chip label="Harvested" />
   </fr-stack>
 
   <h3 class="text-body-large mb-2">

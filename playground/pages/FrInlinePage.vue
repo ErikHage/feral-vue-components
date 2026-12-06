@@ -12,7 +12,7 @@ const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Ga
   <fr-inline id="plain" class="mb-6">
     <fr-avatar color="primary">EH</fr-avatar>
     <span>North bed</span>
-    <fr-chip text="Sown" />
+    <fr-chip label="Sown" />
   </fr-inline>
 
   <h3 class="text-body-large mb-2">gap small, align start</h3>
@@ -33,7 +33,7 @@ const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Ga
 
   <h3 class="text-body-large mb-2">wrap: the chips wrap onto more rows</h3>
   <fr-inline id="wrapped" wrap gap="small" class="mb-6" style="max-width: 320px">
-    <fr-chip v-for="crop in crops" :key="crop" :text="crop" />
+    <fr-chip v-for="crop in crops" :key="crop" :label="crop" />
   </fr-inline>
 
   <h3 class="text-body-large mb-2">grow: the inner row fills the outer row's spare width</h3>

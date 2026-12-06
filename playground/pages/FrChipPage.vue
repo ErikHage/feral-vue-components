@@ -1,39 +1,77 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const shown = ref(true);
-const picked = ref('basil');
+const CROPS = ['Tomato', 'Basil', 'Squash', 'Leek'];
+const crops = ref([...CROPS]);
+const clicks = ref(0);
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrChip</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VChip</code>. No defaults: it stays Vuetify's pill. Its slots are its own: the label
-    as the default slot, in place of <code>text</code>, which gets the chip's selection state in a
-    group, and <code>prepend</code> and <code>append</code>.
+    A small, tinted label with its own props: <code>label</code> (or the default slot),
+    <code>color</code> (a tone or a hue), <code>variant</code> (tonal, filled or text),
+    <code>size</code> (tag, x-small, small or large), <code>square</code>, <code>icon</code>,
+    <code>href</code>, <code>removable</code> and <code>disabled</code>. Its look is fixed.
   </p>
+  <h3 class="text-body-large mb-2">Colours: tones, then hues</h3>
   <div class="d-flex flex-wrap align-center ga-3 mb-6">
-    <fr-chip text="Default" />
-    <fr-chip color="primary" text="Primary" />
-    <fr-chip color="success" size="small" text="Small" />
-    <fr-chip color="primary" variant="outlined" text="Outlined" />
-    <fr-chip color="warning" variant="flat" text="Flat" />
-    <fr-chip color="primary" prepend-icon="mdi-sprout" text="Prepend icon" />
-    <fr-chip color="primary" text="Prepend slot">
-      <template #prepend><span class="mr-1">🌱</span></template>
-    </fr-chip>
-    <fr-chip color="primary">Default slot: <strong class="ml-1">bold</strong></fr-chip>
-    <fr-chip v-if="shown" v-model="shown" color="error" text="Closable" closable />
-    <fr-btn v-else size="small" text="Bring the closable chip back" @click="shown = true" />
+    <fr-chip id="chip-default" label="Default" />
+    <fr-chip
+      v-for="tone in ['primary', 'success', 'info', 'warning', 'danger', 'neutral']"
+      :id="`chip-${tone}`"
+      :key="tone"
+      :color="tone"
+      :label="tone"
+    />
+    <fr-chip
+      v-for="hue in ['red', 'amber', 'green', 'blue', 'grey']"
+      :key="hue"
+      :color="hue"
+      :label="hue"
+    />
   </div>
-  <h3 class="text-body-large mb-2">
-    In a chip group, the default slot gets the selection ({{ picked }})
-  </h3>
-  <fr-chip-group v-model="picked" mandatory>
-    <fr-chip v-for="plant in ['tomato', 'basil', 'squash']" :key="plant" :value="plant" filter>
-      <template #default="{ isSelected }">
-        {{ plant }}{{ isSelected ? ' (picked)' : '' }}
-      </template>
-    </fr-chip>
-  </fr-chip-group>
+  <h3 class="text-body-large mb-2">Variants and sizes</h3>
+  <div class="d-flex flex-wrap align-center ga-3 mb-6">
+    <fr-chip color="primary" label="Tonal" />
+    <fr-chip id="chip-filled" color="primary" variant="filled" label="Filled" />
+    <fr-chip color="primary" variant="text" label="Text" />
+    <fr-chip id="chip-tag" color="info" size="tag" label="GET" />
+    <fr-chip color="info" size="x-small" label="x-small" />
+    <fr-chip color="info" size="small" label="small" />
+    <fr-chip color="info" label="standard" />
+    <fr-chip color="info" size="large" label="large" />
+  </div>
+  <h3 class="text-body-large mb-2">Square, icon, link, slot, disabled</h3>
+  <div class="d-flex flex-wrap align-center ga-3 mb-6">
+    <fr-chip square color="primary" label="Square" />
+    <fr-chip color="success" icon="mdi-sprout" label="Sown" />
+    <fr-chip
+      id="chip-link"
+      href="https://vuetifyjs.com"
+      target="_blank"
+      icon="mdi-open-in-new"
+      label="Vuetify"
+    />
+    <fr-chip color="primary">Default slot: <strong class="ml-1">bold</strong></fr-chip>
+    <fr-chip
+      id="chip-clicked"
+      color="warning"
+      :label="`Clicked ${clicks} times`"
+      @click="clicks++"
+    />
+    <fr-chip disabled label="Disabled" />
+  </div>
+  <h3 class="text-body-large mb-2">Removable (focus moves to the next chip)</h3>
+  <div class="d-flex flex-wrap align-center ga-3">
+    <fr-chip
+      v-for="crop in crops"
+      :id="`crop-${crop}`"
+      :key="crop"
+      :label="crop"
+      removable
+      @remove="crops = crops.filter((other) => other !== crop)"
+    />
+    <fr-btn v-if="!crops.length" size="small" text="Bring them back" @click="crops = [...CROPS]" />
+  </div>
 </template>

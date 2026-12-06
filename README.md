@@ -105,7 +105,7 @@ caller passes wins.
 | `FrBtn`            | `VBtn`                           | default, `prepend`, `append`                                         | `color="primary"`, `rounded="lg"`, except icon buttons, which stay round and neutral         |
 | `FrCard`           | `VCard`                          | `title`, `prepend`, `append`, default, `actions`                     | `variant="elevated"`, `elevation="2"`, `rounded="lg"`; a padded body; primary action buttons |
 | `FrCheckbox`       | `VCheckbox`                      | `label`                                                              | compact, primary, fixed; a message takes space only when shown                               |
-| `FrChip`           | `VChip`                          | default, `prepend`, `append`                                         | none: it stays Vuetify's pill                                                                |
+| `FrChip`           | `VChip`                          | default, in place of `label`                                         | a tonal pill, standard size, neutral unless `color` is set; fixed                            |
 | `FrChipGroup`      | `VChipGroup`                     | default, holding the chips                                           | none                                                                                         |
 | `FrCodeBlock`      | a `<pre>`                        | default, the code                                                    | padded, rounded, faint theme background                                                      |
 | `FrCol`            | `VCol`                           | default, the content                                                 | none                                                                                         |
@@ -243,18 +243,23 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   `disabled` and `readonly` work as on VCheckbox. Its look is fixed: a caller's `density` or
   `color` is ignored.
 
-- **`FrChip`**: the label is the default slot, in place of `text`, and gets the chip's selection
-  state (`isSelected`, `toggle`...) inside a chip group; `prepend` and `append` replace their icon
-  or avatar. It sets no defaults: `rounded="lg"` would square off the pill. VChip's `close` and
-  `filter` slots are not forwarded; `closable` and `filter` still work.
+- **`FrChip`**: a small, tinted label. `label` is its text, or the default slot in its place.
+  `color` is a tone (`primary`, `success`, `info`, `warning`, `danger`, `neutral`) or a hue (`red`
+  ... `grey`); none is neutral. `variant` is `tonal` (the default), `filled` or `text`, and `size`
+  is `tag` (16px tall, for a label such as an HTTP method beside a name), `x-small`, `small` or
+  `large`. `square` squares its corners, `icon` sits before the text, and `href` (with `target`)
+  makes it a link. `removable` adds a close button, named "Remove" and the label, that emits
+  `remove`: the chip stays until the host drops it, and focus moves on to the next chip. With an
+  `@click` it is announced as a button. Its look is fixed: a caller's `variant` or `rounded` is
+  ignored.
 
-- **`FrChipGroup`**: holds `FrChip`s, and hands its `color`, `variant`, `filter` and `disabled`
-  down to them (FrChip sets no defaults, so nothing gets in the way). It sets no defaults itself:
-  add `column` to wrap the chips instead of scrolling them in one row.
+- **`FrChipGroup`**: holds `FrChip`s, and selects them through `v-model`; the chips keep their
+  own look. It sets no defaults itself: add `column` to wrap the chips instead of scrolling them in
+  one row.
 
   ```vue
   <fr-chip-group v-model="tags" multiple column filter>
-    <fr-chip v-for="tag in offeredTags" :key="tag" :value="tag" :text="tag" />
+    <fr-chip v-for="tag in offeredTags" :key="tag" :value="tag" :label="tag" />
   </fr-chip-group>
   ```
 
@@ -422,7 +427,7 @@ The defaults are exported too (`frCardDefaults`, `frCardActionsDefaults`,
   ```vue
   <fr-list :items="plants" item-title="name" item-value="plantId" lines="two">
     <template #append="{ item }">
-      <fr-chip size="small" :text="`${item.plantings} planted`" />
+      <fr-chip size="small" :label="`${item.plantings} planted`" />
     </template>
   </fr-list>
   ```

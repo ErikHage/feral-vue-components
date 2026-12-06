@@ -33,8 +33,8 @@
   <fr-breadcrumbs :items="[{ title: 'Home', href: '/' }, { title: 'Tomato' }]" />
   <fr-btn text="Save" color="primary" />
   <fr-checkbox label="Climbing" />
-  <fr-chip text="Tomato" />
-  <fr-chip-group column><fr-chip text="Tall" /></fr-chip-group>
+  <fr-chip label="Tomato" />
+  <fr-chip-group column><fr-chip label="Tall" /></fr-chip-group>
   <fr-code-block>npm test</fr-code-block>
   <fr-container fluid>
     <fr-row spacing="none"><fr-col cols="6">Global</fr-col></fr-row>
@@ -127,7 +127,7 @@
   <fr-btn variant="not-a-variant" />
   <!-- @vue-expect-error a checkbox's description is text -->
   <fr-checkbox :description="3" />
-  <!-- @vue-expect-error not one of VChip's variants -->
+  <!-- @vue-expect-error a chip's variant is tonal, filled or text -->
   <fr-chip variant="not-a-variant" />
   <!-- @vue-expect-error not one of VChipGroup's variants -->
   <fr-chip-group variant="not-a-variant" />

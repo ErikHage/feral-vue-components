@@ -8,7 +8,7 @@
   <fr-divider class="my-4" />
   <h3 class="text-body-large">Default slot</h3>
   <fr-divider class="my-4">or</fr-divider>
-  <fr-divider class="my-4"><fr-chip size="small" color="primary" text="2026" /></fr-divider>
+  <fr-divider class="my-4"><fr-chip size="small" color="primary" label="2026" /></fr-divider>
   <h3 class="text-body-large">thickness 3, dashed, color primary</h3>
   <fr-divider class="my-4" :thickness="3" variant="dashed" color="primary" />
   <h3 class="text-body-large mb-2">Vertical, between buttons</h3>

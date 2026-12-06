@@ -96,6 +96,14 @@ major version**. Changes users will see without the app changing anything are li
   `hide-details="auto"`, so a caller's `density`, `color` or `hide-details` is ignored. Other
   VCheckbox props, such as `rules`, still reach it but are no longer typed. `frCheckboxDefaults`
   and `FrCheckboxSlots` are removed.
+- **FrChip is no longer a VChip wrapper.** Its props are `label` (in place of `text`), `color`
+  (a tone or a hue), `variant` (`tonal`, `filled` or `text`), `size` (`tag`, `x-small`, `small`
+  or `large`), `square`, `icon`, `href`, `target`, `removable` and `disabled`, and it emits
+  `remove`. `outlined`, `flat`, `elevated` and `plain`, `x-large`, and colours such as
+  `green-darken-2` are no longer accepted. Its look is fixed, and other VChip props, such as
+  `closable` or `filter`, still reach it but are no longer typed. The `prepend` and `append`
+  slots are gone, and the default slot no longer gets the chip's selection state.
+  `FrChipScope` and `FrChipSlots` are removed.
 
 ### Upgrading from 0.x
 
@@ -158,6 +166,12 @@ major version**. Changes users will see without the app changing anything are li
 20. **FrCheckbox:** remove `density`, `color` and `hide-details`. Replace a `hint` with
     `description`, and a rule that only checks the box is ticked with `required`. Remove any use
     of `frCheckboxDefaults`.
+21. **FrChip:** rename `text` to `label`. Replace `variant="flat"` with `filled`, and
+    `outlined` with the default `tonal`; `size="x-large"` with `large`; `color="error"` with
+    `danger`, and colours with a shade, such as `green-darken-2`, with their hue (`green`);
+    `prepend-icon` with `icon`, and `label` (square corners) with `square`. Replace `closable`
+    and `@click:close` with `removable` and `@remove`, and drop the chip from the list in the
+    handler. Move content from the `prepend` slot into the default slot.
 
 ### Added
 
@@ -219,6 +233,10 @@ major version**. Changes users will see without the app changing anything are li
 - FrCheckbox: `description`, a line of help under the label; `required`, which says "This field
   is required" once it is left unticked; and `error` and `invalid`. The input gets
   `aria-invalid` and `aria-required`.
+- FrChip: `size="tag"`, a 16px chip for a label such as an HTTP method; `square`; `removable`,
+  whose close button is named "Remove" and the label and moves focus on to the next chip; and the
+  `FrChipColor`, `FrChipVariant` and `FrChipSize` types. With an `@click` it is announced as a
+  button, and a link opening in a new tab gets `rel="noopener noreferrer"`.
 
 ### Changed
 

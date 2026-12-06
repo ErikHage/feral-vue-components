@@ -44,7 +44,7 @@ const grouped = [
           <fr-icon :icon="item.icon" color="primary" start />
         </template>
         <template #append="{ item }">
-          <fr-chip size="small" :text="`${item.plantings} planted`" />
+          <fr-chip size="small" :label="`${item.plantings} planted`" />
         </template>
       </fr-list>
     </fr-col>

@@ -51,7 +51,7 @@ const hovered = ref(false);
       </h3>
       <fr-menu v-model="hovered" open-on-hover>
         <template #activator="{ props }">
-          <fr-chip v-bind="props" text="Hover me" />
+          <fr-chip v-bind="props" label="Hover me" />
         </template>
         <fr-card text="Planted 3 May, 2 beds" />
       </fr-menu>

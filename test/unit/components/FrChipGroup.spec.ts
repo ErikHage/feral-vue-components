@@ -4,7 +4,7 @@ import { FrChip, FrChipGroup } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 const chips = () =>
-  ['tomato', 'basil', 'squash'].map((plant) => h(FrChip, { value: plant, text: plant }));
+  ['tomato', 'basil', 'squash'].map((plant) => h(FrChip, { value: plant, label: plant }));
 
 describe('FrChipGroup', () => {
   let warn: ReturnType<typeof vi.spyOn>;
@@ -66,20 +66,6 @@ describe('FrChipGroup', () => {
     await wrapper.findAll('.fr-chip')[0]?.trigger('click');
 
     expect(onUpdate).toHaveBeenLastCalledWith(['basil', 'tomato']);
-  });
-
-  it('hands color, variant and filter down to its FrChips', () => {
-    const wrapper = mountWithVuetify(FrChipGroup, {
-      props: { color: 'primary', variant: 'outlined', filter: true, modelValue: 'basil' },
-      slots: { default: chips },
-    });
-
-    // Vuetify hands these down as defaults, which a chip's props() doesn't show; its classes do
-    for (const chip of wrapper.findAll('.fr-chip')) {
-      expect(chip.classes()).toContain('v-chip--variant-outlined');
-    }
-    expect(wrapper.find('.v-chip--selected').classes()).toContain('text-primary');
-    expect(wrapper.find('.v-chip--selected .v-chip__filter').exists()).toBe(true);
   });
 
   it("passes the default slot's scope on", async () => {

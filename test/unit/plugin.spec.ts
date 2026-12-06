@@ -289,14 +289,14 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrChip globally, so <fr-chip> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-chip text="Tomato" />');
+    const wrapper = mountGlobal('<fr-chip label="Tomato" />');
 
     expect(wrapper.findComponent(VChip).exists()).toBe(true);
     expect(wrapper.find('.fr-chip').text()).toBe('Tomato');
   });
 
   it('registers FrChipGroup globally, so <fr-chip-group> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-chip-group column><fr-chip text="Tall" /></fr-chip-group>');
+    const wrapper = mountGlobal('<fr-chip-group column><fr-chip label="Tall" /></fr-chip-group>');
 
     expect(wrapper.findComponent(VChipGroup).exists()).toBe(true);
     expect(wrapper.find('.fr-chip-group .fr-chip').text()).toBe('Tall');

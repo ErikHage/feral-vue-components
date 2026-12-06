@@ -45,7 +45,7 @@ const clicks = ref(0);
       <h3 class="text-body-large mb-2">Default slot over the image</h3>
       <fr-image id="overlay" :src="logo" alt="Logo" max-width="250">
         <div class="d-flex fill-height align-end pa-2">
-          <fr-chip size="small" color="primary" text="Bed 3" />
+          <fr-chip size="small" color="primary" label="Bed 3" />
         </div>
       </fr-image>
     </fr-col>

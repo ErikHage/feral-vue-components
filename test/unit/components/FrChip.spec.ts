@@ -1,6 +1,6 @@
-import { defineComponent, h } from 'vue';
-import { VChip, VChipGroup } from 'vuetify/components';
-import { FrChip, type FrChipScope } from '../../../src';
+import { h } from 'vue';
+import { VChip } from 'vuetify/components';
+import { FrChip } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 describe('FrChip', () => {
@@ -15,6 +15,8 @@ describe('FrChip', () => {
     warn.mockRestore();
   });
 
+  const chipOf = (wrapper: ReturnType<typeof mountWithVuetify>) => wrapper.findComponent(VChip);
+
   it('renders exactly one VChip, marked fr-chip', () => {
     const wrapper = mountWithVuetify(FrChip);
 
@@ -22,114 +24,191 @@ describe('FrChip', () => {
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-chip', 'fr-chip']));
   });
 
-  it("sets no defaults, so it keeps Vuetify's look", () => {
-    const chip = mountWithVuetify(FrChip).findComponent(VChip);
+  it('is a tonal, standard-size, neutral pill by default', () => {
+    const chip = chipOf(mountWithVuetify(FrChip));
 
-    expect(chip.props()).toMatchObject({ variant: 'tonal', rounded: undefined, size: 'default' });
+    expect(chip.props()).toMatchObject({
+      variant: 'tonal',
+      size: 'default',
+      color: undefined,
+      label: false,
+      closable: false,
+    });
   });
 
-  it('shows the text prop without a default slot', () => {
-    const wrapper = mountWithVuetify(FrChip, { props: { text: 'Tomato' } });
-
-    expect(wrapper.find('.v-chip__content').text()).toBe('Tomato');
+  it('shows the label prop, or the default slot in its place', () => {
+    expect(mountWithVuetify(FrChip, { props: { label: 'Basil' } }).text()).toBe('Basil');
+    expect(mountWithVuetify(FrChip, { props: { label: 3 } }).text()).toBe('3');
+    expect(
+      mountWithVuetify(FrChip, {
+        props: { label: 'Prop' },
+        slots: { default: () => h('strong', 'Slot') },
+      }).html(),
+    ).toContain('<strong>Slot</strong>');
   });
 
-  it('shows the default slot in place of the text', () => {
+  it.each([
+    ['primary', 'primary'],
+    ['danger', 'error'],
+    ['neutral', undefined],
+    ['green', 'green'],
+  ])('draws color %s in Vuetify colour %s', (color, vuetify) => {
+    expect(chipOf(mountWithVuetify(FrChip, { props: { color } })).props('color')).toBe(vuetify);
+  });
+
+  it('rejects a colour that is neither a tone nor a hue', () => {
+    warn.mockImplementation(() => {});
+    mountWithVuetify(FrChip, { props: { color: 'green-darken-2' } });
+
+    expect(String(warn.mock.calls[0]?.[0])).toContain('Invalid prop');
+    warn.mockReset();
+  });
+
+  it.each([
+    ['tonal', 'tonal'],
+    ['filled', 'flat'],
+    ['text', 'text'],
+  ] as const)('draws variant %s as Vuetify variant %s', (variant, vuetify) => {
+    expect(chipOf(mountWithVuetify(FrChip, { props: { variant } })).props('variant')).toBe(vuetify);
+  });
+
+  it.each(['x-small', 'small', 'large'] as const)('passes size %s on', (size) => {
+    const wrapper = mountWithVuetify(FrChip, { props: { size } });
+
+    expect(chipOf(wrapper).props('size')).toBe(size);
+    expect(wrapper.classes()).not.toContain('fr-chip--tag');
+  });
+
+  it('draws size tag as an x-small chip, marked fr-chip--tag', () => {
+    const wrapper = mountWithVuetify(FrChip, { props: { size: 'tag', label: 'GET' } });
+
+    expect(chipOf(wrapper).props('size')).toBe('x-small');
+    expect(wrapper.classes()).toContain('fr-chip--tag');
+  });
+
+  it('squares its corners with square, and shows an icon before the text', () => {
     const wrapper = mountWithVuetify(FrChip, {
-      props: { text: 'Prop' },
-      slots: { default: () => h('b', { class: 'name' }, 'Tomato') },
+      props: { square: true, icon: 'mdi-sprout', label: 'Basil' },
     });
 
-    expect(wrapper.find('.v-chip__content .name').text()).toBe('Tomato');
-    expect(wrapper.text()).not.toContain('Prop');
+    expect(chipOf(wrapper).props('label')).toBe(true);
+    expect(wrapper.find('.v-chip__prepend .mdi-sprout').exists()).toBe(true);
   });
 
-  it("passes the chip's selection state to the default slot inside a chip group", async () => {
-    const Host = defineComponent({
-      render: () =>
-        h(VChipGroup, { modelValue: 'a' }, () => [
-          h(
-            FrChip,
-            { value: 'a' },
-            {
-              default: (scope: FrChipScope) => h('span', { class: 'a' }, String(scope.isSelected)),
-            },
-          ),
-          h(
-            FrChip,
-            { value: 'b' },
-            {
-              default: (scope: FrChipScope) => h('span', { class: 'b' }, String(scope.isSelected)),
-            },
-          ),
-        ]),
-    });
-    const wrapper = mountWithVuetify(Host);
-
-    expect(wrapper.find('.a').text()).toBe('true');
-    expect(wrapper.find('.b').text()).toBe('false');
-  });
-
-  it.each(['prepend', 'append'] as const)('shows the %s icon prop without the slot', (side) => {
+  it('is a link with href, opening a new tab safely', () => {
     const wrapper = mountWithVuetify(FrChip, {
-      props: { [`${side}Icon`]: 'mdi-sprout', text: 'Tomato' },
+      props: { href: 'https://example.com', target: '_blank', label: 'Docs' },
     });
 
-    expect(wrapper.find(`.v-chip__${side} .mdi-sprout`).exists()).toBe(true);
-  });
-
-  it.each(['prepend', 'append'] as const)('shows the %s slot in place of its icon', (side) => {
-    const wrapper = mountWithVuetify(FrChip, {
-      props: { [`${side}Icon`]: 'mdi-sprout', text: 'Tomato' },
-      slots: { [side]: () => h('span', { class: 'mark' }, '*') },
+    expect(wrapper.element.tagName).toBe('A');
+    expect(wrapper.attributes()).toMatchObject({
+      href: 'https://example.com',
+      target: '_blank',
+      rel: 'noopener noreferrer',
     });
-
-    expect(wrapper.find(`.v-chip__${side} .mark`).text()).toBe('*');
-    expect(wrapper.find(`.v-chip__${side} .v-icon`).exists()).toBe(false);
+    expect(wrapper.attributes('role')).toBeUndefined();
   });
 
-  it('renders no prepend or append area without an icon or slot', () => {
-    const wrapper = mountWithVuetify(FrChip, { props: { text: 'Tomato' } });
+  it('adds no rel to a link that opens in the same tab', () => {
+    const wrapper = mountWithVuetify(FrChip, { props: { href: '#/basil' } });
 
-    expect(wrapper.find('.v-chip__prepend').exists()).toBe(false);
-    expect(wrapper.find('.v-chip__append').exists()).toBe(false);
+    expect(wrapper.attributes('rel')).toBeUndefined();
   });
 
-  it('passes VChip props through, closing through v-model', async () => {
-    const onUpdate = vi.fn();
-    const wrapper = mountWithVuetify(FrChip, {
-      props: {
-        text: 'Tomato',
-        color: 'primary',
-        size: 'small',
-        variant: 'outlined',
-        closable: true,
-      },
-      attrs: { 'onUpdate:modelValue': onUpdate },
-    });
-
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['text-primary', 'v-chip--size-small', 'v-chip--variant-outlined']),
-    );
-    await wrapper.find('.v-chip__close').trigger('click');
-    expect(onUpdate).toHaveBeenLastCalledWith(false);
-  });
-
-  it('emits click to the caller', async () => {
+  it('is announced as a button when clicked, and passes the click on', async () => {
     const onClick = vi.fn();
-    const wrapper = mountWithVuetify(FrChip, { props: { text: 'Tomato' }, attrs: { onClick } });
+    const wrapper = mountWithVuetify(FrChip, { props: { label: 'Basil' }, attrs: { onClick } });
 
+    expect(wrapper.attributes('role')).toBe('button');
+    expect(wrapper.attributes('tabindex')).toBe('0');
     await wrapper.trigger('click');
-
     expect(onClick).toHaveBeenCalledOnce();
   });
 
-  it('passes through attributes and classes', () => {
+  it('has no role without a click listener', () => {
+    expect(mountWithVuetify(FrChip).attributes('role')).toBeUndefined();
+  });
+
+  it('greys out with disabled', () => {
+    const wrapper = mountWithVuetify(FrChip, { props: { disabled: true } });
+
+    expect(wrapper.classes()).toContain('v-chip--disabled');
+  });
+
+  it('gives a removable chip a close button named after its label, which emits remove and keeps the chip', async () => {
+    const wrapper = mountWithVuetify(FrChip, { props: { label: 'Basil', removable: true } });
+    const close = wrapper.find('.v-chip__close');
+
+    expect(close.attributes('aria-label')).toBe('Remove Basil');
+    await close.trigger('click');
+
+    expect(wrapper.emitted('remove')).toHaveLength(1);
+    expect(wrapper.find('.fr-chip').exists()).toBe(true);
+  });
+
+  it("keeps Vuetify's close label on a removable chip without a label", () => {
+    const wrapper = mountWithVuetify(FrChip, { props: { removable: true } });
+
+    expect(wrapper.find('.v-chip__close').attributes('aria-label')).toBe('Close');
+  });
+
+  it('moves focus to the next chip once one is removed: its close button, or the chip', async () => {
+    const wrapper = mountWithVuetify(
+      {
+        components: { FrChip },
+        template: `<div>
+          <fr-chip id="a" label="A" removable />
+          <fr-chip id="b" label="B" removable />
+          <fr-chip id="c" label="C" @click="() => {}" />
+        </div>`,
+      },
+      { attachTo: document.body },
+    );
+
+    await wrapper.find('#a .v-chip__close').trigger('click');
+    expect(document.activeElement).toBe(wrapper.find('#b .v-chip__close').element);
+
+    await wrapper.find('#b .v-chip__close').trigger('click');
+    expect(document.activeElement).toBe(wrapper.find('#c').element);
+
+    wrapper.unmount();
+  });
+
+  it('moves focus to the chip before when the last one is removed', async () => {
+    const wrapper = mountWithVuetify(
+      {
+        components: { FrChip },
+        template: `<div><fr-chip id="a" label="A" removable /><fr-chip id="b" label="B" removable /></div>`,
+      },
+      { attachTo: document.body },
+    );
+
+    await wrapper.find('#b .v-chip__close').trigger('click');
+    expect(document.activeElement).toBe(wrapper.find('#a .v-chip__close').element);
+
+    wrapper.unmount();
+  });
+
+  it('moves focus nowhere when a lone chip is removed', async () => {
     const wrapper = mountWithVuetify(FrChip, {
-      attrs: { class: 'plot-chip', 'data-test': 'chip', id: 'plot' },
+      props: { label: 'Basil', removable: true },
+      attachTo: document.body,
     });
 
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-chip', 'fr-chip', 'plot-chip']));
-    expect(wrapper.attributes()).toMatchObject({ 'data-test': 'chip', id: 'plot' });
+    await wrapper.find('.v-chip__close').trigger('click');
+
+    expect(wrapper.emitted('remove')).toHaveLength(1);
+    wrapper.unmount();
+  });
+
+  it("keeps its look over the caller's attributes, and passes the rest through", () => {
+    const wrapper = mountWithVuetify(FrChip, {
+      props: { variant: 'filled' },
+      attrs: { variant: 'outlined', class: 'leaf-chip', 'data-test': 'chip', id: 'basil' },
+    });
+
+    expect(chipOf(wrapper).props('variant')).toBe('flat');
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-chip', 'leaf-chip']));
+    expect(wrapper.attributes()).toMatchObject({ 'data-test': 'chip', id: 'basil' });
   });
 });

@@ -26,16 +26,16 @@ const one = ref('Shade');
     multiple, column, filter, color primary ({{ picked.join(', ') }})
   </h3>
   <fr-chip-group v-model="picked" multiple column filter color="primary">
-    <fr-chip v-for="tag in tags" :key="tag" :value="tag" :text="tag" />
+    <fr-chip v-for="tag in tags" :key="tag" :value="tag" :label="tag" />
   </fr-chip-group>
   <h3 class="text-body-large mt-6 mb-2">No column: one row that scrolls ({{ one }})</h3>
   <div style="max-width: 360px">
     <fr-chip-group v-model="one" mandatory variant="outlined" color="success">
-      <fr-chip v-for="tag in tags" :key="tag" :value="tag" :text="tag" />
+      <fr-chip v-for="tag in tags" :key="tag" :value="tag" :label="tag" />
     </fr-chip-group>
   </div>
   <h3 class="text-body-large mt-6 mb-2">disabled, column (as on the plant edit page)</h3>
   <fr-chip-group column disabled>
-    <fr-chip v-for="tag in tags.slice(0, 3)" :key="tag" :text="tag" />
+    <fr-chip v-for="tag in tags.slice(0, 3)" :key="tag" :label="tag" />
   </fr-chip-group>
 </template>

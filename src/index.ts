@@ -108,7 +108,7 @@ export {
   type FrCardSlots,
 } from './components/FrCard';
 export { FrCheckbox } from './components/FrCheckbox';
-export { FrChip, type FrChipScope, type FrChipSlots } from './components/FrChip';
+export { FrChip, type FrChipColor, type FrChipSize, type FrChipVariant } from './components/FrChip';
 export { FrChipGroup } from './components/FrChipGroup';
 export { FrCodeBlock } from './components/FrCodeBlock';
 export { FrCol, type FrColAlignSelf } from './components/FrCol';
