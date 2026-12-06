@@ -28,7 +28,7 @@ const stepOptions: FrTabsOption[] = [
         As the planning page uses it: { title, value } (tab:
         <span id="planning">{{ planning }}</span>)
       </h3>
-      <fr-card>
+      <fr-card padding="none">
         <fr-tabs id="planning-tabs" v-model="planning" :options="planningOptions">
           <template #default="{ tab }">
             <p id="planning-content" class="pa-4">
@@ -43,7 +43,7 @@ const stepOptions: FrTabsOption[] = [
         Strings, v-model starts empty, first tab selected (tab:
         <span id="plant">{{ plantTab }}</span>)
       </h3>
-      <fr-card>
+      <fr-card padding="none">
         <fr-tabs
           id="plant-tabs"
           v-model="plantTab"

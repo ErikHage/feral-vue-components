@@ -4,7 +4,7 @@
   relies on. With an import in scope, the tag would resolve to the import instead
 -->
 <template>
-  <fr-card title="Global" rounded="xl" />
+  <fr-card title="Global" padding="small" raised />
   <fr-alert title="Global" type="info" />
   <fr-app-logo :size="22" />
   <fr-command-palette :open="false" :items="[{ value: 'home', title: 'Home' }]" />
@@ -94,8 +94,8 @@
     <fr-accordion-panel title="Global" text="Body" :value="2" />
   </fr-accordion>
 
-  <!-- @vue-expect-error not one of VCard's variants -->
-  <fr-card variant="not-a-variant" />
+  <!-- @vue-expect-error a card's variant is flat, tonal or outlined -->
+  <fr-card variant="elevated" />
   <!-- @vue-expect-error density is 'compact' or unset -->
   <fr-accordion density="comfortable" />
   <!-- @vue-expect-error size is a number of pixels -->

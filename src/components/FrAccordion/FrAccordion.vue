@@ -35,7 +35,7 @@ defineSlots<{
 </script>
 
 <!--
-  One VExpansionPanels in FrCard's look: raised, rounded, its panels apart when opened. The
+  One VExpansionPanels in FrCard's look: flat, rounded, its panels apart when opened. The
   caller's other attributes (id, class...) are bound onto it first
 -->
 <template>
@@ -47,7 +47,7 @@ defineSlots<{
     :multiple="multiple"
     :static="density === 'compact'"
     variant="default"
-    :elevation="2"
+    flat
     rounded="lg"
   >
     <slot />

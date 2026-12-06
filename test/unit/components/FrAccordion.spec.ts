@@ -34,22 +34,18 @@ describe('FrAccordion', () => {
     );
   });
 
-  it('looks like an FrCard: raised and rounded, its panels raised too, whatever the caller passes', () => {
+  it('looks like an FrCard: flat and rounded, whatever the caller passes', () => {
     const wrapper = mountWithVuetify(FrAccordion, {
-      attrs: { variant: 'popout', elevation: 0, rounded: 0 },
+      attrs: { variant: 'popout', flat: false, rounded: 0 },
       slots: { default: panels },
     });
 
     expect(wrapper.findComponent(VExpansionPanels).props()).toMatchObject({
       variant: 'default',
-      elevation: 2,
+      flat: true,
       rounded: 'lg',
     });
-    const shadows = wrapper.findAll('.v-expansion-panel__shadow');
-    expect(shadows).toHaveLength(2);
-    for (const shadow of shadows) {
-      expect(shadow.classes()).toContain('elevation-2');
-    }
+    expect(wrapper.classes()).toContain('v-expansion-panels--flat');
   });
 
   it("keeps Vuetify's rows unless compact, which keeps a title's height when it opens", () => {

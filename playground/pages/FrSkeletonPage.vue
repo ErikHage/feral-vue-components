@@ -33,7 +33,7 @@ const loading = ref(true);
       </h3>
       <fr-skeleton id="wrapped" :loading="loading" type="card">
         <fr-card id="loaded" title="Tomato soup" subtitle="Serves 4">
-          <p class="px-4 pb-4">Roast the tomatoes, then blend with stock.</p>
+          Roast the tomatoes, then blend with stock.
         </fr-card>
       </fr-skeleton>
     </fr-col>

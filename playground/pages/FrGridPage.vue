@@ -16,7 +16,7 @@ const plots = ['North bed', 'Greenhouse', 'Herb spiral', 'Orchard', 'Cold frame'
 
   <h3 class="text-body-large mb-2">max-columns 3, gap small, uniform rows</h3>
   <fr-grid id="capped" :max-columns="3" gap="small" uniform-rows class="mb-6">
-    <fr-card title="North bed" text="Tomatoes, basil and beans, sown in April and May." />
+    <fr-card title="North bed">Tomatoes, basil and beans, sown in April and May.</fr-card>
     <fr-card title="Greenhouse" />
     <fr-card title="Herb spiral" />
   </fr-grid>

@@ -103,7 +103,7 @@ export { FrBadge, type FrBadgeColor } from './components/FrBadge';
 export { FrBreadcrumbs, type FrBreadcrumbItem } from './components/FrBreadcrumbs';
 export { FrBtn, type FrBtnColor, type FrBtnSize, type FrBtnVariant } from './components/FrBtn';
 export { FrButtonGroup } from './components/FrButtonGroup';
-export { FrCard, frCardDefaults, type FrCardSlots } from './components/FrCard';
+export { FrCard, type FrCardPadding, type FrCardVariant } from './components/FrCard';
 export { FrCheckbox } from './components/FrCheckbox';
 export { FrChip, type FrChipColor, type FrChipSize, type FrChipVariant } from './components/FrChip';
 export {

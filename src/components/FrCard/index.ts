@@ -1,37 +1,12 @@
-import type { VNode } from 'vue';
-import type { VCard } from 'vuetify/components/VCard';
 import FrCardComponent from './FrCard.vue';
 
-export { frCardDefaults } from './defaults';
-
-type VCardProps = InstanceType<typeof VCard>['$props'];
-
-export interface FrCardSlots {
-  /** Replaces the title and subtitle, which otherwise come from their props */
-  title?: () => VNode[];
-  /** Before the title, in place of `prepend-icon` and `prepend-avatar` */
-  prepend?: () => VNode[];
-  /** After the title, in place of `append-icon` and `append-avatar` */
-  append?: () => VNode[];
-  /** The card's body, below the title: padded to line up with it, unless `flush` */
-  default?: () => VNode[];
-  /** Buttons along the bottom, pushed to the right */
-  actions?: () => VNode[];
-  /** Buttons along the bottom, on the left */
-  'actions-start'?: () => VNode[];
-}
-
-export interface FrCardOwnProps {
-  /** Puts the body against the card's edges, for a table or a list; otherwise it is padded */
-  flush?: boolean;
-}
+export type { FrCardPadding, FrCardVariant } from './types';
 
 /**
- * A Vuetify VCard with the feral defaults and its own slots: `title`, `prepend` and `append`
- * beside it, the body as the default slot (padded, unless `flush`), `actions` on the right of the
- * bottom bar and `actions-start` on its left, whose buttons are primary text buttons unless they say otherwise. It accepts every VCard prop and event
+ * A surface that groups related content, flat and rounded, its content inset by `padding` (24px
+ * by default). `title`, `subtitle` and the `title`, `title-end` and `header-end` slots make its
+ * header; `actions` and `actions-start` its bottom bar, whose FrBtns are text buttons unless they
+ * say otherwise. `raised`, `bordered`, `variant`, `color` and `accent` change its look;
+ * `selectable` and `selected` make it a button that can be picked
  */
-export const FrCard = FrCardComponent as unknown as new () => {
-  $props: VCardProps & FrCardOwnProps;
-  $slots: FrCardSlots;
-};
+export const FrCard = FrCardComponent;

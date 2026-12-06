@@ -9,7 +9,7 @@
   <h3 class="text-body-large mb-2">cols="12" md="6" lg="3"</h3>
   <fr-row class="mb-6">
     <fr-col v-for="n in 4" :key="n" cols="12" md="6" lg="3">
-      <fr-card :title="`Column ${n}`"><p class="px-4 pb-4">FrCards in FrCols.</p></fr-card>
+      <fr-card :title="`Column ${n}`">FrCards in FrCols.</fr-card>
     </fr-col>
   </fr-row>
   <h3 class="text-body-large mb-2">Auto widths, an offset and an order</h3>

@@ -36,8 +36,8 @@ const hovered = ref(false);
           <fr-btn v-bind="props" :label="isActive ? 'Hide filters' : 'Filters'" />
         </template>
         <template #default="{ isActive }">
-          <fr-card id="filters" title="Filters" min-width="250">
-            <div class="px-4"><fr-checkbox label="Only this year" hide-details /></div>
+          <fr-card id="filters" title="Filters" raised :width="280">
+            <fr-checkbox label="Only this year" />
             <template #actions>
               <fr-btn label="Done" @click="isActive.value = false" />
             </template>
@@ -53,7 +53,7 @@ const hovered = ref(false);
         <template #activator="{ props }">
           <fr-chip v-bind="props" label="Hover me" />
         </template>
-        <fr-card text="Planted 3 May, 2 beds" />
+        <fr-card raised padding="small">Planted 3 May, 2 beds</fr-card>
       </fr-menu>
     </fr-col>
   </fr-row>

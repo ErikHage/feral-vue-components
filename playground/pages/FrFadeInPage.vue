@@ -18,7 +18,7 @@ const key = ref(0);
   <div style="min-height: 140px">
     <fr-fade-in :key="key">
       <fr-card v-if="shown" title="Harvest" subtitle="Fades in and out">
-        <p class="px-4 pb-4">Remounting shows the first-render fade that `appear` adds.</p>
+        Remounting shows the first-render fade that `appear` adds.
       </fr-card>
     </fr-fade-in>
   </div>

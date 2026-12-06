@@ -127,6 +127,17 @@ major version**. Changes users will see without the app changing anything are li
   `danger`.
 - **`frCardActionsDefaults` is removed.** FrCard's and FrDialog's action bars make the FrBtns in
   them text buttons themselves; a raw `v-btn` there is no longer made primary.
+- **FrCard has its own props and is flat.** It is no longer a VCard wrapper: its props are
+  `title`, `subtitle`, `heading-level`, `title-size`, `variant` (`flat`, the default, `tonal` or
+  `outlined`), `padding`, `bordered`, `raised`, `color`, `selectable`, `selected`, `accent`,
+  `fill`, `width` and `sticky`. It was elevated with a shadow; it is now flat unless `raised`.
+  Its content is inset 24px, not 16px, whether or not it has a header, so content no longer needs
+  padding of its own. `flush` is replaced by `padding="none"`. The `prepend` and `append` slots
+  and the `prepend-icon`, `append-icon`, `prepend-avatar` and `append-avatar` props are removed:
+  use `title-end` or `header-end`. VCard's `text`, `elevation`, `rounded`, `density` and other
+  props are no longer typed, and its look ignores them. `frCardDefaults` and the `FrCardSlots`
+  type are removed.
+- **FrAccordion is flat**, as FrCard now is, not raised.
 
 ### Upgrading from 0.x
 
@@ -212,6 +223,13 @@ major version**. Changes users will see without the app changing anything are li
 25. **FrDialog and FrConfirmationDialog:** replace `confirm-color="error"` with `danger`. Use
     `FrBtn` for buttons in their actions, and in FrCard's, rather than a raw `v-btn`, which is no
     longer made primary there. Remove any use of `frCardActionsDefaults`.
+26. **FrCard:** replace `flush` with `padding="none"`, and remove the padding (such as
+    `px-4 pb-4`) from content that had to line up with the title. Move a `prepend` or `append`
+    slot's content, such as a star, into `title-end` (beside the title) or `header-end` (at the
+    far end), and replace `prepend-icon` with an `FrIcon` there. Replace `text="..."` with the
+    default slot, `variant="elevated"` and `elevation` with `raised`, and remove `rounded`,
+    `density` and any use of `frCardDefaults` and `FrCardSlots`. A card that should still float,
+    such as one in a menu, takes `raised`.
 
 ### Added
 
@@ -222,6 +240,10 @@ major version**. Changes users will see without the app changing anything are li
   sizes `xl` and `auto`. Given an `id`, its buttons get `<id>-close`, `<id>-cancel` and
   `<id>-confirm`.
 - FrCard: an `actions-start` slot for buttons on the left of the action bar.
+- FrCard: `padding`, `heading-level`, `title-size="small"`, `raised`, `bordered`, `color`,
+  `selectable` and `selected` (a button that can be picked, announced as pressed), `accent` (a
+  stripe down its start edge), `fill`, `width` and `sticky`; the `title-end` and `header-end`
+  slots; the `FrCardVariant` and `FrCardPadding` types. Cards one after another are 12px apart.
 - FrInline, FrStack and FrText.
 - FrCopyField: text with a button that copies it.
 - FrCheckboxGroup: a labelled, wrapping row of checkboxes whose v-model is the ticked values.
