@@ -108,7 +108,7 @@ caller passes wins.
 | `FrCheckbox`       | `VCheckbox`                         | `label`                                                              | compact, primary, fixed; a message takes space only when shown             |
 | `FrChip`           | `VChip`                             | default, in place of `label`                                         | a tonal pill, standard size, neutral unless `color` is set; fixed          |
 | `FrChipGroup`      | `VChipGroup` + a `VChip` per option | `option`                                                             | small tonal filter chips; one always picked unless `clearable`             |
-| `FrCodeBlock`      | a `<pre>`                           | default, the code                                                    | padded, rounded, faint theme background                                    |
+| `FrCodeBlock`      | a `<pre>`                           | default, the code                                                    | fixed-width, tinted, bordered, rounded; long lines wrap                    |
 | `FrCol`            | `VCol`                              | default, the content                                                 | none                                                                       |
 | `FrContainer`      | `VContainer`                        | default, the content                                                 | `fluid`                                                                    |
 | `FrDataTable`      | `VDataTable`                        | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                          |
@@ -301,13 +301,13 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   />
   ```
 
-- **`FrCodeBlock`**: a `<pre>` whose default slot is the code, shown exactly as written. It is
-  padded (16px), rounded (8px), scrolls sideways when a line is too long, and sits on the theme's
-  text colour at 6% opacity, so it suits dark and light. That look is an inline style rather than
-  CSS. Change it with `style`, which merges in after it and wins
-  (`style="padding: 8px"`); a clashing Vuetify utility class (`pa-2`, `rounded-0`) can't, since
-  Vuetify 4's classes are layered CSS and an inline style beats them. Classes that don't clash,
-  such as margins, work as usual.
+- **`FrCodeBlock`**: a `<pre>` whose default slot is the code, shown exactly as written, in a
+  fixed-width font on a tinted, bordered panel, padded 16px with 8px corners. Long lines wrap;
+  past `max-height` (pixels or a CSS length) it scrolls. `label` names it for screen readers and
+  puts it in the tab order, so a long one can be scrolled by keyboard. `copyable` adds a button in
+  its top corner that copies the text, showing (and announcing) whether it worked, as
+  `FrCopyField`'s does. Its look is CSS in Vuetify's components layer, so a caller's utility class
+  (`pa-2`, `rounded-0`) or `style` wins.
 
   ```vue
   <fr-code-block>npm install @feral-auth/vue-components</fr-code-block>

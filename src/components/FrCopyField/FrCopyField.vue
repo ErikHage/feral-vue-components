@@ -1,24 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed } from 'vue';
+import { useCopy } from '../../utils/copy';
 import { FrIconBtn } from '../FrIconBtn';
 import { FrTooltip } from '../FrTooltip';
 
 defineOptions({ name: 'FrCopyField' });
-
-/** How long the button shows that the copy worked, or failed, in ms */
-const RESET_DELAY = 2000;
-
-/** The button's look and label for each state */
-const STATES = {
-  idle: { icon: 'mdi-content-copy', color: undefined, label: 'Copy to clipboard', announce: '' },
-  copied: { icon: 'mdi-check', color: 'success', label: 'Copied', announce: 'Copied' },
-  failed: {
-    icon: 'mdi-alert-circle-outline',
-    color: 'danger',
-    label: 'Copy failed',
-    announce: 'Copy failed',
-  },
-} as const;
 
 const props = defineProps({
   /** The text shown and copied */
@@ -33,9 +19,7 @@ const props = defineProps({
   tooltip: { type: Boolean, default: false },
 });
 
-const status = ref<keyof typeof STATES>('idle');
-const state = computed(() => STATES[status.value]);
-let resetTimer: ReturnType<typeof setTimeout> | undefined;
+const { status, state, copy } = useCopy(() => props.text);
 
 const displayText = computed(() => {
   const { text, startLength, endLength } = props;
@@ -49,20 +33,6 @@ const displayText = computed(() => {
 
 const shortened = computed(() => displayText.value !== props.text);
 const showTooltip = computed(() => props.tooltip && shortened.value);
-
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(props.text);
-    status.value = 'copied';
-  } catch {
-    // No clipboard (a plain-http page that isn't localhost), or the browser denied it
-    status.value = 'failed';
-  }
-  clearTimeout(resetTimer);
-  resetTimer = setTimeout(() => (status.value = 'idle'), RESET_DELAY);
-}
-
-onBeforeUnmount(() => clearTimeout(resetTimer));
 </script>
 
 <!--

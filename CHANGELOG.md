@@ -309,6 +309,9 @@ major version**. Changes users will see without the app changing anything are li
   `FrBtnVariant` and `FrBtnSize` types. An icon button with no `aria-label` warns while
   developing.
 - FrIconBtn: typed `color`, `size` and `disabled`.
+- FrCodeBlock: `max-height`, past which it scrolls; `label`, which names it and puts it in the
+  tab order; and `copyable`, a copy button in its corner that shows and announces whether the
+  copy worked.
 - FrButtonGroup: related FrBtns joined into one divided bar with rounded ends, named by a required
   `label`, as tall as a lone FrBtn (or a large one with `size="large"`), and `full-width` to
   share its row evenly between the buttons.
@@ -316,6 +319,9 @@ major version**. Changes users will see without the app changing anything are li
 ### Changed
 
 - FrIconBtn and FrDialog's close button have FrBtn's rounded corners, not a circle.
+- FrCodeBlock wraps long lines instead of scrolling sideways, in a fixed-width font at 0.8rem on
+  a fainter, bordered panel. Its look moved from an inline style to CSS in Vuetify's components
+  layer, so a caller's utility classes, such as `pa-2`, now win over it as `style` does.
 - FrCopyField's failed state and FrTimeline's Older and Newer buttons use FrBtn's colours; they
   look the same.
 - FrDialog's default width grows from 500px to 560px.
