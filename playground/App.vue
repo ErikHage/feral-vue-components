@@ -2,11 +2,7 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useDisplay } from 'vuetify';
-import {
-  useToast,
-  type FrAppShellCommand,
-  type FrCommandPaletteSource,
-} from '../src';
+import { useToast, type FrAppShellCommand, type FrCommandPaletteSource } from '../src';
 import { componentPages } from './pages';
 import { buildSections } from './catalogue';
 import { shellOptions } from './shell';
@@ -48,10 +44,7 @@ const crumbs = computed(() => {
   );
   if (!section) return [];
   if (smAndDown.value) return [{ title: activeView.value }];
-  return [
-    { title: section.title, to: section.items[0]!.to },
-    { title: activeView.value },
-  ];
+  return [{ title: section.title, to: section.items[0]!.to }, { title: activeView.value }];
 });
 
 function onCommand(value: string) {
