@@ -3,9 +3,9 @@ import { computed, onBeforeUnmount, ref, watch, type PropType } from 'vue';
 import { FrDialog } from '../FrDialog';
 import { FrGrid } from '../FrGrid';
 import { FrIconBtn } from '../FrIconBtn';
-import { FrImage } from '../FrImage';
 import { FrText } from '../FrText';
 import { FrTooltip } from '../FrTooltip';
+import { VImg } from 'vuetify/components/VImg';
 import type { FrImageGalleryImage } from './types';
 
 // Two roots, the grid and the dialog, so the caller's attributes are bound onto the grid by hand
@@ -103,12 +103,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
             :aria-label="image.caption"
             @click="show(at)"
           >
-            <fr-image
-              :src="image.src"
-              :alt="image.caption"
-              :aspect-ratio="props.aspectRatio"
-              cover
-            />
+            <v-img :src="image.src" :alt="image.caption" :aspect-ratio="props.aspectRatio" cover />
           </button>
         </template>
       </fr-tooltip>
@@ -117,7 +112,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
 
   <fr-dialog v-model="open" :title="props.label" size="lg" closable>
     <figure v-if="current" class="fr-image-gallery__figure">
-      <fr-image :src="current.src" :alt="current.caption" :max-height="PHOTO_HEIGHT" />
+      <v-img :src="current.src" :alt="current.caption" :max-height="PHOTO_HEIGHT" />
       <fr-text as="figcaption" class="mt-3">{{ current.caption }}</fr-text>
     </figure>
     <div v-if="count > 1" class="fr-image-gallery__controls d-flex align-center mt-2">

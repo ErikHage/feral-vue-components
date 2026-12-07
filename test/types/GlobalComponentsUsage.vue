@@ -51,7 +51,7 @@
   <fr-file-field label="Global" accept=".csv" />
   <fr-icon icon="mdi-sprout" size="small" color="contrast" label="Growing" />
   <fr-icon-btn icon="mdi-pencil" label="Edit" />
-  <fr-image src="/logo.png" alt="Logo" max-width="250" />
+  <fr-image src="/logo.png" alt="Logo" width="250" class="mx-auto" />
   <fr-image-gallery :images="[{ src: '/logo.png', caption: 'Logo' }]" label="Logos" />
   <fr-list lines="two">Rows</fr-list>
   <fr-list-header sticky>Herbs</fr-list-header>
@@ -160,8 +160,8 @@
   <fr-form :model-value="'yes'" />
   <!-- @vue-expect-error a global icon must be named -->
   <fr-icon size="small" />
-  <!-- @vue-expect-error cover is a boolean -->
-  <fr-image :cover="'yes'" />
+  <!-- @vue-expect-error a global image needs its alt text -->
+  <fr-image src="/logo.png" />
   <!-- @vue-expect-error a gallery's aspect ratio is a number, width over height -->
   <fr-image-gallery :images="[]" label="Logos" aspect-ratio="4:3" />
   <!-- @vue-expect-error not one of VList's densities -->

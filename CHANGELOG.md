@@ -164,6 +164,9 @@ major version**. Changes users will see without the app changing anything are li
   It is no longer a VIcon wrapper, and its default slot is gone, so an icon named as slot text
   (`<fr-icon>mdi-plus</fr-icon>`) shows nothing. `color` takes a tone, a hue or `contrast`, and
   warns at `error`; VIcon's other props are no longer typed.
+- **FrImage has its own props:** `src` and `alt`, both required, and `width`, the widest it
+  grows. It is no longer a VImg wrapper: `max-width`, `cover`, `aspect-ratio` and VImg's other
+  props are no longer typed, and its slots (default, `placeholder`, `error`, `sources`) are gone.
 
 ### Upgrading from 0.x
 
@@ -284,6 +287,9 @@ major version**. Changes users will see without the app changing anything are li
     `<fr-icon icon="mdi-plus" />` (feral-authentication's AuthorizationAdmin, twice). Replace
     `color="error"` with `danger`. An icon that says something on its own, such as a status, takes
     a `label`.
+35. **FrImage:** rename `max-width` to `width` (feral-authentication's LoginPage and
+    ApplicationPicker, voracious-appetite-app's DashboardPage). vigilant-harvest-app's raw
+    `v-img` on its LoginPage can become an `FrImage` the same way.
 
 ### Added
 

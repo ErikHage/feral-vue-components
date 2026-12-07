@@ -1,9 +1,8 @@
-import type { VImg } from 'vuetify/components/VImg';
 import FrImageComponent from './FrImage.vue';
 
 /**
- * A Vuetify VImg. Its slots are VImg's: the default slot over the image, `placeholder` while it
- * loads, `error` if it fails, and `sources` for `<source>` elements. It accepts everything VImg
- * does, so it is typed as VImg. It sets no defaults
+ * A picture, shown whole, from `src`, described by `alt` (both required). It fills the width it
+ * is given, up to `width` (pixels or any CSS length), and shrinks in a narrower space. Centre it
+ * with `class="mx-auto"`
  */
-export const FrImage = FrImageComponent as unknown as typeof VImg;
+export const FrImage = FrImageComponent;

@@ -18,47 +18,29 @@ const clicks = ref(0);
 <template>
   <h2 class="text-headline-small mb-4">FrImage</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VImg</code>. No defaults: centre it with <code>class="mx-auto"</code>, as the apps
-    do. Its slots are VImg's, passed on only when given.
+    A picture shown whole, filling the width it is given up to <code>width</code>, and shrinking in
+    a narrower space. Centre it with <code>class="mx-auto"</code>, as the apps do.
   </p>
   <fr-row>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">A logo, as the apps use it</h3>
-      <fr-image id="logo" :src="logo" alt="Logo" max-width="250" class="mx-auto" />
+      <h3 class="text-body-large mb-2">A logo, as the apps use it: width 250, mx-auto</h3>
+      <fr-image id="logo" :src="logo" alt="Logo" width="250" class="mx-auto" />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <h3 class="text-body-large mb-2">width 500 in a 200px box: it shrinks to fit</h3>
+      <div id="narrow" class="border" style="width: 200px">
+        <fr-image id="shrunk" :src="logo" alt="Logo" width="500" />
+      </div>
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <h3 class="text-body-large mb-2">No width: fills its column</h3>
+      <fr-image id="full" :src="logo" alt="Logo" />
     </fr-col>
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">
-        cover, 1:1, clickable (clicked <span id="clicks">{{ clicks }}</span> times)
+        Clickable (clicked <span id="clicks">{{ clicks }}</span> times)
       </h3>
-      <fr-image
-        id="cover"
-        :src="logo"
-        alt="Logo, cropped"
-        cover
-        :aspect-ratio="1"
-        max-width="150"
-        rounded="lg"
-        @click="clicks++"
-      />
-    </fr-col>
-    <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Default slot over the image</h3>
-      <fr-image id="overlay" :src="logo" alt="Logo" max-width="250">
-        <div class="d-flex fill-height align-end pa-2">
-          <fr-chip size="small" color="primary" label="Bed 3" />
-        </div>
-      </fr-image>
-    </fr-col>
-    <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">A missing image: error slot</h3>
-      <fr-image id="broken" src="/missing.png" alt="Missing" max-width="250" :aspect-ratio="2">
-        <template #placeholder>
-          <div class="d-flex fill-height align-center justify-center">Loading</div>
-        </template>
-        <template #error>
-          <div class="d-flex fill-height align-center justify-center text-error">No photo</div>
-        </template>
-      </fr-image>
+      <fr-image :src="logo" alt="Logo" width="150" @click="clicks++" />
     </fr-col>
   </fr-row>
 </template>

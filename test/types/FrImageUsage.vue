@@ -1,6 +1,6 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VImg's types and
-  slots on an imported FrImage. GlobalComponentsUsage.vue covers the global registration
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrImage's own
+  props on an imported FrImage. GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
 import { FrImage } from '../../src';
@@ -9,14 +9,11 @@ function open() {}
 </script>
 
 <template>
-  <fr-image src="/logo.png" alt="Logo" max-width="500" class="mx-auto" @click="open" />
-  <fr-image src="/plot.jpg" cover :aspect-ratio="16 / 9" rounded="lg">
-    <template #placeholder>Loading</template>
-    <template #error>No photo</template>
-    <template #sources><source srcset="/plot.webp" type="image/webp" /></template>
-    Bed 3
-  </fr-image>
+  <fr-image src="/logo.png" alt="Logo" :width="500" class="mx-auto" @click="open" />
+  <fr-image src="/plot.jpg" alt="Bed 3" width="20rem" />
 
-  <!-- @vue-expect-error cover is a boolean -->
-  <fr-image :cover="'yes'" />
+  <!-- @vue-expect-error an image needs a src -->
+  <fr-image alt="Logo" />
+  <!-- @vue-expect-error an image's width is a number or a CSS length -->
+  <fr-image src="/logo.png" alt="Logo" :width="{ max: 500 }" />
 </template>

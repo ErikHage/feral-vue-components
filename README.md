@@ -125,7 +125,7 @@ caller passes wins.
 | `FrForm`           | `VForm`                             | default, the fields, given the form's state                          | none: it never submits the page                                            |
 | `FrIcon`           | `VIcon`                             | none                                                                 | sized by the text, in its colour; `label` names it                         |
 | `FrIconBtn`        | `FrBtn` with `icon`                 | none                                                                 | text, neutral, small; `label` names it                                     |
-| `FrImage`          | `VImg`                              | default, `placeholder`, `error`, `sources`                           | none                                                                       |
+| `FrImage`          | `VImg`                              | none                                                                 | shown whole; fills its width, up to `width`                                |
 | `FrList`           | `VList`                             | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                        |
 | `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | none                                                                       |
 | `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`                    | none                                                                       |
@@ -458,14 +458,12 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   </template>
   ```
 
-- **`FrImage`**: an image, sized to its `max-width` (or `width`, `aspect-ratio`...) and shown
-  whole, as Vuetify 2's `contain` did; `cover` fills and crops instead. It sets no defaults, so
-  centre it as before, with `class="mx-auto"`. Its slots are passed on only when given: the
-  default slot sits over the image, `placeholder` shows while it loads, `error` if it fails, and
-  `sources` takes `<source>` elements, wrapping the image in a `<picture>`.
+- **`FrImage`**: a picture from `src`, described by `alt` (both required), shown whole. It fills
+  the width it is given, up to `width` (pixels or any CSS length), and shrinks in a narrower
+  space, so it never sticks out of a card on a phone. Centre it with `class="mx-auto"`.
 
   ```vue
-  <fr-image :src="logo" alt="Logo" max-width="500" class="mx-auto" />
+  <fr-image :src="logo" alt="Logo" width="500" class="mx-auto" />
   ```
 
 - **`FrImageGallery`**: a grid of photo thumbnails (`images`, each `{ src, caption }`), cropped
