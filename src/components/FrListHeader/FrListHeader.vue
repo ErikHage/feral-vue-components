@@ -1,16 +1,38 @@
 <script setup lang="ts">
+import type { PropType, VNode } from 'vue';
 import { VListSubheader } from 'vuetify/components/VList';
 
-defineOptions({ name: 'FrListHeader' });
+// The caller's attributes (a margin class, an id...) are bound before the look, so the look wins
+defineOptions({ name: 'FrListHeader', inheritAttrs: false });
+
+// A heading between groups of FrListItems
+const props = defineProps({
+  title: { type: String, default: undefined },
+  /** Makes it a heading at this level (2-6), such as for groups a screen reader user jumps between */
+  headingLevel: {
+    type: Number as PropType<2 | 3 | 4 | 5 | 6>,
+    default: undefined,
+    validator: (value: number) => value >= 2 && value <= 6,
+  },
+});
+
+defineSlots<{
+  /** The heading's text, in place of `title` */
+  default?: () => VNode[];
+}>();
 </script>
 
 <!--
-  The caller's attributes (title, color, inset, sticky...) fall through onto VListSubheader. The
-  slot is passed on only when given: VListSubheader shows its title only without one, so an
+  The slot is passed on only when given: VListSubheader shows its title only without one, so an
   always-present slot would blank every header given a title
 -->
 <template>
-  <v-list-subheader class="fr-list-header">
+  <v-list-subheader
+    v-bind="$attrs"
+    class="fr-list-header"
+    :title="props.title"
+    :tag="props.headingLevel ? `h${props.headingLevel}` : 'div'"
+  >
     <template v-if="$slots.default" #default>
       <slot />
     </template>

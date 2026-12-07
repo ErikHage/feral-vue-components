@@ -54,7 +54,7 @@
   <fr-image src="/logo.png" alt="Logo" width="250" class="mx-auto" />
   <fr-image-gallery :images="[{ src: '/logo.png', caption: 'Logo' }]" label="Logos" />
   <fr-list lines="two">Rows</fr-list>
-  <fr-list-header sticky>Herbs</fr-list-header>
+  <fr-list-header :heading-level="3">Herbs</fr-list-header>
   <fr-list-item title="Basil" prepend-icon="mdi-leaf" to="/plants/2" />
   <fr-menu location="end" open-on-hover>Menu</fr-menu>
   <fr-page title="Global" :max-width="1200">Content</fr-page>
@@ -169,8 +169,8 @@
   <fr-image-gallery :images="[]" label="Logos" aspect-ratio="4:3" />
   <!-- @vue-expect-error not one of VList's densities -->
   <fr-list density="tight" />
-  <!-- @vue-expect-error sticky is a boolean -->
-  <fr-list-header :sticky="'yes'" />
+  <!-- @vue-expect-error a global list heading is h2 to h6 -->
+  <fr-list-header :heading-level="7" />
   <!-- @vue-expect-error not one of VListItem's variants -->
   <fr-list-item variant="wavy" />
   <!-- @vue-expect-error open-on-hover is a boolean -->

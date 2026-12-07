@@ -1,9 +1,9 @@
-import type { VListSubheader } from 'vuetify/components/VList';
 import FrListHeaderComponent from './FrListHeader.vue';
 
 /**
- * A Vuetify VListSubheader: a heading between an FrList's rows. Its text is its default slot or
- * its `title`. It accepts everything VListSubheader does, so it is typed as VListSubheader. It
- * sets no defaults
+ * A heading between groups of an FrList's rows. Its text is its default slot or its `title`;
+ * the slot wins. `heading-level` (2-6) makes it a real heading, for groups a screen reader user
+ * jumps between. VListSubheader's other props, such as `sticky`, still reach it but are not
+ * typed
  */
-export const FrListHeader = FrListHeaderComponent as unknown as typeof VListSubheader;
+export const FrListHeader = FrListHeaderComponent;

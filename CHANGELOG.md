@@ -169,6 +169,8 @@ major version**. Changes users will see without the app changing anything are li
   props are no longer typed, and its slots (default, `placeholder`, `error`, `sources`) are gone.
 - **FrInline's `grow` grows its children:** they share the spare width of each line, as a wall
   of tiles does. It used to make the FrInline itself fill the spare width of a parent flex row.
+- **FrListHeader has its own props:** `title` and `heading-level`. It is no longer typed as
+  VListSubheader: `color`, `inset`, `sticky` and `tag` still reach it but are no longer typed.
 
 ### Upgrading from 0.x
 
@@ -294,6 +296,7 @@ major version**. Changes users will see without the app changing anything are li
     `v-img` on its LoginPage can become an `FrImage` the same way.
 36. **FrInline:** replace `grow` on an FrInline that should fill its parent row with
     `class="flex-grow-1"`. No app uses `grow`.
+37. **FrListHeader:** replace `tag="h3"` with `:heading-level="3"`. No app uses FrListHeader.
 
 ### Added
 

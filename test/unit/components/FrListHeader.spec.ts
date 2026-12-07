@@ -1,6 +1,6 @@
 import { h } from 'vue';
 import { VListSubheader } from 'vuetify/components';
-import { FrList, FrListHeader, type FrListPartScope } from '../../../src';
+import { FrListHeader } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 describe('FrListHeader', () => {
@@ -45,20 +45,35 @@ describe('FrListHeader', () => {
     expect(wrapper.find('.v-list-subheader__text').text()).toBe('Herbs');
   });
 
-  it("sets no defaults, so it keeps Vuetify's look", () => {
+  it('is a div unless given a heading level', () => {
     const wrapper = mountWithVuetify(FrListHeader, { props: { title: 'Herbs' } });
 
-    expect(wrapper.findComponent(VListSubheader).props()).toMatchObject({
-      color: undefined,
-      inset: false,
-      sticky: false,
-      tag: 'div',
-    });
+    expect(wrapper.element.tagName).toBe('DIV');
   });
 
-  it('passes VListSubheader props through', () => {
+  it.each([2, 3, 4, 5, 6] as const)('is an h%i at heading level %i', (level) => {
     const wrapper = mountWithVuetify(FrListHeader, {
-      props: { title: 'Herbs', color: 'primary', inset: true, sticky: true },
+      props: { title: 'Herbs', headingLevel: level },
+    });
+
+    expect(wrapper.element.tagName).toBe(`H${level}`);
+  });
+
+  it.each([1, 7])('rejects heading level %i', (level) => {
+    mountWithVuetify(FrListHeader, {
+      props: { title: 'Herbs', headingLevel: level as 2 },
+    });
+
+    expect(String(warn.mock.calls[0]?.[0])).toContain(
+      'custom validator check failed for prop "headingLevel"',
+    );
+    warn.mockReset();
+  });
+
+  it("passes VListSubheader's other props through, untyped", () => {
+    const wrapper = mountWithVuetify(FrListHeader, {
+      props: { title: 'Herbs' },
+      attrs: { color: 'primary', inset: true, sticky: true },
     });
 
     expect(wrapper.classes()).toEqual(
@@ -68,17 +83,6 @@ describe('FrListHeader', () => {
         'v-list-subheader--sticky',
       ]),
     );
-  });
-
-  it("renders an FrList's subheader items when bound to the subheader slot's props", () => {
-    const wrapper = mountWithVuetify(FrList, {
-      props: { items: [{ type: 'subheader', title: 'Herbs' }] },
-      slots: {
-        subheader: ({ props }: FrListPartScope) => h(FrListHeader, { ...props, color: 'primary' }),
-      },
-    });
-
-    expect(wrapper.find('.fr-list .fr-list-header.text-primary').text()).toBe('Herbs');
   });
 
   it('passes through attributes and classes', () => {

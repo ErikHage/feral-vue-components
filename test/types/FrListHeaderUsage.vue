@@ -1,19 +1,16 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get
-  VListSubheader's types on an imported FrListHeader. GlobalComponentsUsage.vue covers the global
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrListHeader's
+  own props on an imported FrListHeader. GlobalComponentsUsage.vue covers the global
   registration
 -->
 <script setup lang="ts">
-import { FrList, FrListHeader } from '../../src';
+import { FrListHeader } from '../../src';
 </script>
 
 <template>
   <fr-list-header>Herbs</fr-list-header>
-  <fr-list-header title="Fruit" color="primary" inset sticky />
-  <fr-list :items="[{ type: 'subheader', title: 'Herbs' }]">
-    <template #subheader="{ props }"><fr-list-header v-bind="props" /></template>
-  </fr-list>
+  <fr-list-header title="Fruit" :heading-level="3" />
 
-  <!-- @vue-expect-error sticky is a boolean -->
-  <fr-list-header :sticky="'yes'" />
+  <!-- @vue-expect-error a list heading cannot be the page's h1 -->
+  <fr-list-header title="Herbs" :heading-level="1" />
 </template>

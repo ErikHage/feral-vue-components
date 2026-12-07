@@ -129,7 +129,7 @@ caller passes wins.
 | `FrIconBtn`        | `FrBtn` with `icon`                 | none                                                                 | text, neutral, small; `label` names it                                     |
 | `FrImage`          | `VImg`                              | none                                                                 | shown whole; fills its width, up to `width`                                |
 | `FrList`           | `VList`                             | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                        |
-| `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | none                                                                       |
+| `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | Vuetify's; a `<div>` unless `heading-level` makes it a heading             |
 | `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`                    | none                                                                       |
 | `FrMenu`           | `VMenu`                             | `activator`, default, the menu                                       | none                                                                       |
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                                   | fluid; the title 24px above the content                                    |
@@ -527,8 +527,9 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   ```
 
 - **`FrListHeader`**: a heading between an `FrList`'s rows. Its text is its default slot or its
-  `title`; the slot wins. It sets no defaults; `color`, `inset` and `sticky` pass through. In an
-  `FrList` built from `items`, bind the `subheader` slot's `props` onto it.
+  `title`; the slot wins. `heading-level` (2 to 6) makes it a real heading (`<h3>`...), for groups
+  a screen reader user jumps between; without it, it is a `<div>`. VListSubheader's other props,
+  such as `sticky`, still reach it but are not typed.
 
   ```vue
   <fr-list>
