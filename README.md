@@ -147,6 +147,7 @@ caller passes wins.
 | `FrSpacer`           | `VSpacer`                           | none                                                      | none                                                                       |
 | `FrSheet`            | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
 | `FrSpinner`          | `VProgressCircular`                 | none                                                      | spinning, primary, 32px with a 4px ring; named Loading; fixed              |
+| `FrStack`            | a flex column `<div>`               | default, the children                                     | 12px gap, children stretched to its width                                  |
 | `FrTable`            | `VTable`                            | `top`, `actions`, `caption`, default, the rows, `bottom`  | `density="compact"`; a padded header bar                                   |
 | `FrTabs`             | `VTabs`                             | default, below the tabs, given the selected `tab`         | `color="primary"`, `fixed-tabs`                                            |
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                  | solo, compact, rounded; label above                                        |
@@ -1012,6 +1013,23 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
     <plot-map />
     <plot-details />
   </fr-grid>
+  ```
+
+- **`FrStack`**: lays its children out one under another, 12px apart (`gap="small"` for 4px,
+  such as a label over its value), each stretched to its width unless `align` (`start`,
+  `center`, `end`) says otherwise. `grow-last` gives the last child the spare height, such as
+  the final card of a column reaching its foot. `fill` makes it as tall as what holds it and no
+  taller: with `grow-last` the last child takes what the others leave, and with `shrink-last` it
+  keeps to its own height but gives up what there is no room for; either way it scrolls within
+  that, given `overflow-y-auto` or an `FrScrollArea`. `max-width` holds it to the start at that
+  width rather than centring it as `FrContainer` does, and `min-height` keeps it at least that
+  tall; both take pixels or any CSS length.
+
+  ```vue
+  <fr-stack fill grow-last>
+    <fr-text-field v-model="filter" label="Filter" />
+    <fr-scroll-area><plant-list :filter="filter" /></fr-scroll-area>
+  </fr-stack>
   ```
 
 - **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred

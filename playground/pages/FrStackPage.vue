@@ -15,6 +15,7 @@ const tasks = [
   <h2 class="text-headline-small mb-4">FrStack</h2>
   <p class="text-medium-emphasis mb-6">
     Custom: lays its children out one under the other, 12px apart, each as wide as the stack.
+    <code>max-width</code> and <code>min-height</code> take pixels or any CSS length.
   </p>
 
   <h3 class="text-body-large mb-2">Defaults: 12px apart, stretched, max-width 480</h3>
@@ -43,4 +44,31 @@ const tasks = [
       </div>
     </fr-stack>
   </fr-sheet>
+
+  <h3 class="text-body-large mt-6 mb-2">
+    fill and shrink-last in a 240px box: the list keeps its own height until it runs out of room
+  </h3>
+  <fr-inline align="start">
+    <fr-sheet border padding="small" style="height: 240px; width: 240px">
+      <fr-stack id="short" fill shrink-last gap="small">
+        <span class="text-title-small">Short list</span>
+        <div id="short-list" class="overflow-y-auto border rounded">
+          <div v-for="task in tasks.slice(0, 3)" :key="task" class="pa-1">{{ task }}</div>
+        </div>
+      </fr-stack>
+    </fr-sheet>
+    <fr-sheet border padding="small" style="height: 240px; width: 240px">
+      <fr-stack id="long" fill shrink-last gap="small">
+        <span class="text-title-small">Long list</span>
+        <div id="long-list" class="overflow-y-auto border rounded">
+          <div v-for="task in tasks" :key="task" class="pa-1">{{ task }}</div>
+        </div>
+      </fr-stack>
+    </fr-sheet>
+  </fr-inline>
+
+  <h3 class="text-body-large mt-6 mb-2">min-height 160</h3>
+  <fr-stack id="tall" :min-height="160" class="border rounded pa-2">
+    <span>At least 160px tall</span>
+  </fr-stack>
 </template>

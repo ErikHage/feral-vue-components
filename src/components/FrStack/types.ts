@@ -2,4 +2,4 @@
 export type FrStackGap = 'small';
 
 /** How an FrStack's children sit across the stack, horizontally */
-export type FrStackAlign = 'start' | 'center' | 'end' | 'baseline' | 'stretch';
+export type FrStackAlign = 'start' | 'center' | 'end' | 'stretch';
