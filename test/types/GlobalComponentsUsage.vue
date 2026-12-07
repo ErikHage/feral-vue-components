@@ -60,7 +60,7 @@
   <fr-overlay location="top-end" dimmed>Paid</fr-overlay>
   <fr-page title="Global" :max-width="1200">Content</fr-page>
   <fr-page-title title="Global" tag="h2" />
-  <fr-progress-bar :model-value="40" color="success" />
+  <fr-progress-bar :value="40" color="success" />
   <fr-select :options="['Weekly']" label="Global" />
   <fr-skeleton type="heading, paragraph" />
   <fr-slider :model-value="40" label="Global" />

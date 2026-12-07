@@ -458,7 +458,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrProgressBar globally, so <fr-progress-bar> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-progress-bar :model-value="40" />');
+    const wrapper = mountGlobal('<fr-progress-bar :value="40" />');
 
     expect(wrapper.findComponent(VProgressLinear).exists()).toBe(true);
     expect(wrapper.find('.fr-progress-bar').attributes('aria-valuenow')).toBe('40');

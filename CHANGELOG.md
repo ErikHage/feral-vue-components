@@ -199,6 +199,11 @@ major version**. Changes users will see without the app changing anything are li
   comfortable) and highlights rows; a caller's `density` and `hover` are ignored. VDataTable's
   other props still reach it but are no longer typed. `frDataTableDefaults` and
   `FrDataTableHeaderScope` are removed, and `FrDataTableCellScope` holds only `item`.
+- **FrProgressBar has its own props:** `value` (0 to 100, one-way, in place of `v-model` and
+  `max`), `segments`, `indeterminate`, `label`, `color`, `height` and `pinned`. It is no longer
+  typed as VProgressLinear: `buffer-value`, `striped`, `clickable` and its other props are
+  dropped. It is `primary`, 4px tall and rounded by default, not Vuetify's uncoloured square
+  bar. Its default slot gets no scope and sits on a pill of the page's surface.
 
 ### Upgrading from 0.x
 
@@ -350,9 +355,18 @@ major version**. Changes users will see without the app changing anything are li
     `hide-default-footer` goes, `no-data-text` becomes `empty-text`, and its `#item.name` and
     `#item.size` become `#cell.name` and `#cell.size`. Its tests that look for
     `.v-data-table-footer` will no longer find it for tables that fit on one page.
+42. **FrProgressBar:** replace `v-model` or `:model-value` with `:value`, as a share of 100
+    (`:model-value="12" :max="48"` becomes `:value="25"`); drop `rounded`, and `color="primary"`
+    now that it is the default. A slot reading `{ value }` writes its text out instead. No app
+    uses FrProgressBar.
 
 ### Added
 
+- FrProgressBar: `segments`, parts of one whole side by side, such as the phases of a run, each
+  as wide as its share, named for assistive technology by their labels and shares; `color`
+  `contrast`, for a bar on a coloured surface; `pinned` to the `top` or `bottom` edge of its
+  container; `label`; and the `FrProgressBarColor`, `FrProgressBarSegment` and
+  `FrProgressBarPinned` types.
 - FrOverlay: holds something over the whole window, such as a stamp or a mascot on a
   wallboard, while clicks pass through to the page. `location` centres it or puts it in a corner;
   `dimmed`, `clear-of-shell` and `fade-on-hover` shade the page, keep it clear of the app shell's

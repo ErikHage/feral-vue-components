@@ -170,7 +170,12 @@ export {
   type FrPageTitleProps,
   type FrPageTitleSlots,
 } from './components/FrPageTitle';
-export { FrProgressBar } from './components/FrProgressBar';
+export {
+  FrProgressBar,
+  type FrProgressBarColor,
+  type FrProgressBarPinned,
+  type FrProgressBarSegment,
+} from './components/FrProgressBar';
 export { FrRow, type FrRowAlign, type FrRowJustify, type FrRowSpacing } from './components/FrRow';
 export {
   FrSelect,

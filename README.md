@@ -135,7 +135,7 @@ caller passes wins.
 | `FrOverlay`        | a fixed `<div>`                     | default, what it holds over the page                      | centred, `z-index: 2000`; clicks pass through                              |
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                        | fluid; the title 24px above the content                                    |
 | `FrPageTitle`      | a `<div>` + an `<h1>`               | `actions`                                                 | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                    |
-| `FrProgressBar`    | `VProgressLinear`                   | default, over the bar, given `value`                      | none                                                                       |
+| `FrProgressBar`    | `VProgressLinear`, or a `<div>`     | default, on a pill over the bar                           | primary, 4px, rounded unless `pinned`; fixed                               |
 | `FrRow`            | `VRow`                              | default, the columns                                      | columns 12px apart; `spacing="none"` puts them edge to edge                |
 | `FrSelect`         | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                     | as `FrTextField`; menu `<id>-menu`                                         |
 | `FrSkeleton`       | `VSkeletonLoader`                   | default, shown once not `loading`                         | none                                                                       |
@@ -628,15 +628,29 @@ The defaults are exported too (`frSheetDefaults`, `frSliderDefaults`, `frSnackba
   </fr-page>
   ```
 
-- **`FrProgressBar`**: a bar filled to its `v-model` (0 to `max`, 100 by default), or moving
-  with `indeterminate` while something loads. Its default slot sits over the bar, given the
-  `value` and `buffer` as percentages; give it a `height` to fit. It sets no defaults; `color`,
-  `bg-color`, `height`, `buffer-value`, `striped`, `rounded` and the rest pass through.
+- **`FrProgressBar`**: how far along something is, a bar filled to `value` (0 to 100), or
+  moving with `indeterminate`. It is `primary`, 4px tall and rounded; `color` takes a tone, a hue
+  or `contrast` (the text's colour, for a bar on a coloured surface), and `height` pixels.
+  `pinned` lays it square along the `top` or `bottom` edge of its nearest positioned container.
+  `label` names it for assistive technology. The default slot shows text over the bar on a pill
+  of the page's surface; give it a `height` to fit. `segments` shows parts of one whole side by
+  side instead, such as the phases of a run, each `{ value, color?, label? }` as wide as its
+  share; the label shows on hover, and the bar is named by the labels and shares unless `label`
+  is given.
 
   ```vue
-  <fr-progress-bar :model-value="harvested" :max="target" color="success" height="20" rounded>
-    <template #default="{ value }">{{ Math.round(value) }}%</template>
-  </fr-progress-bar>
+  <fr-progress-bar
+    :value="25"
+    color="success"
+    height="20"
+    label="Harvest"
+  >12 of 48</fr-progress-bar>
+  <fr-progress-bar
+    :segments="[
+      { value: 42, color: 'success', label: 'Build' },
+      { value: 18, label: 'Test' },
+    ]"
+  />
   ```
 
 - **`FrRow`**: holds `FrCol`s, 12px apart across the row and down it, and 12px below the row
