@@ -113,7 +113,7 @@ caller passes wins.
 | `FrCol`              | `VCol`                              | default, the content                                           | shares the row equally unless given a span                                  |
 | `FrColorField`       | `FrFieldGroup` + `VTextField`       | none                                                           | as `FrTextField`; a swatch opening a hex picker                             |
 | `FrContainer`        | `VContainer`                        | default, the content                                           | fluid; `max-width` centres it; `fill-height`                                |
-| `FrDataTable`        | `VDataTable`                        | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; 10 rows a page; a padded header bar                |
+| `FrDataTable`        | `VDataTable`                        | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; bold headings; 10 rows a page; a padded header bar |
 | `FrDateRangeField`   | `FrTextField` + `VMenu`             | none                                                           | a calendar icon; presets beside the calendar                                |
 | `FrDialog`           | `VDialog` + `VCard`                 | `activator`, default, `actions`                                | `size="small"` (500px); primary action buttons                              |
 | `FrDiary`            | built from Fr parts                 | `day`, `actions`, `empty`                                      | none                                                                        |
@@ -345,8 +345,8 @@ The defaults are exported too (`frSnackbarQueueDefaults`, `frTabsDefaults`, `frT
   the table for assistive tech. Above the table, a header bar holds the `title` (a card title's
   type), then the `top` slot (a search field, a filter), then the `actions` slot, on the right. It
   is padded as a card's title is, so the heading lines up with the cells below and with the cards
-  around it, and it is built only when one of the three is given. It is compact, and rows
-  highlight under the mouse; `size="large"` spaces them out. Inside an `FrCard`, give the card
+  around it, and it is built only when one of the three is given. It is compact, its
+  headings bold as FrTable's are, and rows highlight under the mouse; `size="large"` spaces them out. Inside an `FrCard`, give the card
   `padding="none"` so the table runs to its edges. VDataTable's other props, such as `show-select`
   and `@click:row`, still reach it but are not typed.
 

@@ -1,16 +1,18 @@
 /*
-  The look of FrTable's cells and header bar. In Vuetify's components layer, so a caller's
-  utility classes on a cell still win
+  The look FrTable and FrDataTable share: their cells and header bar. In Vuetify's components
+  layer, so a caller's utility classes on a cell still win. data-align and shrink are FrTable's
+  only, as an FrDataTable's cells are not the caller's own
 */
 @layer vuetify-components {
   /* VCardItem's padding, so a table's heading lines up with a card's title and with its own cells */
-  .fr-table__header {
+  .fr-table__header,
+  .fr-data-table__header {
     padding: 0.625rem 1rem;
     gap: 0.5rem;
   }
 
-  /* Headings are bold, and cells start-aligned; a cell's data-align="end" or "center" lines it up otherwise */
-  .v-table.fr-table__table > .v-table__wrapper > table > * > tr > th {
+  /* Headings are bold, and cells start-aligned; an FrTable cell's data-align="end" or "center" lines it up otherwise */
+  .v-table:is(.fr-table__table, .fr-data-table) > .v-table__wrapper > table > * > tr > th {
     font-weight: 700;
   }
 
@@ -26,7 +28,7 @@
     Content that wraps onto several lines, such as a cell of chips, keeps clear of the lines
     between rows; a single line still sits in the row's usual height
   */
-  .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > td {
+  .v-table:is(.fr-table__table, .fr-data-table) > .v-table__wrapper > table > tbody > tr > td {
     padding-block: 6px;
   }
 
@@ -42,11 +44,24 @@
     auto-sized table column free to cut "INACTIVE" down to "INAC…" with the rest spilling under
     the next cell
   */
-  .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > td .v-select .v-field {
+  .v-table:is(.fr-table__table, .fr-data-table)
+    > .v-table__wrapper
+    > table
+    > tbody
+    > tr
+    > td
+    .v-select
+    .v-field {
     grid-template-columns: min-content minmax(min-content, 1fr) min-content min-content;
   }
 
-  .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > td .v-input.v-select {
+  .v-table:is(.fr-table__table, .fr-data-table)
+    > .v-table__wrapper
+    > table
+    > tbody
+    > tr
+    > td
+    .v-input.v-select {
     grid-template-columns: max-content minmax(min-content, 1fr) max-content;
   }
 }

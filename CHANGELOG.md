@@ -612,6 +612,10 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Changed
 
+- FrDataTable's headings are bold, as FrTable's are, and its cells have 6px of padding above and
+  below, so a cell whose content wraps, such as a row of chips, keeps clear of the lines between
+  rows; a one-line row stays as tall as before. A select in a cell is no longer squeezed narrower
+  than its chosen value.
 - The text of an FrChip, or a chip of an FrChipGroup, in a hue (`red` ... `blue-grey`) and not
   filled is blended with the theme's text colour: darker in a light theme, lighter in a dark one,
   so pale hues such as amber and cyan read on a light page and dark ones such as indigo on a dark

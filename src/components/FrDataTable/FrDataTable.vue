@@ -143,10 +143,5 @@ watch(() => props.label, nameTable);
   </v-data-table>
 </template>
 
-<style>
-/* VCardItem's padding, so a table's heading lines up with a card's title and with its own cells */
-.fr-data-table__header {
-  padding: 0.625rem 1rem;
-  gap: 0.5rem;
-}
-</style>
+<!-- FrTable's look, its cells and header bar -->
+<style src="../../styles/tables.css"></style>
