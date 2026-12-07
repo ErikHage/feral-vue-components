@@ -131,7 +131,7 @@ caller passes wins.
 | `FrList`           | `VList`                             | default, the rows                                                    | compact, fixed; `nav` rounds and insets the rows                           |
 | `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | Vuetify's; a `<div>` unless `heading-level` makes it a heading             |
 | `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`                    | compact; `detail` small and quieter; `highlighted` a primary edge          |
-| `FrMenu`           | `VMenu`                             | `activator`, default, the menu                                       | none                                                                       |
+| `FrMenu`           | `VMenu` + `FrList`                  | `activator`, default, in place of the list of `items`                | `location="bottom-start"`; closes on a click inside unless `keep-open`     |
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                                   | fluid; the title 24px above the content                                    |
 | `FrPageTitle`      | a `<div>` + an `<h1>`               | `actions`                                                            | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                    |
 | `FrProgressBar`    | `VProgressLinear`                   | default, over the bar, given `value`                                 | none                                                                       |
@@ -561,22 +561,26 @@ The defaults are exported too (`frDataTableDefaults`, `frSheetDefaults`, `frSlid
   ```
 
 - **`FrMenu`**: a menu that opens from what you put in its `activator` slot (bind the slot's
-  `props` onto it, as with `FrDialog`). Its default slot is the menu itself, usually an `FrList`
-  or `FrCard`, given `isActive` as a ref, so a button inside can close it with
-  `isActive.value = false` (the `activator` slot's `isActive` is a plain boolean). It sets no defaults: it opens below its activator on click and
-  closes when its content is clicked. `v-model`, `location`, `open-on-hover`,
-  `close-on-content-click` and the rest pass through.
+  `props` onto it, as with `FrDialog`). Give it `items` and it shows them as a nav `FrList`, each
+  `{ value, label, icon?, detail?, disabled? }`, or `{ divider: true }` for a line between groups,
+  and emits `select` with the value chosen. `selected` marks the current item, `id-prefix` gives
+  each item the id `<prefix><value>`, and `width` sets the list's least width. Or put any content
+  in its default slot, such as an `FrCard`: it gets `isActive` as a ref, so a button inside can
+  close the menu with `isActive.value = false`. It opens below its activator, aligned to its start
+  (`location`: `bottom`, `bottom-start`, `bottom-end`, `top`, `top-start`, `top-end`, `left` or
+  `right`), and closes when its content is clicked, unless `keep-open`. `position` (`{ x, y }`,
+  pixels from the window's top left) opens it at a point instead, such as where the viewer
+  right-clicked; open it there with `v-model`. VMenu's other props, such as `open-on-hover` and
+  `offset`, still reach it but are not typed.
 
   ```vue
-  <fr-menu>
+  <fr-menu :items="actions" @select="run">
     <template #activator="{ props }">
-      <fr-btn v-bind="props" icon="mdi-dots-vertical" variant="text" aria-label="Actions" />
+      <fr-icon-btn v-bind="props" icon="mdi-dots-vertical" label="Actions" />
     </template>
-    <fr-list>
-      <fr-list-item icon="mdi-pencil" title="Edit" @click="edit" />
-      <fr-list-item icon="mdi-delete" title="Delete" @click="remove" />
-    </fr-list>
   </fr-menu>
+
+  <fr-menu v-model="plotMenu" :position="clickedAt" :items="plotActions" @select="choose" />
   ```
 
 - **`FrPageTitle`**: a page's title, bold and scaled with the window (`clamp(1.25rem, 2vw, 2rem)`),

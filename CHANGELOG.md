@@ -182,6 +182,12 @@ major version**. Changes users will see without the app changing anything are li
   `v-model:selected` and VList's other props still reach it but are no longer typed, and a
   caller's `density` is ignored. `frListDefaults`, `FrListSlots`, `FrListRowScope` and
   `FrListPartScope` are removed.
+- **FrMenu has its own props:** `v-model`, `location`, `position`, `keep-open`, `items`,
+  `selected`, `id-prefix` and `width`, and the `select` event. It is no longer typed as VMenu:
+  `target`, `open-on-hover`, `offset` and VMenu's other props still reach it but are no longer
+  typed, and a caller's `close-on-content-click` is ignored (use `keep-open`). `location` takes
+  only `bottom`, `bottom-start` (the default), `bottom-end`, `top`, `top-start`, `top-end`,
+  `left` and `right`; it was unset, which opened the menu centred below its activator.
 
 ### Upgrading from 0.x
 
@@ -318,9 +324,17 @@ major version**. Changes users will see without the app changing anything are li
     `v-list`s (DeleteScheduleItemDialog, ManagePlantSchedulesDialog ×2, PlantingYearDetailsPage)
     can become FrLists: drop `density="compact"`, keep `lines="two"`, and replace `class="pa-0"`
     with `padding="none"`.
+40. **FrMenu:** replace `:close-on-content-click="false"` with `keep-open`, and a `location` of
+    `start` or `end` with `left` or `right`. A menu opened at a point with `:target="[x, y]"`
+    takes `:position="{ x, y }"`, and a list of FrListItems in it can become `items` and
+    `@select`: vigilant-harvest-app's GardenMapDrawing becomes
+    `<fr-menu v-model="menuOpen" :position="menuAt" :items="plotActions" @select="choose" />`,
+    with Rotate's `disabled` in its item.
 
 ### Added
 
+- FrMenu: a list of `items` to choose from, with `select`, `selected` and `id-prefix`, and
+  `position`, to open at a point such as where the viewer right-clicked.
 - FrFileDropZone: a labelled area to drop files on or click to choose them. It emits `add` with
   the files for the host to check and keep, and shows what the host lists in its default slot;
   `accept`, `multiple`, `prompt`, `hint`, `icon`, `error` and `disabled` shape it.

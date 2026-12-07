@@ -153,7 +153,15 @@ export { FrImageGallery, type FrImageGalleryImage } from './components/FrImageGa
 export { FrList } from './components/FrList';
 export { FrListHeader } from './components/FrListHeader';
 export { FrListItem, type FrListItemPadding, type FrListItemScope } from './components/FrListItem';
-export { FrMenu } from './components/FrMenu';
+export {
+  FrMenu,
+  type FrMenuActivatorScope,
+  type FrMenuDivider,
+  type FrMenuItem,
+  type FrMenuLocation,
+  type FrMenuOption,
+  type FrMenuPosition,
+} from './components/FrMenu';
 export { FrPage, type FrPageSlots } from './components/FrPage';
 export {
   FrPageTitle,

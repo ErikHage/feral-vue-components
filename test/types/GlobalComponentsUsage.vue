@@ -56,7 +56,7 @@
   <fr-list nav padding="none">Rows</fr-list>
   <fr-list-header :heading-level="3">Herbs</fr-list-header>
   <fr-list-item title="Basil" icon="mdi-leaf" to="/plants/2" />
-  <fr-menu location="end" open-on-hover>Menu</fr-menu>
+  <fr-menu location="right" open-on-hover keep-open>Menu</fr-menu>
   <fr-page title="Global" :max-width="1200">Content</fr-page>
   <fr-page-title title="Global" tag="h2" />
   <fr-progress-bar :model-value="40" color="success" />
@@ -173,8 +173,8 @@
   <fr-list-header :heading-level="7" />
   <!-- @vue-expect-error a global row is dimmed by a boolean -->
   <fr-list-item :dimmed="'yes'" />
-  <!-- @vue-expect-error open-on-hover is a boolean -->
-  <fr-menu :open-on-hover="'yes'" />
+  <!-- @vue-expect-error a global menu opens at bottom, top, left or right, not end -->
+  <fr-menu location="end" />
   <!-- @vue-expect-error indeterminate is a boolean -->
   <fr-progress-bar :indeterminate="'yes'" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
