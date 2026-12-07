@@ -283,7 +283,8 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   makes it a link. `removable` adds a close button, named "Remove" and the label, that emits
   `remove`: the chip stays until the host drops it, and focus moves on to the next chip. With an
   `@click` it is announced as a button. Its look is fixed: a caller's `variant` or `rounded` is
-  ignored.
+  ignored. On a tonal or text chip, a hue is blended with the theme's text colour, darker in a
+  light theme and lighter in a dark one, so pale hues such as amber read on a light page.
 
 - **`FrChipGroup`**: a row of small filter chips, one per option, to pick one (`v-model`) or
   several (`multiple`). `options` are plain values, or objects read through `option-label` and

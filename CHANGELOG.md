@@ -367,6 +367,10 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Changed
 
+- The text of an FrChip, or a chip of an FrChipGroup, in a hue (`red` ... `blue-grey`) and not
+  filled is blended with the theme's text colour: darker in a light theme, lighter in a dark one,
+  so pale hues such as amber and cyan read on a light page and dark ones such as indigo on a dark
+  page. A tonal chip's tint follows it. It was the raw hue.
 - FrRow's columns are 12px apart, across the row and down it, and a row is 12px below the row
   before it. They were Vuetify's 24px.
 - On a phone (below 600px), FrAppShell and FrPage leave no space at the sides, so cards run to

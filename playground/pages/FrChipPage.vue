@@ -2,6 +2,21 @@
 import { ref } from 'vue';
 
 const CROPS = ['Tomato', 'Basil', 'Squash', 'Leek'];
+const HUES = [
+  'red',
+  'orange',
+  'amber',
+  'green',
+  'teal',
+  'cyan',
+  'blue',
+  'indigo',
+  'purple',
+  'deep-purple',
+  'pink',
+  'grey',
+  'blue-grey',
+] as const;
 const crops = ref([...CROPS]);
 const clicks = ref(0);
 </script>
@@ -14,7 +29,7 @@ const clicks = ref(0);
     <code>size</code> (tag, x-small, small or large), <code>square</code>, <code>icon</code>,
     <code>href</code>, <code>removable</code> and <code>disabled</code>. Its look is fixed.
   </p>
-  <h3 class="text-body-large mb-2">Colours: tones, then hues</h3>
+  <h3 class="text-body-large mb-2">Colours: tones</h3>
   <div class="d-flex flex-wrap align-center ga-3 mb-6">
     <fr-chip id="chip-default" label="Default" />
     <fr-chip
@@ -24,10 +39,23 @@ const clicks = ref(0);
       :color="tone"
       :label="tone"
     />
+  </div>
+  <h3 class="text-body-large mb-2">
+    Hues: tonal, text and filled. Tonal and text are blended with the theme's text colour
+  </h3>
+  <div
+    v-for="variant in ['tonal', 'text', 'filled'] as const"
+    :key="variant"
+    class="d-flex flex-wrap align-center ga-2"
+    :class="variant === 'filled' ? 'mb-6' : 'mb-3'"
+  >
     <fr-chip
-      v-for="hue in ['red', 'amber', 'green', 'blue', 'grey']"
+      v-for="hue in HUES"
+      :id="`chip-${variant}-${hue}`"
       :key="hue"
       :color="hue"
+      :variant="variant"
+      size="tag"
       :label="hue"
     />
   </div>

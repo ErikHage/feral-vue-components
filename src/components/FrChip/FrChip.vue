@@ -125,4 +125,82 @@ function remove(event: MouseEvent) {
   padding: 0 5px;
   font-size: 0.625rem;
 }
+
+/*
+  A hue as text, on a tonal or text chip, is blended with the theme's text colour: the raw
+  material colours (amber, cyan, grey...) are too pale to read on a light page, and some (indigo,
+  purple) too dark on a dark one. Darker in a light theme, lighter in a dark one, so each stays its
+  hue but reads; a tonal chip's tint follows it. A filled chip keeps Vuetify's own pairing. The
+  hues are Vuetify's, which its text-<hue> classes set. Unlayered, so it beats those classes, which
+  are in Vuetify's utilities layer
+*/
+.fr-chip.text-red {
+  --fr-hue: #f44336;
+}
+
+.fr-chip.text-orange {
+  --fr-hue: #ff9800;
+}
+
+.fr-chip.text-amber {
+  --fr-hue: #ffc107;
+}
+
+.fr-chip.text-green {
+  --fr-hue: #4caf50;
+}
+
+.fr-chip.text-teal {
+  --fr-hue: #009688;
+}
+
+.fr-chip.text-cyan {
+  --fr-hue: #00bcd4;
+}
+
+.fr-chip.text-blue {
+  --fr-hue: #2196f3;
+}
+
+.fr-chip.text-indigo {
+  --fr-hue: #3f51b5;
+}
+
+.fr-chip.text-purple {
+  --fr-hue: #9c27b0;
+}
+
+.fr-chip.text-deep-purple {
+  --fr-hue: #673ab7;
+}
+
+.fr-chip.text-pink {
+  --fr-hue: #e91e63;
+}
+
+.fr-chip.text-grey {
+  --fr-hue: #9e9e9e;
+}
+
+.fr-chip.text-blue-grey {
+  --fr-hue: #607d8b;
+}
+
+.fr-chip:is(
+    .text-red,
+    .text-orange,
+    .text-amber,
+    .text-green,
+    .text-teal,
+    .text-cyan,
+    .text-blue,
+    .text-indigo,
+    .text-purple,
+    .text-deep-purple,
+    .text-pink,
+    .text-grey,
+    .text-blue-grey
+  ):not(.v-chip--variant-flat, .v-chip--variant-elevated) {
+  color: color-mix(in srgb, var(--fr-hue) 45%, rgb(var(--v-theme-on-surface)));
+}
 </style>
