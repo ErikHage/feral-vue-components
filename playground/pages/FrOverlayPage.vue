@@ -26,10 +26,10 @@ const locations: FrOverlayLocation[] = [
   </p>
   <fr-stack>
     <fr-inline>
-      <fr-toggle id="shown" v-model="shown" label="Show the overlay" />
-      <fr-toggle id="dimmed" v-model="dimmed" label="dimmed" />
-      <fr-toggle id="clear" v-model="clearOfShell" label="clear-of-shell" />
-      <fr-toggle id="fade" v-model="fadeOnHover" label="fade-on-hover" />
+      <fr-toggle-switch id="shown" v-model="shown" label="Show the overlay" />
+      <fr-toggle-switch id="dimmed" v-model="dimmed" label="dimmed" />
+      <fr-toggle-switch id="clear" v-model="clearOfShell" label="clear-of-shell" />
+      <fr-toggle-switch id="fade" v-model="fadeOnHover" label="fade-on-hover" />
     </fr-inline>
     <fr-chip-group
       id="location"

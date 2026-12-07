@@ -255,6 +255,13 @@ major version**. Changes users will see without the app changing anything are li
   that element is described already. `location` is `top`, `bottom`, `left` or `right`, and
   `top` unset (Vuetify's default was `end`). With no text and no content it stays shut. Other
   VTooltip props, such as `model-value`, `target` and `open-delay`, still pass through.
+- **FrToggle is replaced by FrToggleSwitch**, a fixed look with its own props, as FrCheckbox
+  has: `v-model` (a boolean), `label` or the `label` slot, `description`, `id`, `disabled`,
+  `readonly`, `error`, `invalid`, `required` and the new `size="small"`. It is always compact,
+  primary and inset, and a message under it takes space only while there is one: `color`,
+  `base-color`, `inset`, `density` and `hide-details` from the caller are ignored. The
+  `prepend`, `append`, `thumb`, `track-true` and `track-false` slots are gone. FrToggle,
+  `frToggleDefaults` and `FrToggleSlots` are removed.
 
 ### Upgrading from 0.x
 
@@ -464,6 +471,13 @@ major version**. Changes users will see without the app changing anything are li
     `right`, and give `location="right"` where the tooltip should keep Vuetify's old side.
     vigilant-harvest-app's GardenMapDrawing, the only app use, opens its tooltip from code over
     a `target`: move its plot card into `<template #content>` and keep the rest.
+51. **FrToggle:** rename `fr-toggle` to `fr-toggle-switch`, and drop `hide-details`, `density`,
+    `color`, `base-color` and `inset`, which the look replaces. Move anything in its `prepend`
+    or `append` slot out beside it. vigilant-harvest-app's MapEditPage, the only app use, needs
+    only the rename and `size="small"` for its table row. Its two raw `v-switch`es can move
+    over: DeleteScheduleItemDialog's (`color="error"`) becomes
+    `<fr-toggle-switch v-model="confirmed" label="I want to delete this item" />`, and
+    PlantingDetailsPage's lock keeps its icon in the `label` slot but loses its green and red.
 
 ### Added
 

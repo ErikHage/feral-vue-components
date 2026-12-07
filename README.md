@@ -155,7 +155,7 @@ caller passes wins.
 | `FrTabs`             | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs joined to a surface panel; 48px, 36px with `size="small"`       |
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above                                         |
 | `FrTextarea`         | `FrFieldGroup` + `VTextarea`        | none                                                           | as `FrTextField`; `rows="3"`                                                |
-| `FrToggle`           | `VSwitch`                           | `label`, `prepend`, `append`, `thumb`, `track-true`...         | `density="compact"`                                                         |
+| `FrToggleSwitch`     | `VSwitch`                           | `label`                                                        | compact, primary, inset; fixed                                              |
 | `FrTooltip`          | `VTooltip` + a `<span>`             | default, what it describes; `content`, in place of `text`      | on top; opens on hover and on focus inside it                               |
 | `FrTimeline`         | `VTimeline`                         | `item`, given the item and its index                           | all on one side, from the start; small dots, grey unless `color` says       |
 | `FrTree`             | `VTreeview`                         | none                                                           | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`  |
@@ -175,7 +175,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frSnackbarQueueDefaults`, `frToggleDefaults`), for anything that needs to match them.
+FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
   by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
@@ -973,16 +973,17 @@ The defaults are exported too (`frSnackbarQueueDefaults`, `frToggleDefaults`), f
   <!-- then, in a handler: messages.value.push({ text: 'Saved', color: 'success' }) -->
   ```
 
-- **`FrToggle`**: an on/off switch, compact by default, as `FrCheckbox` is. Its slots are passed
-  on only when given: `label` in place of the `label` prop, `prepend` and `append` either side,
-  `thumb` in place of the thumb's icon, and `track-true` and `track-false` on the track (with
-  `inset`), each given the switch's state. `color`, `base-color`, `inset`, `hide-details` and the
-  rest pass through.
+- **`FrToggleSwitch`**: an on/off switch, compact, primary and inset, with its own props as
+  `FrCheckbox` has: `v-model` (a boolean), `label` or the `label` slot (which stays clickable),
+  `description` under it, `id` (on the input), `disabled`, `readonly`, `error` (a message in
+  place of the description), `invalid`, and `required`, which says so once it is left off and
+  makes an enclosing form invalid. `size="small"` gives a narrower track and thumb, for a dense
+  row such as a table's. A message under it takes space only while there is one.
 
   ```vue
-  <fr-toggle v-model="enableEdit" color="success" base-color="error">
+  <fr-toggle-switch v-model="enableEdit">
     <template #label><fr-icon :icon="enableEdit ? 'mdi-lock-open' : 'mdi-lock'" /></template>
-  </fr-toggle>
+  </fr-toggle-switch>
   ```
 
 - **`FrTooltip`**: a hint shown while what it wraps is hovered or holds focus. Put what it

@@ -48,7 +48,7 @@ const collapsedSections = ref<string[]>(['Recordkeeping']);
     as it would in an app's <code>v-app</code>.
   </p>
   <div class="d-flex flex-wrap align-center ga-4 mb-4">
-    <fr-toggle id="mobile" v-model="mobile" label="mobile" hide-details />
+    <fr-toggle-switch id="mobile" v-model="mobile" label="mobile" />
     <fr-btn
       v-if="mobile"
       id="open"

@@ -113,14 +113,18 @@ const views = `<!-- Links without \`to\` or \`href\` are views the app switches 
   <h3 class="text-title-medium mb-2">Try it on this playground's shell</h3>
   <fr-row>
     <fr-col cols="12" md="6">
-      <fr-toggle
+      <fr-toggle-switch
         id="search-box"
         v-model="shellOptions.searchBox"
         label="Search box (v-model:search; / focuses it)"
       />
-      <fr-toggle id="pinned-footer" v-model="shellOptions.pinnedFooter" label="Pinned footer" />
-      <fr-toggle id="rail-locked" v-model="shellOptions.railLocked" label="Rail locked" />
-      <fr-toggle id="fixed-drawer" v-model="shellOptions.fixedDrawer" label="Fixed drawer" />
+      <fr-toggle-switch
+        id="pinned-footer"
+        v-model="shellOptions.pinnedFooter"
+        label="Pinned footer"
+      />
+      <fr-toggle-switch id="rail-locked" v-model="shellOptions.railLocked" label="Rail locked" />
+      <fr-toggle-switch id="fixed-drawer" v-model="shellOptions.fixedDrawer" label="Fixed drawer" />
     </fr-col>
     <fr-col cols="12" md="6">
       <p class="text-body-medium mb-2">

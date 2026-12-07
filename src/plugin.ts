@@ -60,7 +60,7 @@ import { FrTextField } from './components/FrTextField';
 import { FrColorField } from './components/FrColorField';
 import { FrThemeMenu } from './components/FrThemeMenu';
 import { FrSnackbarQueue } from './components/FrSnackbarQueue';
-import { FrToggle } from './components/FrToggle';
+import { FrToggleSwitch } from './components/FrToggleSwitch';
 import { FrTooltip } from './components/FrTooltip';
 import { FrTree } from './components/FrTree';
 import { FrFieldGroup } from './components/FrFieldGroup';
@@ -163,7 +163,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrColorField,
     FrThemeMenu,
     FrSnackbarQueue,
-    FrToggle,
+    FrToggleSwitch,
     FrTooltip,
     FrTree,
     FrFieldGroup,

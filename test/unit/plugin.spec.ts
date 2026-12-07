@@ -105,7 +105,7 @@ import {
   FrThemeMenu,
   FrDiary,
   FrSnackbarQueue,
-  FrToggle,
+  FrToggleSwitch,
   FrTooltip,
   FrTree,
   FrFieldGroup,
@@ -569,11 +569,11 @@ describe('FeralComponents', () => {
     expect(wrapper.findComponent(VSnackbarQueue).props('closable')).toBe(true);
   });
 
-  it('registers FrToggle globally, so <fr-toggle> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-toggle label="Global" />');
+  it('registers FrToggleSwitch globally, so <fr-toggle-switch> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-toggle-switch label="Global" />');
 
     expect(wrapper.findComponent(VSwitch).exists()).toBe(true);
-    expect(wrapper.find('.fr-toggle label').text()).toBe('Global');
+    expect(wrapper.find('.fr-toggle-switch label').text()).toBe('Global');
   });
 
   it('registers FrTooltip globally, so <fr-tooltip> resolves in templates', () => {
@@ -768,7 +768,7 @@ describe('FeralComponents', () => {
     ['FrThemeMenu', FrThemeMenu],
     ['FrDiary', FrDiary],
     ['FrSnackbarQueue', FrSnackbarQueue],
-    ['FrToggle', FrToggle],
+    ['FrToggleSwitch', FrToggleSwitch],
     ['FrTooltip', FrTooltip],
     ['FrTree', FrTree],
     ['FrFieldGroup', FrFieldGroup],

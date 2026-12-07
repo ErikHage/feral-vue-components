@@ -29,8 +29,8 @@ const clicks = ref(0);
       />
     </fr-inline>
     <fr-inline>
-      <fr-toggle id="extended" v-model="extended" label="extended" />
-      <fr-toggle id="shown" v-model="shown" label="v-model (shown)" />
+      <fr-toggle-switch id="extended" v-model="extended" label="extended" />
+      <fr-toggle-switch id="shown" v-model="shown" label="v-model (shown)" />
     </fr-inline>
     <p>Clicked {{ clicks }} times.</p>
   </fr-stack>

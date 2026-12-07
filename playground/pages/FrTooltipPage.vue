@@ -16,7 +16,7 @@ const anchor = ref<HTMLElement>();
   <fr-row>
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">Text, on the right, disabled unless the rail is shown</h3>
-      <fr-toggle v-model="rail" label="Rail shown" hide-details />
+      <fr-toggle-switch v-model="rail" label="Rail shown" />
       <fr-tooltip text="Plantings" location="right" :disabled="!rail">
         <fr-icon-btn id="nav" icon="mdi-sprout" label="Plantings" />
       </fr-tooltip>
@@ -39,7 +39,7 @@ const anchor = ref<HTMLElement>();
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">Opened from code over a target, as the garden map does</h3>
       <div class="d-flex align-center ga-3">
-        <fr-toggle v-model="pinned" label="Show the card" hide-details />
+        <fr-toggle-switch v-model="pinned" label="Show the card" />
         <div id="anchor" ref="anchor" class="border-md border-dashed pa-2">Bed 3</div>
       </div>
       <fr-tooltip

@@ -59,7 +59,7 @@ import type { FrTextField } from './components/FrTextField';
 import type { FrColorField } from './components/FrColorField';
 import type { FrThemeMenu } from './components/FrThemeMenu';
 import type { FrSnackbarQueue } from './components/FrSnackbarQueue';
-import type { FrToggle } from './components/FrToggle';
+import type { FrToggleSwitch } from './components/FrToggleSwitch';
 import type { FrTooltip } from './components/FrTooltip';
 import type { FrTree } from './components/FrTree';
 import type { FrFieldGroup } from './components/FrFieldGroup';
@@ -230,7 +230,7 @@ export {
   type FrThemeMenuValue,
 } from './components/FrThemeMenu';
 export { FrSnackbarQueue, frSnackbarQueueDefaults } from './components/FrSnackbarQueue';
-export { FrToggle, frToggleDefaults, type FrToggleSlots } from './components/FrToggle';
+export { FrToggleSwitch, type FrToggleSwitchSize } from './components/FrToggleSwitch';
 export { FrTooltip, type FrTooltipProps, type FrTooltipSlots } from './components/FrTooltip';
 export { FrTree, type FrTreeItem, type FrTreeSize, type FrTreeValue } from './components/FrTree';
 export {
@@ -367,7 +367,7 @@ declare module 'vue' {
     FrColorField: typeof FrColorField;
     FrThemeMenu: typeof FrThemeMenu;
     FrSnackbarQueue: typeof FrSnackbarQueue;
-    FrToggle: typeof FrToggle;
+    FrToggleSwitch: typeof FrToggleSwitch;
     FrTooltip: typeof FrTooltip;
     FrTree: typeof FrTree;
     FrFieldGroup: typeof FrFieldGroup;
