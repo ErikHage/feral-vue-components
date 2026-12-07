@@ -110,13 +110,16 @@ createApp({ render: () => h(FrBtn, { text: 'Save' }) })
   // A consumer's types: the expect-error fails the check if the package's types were any
   writeFileSync(
     join(work, 'check.ts'),
-    `import { createFeralVuetifyOptions, FrBtn, type FrTabsOption } from '@feral-auth/vue-components';
+    `import { createFeralVuetifyOptions, FrBtn, type FrTabsProps } from '@feral-auth/vue-components';
 
 const options = createFeralVuetifyOptions();
-const tab: FrTabsOption = { title: 'Details', value: 'details' };
-// @ts-expect-error an option object needs a value
-const broken: FrTabsOption = { title: 'No value' };
-export { broken, FrBtn, options, tab };
+const tabs: FrTabsProps<{ title: string }> = {
+  options: [{ title: 'Details' }],
+  optionLabel: (tab) => tab.title,
+};
+// @ts-expect-error a reader is typed by the options, which have no name
+const broken: FrTabsProps<{ title: string }> = { options: [], optionLabel: (tab) => tab.name };
+export { broken, FrBtn, options, tabs };
 `,
   );
   writeFileSync(
