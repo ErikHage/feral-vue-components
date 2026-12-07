@@ -215,8 +215,8 @@
   <fr-stamp color="red" />
   <!-- @vue-expect-error a global table's size is large or unset -->
   <fr-table size="small" />
-  <!-- @vue-expect-error an option object needs a value -->
-  <fr-tabs :options="[{ title: 'No value' }]" />
+  <!-- @vue-expect-error global tabs are small or unset -->
+  <fr-tabs :options="['Details']" size="large" />
   <!-- @vue-expect-error dateOf returns a date string, timestamp or Date -->
   <fr-diary :records="[1]" :date-of="(n) => n > 0" />
   <!-- @vue-expect-error a global timeline's colour key is one of the items' fields -->

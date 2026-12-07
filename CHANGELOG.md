@@ -237,6 +237,17 @@ major version**. Changes users will see without the app changing anything are li
   and the caller's attributes, `aria-label` included, land on a `<div>` around the table rather
   than on the VTable. Its headings are bold, and its cells have 6px of padding above and below.
   `frTableDefaults` is removed, and `FrTableSlots` is generic over the items' type.
+- **FrTabs are folder tabs with their own props**, no longer a VTabs wrapper. Unselected tabs
+  are filled a shade off the surface, the selected one in the surface colour joined to a panel
+  that holds the default slot, with 24px padding (16px with `size="small"`). The primary
+  slider is gone, and `fixed-tabs` is no longer the default. Options are plain values, or objects read through
+  `option-label` (default `label`, not `title`), `option-value`, `option-disabled` and the new
+  `option-closable`, each a key or a function; `{ title, value, prependIcon, disabled }`
+  objects are no longer read as such, so an icon goes in the new `option` slot. New: `label`,
+  `id-prefix`, `close-label`, `size="small"`, `fill` and a `close` event. Only `align-tabs`,
+  `grow`, `fixed-tabs`, `show-arrows` and `center-active` are typed among VTabs' props, and
+  `density` is set by `size`. `frTabsDefaults`, `FrTabsOption` and `FrTabsValue` are removed;
+  `FrTabsSlotScope`'s `tab` is now `unknown`.
 
 ### Upgrading from 0.x
 
@@ -430,6 +441,16 @@ major version**. Changes users will see without the app changing anything are li
     raw `v-table`s can move over: the plant tabs' `shrink-column` class becomes the `shrink`
     attribute, and PlantsTable, PlantingsTable, PlotsTable and PlantingYearsTable keep
     `height="50vh"`, now as a maximum.
+49. **FrTabs:** give `{ title, value }` options `option-label="title"`, or rename `title` to
+    `label`, and move a `prependIcon` into the `option` slot. Take the tabs out of any card
+    around them, as the panel is a surface of its own, and put their content in the default
+    slot. No app uses FrTabs, but vigilant-harvest-app's four raw `v-tabs` can move over:
+    PlanningPage, PlantingDetailsPage, PlantDetailsPage and HarvestStatsPage each drop the
+    `v-card`, `v-tabs-window` and `v-tabs-window-item`s around their tabs for
+    `<fr-tabs v-model="tab" :options="..."><template #default="{ tab }">`, with a `v-if` per
+    tab's content. Drop `color="primary"`, `fixed-tabs` and `bg-color="surface-light"`, which
+    the look replaces. HarvestStatsPage's `eager` window items, which kept every tab's content
+    rendered, become a `v-show` per tab.
 
 ### Added
 

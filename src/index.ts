@@ -212,10 +212,10 @@ export {
 } from './components/FrTable';
 export {
   FrTabs,
-  frTabsDefaults,
-  type FrTabsOption,
+  type FrTabsProps,
+  type FrTabsSize,
   type FrTabsSlotScope,
-  type FrTabsValue,
+  type FrTabsSlots,
 } from './components/FrTabs';
 export { FrTextarea } from './components/FrTextarea';
 export { FrTextField, type FrTextFieldType } from './components/FrTextField';

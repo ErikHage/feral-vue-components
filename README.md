@@ -152,7 +152,7 @@ caller passes wins.
 | `FrSplitter`         | a three-track grid `<div>`          | `first`, `second`, the panes                                   | half each, from 10% to 90%; a 12px handle; fills what holds it              |
 | `FrStack`            | a flex column `<div>`               | default, the children                                          | 12px gap, children stretched to its width                                   |
 | `FrTable`            | `VTable` in a `<div>`               | `top`, `actions`, `head`, `row`, `loading`, `empty`, `pager-*` | compact; header kept in view under a `height`; bold headings; English pager |
-| `FrTabs`             | `VTabs`                             | default, below the tabs, given the selected `tab`              | `color="primary"`, `fixed-tabs`                                             |
+| `FrTabs`             | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs joined to a surface panel; 48px, 36px with `size="small"`       |
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above                                         |
 | `FrTextarea`         | `FrFieldGroup` + `VTextarea`        | none                                                           | as `FrTextField`; `rows="3"`                                                |
 | `FrToggle`           | `VSwitch`                           | `label`, `prepend`, `append`, `thumb`, `track-true`...         | `density="compact"`                                                         |
@@ -175,7 +175,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frSnackbarQueueDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+The defaults are exported too (`frSnackbarQueueDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
   by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
@@ -852,15 +852,22 @@ The defaults are exported too (`frSnackbarQueueDefaults`, `frTabsDefaults`, `frT
   </fr-table>
   ```
 
-- **`FrTabs`**: tabs built from `options`, each a string (its title and value) or
-  `{ title, value }`, optionally with `prependIcon` or `disabled`. `v-model` holds the selected
-  tab's value; with none, the first tab is selected. The default slot sits below the tabs, given
-  the selected value as `tab`, so show each tab's content with `v-if` there. By default the tabs
-  stretch across the row, up to 300px each (`fixed-tabs`), in the theme's primary. `class` and `style` land on the div
-  around it all; every other attribute (`align-tabs`, `grow`, `bg-color`...) goes to the tabs.
+- **`FrTabs`**: a row of folder tabs to pick one of, the selected one in the surface colour,
+  joined to a panel that holds the default slot, given the selected value as `tab`, so show each
+  tab's content with `v-if` there. Without a default slot there is no panel. Options are plain
+  values, or objects read through `option-label` (default `label`), `option-value` (default
+  `value`), `option-disabled` and `option-closable`, each a key or a function. A closable tab has
+  a close button, and Delete closes it from the keyboard: the tabs emit `close` with its value
+  and leave removing it to the caller. `v-model` holds the selected value; with none, the first
+  tab is selected. `label` names the tabs for assistive technology, `id-prefix` gives each tab an
+  id (its value after the prefix), `close-label` (default Close) names the close buttons,
+  `size="small"` makes the tabs and panel smaller, and `fill` makes it as tall as what holds it,
+  the panel taking what the tabs leave. The `option` slot draws a tab's content in place of its
+  label. `class` and `style` land on the div around it all; `align-tabs`, `grow`, `fixed-tabs`,
+  `show-arrows` and `center-active` go on to the tabs. Tabs that don't fit scroll sideways.
 
   ```vue
-  <fr-tabs v-model="tab" :options="[{ title: 'To Start', value: 'planning' }, 'History']">
+  <fr-tabs v-model="tab" :options="[{ label: 'To Start', value: 'planning' }, 'History']">
     <template #default="{ tab }">
       <planning-table v-if="tab === 'planning'" :items="toStart" />
       <history-list v-else :history="history" />
