@@ -57,6 +57,7 @@
   <fr-list-header :heading-level="3">Herbs</fr-list-header>
   <fr-list-item title="Basil" icon="mdi-leaf" to="/plants/2" />
   <fr-menu location="right" open-on-hover keep-open>Menu</fr-menu>
+  <fr-overlay location="top-end" dimmed>Paid</fr-overlay>
   <fr-page title="Global" :max-width="1200">Content</fr-page>
   <fr-page-title title="Global" tag="h2" />
   <fr-progress-bar :model-value="40" color="success" />
@@ -175,6 +176,8 @@
   <fr-list-item :dimmed="'yes'" />
   <!-- @vue-expect-error a global menu opens at bottom, top, left or right, not end -->
   <fr-menu location="end" />
+  <!-- @vue-expect-error a global overlay fades on hover by a boolean -->
+  <fr-overlay :fade-on-hover="'yes'" />
   <!-- @vue-expect-error indeterminate is a boolean -->
   <fr-progress-bar :indeterminate="'yes'" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->

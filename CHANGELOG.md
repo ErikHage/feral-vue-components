@@ -353,6 +353,10 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrOverlay: holds something over the whole window, such as a stamp or a mascot on a
+  wallboard, while clicks pass through to the page. `location` centres it or puts it in a corner;
+  `dimmed`, `clear-of-shell` and `fade-on-hover` shade the page, keep it clear of the app shell's
+  bar and drawer, and fade it while the pointer is over it.
 - FrMenu: a list of `items` to choose from, with `select`, `selected` and `id-prefix`, and
   `position`, to open at a point such as where the viewer right-clicked.
 - FrFileDropZone: a labelled area to drop files on or click to choose them. It emits `add` with

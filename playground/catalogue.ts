@@ -48,6 +48,7 @@ const catalogue: CatalogueSection[] = [
       FrPageTitle: 'mdi-format-header-1',
       FrText: 'mdi-format-text',
       FrDisplayScale: 'mdi-magnify-plus-outline',
+      FrOverlay: 'mdi-layers-outline',
       FrCodeBlock: 'mdi-code-braces',
       FrIcon: 'mdi-shape-outline',
       FrImage: 'mdi-image-outline',

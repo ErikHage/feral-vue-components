@@ -132,6 +132,7 @@ caller passes wins.
 | `FrListHeader`     | `VListSubheader`                    | default, the heading's text                               | Vuetify's; a `<div>` unless `heading-level` makes it a heading             |
 | `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`         | compact; `detail` small and quieter; `highlighted` a primary edge          |
 | `FrMenu`           | `VMenu` + `FrList`                  | `activator`, default, in place of the list of `items`     | `location="bottom-start"`; closes on a click inside unless `keep-open`     |
+| `FrOverlay`        | a fixed `<div>`                     | default, what it holds over the page                      | centred, `z-index: 2000`; clicks pass through                              |
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                        | fluid; the title 24px above the content                                    |
 | `FrPageTitle`      | a `<div>` + an `<h1>`               | `actions`                                                 | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                    |
 | `FrProgressBar`    | `VProgressLinear`                   | default, over the bar, given `value`                      | none                                                                       |
@@ -592,6 +593,21 @@ The defaults are exported too (`frSheetDefaults`, `frSliderDefaults`, `frSnackba
   </fr-menu>
 
   <fr-menu v-model="plotMenu" :position="clickedAt" :items="plotActions" @select="choose" />
+  ```
+
+- **`FrOverlay`**: holds its default slot over the whole window, such as a stamp or a mascot in a
+  corner of a wallboard, while clicks pass through it to the page beneath. `location` centres it
+  (the default) or puts it in a corner: `top-start`, `top-end`, `bottom-start` or `bottom-end`.
+  `dimmed` shades the page a little; `clear-of-shell` keeps it to the page, clear of the app
+  shell's bar, drawer and pinned footer (outside an app layout it covers the window); and
+  `fade-on-hover` fades it out while the pointer is over its content, so it never hides what
+  lies beneath for long. It sits above the app shell and below dialogs, menus and snackbars. Its
+  CSS is in Vuetify's components layer, so a caller's utility classes (`pa-6`) win.
+
+  ```vue
+  <fr-overlay v-if="harvested" location="bottom-end" clear-of-shell fade-on-hover>
+    <fr-card raised padding="small" class="ma-6">Harvest done</fr-card>
+  </fr-overlay>
   ```
 
 - **`FrPageTitle`**: a page's title, bold and scaled with the window (`clamp(1.25rem, 2vw, 2rem)`),

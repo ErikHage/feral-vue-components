@@ -66,6 +66,7 @@ import { FrGrid } from './components/FrGrid';
 import { FrInline } from './components/FrInline';
 import { FrStack } from './components/FrStack';
 import { FrDisplayScale } from './components/FrDisplayScale';
+import { FrOverlay } from './components/FrOverlay';
 import { FrText } from './components/FrText';
 import { FrCopyField } from './components/FrCopyField';
 import { FrCheckboxGroup } from './components/FrCheckboxGroup';
@@ -161,6 +162,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrInline,
     FrStack,
     FrDisplayScale,
+    FrOverlay,
     FrText,
     FrCopyField,
     FrCheckboxGroup,

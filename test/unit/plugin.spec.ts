@@ -111,6 +111,7 @@ import {
   FrInline,
   FrStack,
   FrDisplayScale,
+  FrOverlay,
   FrText,
   FrCopyField,
   FrCheckboxGroup,
@@ -604,6 +605,14 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-display-scale.fr-display-scale--large > .body').text()).toBe('Big');
   });
 
+  it('registers FrOverlay globally, so <fr-overlay> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-overlay location="top-end"><p class="stamp">Paid</p></fr-overlay>',
+    );
+
+    expect(wrapper.find('.fr-overlay.fr-overlay--top-end > .stamp').text()).toBe('Paid');
+  });
+
   it('registers FrStack globally, so <fr-stack> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-stack gap="small"><div class="cell">Global</div></fr-stack>');
 
@@ -701,6 +710,7 @@ describe('FeralComponents', () => {
     ['FrInline', FrInline],
     ['FrStack', FrStack],
     ['FrDisplayScale', FrDisplayScale],
+    ['FrOverlay', FrOverlay],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
     ['FrCheckboxGroup', FrCheckboxGroup],
