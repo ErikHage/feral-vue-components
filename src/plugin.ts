@@ -1,4 +1,4 @@
-import type { Component, Plugin } from 'vue';
+import type { Component, Directive, Plugin } from 'vue';
 import { FrAccordion } from './components/FrAccordion';
 import { FrAccordionPanel } from './components/FrAccordionPanel';
 import { FrAlert } from './components/FrAlert';
@@ -67,12 +67,19 @@ import { FrText } from './components/FrText';
 import { FrCopyField } from './components/FrCopyField';
 import { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import { FrDateRangeField } from './components/FrDateRangeField';
+import { vFrTooltip } from './utils/tooltip-directive';
 
-export function createComponentsPlugin(components: Record<string, Component>): Plugin {
+export function createComponentsPlugin(
+  components: Record<string, Component>,
+  directives: Record<string, Directive> = {},
+): Plugin {
   return {
     install(app) {
       for (const [name, component] of Object.entries(components)) {
         app.component(name, component);
+      }
+      for (const [name, directive] of Object.entries(directives)) {
+        app.directive(name, directive);
       }
     },
   };
@@ -80,75 +87,78 @@ export function createComponentsPlugin(components: Record<string, Component>): P
 
 /**
  * Registers every Fr* component globally, so `<fr-card>` works in any template without an
- * import. Named imports work without it.
+ * import, and the `v-fr-tooltip` directive. Named imports work without it.
  */
-export const FeralComponents: Plugin = createComponentsPlugin({
-  FrAccordion,
-  FrAccordionPanel,
-  FrAlert,
-  FrAppLogo,
-  FrAppNavigationDrawer,
-  FrAppSettingsMenu,
-  FrAppShell,
-  FrAppUserMenu,
-  FrAutocomplete,
-  FrAvatar,
-  FrBackToTop,
-  FrBadge,
-  FrBreadcrumbs,
-  FrBtn,
-  FrButtonGroup,
-  FrCard,
-  FrChartFrame,
-  FrCheckbox,
-  FrChip,
-  FrChipGroup,
-  FrCodeBlock,
-  FrCol,
-  FrCommandPalette,
-  FrConfirmationDialog,
-  FrContainer,
-  FrDataTable,
-  FrDialog,
-  FrDiary,
-  FrDivider,
-  FrFab,
-  FrFadeIn,
-  FrFileField,
-  FrForm,
-  FrIcon,
-  FrIconBtn,
-  FrImage,
-  FrImageGallery,
-  FrList,
-  FrListHeader,
-  FrListItem,
-  FrMenu,
-  FrPage,
-  FrPageTitle,
-  FrProgressBar,
-  FrRow,
-  FrSelect,
-  FrSkeleton,
-  FrSlider,
-  FrSpacer,
-  FrSpinner,
-  FrSheet,
-  FrTable,
-  FrTabs,
-  FrTextarea,
-  FrTextField,
-  FrThemeMenu,
-  FrSnackbarQueue,
-  FrToggle,
-  FrTooltip,
-  FrTree,
-  FrFieldGroup,
-  FrGrid,
-  FrInline,
-  FrStack,
-  FrText,
-  FrCopyField,
-  FrCheckboxGroup,
-  FrDateRangeField,
-});
+export const FeralComponents: Plugin = createComponentsPlugin(
+  {
+    FrAccordion,
+    FrAccordionPanel,
+    FrAlert,
+    FrAppLogo,
+    FrAppNavigationDrawer,
+    FrAppSettingsMenu,
+    FrAppShell,
+    FrAppUserMenu,
+    FrAutocomplete,
+    FrAvatar,
+    FrBackToTop,
+    FrBadge,
+    FrBreadcrumbs,
+    FrBtn,
+    FrButtonGroup,
+    FrCard,
+    FrChartFrame,
+    FrCheckbox,
+    FrChip,
+    FrChipGroup,
+    FrCodeBlock,
+    FrCol,
+    FrCommandPalette,
+    FrConfirmationDialog,
+    FrContainer,
+    FrDataTable,
+    FrDialog,
+    FrDiary,
+    FrDivider,
+    FrFab,
+    FrFadeIn,
+    FrFileField,
+    FrForm,
+    FrIcon,
+    FrIconBtn,
+    FrImage,
+    FrImageGallery,
+    FrList,
+    FrListHeader,
+    FrListItem,
+    FrMenu,
+    FrPage,
+    FrPageTitle,
+    FrProgressBar,
+    FrRow,
+    FrSelect,
+    FrSkeleton,
+    FrSlider,
+    FrSpacer,
+    FrSpinner,
+    FrSheet,
+    FrTable,
+    FrTabs,
+    FrTextarea,
+    FrTextField,
+    FrThemeMenu,
+    FrSnackbarQueue,
+    FrToggle,
+    FrTooltip,
+    FrTree,
+    FrFieldGroup,
+    FrGrid,
+    FrInline,
+    FrStack,
+    FrText,
+    FrCopyField,
+    FrCheckboxGroup,
+    FrDateRangeField,
+  },
+  { 'fr-tooltip': vFrTooltip as Directive },
+);

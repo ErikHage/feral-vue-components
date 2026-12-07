@@ -264,6 +264,9 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- `v-fr-tooltip`: Vuetify's tooltip on any element, from its text or `{ text, location }`,
+  showing nothing when there is no text. `FeralComponents` registers it; `vFrTooltip` and the
+  `FrTooltipValue` and `FrTooltipLocation` types are exported.
 - `useScreen()`: whether the screen is `wide` (840px and up) and the theme `dark`, and
   `setDark()`, which switches to the app's first dark or light theme without storing it.
 - Formatting functions, the same in every app: `orDash`, `formatDate`, `formatDateTime`,

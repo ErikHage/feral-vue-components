@@ -35,7 +35,7 @@ createApp(App)
 `styles.css` holds the few rules the components can't get from Vuetify's classes (the build
 gathers the components' `<style>` blocks into it). Import it once, after `vuetify/styles`.
 
-Vuetify registers none of its own components by default. Register them in the app as usual,
+Vuetify registers none of its own components or directives by default. Register them in the app as usual,
 with `vite-plugin-vuetify`'s auto-import or by passing them in:
 `createFeralVuetifyOptions({ components, directives })`. The `Fr*` components import the Vuetify
 parts they use themselves, so they work either way.
@@ -910,6 +910,19 @@ reaching for Vuetify:
 const { wide, setDark } = useScreen();
 // An embedded page, opened as page?theme=dark
 setDark(new URLSearchParams(location.search).get('theme') === 'dark');
+```
+
+### Tooltips on any element
+
+`v-fr-tooltip` puts Vuetify's tooltip on an element, shown on hover and focus:
+`v-fr-tooltip="text"`, or `v-fr-tooltip="{ text, location }"` with `location` top, bottom, left
+or right. No text (`null`, `undefined` or `''`) shows no tooltip, so a tooltip can come and go
+with the data. `FeralComponents` registers it; without the plugin, import `vFrTooltip` into the
+component. It is not `v-tooltip`, which `vite-plugin-vuetify`'s auto-import takes for Vuetify's
+own directive.
+
+```vue
+<fr-chip v-fr-tooltip="planting.notes" :label="planting.name" />
 ```
 
 ## Development

@@ -66,6 +66,7 @@ import type { FrText } from './components/FrText';
 import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import type { FrDateRangeField } from './components/FrDateRangeField';
+import type { vFrTooltip } from './utils/tooltip-directive';
 
 export { FrAccordion, type FrAccordionDensity } from './components/FrAccordion';
 export {
@@ -253,8 +254,10 @@ export {
   type FrTime,
 } from './utils/format';
 export { useScreen } from './utils/screen';
+export { vFrTooltip, type FrTooltipLocation, type FrTooltipValue } from './utils/tooltip-directive';
 
-// Types for the components FeralComponents registers, so `<fr-card>` type-checks in templates
+// Types for the components and the directive FeralComponents registers, so `<fr-card>` and
+// `v-fr-tooltip` type-check in templates
 declare module 'vue' {
   interface GlobalComponents {
     FrAccordion: typeof FrAccordion;
@@ -325,5 +328,9 @@ declare module 'vue' {
     FrCopyField: typeof FrCopyField;
     FrCheckboxGroup: typeof FrCheckboxGroup;
     FrDateRangeField: typeof FrDateRangeField;
+  }
+
+  interface GlobalDirectives {
+    vFrTooltip: typeof vFrTooltip;
   }
 }

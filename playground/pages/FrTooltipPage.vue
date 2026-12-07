@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 const rail = ref(true);
+const note = ref('Sown 12 March');
 </script>
 
 <template>
@@ -30,6 +31,21 @@ const rail = ref(true);
         </template>
         <span id="rich">Copy to clipboard: <kbd>ctrl</kbd>+<kbd>c</kbd></span>
       </fr-tooltip>
+    </fr-col>
+    <fr-col cols="12">
+      <h3 class="text-body-large mb-2">
+        The v-fr-tooltip directive: text, { text, location }, and no text for no tooltip
+      </h3>
+      <div class="d-flex flex-wrap align-center ga-3">
+        <fr-chip id="directive-text" v-fr-tooltip="note" label="Tomato" />
+        <fr-chip
+          id="directive-left"
+          v-fr-tooltip="{ text: 'Shown on the left', location: 'left' }"
+          label="Basil"
+        />
+        <fr-chip id="directive-none" v-fr-tooltip="''" label="Leek (no tooltip)" />
+        <fr-text-field v-model="note" label="Tomato's tooltip" width="240" />
+      </div>
     </fr-col>
   </fr-row>
 </template>
