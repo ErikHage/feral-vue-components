@@ -146,7 +146,7 @@ caller passes wins.
 | `FrSnackbarQueue`    | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message    | `rounded="lg"`, `closable`                                                 |
 | `FrSpacer`           | `VSpacer`                           | none                                                      | none                                                                       |
 | `FrSheet`            | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
-| `FrSpinner`          | `VProgressCircular`                 | default, in the middle, given `value`                     | `indeterminate`, unless given a value                                      |
+| `FrSpinner`          | `VProgressCircular`                 | none                                                      | spinning, primary, 32px with a 4px ring; named Loading; fixed              |
 | `FrTable`            | `VTable`                            | `top`, `actions`, `caption`, default, the rows, `bottom`  | `density="compact"`; a padded header bar                                   |
 | `FrTabs`             | `VTabs`                             | default, below the tabs, given the selected `tab`         | `color="primary"`, `fixed-tabs`                                            |
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                  | solo, compact, rounded; label above                                        |
@@ -812,15 +812,17 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
   </fr-sheet>
   ```
 
-- **`FrSpinner`**: a loading spinner. It spins unless given a value (`v-model` or `model-value`,
-  0 to 100 by default), which it shows as a ring instead; an undefined value counts as none,
-  so it spins until the value arrives. `indeterminate` from the caller always wins. Its
-  default slot sits in the middle, given the `value`. `size`, `width`, `color` and the rest pass
-  through.
+- **`FrSpinner`**: shows that something is loading: a spinning ring, `primary` unless `color`
+  says otherwise (a tone, a hue, or `contrast` on a coloured surface, which takes the text's
+  colour). `size` is in pixels, or `small` (24), `large` (48) or `x-large` (64); 32 unset.
+  `thin` draws a 2px ring rather than 4px, for a small spinner inside a field or a button.
+  `label` names it for assistive technology: Loading, unset. It always spins: for progress
+  towards an end, use `FrProgressBar`. Its look is fixed: a caller's `width` or `indeterminate`
+  is ignored.
 
   ```vue
-  <fr-spinner v-if="!plant" size="100" width="10" color="green" />
-  <fr-spinner :model-value="uploaded" color="primary">{{ uploaded }}%</fr-spinner>
+  <fr-spinner v-if="!plant" size="100" label="Loading plant" />
+  <fr-spinner :size="20" thin color="contrast" />
   ```
 
 - **`FrTable`**: a plain HTML table styled to the theme, compact by default. Write its rows

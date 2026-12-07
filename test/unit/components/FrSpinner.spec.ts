@@ -1,4 +1,3 @@
-import { h } from 'vue';
 import { VProgressCircular } from 'vuetify/components';
 import { FrSpinner } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
@@ -24,81 +23,71 @@ describe('FrSpinner', () => {
     );
   });
 
-  it('spins without a value, announcing no value to assistive technology', () => {
+  it('spins, primary, as a progress bar named Loading with no value', () => {
     const wrapper = mountWithVuetify(FrSpinner);
 
-    expect(wrapper.classes()).toContain('v-progress-circular--indeterminate');
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['v-progress-circular--indeterminate', 'text-primary']),
+    );
     expect(wrapper.attributes('role')).toBe('progressbar');
+    expect(wrapper.attributes('aria-label')).toBe('Loading');
     expect(wrapper.attributes('aria-valuenow')).toBeUndefined();
   });
 
-  it('shows a value given through v-model as a ring, not spinning', () => {
-    const wrapper = mountWithVuetify(FrSpinner, { props: { modelValue: 40 } });
+  it('is named by its label', () => {
+    const wrapper = mountWithVuetify(FrSpinner, { props: { label: 'Loading plants' } });
 
-    expect(wrapper.classes()).not.toContain('v-progress-circular--indeterminate');
-    expect(wrapper.attributes('aria-valuenow')).toBe('40');
+    expect(wrapper.attributes('aria-label')).toBe('Loading plants');
   });
 
-  it('shows a value given as model-value, as a template writes it, as a ring', () => {
-    const wrapper = mountWithVuetify(FrSpinner, { attrs: { 'model-value': 25 } });
+  it('draws a 4px ring by default, and a 2px one when thin', () => {
+    const plain = mountWithVuetify(FrSpinner);
+    const thin = mountWithVuetify(FrSpinner, { props: { thin: true } });
 
-    expect(wrapper.classes()).not.toContain('v-progress-circular--indeterminate');
-    expect(wrapper.attributes('aria-valuenow')).toBe('25');
+    expect(plain.findComponent(VProgressCircular).props('width')).toBe(4);
+    expect(thin.findComponent(VProgressCircular).props('width')).toBe(2);
   });
 
-  it('spins while its value is null or undefined, and stops once one arrives', async () => {
-    const pending = mountWithVuetify(FrSpinner, { props: { modelValue: null as never } });
-    const wrapper = mountWithVuetify(FrSpinner, { props: { modelValue: undefined } });
+  it.each([
+    [100, 'width: 100px'],
+    ['100', 'width: 100px'],
+  ] as const)('is %j pixels across', (size, css) => {
+    const wrapper = mountWithVuetify(FrSpinner, { props: { size } });
 
-    expect(pending.classes()).toContain('v-progress-circular--indeterminate');
+    expect(wrapper.attributes('style')).toContain(css);
+  });
+
+  it.each(['small', 'large', 'x-large'] as const)("takes Vuetify's %s size", (size) => {
+    const wrapper = mountWithVuetify(FrSpinner, { props: { size } });
+
+    expect(wrapper.classes()).toContain(`v-progress-circular--size-${size}`);
+  });
+
+  it.each([
+    ['success', 'text-success'],
+    ['green', 'text-green'],
+    ['danger', 'text-error'],
+  ])('is drawn in %s', (color, className) => {
+    const wrapper = mountWithVuetify(FrSpinner, { props: { color } });
+
+    expect(wrapper.classes()).toContain(className);
+  });
+
+  it.each(['contrast', 'neutral'])('takes the text colour when %s', (color) => {
+    const wrapper = mountWithVuetify(FrSpinner, { props: { color } });
+
+    expect(wrapper.classes().filter((name) => name.startsWith('text-'))).toEqual([]);
+  });
+
+  it('keeps spinning whatever the caller passes', () => {
+    const wrapper = mountWithVuetify(FrSpinner, {
+      attrs: { indeterminate: false, 'model-value': 40, width: 10, 'aria-label': 'Busy' },
+    });
+
     expect(wrapper.classes()).toContain('v-progress-circular--indeterminate');
-
-    await wrapper.setProps({ modelValue: 60 });
-
-    expect(wrapper.classes()).not.toContain('v-progress-circular--indeterminate');
-    expect(wrapper.attributes('aria-valuenow')).toBe('60');
-  });
-
-  it("lets the caller's indeterminate win either way", () => {
-    const still = mountWithVuetify(FrSpinner, { props: { indeterminate: false } });
-    const spinning = mountWithVuetify(FrSpinner, {
-      props: { modelValue: 40, indeterminate: 'disable-shrink' },
-    });
-
-    expect(still.classes()).not.toContain('v-progress-circular--indeterminate');
-    expect(still.attributes('aria-valuenow')).toBe('0');
-    expect(spinning.classes()).toEqual(
-      expect.arrayContaining([
-        'v-progress-circular--indeterminate',
-        'v-progress-circular--disable-shrink',
-      ]),
-    );
-  });
-
-  it('shows its default slot in the middle, given the value', () => {
-    const wrapper = mountWithVuetify(FrSpinner, {
-      props: { modelValue: 40 },
-      slots: { default: ({ value }: { value: number }) => h('strong', `${value}%`) },
-    });
-
-    expect(wrapper.find('.v-progress-circular__content strong').text()).toBe('40%');
-  });
-
-  it('draws no content layer without a slot', () => {
-    const wrapper = mountWithVuetify(FrSpinner);
-
-    expect(wrapper.find('.v-progress-circular__content').exists()).toBe(false);
-  });
-
-  it('passes VProgressCircular props through', () => {
-    const wrapper = mountWithVuetify(FrSpinner, {
-      props: { size: 100, width: 10, color: 'green' },
-    });
-
-    expect(wrapper.attributes('style')).toContain('width: 100px');
-    expect(wrapper.classes()).toContain('text-green');
-    expect(wrapper.find('.v-progress-circular__overlay').attributes('stroke-width')).toBeDefined();
-    expect(wrapper.findComponent(VProgressCircular).props('width')).toBe(10);
+    expect(wrapper.attributes('aria-valuenow')).toBeUndefined();
+    expect(wrapper.attributes('aria-label')).toBe('Loading');
+    expect(wrapper.findComponent(VProgressCircular).props('width')).toBe(4);
   });
 
   it('passes through attributes and classes', () => {

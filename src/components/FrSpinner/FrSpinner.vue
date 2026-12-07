@@ -1,26 +1,49 @@
 <script setup lang="ts">
+import { computed, type PropType } from 'vue';
 import { VProgressCircular } from 'vuetify/components/VProgressCircular';
+import { isColor, vuetifyColor } from '../../utils/colors';
+import type { FrSpinnerColor, FrSpinnerSize } from './types';
 
-defineOptions({ name: 'FrSpinner' });
+// The caller's attributes (an id, a class...) are bound before FrSpinner's own props, so its own
+// win: it always spins
+defineOptions({ name: 'FrSpinner', inheritAttrs: false });
 
-// A value given through v-model or model-value. A null or undefined one counts as none, so a
-// spinner bound to progress that has not arrived yet spins until it does
-function hasValue(attrs: Record<string, unknown>): boolean {
-  return attrs.modelValue != null || attrs['model-value'] != null;
-}
+// Shows that something is loading
+const props = defineProps({
+  /** In pixels, or small (24), large (48) or x-large (64); 32 unset */
+  size: {
+    type: [Number, String] as PropType<FrSpinnerSize>,
+    default: undefined,
+    validator: (value: number | string) =>
+      typeof value === 'number' ||
+      /^\d+$/.test(value) ||
+      ['small', 'large', 'x-large'].includes(value),
+  },
+  /** A tone, a hue, or contrast for a spinner on a coloured surface: it takes the text's colour */
+  color: {
+    type: String as PropType<FrSpinnerColor>,
+    default: 'primary',
+    validator: (value: string) => isColor(value) || value === 'contrast',
+  },
+  /** A 2px ring rather than 4px, suiting a small spinner inside a field or a button */
+  thin: { type: Boolean, default: false },
+  /** What is loading, for assistive technology, such as Loading plants */
+  label: { type: String, default: 'Loading' },
+});
+
+// contrast, and neutral, leave Vuetify's colour unset, so the ring is drawn in the text's colour
+const color = computed(() => (props.color === 'contrast' ? undefined : vuetifyColor(props.color)));
 </script>
 
-<!--
-  It spins (`indeterminate`) unless given a value, which it shows as a ring instead. The caller's
-  attributes (v-model, size, width, color, indeterminate...) fall through onto VProgressCircular
-  after that default, so a caller's own `indeterminate` wins either way. `$attrs` is read in the
-  template, not a computed, because attrs are not reactive. The slot is passed on only when given:
-  VProgressCircular draws a content layer in the ring for any slot it is handed
--->
+<!-- A spinning VProgressCircular, announced as a progress bar named by the label -->
 <template>
-  <v-progress-circular :indeterminate="!hasValue($attrs)" class="fr-spinner">
-    <template v-if="$slots.default" #default="scope">
-      <slot v-bind="scope" />
-    </template>
-  </v-progress-circular>
+  <v-progress-circular
+    v-bind="$attrs"
+    class="fr-spinner"
+    indeterminate
+    :size="props.size"
+    :width="props.thin ? 2 : undefined"
+    :color="color"
+    :aria-label="props.label"
+  />
 </template>

@@ -218,6 +218,11 @@ major version**. Changes users will see without the app changing anything are li
   `ticks` is given. `frSliderDefaults` and `FrSliderSlots` are removed.
 - **FrSpacer holds nothing:** its default slot is gone, so content given it is not shown. It is
   always an empty element that takes the free space in a flex row.
+- **FrSpinner has its own props:** `size`, `color`, `thin` and `label`. It is no longer typed as
+  VProgressCircular: it always spins, so `v-model`, `model-value` and `indeterminate` no longer
+  show a ring of progress (use FrProgressBar), and `width`, `bg-color`, `rotate` and its other
+  props are dropped. Its default slot is gone. It is `primary` by default, not the text's colour
+  (`color="contrast"` keeps that), and is named "Loading" for assistive technology.
 
 ### Upgrading from 0.x
 
@@ -381,6 +386,13 @@ major version**. Changes users will see without the app changing anything are li
 44. **FrSlider:** drop `show-ticks` (ticks show whenever `ticks` is given), `thumb-label` and
     `density`. Move anything in its slots out beside it. No app uses FrSlider.
 45. **FrSpacer:** move any content out of an `fr-spacer` to beside it. No app gives one content.
+46. **FrSpinner:** drop `color="primary"`, now the default: feral-authentication's LoginPage. Drop
+    `width`, or use `thin` for a 2px ring. vigilant-harvest-app's PlantDetailsPage and
+    PlantEditPage replace their raw spinner, a `v-progress-circular` with `size="100"`,
+    `width="10"`, `color="green"` and `indeterminate`, with
+    `<fr-spinner size="100" color="green" />`, a 4px ring. A spinner showing progress through
+    `v-model` becomes an FrProgressBar. Give `label` where "Loading" says too little, such as
+    Loading plants.
 
 ### Added
 

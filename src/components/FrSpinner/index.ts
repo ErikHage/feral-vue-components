@@ -1,10 +1,11 @@
-import type { VProgressCircular } from 'vuetify/components/VProgressCircular';
 import FrSpinnerComponent from './FrSpinner.vue';
 
+export type { FrSpinnerColor, FrSpinnerSize } from './types';
+
 /**
- * A Vuetify VProgressCircular that spins by default: `<fr-spinner />` is a loading spinner. Given
- * a value (`v-model` or `model-value`, 0 to 100), it shows that as a ring instead; `indeterminate`
- * from the caller always wins. Its default slot sits in the middle, given the `value`. It accepts
- * everything VProgressCircular does, so it is typed as VProgressCircular
+ * Shows that something is loading: a spinning ring, primary unless `color` says otherwise (a
+ * tone, a hue, or `contrast` on a coloured surface). `size` is in pixels, or `small`, `large` or
+ * `x-large`; `thin` gives it a 2px ring for inside a field or a button. `label` (Loading, unset)
+ * names it for assistive technology
  */
-export const FrSpinner = FrSpinnerComponent as unknown as typeof VProgressCircular;
+export const FrSpinner = FrSpinnerComponent;

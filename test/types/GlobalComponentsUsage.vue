@@ -197,8 +197,8 @@
   <fr-slider model-value="40" />
   <!-- @vue-expect-error tag is an element's name -->
   <fr-spacer :tag="3" />
-  <!-- @vue-expect-error not one of VProgressCircular's shapes -->
-  <fr-spinner shape="square" />
+  <!-- @vue-expect-error a global spinner's size is pixels or a size's name -->
+  <fr-spinner size="medium" />
   <!-- @vue-expect-error padding is 'default', 'small' or 'none' -->
   <fr-sheet padding="large" />
   <!-- @vue-expect-error striped is 'even' or 'odd' -->
