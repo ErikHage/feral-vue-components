@@ -51,6 +51,7 @@ import type { FrSpacer } from './components/FrSpacer';
 import type { FrSpinner } from './components/FrSpinner';
 import type { FrSurface } from './components/FrSurface';
 import type { FrStamp } from './components/FrStamp';
+import type { FrSteps } from './components/FrSteps';
 import type { FrTimeline } from './components/FrTimeline';
 import type { FrTable } from './components/FrTable';
 import type { FrTabs } from './components/FrTabs';
@@ -199,6 +200,7 @@ export { FrSpacer } from './components/FrSpacer';
 export { FrSpinner, type FrSpinnerColor, type FrSpinnerSize } from './components/FrSpinner';
 export { FrSurface, type FrSurfacePadding, type FrSurfacePinned } from './components/FrSurface';
 export { FrStamp, type FrStampColor } from './components/FrStamp';
+export { FrSteps, type FrStepsOrientation, type FrStepsProps } from './components/FrSteps';
 export {
   FrTimeline,
   type FrTimelineItemScope,
@@ -368,6 +370,7 @@ declare module 'vue' {
     FrSpinner: typeof FrSpinner;
     FrSurface: typeof FrSurface;
     FrStamp: typeof FrStamp;
+    FrSteps: typeof FrSteps;
     FrTimeline: typeof FrTimeline;
     FrTable: typeof FrTable;
     FrTabs: typeof FrTabs;

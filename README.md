@@ -147,6 +147,7 @@ caller passes wins.
 | `FrSpacer`           | `VSpacer`                           | none                                                           | none                                                                        |
 | `FrSurface`          | `VSheet`                            | default, the content                                           | `rounded="lg"`, 24px padding, 12px from the last surface; fixed             |
 | `FrStamp`            | a `<span>`, over an `FrImage`       | default, the words                                             | danger, tilted 8deg, 72px words shrinking on a phone; fixed                 |
+| `FrSteps`            | a list `<div>` of step buttons      | none                                                           | in a row, centred; 40px markers, done green, current primary; English words |
 | `FrSpinner`          | `VProgressCircular`                 | none                                                           | spinning, primary, 32px with a 4px ring; named Loading; fixed               |
 | `FrSidebar`          | a wrapping flex `<div>`             | `aside`, default, the main content                             | a 240px aside, 12px gap; wraps once the main content is under half the row  |
 | `FrSplitter`         | a three-track grid `<div>`          | `first`, `second`, the panes                                   | half each, from 10% to 90%; a 12px handle; fills what holds it              |
@@ -1169,6 +1170,22 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 
   ```vue
   <fr-stamp v-if="report.embargoed" text="Embargo" :src="report.chart" alt="Sales by region" />
+  ```
+
+- **`FrSteps`**: the steps of a process in order, such as a wizard's, each marked done (a green
+  tick), current (primary, `aria-current="step"`) or still to come (grey, numbered), with a
+  connector between them. `v-model` holds the current step's value, and picking a step emits its
+  value, unless `readonly`, which only shows where things are. Steps are plain values, or objects
+  read through `option-label` (`label` unset), `option-value` (`value`), `option-description` (a
+  line under the label) and `option-disabled` (a step that can't be picked, such as one not yet
+  reached), each a key or a function of the step; the functions are typed by the steps given.
+  `orientation="vertical"` stacks them in a column, each label beside its marker, as a side rail.
+  In a row, the connectors shrink and the labels wrap to fit; a row too long even then scrolls
+  sideways. `id-prefix` gives each step an id. Done and to come are read out as "completed" and
+  "not started", in English.
+
+  ```vue
+  <fr-steps v-model="stage" :steps="stages" option-description="hint" aria-label="New planting" />
   ```
 
 - **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred

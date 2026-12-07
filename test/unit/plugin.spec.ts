@@ -96,6 +96,7 @@ import {
   FrSpinner,
   FrSurface,
   FrStamp,
+  FrSteps,
   FrTimeline,
   FrTable,
   FrTabs,
@@ -521,6 +522,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('span.fr-stamp.fr-stamp__mark--warning').text()).toBe('Embargo');
   });
 
+  it('registers FrSteps globally, so <fr-steps> resolves in templates', () => {
+    const wrapper = mountGlobal(`<fr-steps :steps="['Order', 'Ship']" model-value="Ship" />`);
+
+    expect(wrapper.find('.fr-steps [aria-current="step"]').text()).toContain('Ship');
+  });
+
   it('registers FrTable globally, so <fr-table> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-table><tbody><tr><td>Global</td></tr></tbody></fr-table>');
 
@@ -773,6 +780,7 @@ describe('FeralComponents', () => {
     ['FrSpinner', FrSpinner],
     ['FrSurface', FrSurface],
     ['FrStamp', FrStamp],
+    ['FrSteps', FrSteps],
     ['FrTimeline', FrTimeline],
     ['FrTable', FrTable],
     ['FrTabs', FrTabs],

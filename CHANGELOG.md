@@ -481,6 +481,13 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrSteps: the steps of a process in order, such as a wizard's, each done (a green tick),
+  current (primary) or still to come (grey, numbered), with a connector between them. `v-model`
+  holds the current step's value; picking a step emits its value, unless `readonly`. Steps are
+  plain values, or objects read through `option-label`, `option-value`, `option-description`
+  and `option-disabled`, each a key or a function. `orientation="vertical"` stacks them in a
+  column; in a row the connectors shrink and labels wrap, and a row too long scrolls sideways.
+  `id-prefix` gives each step an id. The `FrStepsOrientation` and `FrStepsProps` types.
 - FrTileActions: buttons on an FrTile, see-through until the tile is hovered or holds focus, or
   always with `shown`. They keep their space and can still be tabbed to, and always show on a
   screen with no hover. The FrBtns inside are text buttons in the tile's text colour.

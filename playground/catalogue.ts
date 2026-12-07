@@ -81,6 +81,7 @@ const catalogue: CatalogueSection[] = [
     components: {
       FrTabs: 'mdi-tab',
       FrBreadcrumbs: 'mdi-map-marker-path',
+      FrSteps: 'mdi-debug-step-over',
       FrMenu: 'mdi-menu-open',
     },
   },

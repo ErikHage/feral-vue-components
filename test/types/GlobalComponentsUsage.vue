@@ -73,6 +73,7 @@
   <fr-spinner color="primary" />
   <fr-surface padding="small" raised accent="success">Global</fr-surface>
   <fr-stamp text="Global" color="info" src="/board.png" alt="Board" />
+  <fr-steps :steps="['Order', 'Ship']" model-value="Order" orientation="vertical" />
   <fr-table hover>
     <tbody>
       <tr>
@@ -215,6 +216,8 @@
   <fr-surface padding="default" />
   <!-- @vue-expect-error a global stamp's colour is one of its four tones -->
   <fr-stamp color="red" />
+  <!-- @vue-expect-error global steps are laid out horizontally or vertically -->
+  <fr-steps :steps="['Order']" orientation="diagonal" />
   <!-- @vue-expect-error a global table's size is large or unset -->
   <fr-table size="small" />
   <!-- @vue-expect-error global tabs are small or unset -->

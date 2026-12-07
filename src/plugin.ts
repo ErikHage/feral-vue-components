@@ -52,6 +52,7 @@ import { FrSpacer } from './components/FrSpacer';
 import { FrSpinner } from './components/FrSpinner';
 import { FrSurface } from './components/FrSurface';
 import { FrStamp } from './components/FrStamp';
+import { FrSteps } from './components/FrSteps';
 import { FrTimeline } from './components/FrTimeline';
 import { FrTable } from './components/FrTable';
 import { FrTabs } from './components/FrTabs';
@@ -157,6 +158,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrSpinner,
     FrSurface,
     FrStamp,
+    FrSteps,
     FrTimeline,
     FrTable,
     FrTabs,
