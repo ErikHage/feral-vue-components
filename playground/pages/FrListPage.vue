@@ -4,29 +4,13 @@ const plants = [
   { name: 'Basil', plantId: 2, plantings: 1, icon: 'mdi-leaf' },
   { name: 'Squash', plantId: 3, plantings: 2, icon: 'mdi-sprout' },
 ];
-
-const grouped = [
-  { type: 'subheader', title: 'Herbs' },
-  {
-    title: 'Basil',
-    value: 'basil',
-    children: [
-      { title: 'Genovese', value: 'genovese' },
-      { title: 'Thai', value: 'thai' },
-    ],
-  },
-  { type: 'divider' },
-  { type: 'subheader', title: 'Fruit' },
-  { title: 'Tomato', value: 'tomato' },
-];
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrList</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VList</code>. Default: <code>density="compact"</code>. Rows are written in its
-    default slot, or built from <code>items</code> and customised with the <code>title</code>,
-    <code>subtitle</code>, <code>prepend</code> and <code>append</code> slots.
+    A compact list of the rows in its default slot. <code>padding="none"</code> runs them to the
+    edges; <code>nav</code> rounds and insets them.
   </p>
   <fr-row>
     <fr-col cols="12" md="6">
@@ -38,35 +22,39 @@ const grouped = [
       </fr-list>
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">From items, with prepend and append slots</h3>
-      <fr-list id="from-items" :items="plants" item-title="name" item-value="plantId">
-        <template #prepend="{ item }">
-          <fr-icon :icon="item.icon" color="primary" start />
-        </template>
-        <template #append="{ item }">
-          <fr-chip size="small" :label="`${item.plantings} planted`" />
-        </template>
+      <h3 class="text-body-large mb-2">Headers, a divider, icons and detail</h3>
+      <fr-list id="grouped">
+        <fr-list-header title="Fruit" />
+        <fr-list-item
+          v-for="plant in plants.slice(0, 1)"
+          :key="plant.plantId"
+          :title="plant.name"
+          :icon="plant.icon"
+          :detail="`${plant.plantings} planted`"
+        />
+        <fr-divider />
+        <fr-list-header title="Herbs and squash" />
+        <fr-list-item
+          v-for="plant in plants.slice(1)"
+          :key="plant.plantId"
+          :title="plant.name"
+          :icon="plant.icon"
+          :detail="`${plant.plantings} planted`"
+        />
       </fr-list>
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Groups, subheaders, dividers: Vuetify's own</h3>
-      <fr-list id="grouped-plain" :items="grouped" />
+      <h3 class="text-body-large mb-2">padding="none" in a card with padding="none"</h3>
+      <fr-card id="flush-card" title="Plants" padding="none" bordered>
+        <fr-list id="flush" padding="none">
+          <fr-list-item v-for="plant in plants" :key="plant.plantId" :title="plant.name" />
+        </fr-list>
+      </fr-card>
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">The same, with subheader and title slots</h3>
-      <fr-list id="grouped-slots" :items="grouped">
-        <template #subheader="{ props }">
-          <fr-list-header v-bind="props" color="primary">{{ props.title }} ⟶</fr-list-header>
-        </template>
-        <template #title="{ title }">
-          <strong>{{ title }}</strong>
-        </template>
-      </fr-list>
-    </fr-col>
-    <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Overridden: density="default", nav</h3>
-      <fr-list id="nav" density="default" nav>
-        <fr-list-item icon="mdi-sprout" title="Garden" />
+      <h3 class="text-body-large mb-2">nav</h3>
+      <fr-list id="nav" nav>
+        <fr-list-item icon="mdi-sprout" title="Garden" active />
         <fr-list-item icon="mdi-calendar" title="Years" />
       </fr-list>
     </fr-col>

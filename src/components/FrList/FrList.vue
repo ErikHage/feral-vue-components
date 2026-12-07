@@ -1,32 +1,43 @@
 <script setup lang="ts">
+import type { PropType, VNode } from 'vue';
 import { VList } from 'vuetify/components/VList';
-import { frListDefaults } from './defaults';
 
-defineOptions({ name: 'FrList' });
+// The caller's attributes (aria-label, v-model:selected, an id...) are bound before the look, so the look wins
+defineOptions({ name: 'FrList', inheritAttrs: false });
 
-/**
- * The slots that customise the rows VList builds from `items`. Each is passed on only when
- * given: VList draws its own title, divider, subheader... for any it isn't handed
- */
-const itemSlots = ['title', 'subtitle', 'prepend', 'append', 'header', 'subheader', 'divider'];
+// A column of FrListItems, compact, with FrListHeaders between groups
+const props = defineProps({
+  /** none drops the space above the first row and below the last, so the rows run to the edges */
+  padding: {
+    type: String as PropType<'none'>,
+    default: undefined,
+    validator: (value: string) => ['none'].includes(value),
+  },
+  /** Rounded rows inset from the sides, as a navigation drawer's or a menu's are */
+  nav: { type: Boolean, default: false },
+});
 
-function forwarded(slots: Record<string, unknown>): string[] {
-  return itemSlots.filter((name) => name in slots);
-}
+defineSlots<{
+  /** The rows: FrListItem, FrListHeader, FrDivider */
+  default?: () => VNode[];
+}>();
 </script>
 
 <!--
-  The caller's attributes (items, lines, nav, v-model:selected...) fall through onto VList after
-  the defaults, so the caller wins. The default slot is passed on only when given: VList renders
-  `items` only without one, so an always-present slot would empty every list built from items
+  The rows are only ever written in the default slot: a caller's `items` is replaced by none, so
+  VList builds no rows of its own
 -->
 <template>
-  <v-list class="fr-list" v-bind="frListDefaults">
+  <v-list
+    v-bind="$attrs"
+    class="fr-list"
+    :class="{ 'py-0': props.padding === 'none' }"
+    density="compact"
+    :nav="props.nav"
+    :items="[]"
+  >
     <template v-if="$slots.default" #default>
       <slot />
-    </template>
-    <template v-for="name in forwarded($slots)" #[name]="scope">
-      <slot :name="name" v-bind="scope" />
     </template>
   </v-list>
 </template>

@@ -176,6 +176,12 @@ major version**. Changes users will see without the app changing anything are li
   It is no longer typed as VListItem: `prepend-icon`, `append-icon`, `value`, `rounded`, `color`
   and VListItem's other props still reach it but are no longer typed. It is always compact, even
   outside an FrList. Its slots are unchanged, and `append` falls back to `detail`.
+- **FrList has its own props:** `padding` (`'none'` or unset) and `nav`. It is always compact,
+  and no longer builds rows from `items`: its rows are its default slot, and its `title`,
+  `subtitle`, `prepend`, `append`, `header`, `subheader` and `divider` slots are gone. `lines`,
+  `v-model:selected` and VList's other props still reach it but are no longer typed, and a
+  caller's `density` is ignored. `frListDefaults`, `FrListSlots`, `FrListRowScope` and
+  `FrListPartScope` are removed.
 
 ### Upgrading from 0.x
 
@@ -306,6 +312,12 @@ major version**. Changes users will see without the app changing anything are li
     vigilant-harvest-app's App.vue). vigilant-harvest-app's raw `v-list-item`s
     (DeleteScheduleItemDialog ×5, ManagePlantSchedulesDialog ×2, PlantingYearDetailsPage) can
     become FrListItems as they are; a `<v-list-item-title>` child moves into the `title` slot.
+39. **FrList:** write rows built from `items` out as FrListItems in the default slot, and
+    remove `density` (vigilant-harvest-app's GardenMapDrawing; its menu moves to FrMenu's `items`
+    in step 40). Replace `class="py-0"` with `padding="none"`. vigilant-harvest-app's four raw
+    `v-list`s (DeleteScheduleItemDialog, ManagePlantSchedulesDialog ×2, PlantingYearDetailsPage)
+    can become FrLists: drop `density="compact"`, keep `lines="two"`, and replace `class="pa-0"`
+    with `padding="none"`.
 
 ### Added
 

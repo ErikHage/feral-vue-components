@@ -150,13 +150,7 @@ export { FrIcon, type FrIconColor, type FrIconSize } from './components/FrIcon';
 export { FrIconBtn } from './components/FrIconBtn';
 export { FrImage } from './components/FrImage';
 export { FrImageGallery, type FrImageGalleryImage } from './components/FrImageGallery';
-export {
-  FrList,
-  frListDefaults,
-  type FrListPartScope,
-  type FrListRowScope,
-  type FrListSlots,
-} from './components/FrList';
+export { FrList } from './components/FrList';
 export { FrListHeader } from './components/FrListHeader';
 export { FrListItem, type FrListItemPadding, type FrListItemScope } from './components/FrListItem';
 export { FrMenu } from './components/FrMenu';

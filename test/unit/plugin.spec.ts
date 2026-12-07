@@ -417,7 +417,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrList globally, so <fr-list> resolves in templates', () => {
-    const wrapper = mountGlobal(`<fr-list :items="['Tomato']" />`);
+    const wrapper = mountGlobal('<fr-list><fr-list-item title="Tomato" /></fr-list>');
 
     expect(wrapper.findComponent(VList).exists()).toBe(true);
     expect(wrapper.find('.fr-list .v-list-item-title').text()).toBe('Tomato');

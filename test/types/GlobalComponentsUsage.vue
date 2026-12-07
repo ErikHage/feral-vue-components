@@ -53,7 +53,7 @@
   <fr-icon-btn icon="mdi-pencil" label="Edit" />
   <fr-image src="/logo.png" alt="Logo" width="250" class="mx-auto" />
   <fr-image-gallery :images="[{ src: '/logo.png', caption: 'Logo' }]" label="Logos" />
-  <fr-list lines="two">Rows</fr-list>
+  <fr-list nav padding="none">Rows</fr-list>
   <fr-list-header :heading-level="3">Herbs</fr-list-header>
   <fr-list-item title="Basil" icon="mdi-leaf" to="/plants/2" />
   <fr-menu location="end" open-on-hover>Menu</fr-menu>
@@ -167,8 +167,8 @@
   <fr-image src="/logo.png" />
   <!-- @vue-expect-error a gallery's aspect ratio is a number, width over height -->
   <fr-image-gallery :images="[]" label="Logos" aspect-ratio="4:3" />
-  <!-- @vue-expect-error not one of VList's densities -->
-  <fr-list density="tight" />
+  <!-- @vue-expect-error a global list's nav is a boolean -->
+  <fr-list :nav="'yes'" />
   <!-- @vue-expect-error a global list heading is h2 to h6 -->
   <fr-list-header :heading-level="7" />
   <!-- @vue-expect-error a global row is dimmed by a boolean -->

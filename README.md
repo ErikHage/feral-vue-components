@@ -128,7 +128,7 @@ caller passes wins.
 | `FrIcon`           | `VIcon`                             | none                                                                 | sized by the text, in its colour; `label` names it                         |
 | `FrIconBtn`        | `FrBtn` with `icon`                 | none                                                                 | text, neutral, small; `label` names it                                     |
 | `FrImage`          | `VImg`                              | none                                                                 | shown whole; fills its width, up to `width`                                |
-| `FrList`           | `VList`                             | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                        |
+| `FrList`           | `VList`                             | default, the rows                                                    | compact, fixed; `nav` rounds and insets the rows                           |
 | `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | Vuetify's; a `<div>` unless `heading-level` makes it a heading             |
 | `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`                    | compact; `detail` small and quieter; `highlighted` a primary edge          |
 | `FrMenu`           | `VMenu`                             | `activator`, default, the menu                                       | none                                                                       |
@@ -166,7 +166,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+The defaults are exported too (`frDataTableDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
   by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
@@ -509,20 +509,20 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   />
   ```
 
-- **`FrList`**: a list, compact by default. Write its rows in the default slot (`FrListItem`,
-  `FrListHeader`, `FrDivider`), or give it `items` and let it build them. Rows built from `items`
-  take the `title`, `subtitle`, `prepend` and `append` slots, each given its `item` (typed by the
-  `items` you pass) and Vuetify's row state (`isActive`, `isSelected`...). An item with
-  `children` opens a group whose row is the `header` slot; items of `type: 'subheader'` and
-  `type: 'divider'` take the `subheader` and `divider` slots. Those three get `props` to bind
-  onto what they render. With rows in the default slot, `items` is ignored. `lines`, `nav`,
-  `v-model:selected` and the rest pass through.
+- **`FrList`**: a compact list. Write its rows in the default slot: `FrListItem`, with
+  `FrListHeader` and `FrDivider` between groups. `padding="none"` drops the space above the first
+  row and below the last, so the rows run to the edges, such as in an `FrCard` with
+  `padding="none"`. `nav` rounds the rows and insets them from the sides, as in a navigation
+  drawer or a menu. It no longer builds rows from `items`. VList's other props, such as `lines`
+  and `v-model:selected`, still reach it but are not typed.
 
   ```vue
-  <fr-list :items="plants" item-title="name" item-value="plantId" lines="two">
-    <template #append="{ item }">
-      <fr-chip size="small" :label="`${item.plantings} planted`" />
-    </template>
+  <fr-list lines="two">
+    <fr-list-item v-for="plant in plants" :key="plant.plantId" :title="plant.name">
+      <template #append>
+        <fr-chip size="small" :label="`${plant.plantings} planted`" />
+      </template>
+    </fr-list-item>
   </fr-list>
   ```
 
@@ -703,7 +703,9 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
 
   ```vue
   <fr-sheet elevation="2" height="30vh" padding="small">
-    <fr-list :items="plantings" />
+    <fr-list>
+      <fr-list-item v-for="planting in plantings" :key="planting.id" :title="planting.name" />
+    </fr-list>
   </fr-sheet>
   ```
 
