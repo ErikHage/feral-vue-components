@@ -213,8 +213,8 @@
   <fr-surface padding="default" />
   <!-- @vue-expect-error a global stamp's colour is one of its four tones -->
   <fr-stamp color="red" />
-  <!-- @vue-expect-error striped is 'even' or 'odd' -->
-  <fr-table striped="all" />
+  <!-- @vue-expect-error a global table's size is large or unset -->
+  <fr-table size="small" />
   <!-- @vue-expect-error an option object needs a value -->
   <fr-tabs :options="[{ title: 'No value' }]" />
   <!-- @vue-expect-error dateOf returns a date string, timestamp or Date -->

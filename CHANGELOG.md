@@ -227,6 +227,16 @@ major version**. Changes users will see without the app changing anything are li
   removed. FrSurface takes the same place, with FrCard's padding sizes (24px by default, not
   16px) and its own look: `bordered`, `raised` and `color` replace VSheet's `border`,
   `elevation` and `color`, and win over them.
+- **FrTable has its own props** and is no longer typed as VTable: `items`, `item-value`,
+  `loading`, `empty-text`, `title`, `label`, `size`, `height`, `fixed-header`, `clickable-rows`,
+  `paged`, `has-next`, `has-previous`, `pager-id`, `pager-labels`, `page-size` and
+  `page-sizes`. `hover`, `striped`, `gridlines`, `fixed-footer` and `density` are dropped: it is
+  compact unless `size="large"` (comfortable), and rows tint on hover only with
+  `clickable-rows`. `height` is now the tallest it grows, not a fixed height, and it keeps the
+  heading row in view unless `fixed-header` is false. The `caption` and `bottom` slots are gone,
+  and the caller's attributes, `aria-label` included, land on a `<div>` around the table rather
+  than on the VTable. Its headings are bold, and its cells have 6px of padding above and below.
+  `frTableDefaults` is removed, and `FrTableSlots` is generic over the items' type.
 
 ### Upgrading from 0.x
 
@@ -408,9 +418,33 @@ major version**. Changes users will see without the app changing anything are li
     `<fr-surface padding="small">`, and PlantEditPage's
     `<v-sheet class="pa-2" height="30vh" elevation="2">` becomes
     `<fr-surface padding="small" height="30vh" raised>`.
+48. **FrTable:** replace `aria-label` with `label`, and drop `density="compact"`, now the
+    default (`density="comfortable"` becomes `size="large"`). A `height` is now the most it
+    grows, so voracious-appetite-app's RecipesPage (`height="65vh"`) no longer leaves space
+    under a short list. Drop `hover`, `striped` and `gridlines`, and use `clickable-rows` for
+    rows that open something. Move a `caption` slot's text to `label`, and a `bottom` slot's
+    content out below the table. The apps' seven FrTables need nothing else: feral-authentication's
+    two delete dialogs, vigilant-harvest-app's MapEditPage, and voracious-appetite-app's
+    RecipesPage, IngredientsList, NutritionInfo and TimeAndYield. IngredientsList's quantity
+    column can drop its own CSS for `shrink` and `data-align="end"`. vigilant-harvest-app's 19
+    raw `v-table`s can move over: the plant tabs' `shrink-column` class becomes the `shrink`
+    attribute, and PlantsTable, PlantingsTable, PlotsTable and PlantingYearsTable keep
+    `height="50vh"`, now as a maximum.
 
 ### Added
 
+- FrTable builds its rows from `items`, each through the `row` slot as a whole `<tr>`, under the
+  `head` slot's heading cells, with `item-value` (`id` unset) to tell them apart. While
+  `loading`, five skeleton rows (or the `loading` slot) show until the first items arrive, and
+  Vuetify's "No data available", `empty-text` or the `empty` slot when there are none.
+  `clickable-rows` puts each row in the tab order, opened by Enter or Space. `paged` adds First,
+  Previous, Next and Last buttons, enabled by `has-next` and `has-previous`, with ids from
+  `pager-id`, words from `pager-labels`, the `pager-start` and `pager-end` slots, and a Page size
+  picker for `v-model:page-size` from `page-sizes`. Rows and cells take their look from
+  attributes: `shrink` and `data-align` on cells, and `aria-selected`, `aria-disabled`,
+  `data-details`, `data-tone` (with `data-tone-level` and `data-tone-filled`) and `data-depth`
+  on rows. The `FrTableItemValue`, `FrTablePage`, `FrTablePagerLabels` and `FrTableRowScope`
+  types.
 - FrTimeline, a new component under the name FrDiary gave up: events in order down a line,
   each marked by a dot, every one on the same side, from the `item` slot. `color` and
   `status-label` (what the colour means, read out first) are each a key of the item or a

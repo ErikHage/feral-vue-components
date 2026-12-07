@@ -1,0 +1,52 @@
+/*
+  The look of FrTable's cells and header bar. In Vuetify's components layer, so a caller's
+  utility classes on a cell still win
+*/
+@layer vuetify-components {
+  /* VCardItem's padding, so a table's heading lines up with a card's title and with its own cells */
+  .fr-table__header {
+    padding: 0.625rem 1rem;
+    gap: 0.5rem;
+  }
+
+  /* Headings are bold, and cells start-aligned; a cell's data-align="end" or "center" lines it up otherwise */
+  .v-table.fr-table__table > .v-table__wrapper > table > * > tr > th {
+    font-weight: 700;
+  }
+
+  .v-table.fr-table__table > .v-table__wrapper > table > * > tr > [data-align='end'] {
+    text-align: end;
+  }
+
+  .v-table.fr-table__table > .v-table__wrapper > table > * > tr > [data-align='center'] {
+    text-align: center;
+  }
+
+  /*
+    Content that wraps onto several lines, such as a cell of chips, keeps clear of the lines
+    between rows; a single line still sits in the row's usual height
+  */
+  .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > td {
+    padding-block: 6px;
+  }
+
+  /* A cell marked shrink keeps its column as narrow as its content, leaving the rest to the others */
+  .v-table.fr-table__table > .v-table__wrapper > table > * > tr > [shrink] {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  /*
+    A select in a cell is never squeezed narrower than its chosen value: the field's own value
+    column, and the input's control column around it, may each shrink to nothing, which leaves an
+    auto-sized table column free to cut "INACTIVE" down to "INAC…" with the rest spilling under
+    the next cell
+  */
+  .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > td .v-select .v-field {
+    grid-template-columns: min-content minmax(min-content, 1fr) min-content min-content;
+  }
+
+  .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > td .v-input.v-select {
+    grid-template-columns: max-content minmax(min-content, 1fr) max-content;
+  }
+}

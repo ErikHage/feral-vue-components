@@ -202,7 +202,14 @@ export {
   type FrTimelineItemScope,
   type FrTimelineReader,
 } from './components/FrTimeline';
-export { FrTable, frTableDefaults, type FrTableSlots } from './components/FrTable';
+export {
+  FrTable,
+  type FrTableItemValue,
+  type FrTablePage,
+  type FrTablePagerLabels,
+  type FrTableRowScope,
+  type FrTableSlots,
+} from './components/FrTable';
 export {
   FrTabs,
   frTabsDefaults,

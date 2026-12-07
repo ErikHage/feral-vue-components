@@ -1,36 +1,26 @@
-import type { VNode } from 'vue';
-import type { VTable } from 'vuetify/components/VTable';
 import FrTableComponent from './FrTable.vue';
 
-export { frTableDefaults } from './defaults';
-
-type VTableProps = InstanceType<typeof VTable>['$props'];
-
-export interface FrTableSlots {
-  /** In the header bar above the table, after the title: a search field, a filter */
-  top?: () => VNode[];
-  /** Buttons on the right of the header bar above the table */
-  actions?: () => VNode[];
-  /** The table's <caption>, first inside the <table> */
-  caption?: () => VNode[];
-  /** The table's rows: <thead>, <tbody>, <tfoot> */
-  default?: () => VNode[];
-  /** Below the table: totals, a link to more */
-  bottom?: () => VNode[];
-}
+export type {
+  FrTableItemValue,
+  FrTablePage,
+  FrTablePagerLabels,
+  FrTableRowScope,
+  FrTableSlots,
+} from './types';
 
 /**
- * A Vuetify VTable, compact by default: a plain HTML table, with its rows written in the default
- * slot, styled to the theme. A `title`, `top` and `actions` share one header bar above it, padded
- * as a card's title is. Its other slots are
- * `caption`, the rows as the default slot, and `bottom`. Every VTable prop passes through. For a table built from `items`, use FrDataTable
+ * A plain table styled to the theme, compact unless `size="large"`. Write its `<thead>` and
+ * `<tbody>` in the default slot, or give it `items`, each shown by the `row` slot as a whole
+ * `<tr>`, under the `head` slot's heading cells; `item-value` (`id` by default) tells them apart.
+ * With `items`, `loading` shows skeleton rows until the first arrive, and `empty-text` or the
+ * `empty` slot shows when there are none. `label` names the table for assistive tech, `height` is
+ * the tallest it grows (its header then stays in view), and `clickable-rows` puts each row in the
+ * tab order, opened by Enter or Space. `paged` adds First / Previous / Next / Last buttons below,
+ * driven by `has-next` and `has-previous`, and `page-sizes` a picker for `v-model:page-size`. A
+ * `title`, `top` and `actions` share one header bar above it, padded as a card's title is.
+ * Rows and cells take their look from attributes: `shrink` and `data-align` on cells, `aria-selected`,
+ * `aria-disabled`, `data-details`, `data-tone` and `data-depth` on rows. Generic over the items'
+ * type, so the row slot's item is typed as given. For a sortable table paged in the browser, use
+ * FrDataTable
  */
-export interface FrTableOwnProps {
-  /** The table's heading, on the left of the header bar, in a card title's type */
-  title?: string;
-}
-
-export const FrTable = FrTableComponent as unknown as new () => {
-  $props: VTableProps & FrTableOwnProps;
-  $slots: FrTableSlots;
-};
+export const FrTable = FrTableComponent;
