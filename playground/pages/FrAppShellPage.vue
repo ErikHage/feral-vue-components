@@ -35,7 +35,7 @@ const activeView = computed(() => String(route.name));
   >
     <router-view />
     <template #settings>
-      <fr-list-item title="Notifications" prepend-icon="mdi-bell-outline" />
+      <fr-list-item title="Notifications" icon="mdi-bell-outline" />
     </template>
   </fr-app-shell>
 </template>`;

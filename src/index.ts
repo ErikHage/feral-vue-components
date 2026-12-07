@@ -158,7 +158,7 @@ export {
   type FrListSlots,
 } from './components/FrList';
 export { FrListHeader } from './components/FrListHeader';
-export { FrListItem } from './components/FrListItem';
+export { FrListItem, type FrListItemPadding, type FrListItemScope } from './components/FrListItem';
 export { FrMenu } from './components/FrMenu';
 export { FrPage, type FrPageSlots } from './components/FrPage';
 export {

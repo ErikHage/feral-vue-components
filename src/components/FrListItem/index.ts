@@ -1,9 +1,13 @@
-import type { VListItem } from 'vuetify/components/VList';
 import FrListItemComponent from './FrListItem.vue';
 
+export type { FrListItemPadding, FrListItemScope } from './types';
+
 /**
- * A Vuetify VListItem: one row of an FrList. Its slots are VListItem's: `prepend` and `append`
- * either side, `title` and `subtitle` in place of their props, and the default slot under them.
- * It accepts everything VListItem does, so it is typed as VListItem. It sets no defaults
+ * One row of an FrList, compact: `title` and `subtitle` (or their slots), an `icon` at the start
+ * (or the `prepend` slot), `detail` text at the end (or the `append` slot), and the default slot
+ * under them. `active` marks the current row, `href` and `to` make it a link, and `@click` makes
+ * it clickable. `highlighted` tints it with a primary edge, `dimmed` makes it recede, and
+ * `padding` sets the space round its content. VListItem's other props, such as `value` and
+ * `rounded`, still reach it but are not typed
  */
-export const FrListItem = FrListItemComponent as unknown as typeof VListItem;
+export const FrListItem = FrListItemComponent;

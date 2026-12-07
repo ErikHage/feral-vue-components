@@ -22,8 +22,8 @@ const hovered = ref(false);
           <fr-btn v-bind="props" icon="mdi-dots-vertical" variant="text" aria-label="Actions" />
         </template>
         <fr-list>
-          <fr-list-item prepend-icon="mdi-pencil" title="Edit" @click="lastAction = 'edit'" />
-          <fr-list-item prepend-icon="mdi-delete" title="Delete" @click="lastAction = 'delete'" />
+          <fr-list-item icon="mdi-pencil" title="Edit" @click="lastAction = 'edit'" />
+          <fr-list-item icon="mdi-delete" title="Delete" @click="lastAction = 'delete'" />
         </fr-list>
       </fr-menu>
     </fr-col>

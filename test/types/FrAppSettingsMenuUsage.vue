@@ -9,7 +9,7 @@ import { FrAppSettingsMenu, FrListItem } from '../../src';
 
 <template>
   <fr-app-settings-menu id="settings">
-    <fr-list-item title="Compact rows" prepend-icon="mdi-table-row" />
+    <fr-list-item title="Compact rows" icon="mdi-table-row" />
   </fr-app-settings-menu>
 
   <fr-app-settings-menu>

@@ -66,8 +66,8 @@ const grouped = [
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">Overridden: density="default", nav</h3>
       <fr-list id="nav" density="default" nav>
-        <fr-list-item prepend-icon="mdi-sprout" title="Garden" />
-        <fr-list-item prepend-icon="mdi-calendar" title="Years" />
+        <fr-list-item icon="mdi-sprout" title="Garden" />
+        <fr-list-item icon="mdi-calendar" title="Years" />
       </fr-list>
     </fr-col>
   </fr-row>

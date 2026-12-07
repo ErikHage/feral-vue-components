@@ -16,17 +16,12 @@ const about = ref(false);
     <fr-app-settings-menu id="settings">
       <fr-list-item
         id="compact"
-        prepend-icon="mdi-table-row"
+        icon="mdi-table-row"
         title="Compact rows"
         :subtitle="compact ? 'On' : 'Off'"
         @click="compact = !compact"
       />
-      <fr-list-item
-        id="about"
-        prepend-icon="mdi-information-outline"
-        title="About"
-        @click="about = true"
-      />
+      <fr-list-item id="about" icon="mdi-information-outline" title="About" @click="about = true" />
     </fr-app-settings-menu>
   </div>
   <p class="text-medium-emphasis">

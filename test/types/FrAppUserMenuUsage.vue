@@ -9,7 +9,7 @@ import { FrAppUserMenu, FrListItem } from '../../src';
 
 <template>
   <fr-app-user-menu id="account" name="Ada Lovelace" detail="Administrator">
-    <fr-list-item title="Sign out" prepend-icon="mdi-logout" />
+    <fr-list-item title="Sign out" icon="mdi-logout" />
   </fr-app-user-menu>
 
   <!-- @vue-expect-error name is required -->

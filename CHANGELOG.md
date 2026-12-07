@@ -171,6 +171,11 @@ major version**. Changes users will see without the app changing anything are li
   of tiles does. It used to make the FrInline itself fill the spare width of a parent flex row.
 - **FrListHeader has its own props:** `title` and `heading-level`. It is no longer typed as
   VListSubheader: `color`, `inset`, `sticky` and `tag` still reach it but are no longer typed.
+- **FrListItem has its own props:** `title`, `subtitle`, `icon` (in place of `prepend-icon`),
+  `detail`, `active`, `href`, `target`, `to`, `disabled`, `highlighted`, `dimmed` and `padding`.
+  It is no longer typed as VListItem: `prepend-icon`, `append-icon`, `value`, `rounded`, `color`
+  and VListItem's other props still reach it but are no longer typed. It is always compact, even
+  outside an FrList. Its slots are unchanged, and `append` falls back to `detail`.
 
 ### Upgrading from 0.x
 
@@ -297,6 +302,10 @@ major version**. Changes users will see without the app changing anything are li
 36. **FrInline:** replace `grow` on an FrInline that should fill its parent row with
     `class="flex-grow-1"`. No app uses `grow`.
 37. **FrListHeader:** replace `tag="h3"` with `:heading-level="3"`. No app uses FrListHeader.
+38. **FrListItem:** rename `prepend-icon` to `icon` (the Logout rows in feral-authentication's and
+    vigilant-harvest-app's App.vue). vigilant-harvest-app's raw `v-list-item`s
+    (DeleteScheduleItemDialog ×5, ManagePlantSchedulesDialog ×2, PlantingYearDetailsPage) can
+    become FrListItems as they are; a `<v-list-item-title>` child moves into the `title` slot.
 
 ### Added
 

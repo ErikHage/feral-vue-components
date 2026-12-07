@@ -1,6 +1,6 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VListItem's
-  types and slots on an imported FrListItem. GlobalComponentsUsage.vue covers the global
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrListItem's own
+  props and slots on an imported FrListItem. GlobalComponentsUsage.vue covers the global
   registration
 -->
 <script setup lang="ts">
@@ -11,8 +11,9 @@ function remove() {}
 
 <template>
   <fr-list>
-    <fr-list-item title="Basil" subtitle="Herb" prepend-icon="mdi-leaf" rounded="lg" to="/plants" />
-    <fr-list-item value="tomato" @click="remove">
+    <fr-list-item title="Basil" subtitle="Herb" icon="mdi-leaf" :detail="3" to="/plants" />
+    <fr-list-item title="Docs" href="https://example.com" target="_blank" highlighted />
+    <fr-list-item title="Done" dimmed padding="small" active disabled @click="remove">
       <template #prepend="{ isActive }">{{ isActive }}</template>
       <template #title="{ title }">{{ title }}</template>
       <template #subtitle="{ subtitle }">{{ subtitle }}</template>
@@ -21,6 +22,6 @@ function remove() {}
     </fr-list-item>
   </fr-list>
 
-  <!-- @vue-expect-error not one of VListItem's variants -->
-  <fr-list-item variant="wavy" />
+  <!-- @vue-expect-error a row's padding is none, small, medium or large -->
+  <fr-list-item padding="huge" />
 </template>

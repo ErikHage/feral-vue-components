@@ -15,25 +15,21 @@ const lastAction = ref('none');
   </h3>
   <div class="d-flex justify-end border rounded-lg pa-2 mb-6">
     <fr-app-user-menu id="account" name="Ada Lovelace" detail="Administrator">
-      <fr-list-item
-        prepend-icon="mdi-account-outline"
-        title="Profile"
-        @click="lastAction = 'profile'"
-      />
-      <fr-list-item prepend-icon="mdi-logout" title="Sign out" @click="lastAction = 'sign out'" />
+      <fr-list-item icon="mdi-account-outline" title="Profile" @click="lastAction = 'profile'" />
+      <fr-list-item icon="mdi-logout" title="Sign out" @click="lastAction = 'sign out'" />
     </fr-app-user-menu>
   </div>
   <h3 class="text-body-large mb-2">One-word name, no detail; a long name truncates</h3>
   <div class="d-flex justify-end ga-2 border rounded-lg pa-2">
     <fr-app-user-menu id="one-word" name="grace">
-      <fr-list-item prepend-icon="mdi-logout" title="Sign out" />
+      <fr-list-item icon="mdi-logout" title="Sign out" />
     </fr-app-user-menu>
     <fr-app-user-menu
       id="long"
       name="Maximiliana Wilhelmina Featherstonehaugh-Cholmondeley"
       detail="Head of Greenhouse Operations and Seasonal Planning"
     >
-      <fr-list-item prepend-icon="mdi-logout" title="Sign out" />
+      <fr-list-item icon="mdi-logout" title="Sign out" />
     </fr-app-user-menu>
   </div>
 </template>

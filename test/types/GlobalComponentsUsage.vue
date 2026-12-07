@@ -55,7 +55,7 @@
   <fr-image-gallery :images="[{ src: '/logo.png', caption: 'Logo' }]" label="Logos" />
   <fr-list lines="two">Rows</fr-list>
   <fr-list-header :heading-level="3">Herbs</fr-list-header>
-  <fr-list-item title="Basil" prepend-icon="mdi-leaf" to="/plants/2" />
+  <fr-list-item title="Basil" icon="mdi-leaf" to="/plants/2" />
   <fr-menu location="end" open-on-hover>Menu</fr-menu>
   <fr-page title="Global" :max-width="1200">Content</fr-page>
   <fr-page-title title="Global" tag="h2" />
@@ -171,8 +171,8 @@
   <fr-list density="tight" />
   <!-- @vue-expect-error a global list heading is h2 to h6 -->
   <fr-list-header :heading-level="7" />
-  <!-- @vue-expect-error not one of VListItem's variants -->
-  <fr-list-item variant="wavy" />
+  <!-- @vue-expect-error a global row is dimmed by a boolean -->
+  <fr-list-item :dimmed="'yes'" />
   <!-- @vue-expect-error open-on-hover is a boolean -->
   <fr-menu :open-on-hover="'yes'" />
   <!-- @vue-expect-error indeterminate is a boolean -->

@@ -130,7 +130,7 @@ caller passes wins.
 | `FrImage`          | `VImg`                              | none                                                                 | shown whole; fills its width, up to `width`                                |
 | `FrList`           | `VList`                             | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                        |
 | `FrListHeader`     | `VListSubheader`                    | default, the heading's text                                          | Vuetify's; a `<div>` unless `heading-level` makes it a heading             |
-| `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`                    | none                                                                       |
+| `FrListItem`       | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`                    | compact; `detail` small and quieter; `highlighted` a primary edge          |
 | `FrMenu`           | `VMenu`                             | `activator`, default, the menu                                       | none                                                                       |
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                                   | fluid; the title 24px above the content                                    |
 | `FrPageTitle`      | a `<div>` + an `<h1>`               | `actions`                                                            | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                    |
@@ -538,11 +538,16 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   </fr-list>
   ```
 
-- **`FrListItem`**: one row of an `FrList`, from `title` and `subtitle`, or their slots. `prepend`
-  and `append` hold what goes either side (an `FrIcon`, an `FrAvatar`, `FrBtn`s), and the default
-  slot goes under the title. Each slot is passed on only when given, and gets Vuetify's row state
-  (`isActive`, `isSelected`...). It sets no defaults; `prepend-icon`, `to`, `value`, `rounded`,
-  `@click` and the rest pass through.
+- **`FrListItem`**: one compact row of an `FrList`, from `title` and `subtitle`, or their slots.
+  `icon` puts an icon at the start and `detail` short, quieter text at the end, such as a count;
+  the `prepend` and `append` slots take their places (an `FrAvatar`, `FrBtn`s). The default slot
+  goes under the title. The slots get the row's state (`isActive`, `isSelected`...). `active`
+  marks the current row (`aria-current`), `href` and `to` make it a link (`target="_blank"` opens
+  a new tab, with `rel="noopener noreferrer"`), and `@click` makes it clickable. `highlighted`
+  tints it with a primary edge at the start, such as an unread notification; `false` keeps the
+  edge's space, so it lines up with highlighted rows. `dimmed` makes it recede, and `padding`
+  (`none`, `small`, `medium`, `large`) sets the space round its content. VListItem's other props,
+  such as `value` and `rounded`, still reach it but are not typed.
 
   ```vue
   <fr-list lines="two">
@@ -568,8 +573,8 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
       <fr-btn v-bind="props" icon="mdi-dots-vertical" variant="text" aria-label="Actions" />
     </template>
     <fr-list>
-      <fr-list-item prepend-icon="mdi-pencil" title="Edit" @click="edit" />
-      <fr-list-item prepend-icon="mdi-delete" title="Delete" @click="remove" />
+      <fr-list-item icon="mdi-pencil" title="Edit" @click="edit" />
+      <fr-list-item icon="mdi-delete" title="Delete" @click="remove" />
     </fr-list>
   </fr-menu>
   ```

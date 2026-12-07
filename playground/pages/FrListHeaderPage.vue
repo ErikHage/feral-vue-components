@@ -13,9 +13,9 @@ const herbs = ['Basil', 'Coriander', 'Dill', 'Mint', 'Parsley', 'Sage', 'Thyme']
       <h3 class="text-body-large mb-2">Default slot and title</h3>
       <fr-list id="plain">
         <fr-list-header>Garden</fr-list-header>
-        <fr-list-item prepend-icon="mdi-sprout" title="Plantings" />
+        <fr-list-item icon="mdi-sprout" title="Plantings" />
         <fr-list-header title="Admin" />
-        <fr-list-item prepend-icon="mdi-cog" title="Schedules" />
+        <fr-list-item icon="mdi-cog" title="Schedules" />
       </fr-list>
     </fr-col>
     <fr-col cols="12" md="6">
