@@ -31,6 +31,7 @@ import { FrDivider } from './components/FrDivider';
 import { FrFab } from './components/FrFab';
 import { FrFadeIn } from './components/FrFadeIn';
 import { FrFileField } from './components/FrFileField';
+import { FrFileDropZone } from './components/FrFileDropZone';
 import { FrForm } from './components/FrForm';
 import { FrIcon } from './components/FrIcon';
 import { FrIconBtn } from './components/FrIconBtn';
@@ -125,6 +126,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrFab,
     FrFadeIn,
     FrFileField,
+    FrFileDropZone,
     FrForm,
     FrIcon,
     FrIconBtn,

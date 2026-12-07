@@ -92,6 +92,7 @@ const catalogue: CatalogueSection[] = [
       FrSelect: 'mdi-form-dropdown',
       FrAutocomplete: 'mdi-text-search',
       FrFileField: 'mdi-paperclip',
+      FrFileDropZone: 'mdi-cloud-upload-outline',
       FrCheckbox: 'mdi-checkbox-marked-outline',
       FrCheckboxGroup: 'mdi-checkbox-multiple-marked-outline',
       FrToggle: 'mdi-toggle-switch-outline',

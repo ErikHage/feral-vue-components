@@ -76,6 +76,7 @@ import {
   FrFab,
   FrFadeIn,
   FrFileField,
+  FrFileDropZone,
   FrForm,
   FrIcon,
   FrIconBtn,
@@ -374,6 +375,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.body').text()).toBe('Fading');
   });
 
+  it('registers FrFileDropZone globally, so <fr-file-drop-zone> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-file-drop-zone id="photos" label="Global" />');
+
+    expect(wrapper.find('.fr-file-drop-zone input#photos[type=file]').exists()).toBe(true);
+  });
+
   it('registers FrFileField globally, so <fr-file-field> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-file-field label="Global" />');
 
@@ -659,6 +666,7 @@ describe('FeralComponents', () => {
     ['FrFab', FrFab],
     ['FrFadeIn', FrFadeIn],
     ['FrFileField', FrFileField],
+    ['FrFileDropZone', FrFileDropZone],
     ['FrForm', FrForm],
     ['FrIcon', FrIcon],
     ['FrIconBtn', FrIconBtn],

@@ -297,6 +297,9 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrFileDropZone: a labelled area to drop files on or click to choose them. It emits `add` with
+  the files for the host to check and keep, and shows what the host lists in its default slot;
+  `accept`, `multiple`, `prompt`, `hint`, `icon`, `error` and `disabled` shape it.
 - FrDisplayScale: shows what it holds larger, for a wallboard read from across a room. Its text,
   icons and progress bars grow with the window's width; `size` is `large`, the only size so far.
 - FrColorField: a labelled field for a colour, typed as hex or picked from the swatch at its

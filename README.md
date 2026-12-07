@@ -121,6 +121,7 @@ caller passes wins.
 | `FrFab`            | `VBtn`, fixed in a corner           | none                                                                 | large, raised, `rounded="lg"`, primary; 24px from the corner               |
 | `FrFadeIn`         | `VFadeTransition`                   | default, what fades                                                  | `appear`: it fades in on first render too                                  |
 | `FrFieldGroup`     | a `<label>` + content               | `description`, default, the field(s)                                 | `size="default"`                                                           |
+| `FrFileDropZone`   | `FrFieldGroup` + a file `<input>`   | default, the chosen files                                            | a dashed area, 160px tall; an upload icon                                  |
 | `FrFileField`      | `FrFieldGroup` + `VFileInput`       | none                                                                 | as `FrTextField`; a paperclip icon; clearable                              |
 | `FrGrid`           | a CSS grid `<div>`                  | default, each child a cell                                           | 240px columns, 12px gap, stretched                                         |
 | `FrForm`           | `VForm`                             | default, the fields, given the form's state                          | none: it never submits the page                                            |
@@ -424,6 +425,21 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
 
   ```vue
   <fr-color-field v-model="bed.color" label="Bed colour" required />
+  ```
+
+- **`FrFileDropZone`**: a roomy area to drop files on or click to choose them, for a form where
+  adding files is the main thing to do, with its `label` and `description` above it as the other
+  fields have. It keeps no files: each pick or drop emits `add` with a `File[]` (the first file
+  alone unless `multiple`), for the host to check, keep and list in the default slot, such as
+  removable chips; clicking there does not open the picker. `accept` limits what the picker
+  offers, but dropped files are not filtered, so check them. `prompt`, `hint` and `icon` fill the
+  area; `error` shows under it and marks it invalid; `disabled` turns it off. `id` lands on the
+  file input, which a driver can send a file to. It stretches to the height it is given.
+
+  ```vue
+  <fr-file-drop-zone label="Photos" accept="image/*" multiple :error="error" @add="keep">
+    <fr-chip v-for="p in photos" :key="p.name" :label="p.name" removable @remove="drop(p)" />
+  </fr-file-drop-zone>
   ```
 
 - **`FrFileField`**: a field for choosing files, with its label above it as `FrTextField`'s, and

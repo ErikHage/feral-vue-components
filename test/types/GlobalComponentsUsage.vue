@@ -76,6 +76,7 @@
   <fr-tabs :options="['Details', 'History']" grow />
   <fr-text-field label="Global" clearable />
   <fr-color-field label="Global colour" clearable required />
+  <fr-file-drop-zone label="Global photos" multiple @add="(files) => files.length" />
   <fr-textarea label="Global" :rows="4" auto-grow />
   <fr-diary :records="['2026-05-01']" :date-of="(day) => day">
     <template #day="{ records }">{{ records.join(', ') }}</template>
