@@ -1,55 +1,144 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="Item">
+import { computed, onMounted, ref, watch } from 'vue';
 import { VDataTable } from 'vuetify/components/VDataTable';
-import { frDataTableDefaults } from './defaults';
+import type {
+  FrDataTableColumn,
+  FrDataTablePageSize,
+  FrDataTableSlots,
+  FrDataTableSort,
+} from './types';
 
-defineOptions({ name: 'FrDataTable' });
+// The caller's attributes (@click:row, v-model of the selected rows...) are bound before the look, so the look wins
+defineOptions({ name: 'FrDataTable', inheritAttrs: false });
 
-// Declared so it stops here: falling through, it would become the table's HTML title attribute
-const props = defineProps({
-  title: { type: String, default: undefined },
-});
+// A sortable table of items in pages, laid out by its columns. A column's cells show the item's
+// value at its key, or the #cell.<key>="{ item }" slot
+const props = withDefaults(
+  defineProps<{
+    /** The columns, in order */
+    columns: readonly FrDataTableColumn[];
+    items?: readonly Item[];
+    /** The item's property that tells one row from another */
+    itemValue?: string;
+    /** The table's heading, on the left of the header bar, in a card title's type */
+    title?: string;
+    /** The column sorted by first. Later clicks on the headings sort by others */
+    sortBy?: FrDataTableSort;
+    /** How many rows a page shows, or all of them. The pages' footer shows only when they don't fit on one */
+    pageSize?: FrDataTablePageSize;
+    /** Shows only the rows with a value containing this text */
+    search?: string;
+    /** Shown in place of the rows when there are none, unless the empty slot is given */
+    emptyText?: string;
+    /** A bar under the headings while the items are being fetched */
+    loading?: boolean;
+    /** What the table holds, for assistive tech, such as Failed runs */
+    label?: string;
+    /** large spaces the rows out; unset is compact */
+    size?: 'large';
+  }>(),
+  {
+    items: () => [],
+    itemValue: 'id',
+    title: undefined,
+    sortBy: undefined,
+    pageSize: 10,
+    search: undefined,
+    emptyText: undefined,
+    loading: false,
+    label: undefined,
+    size: undefined,
+  },
+);
 
-/**
- * The slots FrDataTable passes on: content that goes inside a cell or header Vuetify renders, so
- * it never needs a Vuetify component. Row and body slots, which do, are not passed on. top goes
- * into the header bar instead
- */
-function isForwarded(name: string): boolean {
-  return (
-    name.startsWith('item.') ||
-    name.startsWith('header.') ||
-    name === 'no-data' ||
-    name === 'loading'
-  );
+const slots = defineSlots<FrDataTableSlots<Item>>();
+
+const sorted = ref<FrDataTableSort[]>(props.sortBy ? [props.sortBy] : []);
+
+// Vuetify makes a sortable heading focusable but does not say how it is sorted
+const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const;
+
+const headers = computed(() =>
+  props.columns.map((column) => {
+    const sortable = column.sortable !== false;
+    const order = sorted.value.find((sort) => sort.key === column.key)?.order;
+    return {
+      key: column.key,
+      title: column.label,
+      sortable,
+      width: column.width,
+      align: column.align,
+      headerProps: sortable ? { 'aria-sort': order ? ARIA_SORT[order] : 'none' } : undefined,
+    };
+  }),
+);
+
+const itemsPerPage = computed(() => (props.pageSize === 'all' ? -1 : props.pageSize));
+const fitsOnOnePage = computed(
+  () => props.pageSize === 'all' || props.items.length <= props.pageSize,
+);
+
+/** The keys of the columns whose cells the caller fills */
+const cellKeys = computed(() =>
+  Object.keys(slots)
+    .filter((name) => name.startsWith('cell.'))
+    .map((name) => name.slice('cell.'.length)),
+);
+
+// VDataTable gives the <table> itself no caption or name, so the label is put on it here
+const table = ref<InstanceType<typeof VDataTable>>();
+
+function nameTable() {
+  const element = (table.value?.$el as HTMLElement).querySelector('table') as HTMLTableElement;
+  if (props.label) {
+    element.setAttribute('aria-label', props.label);
+  } else {
+    element.removeAttribute('aria-label');
+  }
 }
 
-function forwarded(slots: Record<string, unknown>): string[] {
-  return Object.keys(slots).filter(isForwarded);
-}
+onMounted(nameTable);
+watch(() => props.label, nameTable);
 </script>
 
 <!--
-  The caller's attributes (headers, items, item-value, loading, v-model...) fall through onto
-  VDataTable after the defaults, so the caller wins. Only the slots the caller gives are passed on.
   Given a title, top or actions, FrDataTable builds VDataTable's top itself: a bar padded as a
   card's title is, with the title and the top content on the left and the actions on the right.
-  top is given no scope
+  Only the cell slots the caller gives are passed on
 -->
 <template>
-  <v-data-table class="fr-data-table" v-bind="frDataTableDefaults">
-    <template v-if="props.title != null || $slots.top || $slots.actions" #top>
+  <v-data-table
+    ref="table"
+    v-bind="$attrs"
+    v-model:sort-by="sorted"
+    class="fr-data-table"
+    :headers="headers"
+    :items="props.items as unknown[]"
+    :item-value="props.itemValue"
+    :items-per-page="itemsPerPage"
+    :hide-default-footer="fitsOnOnePage"
+    :search="props.search"
+    :no-data-text="props.emptyText"
+    :loading="props.loading"
+    :density="props.size === 'large' ? 'comfortable' : 'compact'"
+    hover
+  >
+    <template v-if="props.title != null || slots.top || slots.actions" #top>
       <div class="fr-data-table__header d-flex align-center justify-start">
         <div v-if="props.title != null" class="fr-data-table__title text-title-large">
           {{ props.title }}
         </div>
         <slot name="top" />
-        <div v-if="$slots.actions" class="fr-data-table__actions d-flex align-center ga-2 ms-auto">
+        <div v-if="slots.actions" class="fr-data-table__actions d-flex align-center ga-2 ms-auto">
           <slot name="actions" />
         </div>
       </div>
     </template>
-    <template v-for="name in forwarded($slots)" #[name]="scope">
-      <slot :name="name" v-bind="scope ?? {}" />
+    <template v-for="key in cellKeys" :key="key" #[`item.${key}`]="{ item }">
+      <slot :name="`cell.${key}`" :item="item as Item" />
+    </template>
+    <template v-if="slots.empty" #no-data>
+      <slot name="empty" />
     </template>
   </v-data-table>
 </template>

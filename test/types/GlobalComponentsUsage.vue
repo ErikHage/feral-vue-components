@@ -41,8 +41,8 @@
   <fr-container fluid>
     <fr-row spacing="none"><fr-col cols="6">Global</fr-col></fr-row>
   </fr-container>
-  <fr-data-table :headers="[{ title: 'Name', key: 'name' }]" :items="[{ name: 'Tomato' }]">
-    <template #item.name="{ item }">{{ item.name }}</template>
+  <fr-data-table :columns="[{ label: 'Name', key: 'name' }]" :items="[{ name: 'Tomato' }]">
+    <template #cell.name="{ item }">{{ item.name }}</template>
   </fr-data-table>
   <fr-dialog title="Global" closable>Body</fr-dialog>
   <fr-confirmation-dialog title="Delete it?" message="Gone for good" @confirm="() => {}" />
@@ -147,8 +147,8 @@
   <fr-row spacing="huge" />
   <!-- @vue-expect-error fluid is a boolean -->
   <fr-container :fluid="'yes'" />
-  <!-- @vue-expect-error density is one of VDataTable's densities -->
-  <fr-data-table density="not-a-density" />
+  <!-- @vue-expect-error a global table needs its columns -->
+  <fr-data-table :items="[]" />
   <!-- @vue-expect-error size is sm, md, lg, xl or auto -->
   <fr-dialog size="huge" />
   <!-- @vue-expect-error title is required -->

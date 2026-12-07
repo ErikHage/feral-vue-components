@@ -336,7 +336,7 @@ describe('FeralComponents', () => {
 
   it('registers FrDataTable globally, so <fr-data-table> resolves in templates', () => {
     const wrapper = mountGlobal(
-      `<fr-data-table :headers="[{ title: 'Name', key: 'name' }]" :items="[{ name: 'Tomato' }]" />`,
+      `<fr-data-table :columns="[{ label: 'Name', key: 'name' }]" :items="[{ name: 'Tomato' }]" />`,
     );
 
     expect(wrapper.findComponent(VDataTable).exists()).toBe(true);

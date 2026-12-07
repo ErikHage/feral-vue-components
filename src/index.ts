@@ -132,10 +132,11 @@ export {
 export { FrContainer } from './components/FrContainer';
 export {
   FrDataTable,
-  frDataTableDefaults,
   type FrDataTableCellScope,
-  type FrDataTableHeaderScope,
+  type FrDataTableColumn,
+  type FrDataTablePageSize,
   type FrDataTableSlots,
+  type FrDataTableSort,
 } from './components/FrDataTable';
 export { FrConfirmationDialog } from './components/FrConfirmationDialog';
 export { FrDialog, frDialogWidths, type FrDialogSize } from './components/FrDialog';

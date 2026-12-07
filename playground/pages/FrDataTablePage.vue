@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import type { FrDataTableColumn } from '../../src';
 
-const headers = [
-  { title: 'Username', key: 'username' },
-  { title: 'Role', key: 'role' },
-  { title: 'Plantings', key: 'plantings', align: 'end' as const },
-  { title: '', key: 'actions', sortable: false, align: 'end' as const },
+const columns: FrDataTableColumn[] = [
+  { key: 'username', label: 'Username' },
+  { key: 'role', label: 'Role' },
+  { key: 'plantings', label: 'Plantings', align: 'end' },
+  { key: 'actions', label: '', sortable: false, align: 'end', width: 120 },
 ];
 const users = ref([
   { userId: 1, username: 'erik', role: 'admin', plantings: 42 },
@@ -15,13 +16,21 @@ const users = ref([
 ]);
 const loading = ref(false);
 const last = ref('nothing yet');
+const search = ref('');
+
+const mapColumns: FrDataTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'size', label: 'Size', align: 'end' },
+];
+const maps = Array.from({ length: 23 }, (_, index) => ({
+  mapId: index + 1,
+  name: `Bed ${String(index + 1).padStart(2, '0')}`,
+  size: `${(index % 5) + 2} × ${(index % 3) + 1} m`,
+}));
 
 function reload() {
   loading.value = true;
-  const kept = users.value;
-  users.value = [];
   setTimeout(() => {
-    users.value = kept;
     loading.value = false;
   }, 1500);
 }
@@ -30,61 +39,77 @@ function reload() {
 <template>
   <h2 class="text-headline-small mb-4">FrDataTable</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VDataTable</code>. Defaults: <code>density="compact"</code>, <code>hover</code>. It
-    passes on the slots that fill a cell or header (<code>item.&lt;key&gt;</code>,
-    <code>header.&lt;key&gt;</code>), <code>no-data</code> and <code>loading</code>, and
-    <code>top</code>; given <code>actions</code>, <code>top</code> and the actions share one header
-    bar.
+    A sortable table of <code>items</code> in pages, laid out by its <code>columns</code>. Cells
+    come from the <code>cell.&lt;key&gt;</code> slots; <code>title</code>, <code>top</code> and
+    <code>actions</code> share a header bar.
   </p>
-  <h3 class="text-body-large mb-2">top and actions slots: top on the left, actions on the right</h3>
-  <fr-data-table id="with-actions" :headers="headers" :items="users" class="mb-6">
-    <template #top><p class="text-label-small text-uppercase px-4">Users</p></template>
-    <template #actions>
-      <fr-btn size="small">Export</fr-btn>
-      <fr-btn size="small" color="primary" class="me-4">Invite</fr-btn>
-    </template>
-  </fr-data-table>
-  <h3 class="text-body-large mb-2">actions without top</h3>
-  <fr-data-table id="actions-only" :headers="headers" :items="users.slice(0, 1)" class="mb-6">
-    <template #actions>
-      <fr-btn size="small" color="primary" class="mx-4 my-2">Invite</fr-btn>
-    </template>
-  </fr-data-table>
-  <h3 class="text-body-large mb-2">
-    As in the admin pages, with an actions column (last: {{ last }})
-  </h3>
+  <h3 class="text-body-large mb-2">As in the admin pages (last: {{ last }})</h3>
   <fr-data-table
-    :headers="headers"
+    id="admin"
+    title="Manage Users"
+    :columns="columns"
     :items="users"
     item-value="userId"
     :loading="loading"
-    class="elevation-1 mb-2"
+    label="Users"
+    class="mb-2"
   >
-    <template #item.role="{ value }">
-      <fr-chip size="small" :color="value === 'admin' ? 'primary' : undefined" :label="value" />
+    <template #actions>
+      <fr-btn size="small" label="Reload" variant="tonal" @click="reload" />
+      <fr-btn size="small" label="Invite" />
     </template>
-    <template #header.plantings="{ column }">🌱 {{ column.title }}</template>
-    <template #item.actions="{ item }">
-      <fr-btn
-        icon="mdi-pencil"
-        variant="text"
+    <template #cell.role="{ item }">
+      <fr-chip
         size="small"
-        :aria-label="`Edit ${item.username}`"
+        :color="item.role === 'admin' ? 'primary' : undefined"
+        :label="item.role"
+      />
+    </template>
+    <template #cell.actions="{ item }">
+      <fr-icon-btn
+        icon="mdi-pencil"
+        :label="`Edit ${item.username}`"
         @click="last = `edit ${item.username}`"
       />
-      <fr-btn
+      <fr-icon-btn
         icon="mdi-delete"
-        variant="text"
-        size="small"
-        :aria-label="`Delete ${item.username}`"
+        color="danger"
+        :label="`Delete ${item.username}`"
         @click="last = `delete ${item.username}`"
       />
     </template>
-    <template #loading>Fetching users…</template>
   </fr-data-table>
-  <fr-btn class="mb-6" size="small" label="Reload (shows the loading slot)" @click="reload" />
-  <h3 class="text-body-large mb-2">No items: the no-data slot</h3>
-  <fr-data-table :headers="headers" :items="[]">
-    <template #no-data>No users yet. Invite one first.</template>
+  <h3 class="text-body-large mt-6 mb-2">
+    As on the maps page: search in top, sorted by name, page-size="all", empty-text
+  </h3>
+  <fr-data-table
+    id="maps"
+    title="Maps"
+    :columns="mapColumns"
+    :items="maps"
+    item-value="mapId"
+    :sort-by="{ key: 'name', order: 'desc' }"
+    :search="search"
+    page-size="all"
+    empty-text="No maps found"
+    class="mb-6"
+  >
+    <template #top>
+      <fr-text-field v-model="search" placeholder="Search" icon="mdi-magnify" width="220" />
+    </template>
+  </fr-data-table>
+  <h3 class="text-body-large mb-2">23 rows, 10 a page: the footer shows</h3>
+  <fr-data-table id="paged" :columns="mapColumns" :items="maps" item-value="mapId" class="mb-6" />
+  <h3 class="text-body-large mb-2">size="large"</h3>
+  <fr-data-table
+    id="large"
+    :columns="columns"
+    :items="users.slice(0, 2)"
+    size="large"
+    class="mb-6"
+  />
+  <h3 class="text-body-large mb-2">No items: the empty slot</h3>
+  <fr-data-table id="empty" :columns="columns">
+    <template #empty>No users yet. Invite one first.</template>
   </fr-data-table>
 </template>

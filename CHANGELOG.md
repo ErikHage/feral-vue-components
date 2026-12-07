@@ -188,6 +188,17 @@ major version**. Changes users will see without the app changing anything are li
   typed, and a caller's `close-on-content-click` is ignored (use `keep-open`). `location` takes
   only `bottom`, `bottom-start` (the default), `bottom-end`, `top`, `top-start`, `top-end`,
   `left` and `right`; it was unset, which opened the menu centred below its activator.
+- **FrDataTable is laid out by `columns`,** each `{ key, label, sortable?, width?, align? }`, in
+  place of VDataTable's `headers` (`title` becomes `label`). Its cell slots are `cell.<key>`, given
+  only `{ item }`, in place of `item.<key>`; `no-data` is now `empty`; the `header.<key>` and
+  `loading` slots are gone. Its own props are `columns`, `items`, `item-value` (`id` by default),
+  `title`, `sort-by` (one `{ key, order }`, not an array), `page-size` (10, or `all`, in place of
+  `items-per-page` and `-1`), `search`, `empty-text` (in place of `no-data-text`), `loading`,
+  `label` and `size`. The paging footer shows only when the rows don't fit on one page, so
+  `hide-default-footer` is no longer needed. It is always compact (`size="large"` is
+  comfortable) and highlights rows; a caller's `density` and `hover` are ignored. VDataTable's
+  other props still reach it but are no longer typed. `frDataTableDefaults` and
+  `FrDataTableHeaderScope` are removed, and `FrDataTableCellScope` holds only `item`.
 
 ### Upgrading from 0.x
 
@@ -330,6 +341,15 @@ major version**. Changes users will see without the app changing anything are li
     `@select`: vigilant-harvest-app's GardenMapDrawing becomes
     `<fr-menu v-model="menuOpen" :position="menuAt" :items="plotActions" @select="choose" />`,
     with Rotate's `disabled` in its item.
+41. **FrDataTable:** rename `:headers` to `:columns`, and each header's `title` to `label`;
+    rename `#item.<key>` to `#cell.<key>`, which gets only `{ item }`, and `#no-data` to `#empty`.
+    feral-authentication's ApplicationsAdmin, KeysAdmin, RolesAdmin and UsersAdmin drop
+    `item-value` only where it is `id`; theirs are not, so they keep it. vigilant-harvest-app's
+    MapsPage: `:sort-by="[{ key: 'name', order: 'asc' }]"` becomes
+    `:sort-by="{ key: 'name', order: 'asc' }"`, `:items-per-page="-1"` becomes `page-size="all"`,
+    `hide-default-footer` goes, `no-data-text` becomes `empty-text`, and its `#item.name` and
+    `#item.size` become `#cell.name` and `#cell.size`. Its tests that look for
+    `.v-data-table-footer` will no longer find it for tables that fit on one page.
 
 ### Added
 

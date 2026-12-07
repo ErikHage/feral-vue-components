@@ -1,11 +1,11 @@
-import { h } from 'vue';
+import { h, nextTick } from 'vue';
 import { VDataTable } from 'vuetify/components';
-import { FrDataTable, frDataTableDefaults, type FrDataTableCellScope } from '../../../src';
+import { FrDataTable, type FrDataTableCellScope, type FrDataTableColumn } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
-const headers = [
-  { title: 'Name', key: 'name' },
-  { title: 'Family', key: 'family' },
+const columns: FrDataTableColumn[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'family', label: 'Family' },
 ];
 const plants = [
   { id: 1, name: 'Tomato', family: 'Nightshade' },
@@ -17,6 +17,13 @@ type Plant = (typeof plants)[number];
 function cells(wrapper: ReturnType<typeof mountWithVuetify>): string[][] {
   return wrapper.findAll('tbody tr').map((row) => row.findAll('td').map((cell) => cell.text()));
 }
+
+/** Plants enough to need more than one page of 10 */
+const many = Array.from({ length: 12 }, (_, index) => ({
+  id: index + 1,
+  name: `Plant ${String(index + 1).padStart(2, '0')}`,
+  family: 'Mint',
+}));
 
 describe('FrDataTable', () => {
   let warn: ReturnType<typeof vi.spyOn>;
@@ -30,37 +37,38 @@ describe('FrDataTable', () => {
     warn.mockRestore();
   });
 
-  it('renders exactly one VDataTable, marked fr-data-table', () => {
-    const wrapper = mountWithVuetify(FrDataTable);
+  it('renders exactly one compact VDataTable that highlights rows, marked fr-data-table', () => {
+    const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: plants } });
 
     expect(wrapper.findAllComponents(VDataTable)).toHaveLength(1);
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-data-table', 'fr-data-table']));
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['v-data-table', 'fr-data-table', 'v-table--hover']),
+    );
+    expect(wrapper.findComponent(VDataTable).props('density')).toBe('compact');
   });
 
-  it('applies the feral defaults', () => {
-    const wrapper = mountWithVuetify(FrDataTable);
+  it('spaces its rows out with size="large"', () => {
+    const wrapper = mountWithVuetify(FrDataTable, {
+      props: { columns, items: plants, size: 'large' },
+    });
+
+    expect(wrapper.findComponent(VDataTable).props('density')).toBe('comfortable');
+  });
+
+  it("keeps its look over the caller's density and hover", () => {
+    const wrapper = mountWithVuetify(FrDataTable, {
+      props: { columns, items: plants },
+      attrs: { density: 'default', hover: false },
+    });
 
     expect(wrapper.findComponent(VDataTable).props()).toMatchObject({
       density: 'compact',
       hover: true,
     });
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['v-table--density-compact', 'v-table--hover']),
-    );
-    expect(frDataTableDefaults).toEqual({ density: 'compact', hover: true });
   });
 
-  it.each([
-    ['density', 'comfortable'],
-    ['hover', false],
-  ] as const)('lets the caller override %s', (prop, value) => {
-    const table = mountWithVuetify(FrDataTable, { props: { [prop]: value } as never });
-
-    expect(table.findComponent(VDataTable).props(prop)).toBe(value);
-  });
-
-  it('renders the items under the headers', () => {
-    const wrapper = mountWithVuetify(FrDataTable, { props: { headers, items: plants } });
+  it('renders the items under the column labels', () => {
+    const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: plants } });
 
     expect(wrapper.findAll('thead th').map((th) => th.text())).toEqual(['Name', 'Family']);
     expect(cells(wrapper)).toEqual([
@@ -69,155 +77,284 @@ describe('FrDataTable', () => {
     ]);
   });
 
-  it("fills a column's cells from its item slot, given the caller's item and the value", () => {
+  it("sets a column's width and alignment", () => {
     const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants },
+      props: {
+        columns: [{ key: 'name', label: 'Name', width: 200, align: 'end' }],
+        items: plants,
+      },
+    });
+
+    const th = wrapper.get('thead th');
+    expect(th.attributes('style')).toContain('width: 200px');
+    expect(th.classes()).toContain('v-data-table-column--align-end');
+  });
+
+  it('tells the rows apart by id, or by item-value', () => {
+    const byId = mountWithVuetify(FrDataTable, { props: { columns, items: plants } });
+    const byName = mountWithVuetify(FrDataTable, {
+      props: { columns, items: plants, itemValue: 'name' },
+    });
+
+    expect(byId.findComponent(VDataTable).props('itemValue')).toBe('id');
+    expect(byName.findComponent(VDataTable).props('itemValue')).toBe('name');
+  });
+
+  it("fills a column's cells from its cell slot, given the caller's item", () => {
+    const wrapper = mountWithVuetify(FrDataTable, {
+      props: { columns, items: plants },
       slots: {
         // Mounted directly, the item type isn't inferred, so the slot sees unknown
-        'item.family': ({ item, value, index }: FrDataTableCellScope<unknown>) =>
-          h('b', `${index}:${value}/${(item as Plant).name}`),
+        'cell.family': ({ item }: FrDataTableCellScope<unknown>) =>
+          h('b', `${(item as Plant).family}/${(item as Plant).name}`),
       },
     });
 
     expect(cells(wrapper)).toEqual([
-      ['Tomato', '0:Nightshade/Tomato'],
-      ['Basil', '1:Mint/Basil'],
+      ['Tomato', 'Nightshade/Tomato'],
+      ['Basil', 'Mint/Basil'],
     ]);
   });
 
-  it('fills a header from its header slot, given the column', () => {
+  it('fills a cell for a column with no value of its own', () => {
     const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants },
-      slots: {
-        'header.name': ({ column }: { column: { title?: string } }) => h('i', `${column.title}!`),
+      props: {
+        columns: [...columns, { key: 'actions', label: '', sortable: false }],
+        items: plants,
       },
+      slots: { 'cell.actions': () => h('button', 'Edit') },
     });
 
-    expect(wrapper.findAll('thead th').map((th) => th.text())).toEqual(['Name!', 'Family']);
+    expect(cells(wrapper)[0]).toEqual(['Tomato', 'Nightshade', 'Edit']);
   });
 
-  it("shows the no-data slot without items, and Vuetify's text without the slot", () => {
-    const slotted = mountWithVuetify(FrDataTable, {
-      props: { headers, items: [] },
-      slots: { 'no-data': () => h('span', { class: 'empty' }, 'No plants yet') },
-    });
-    const plain = mountWithVuetify(FrDataTable, {
-      props: { headers, items: [], noDataText: 'Nothing here' },
+  describe('sorting', () => {
+    it('sorts by sort-by first, and says so on the heading', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants, sortBy: { key: 'name', order: 'asc' } },
+      });
+
+      expect(cells(wrapper).map((row) => row[0])).toEqual(['Basil', 'Tomato']);
+      expect(wrapper.findAll('thead th').map((th) => th.attributes('aria-sort'))).toEqual([
+        'ascending',
+        'none',
+      ]);
     });
 
-    expect(slotted.find('tbody .empty').text()).toBe('No plants yet');
-    expect(plain.find('tbody').text()).toBe('Nothing here');
+    it('sorts descending', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants, sortBy: { key: 'family', order: 'desc' } },
+      });
+
+      expect(cells(wrapper).map((row) => row[1])).toEqual(['Nightshade', 'Mint']);
+      expect(wrapper.findAll('thead th')[1]?.attributes('aria-sort')).toBe('descending');
+    });
+
+    it('sorts by a heading clicked, and updates aria-sort', async () => {
+      const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: plants } });
+
+      await wrapper.findAll('thead th')[0]?.trigger('click');
+
+      expect(cells(wrapper).map((row) => row[0])).toEqual(['Basil', 'Tomato']);
+      expect(wrapper.findAll('thead th')[0]?.attributes('aria-sort')).toBe('ascending');
+    });
+
+    it('gives a column that is not sortable no aria-sort', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns: [{ key: 'name', label: 'Name', sortable: false }], items: plants },
+      });
+
+      expect(wrapper.get('thead th').attributes('aria-sort')).toBeUndefined();
+      expect(wrapper.get('thead th').classes()).not.toContain('v-data-table__th--sortable');
+    });
   });
 
-  it('shows the loading slot while loading with no items', () => {
+  describe('paging', () => {
+    it('shows 10 rows a page, with the footer, when they do not fit on one', () => {
+      const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: many } });
+
+      expect(wrapper.findAll('tbody tr')).toHaveLength(10);
+      expect(wrapper.find('.v-data-table-footer').exists()).toBe(true);
+    });
+
+    it('hides the footer when the rows fit on one page', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: many.slice(0, 10) },
+      });
+
+      expect(wrapper.findAll('tbody tr')).toHaveLength(10);
+      expect(wrapper.find('.v-data-table-footer').exists()).toBe(false);
+    });
+
+    it('shows page-size rows a page', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: many, pageSize: 5 },
+      });
+
+      expect(wrapper.findAll('tbody tr')).toHaveLength(5);
+      expect(wrapper.find('.v-data-table-footer').exists()).toBe(true);
+    });
+
+    it('shows every row, with no footer, at page-size all', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: many, pageSize: 'all' },
+      });
+
+      expect(wrapper.findAll('tbody tr')).toHaveLength(12);
+      expect(wrapper.find('.v-data-table-footer').exists()).toBe(false);
+    });
+  });
+
+  it('shows only the rows that match search', () => {
     const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: [], loading: true },
-      slots: { loading: () => h('span', { class: 'wait' }, 'Fetching plants') },
+      props: { columns, items: plants, search: 'nights' },
     });
 
-    expect(wrapper.find('tbody .wait').text()).toBe('Fetching plants');
+    expect(cells(wrapper)).toEqual([['Tomato', 'Nightshade']]);
   });
 
-  it('puts top alone in the header bar above the table, with no actions area', () => {
-    const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants },
-      slots: { top: () => h('h3', { class: 'heading' }, 'Plants') },
+  describe('without items', () => {
+    it("shows Vuetify's text", () => {
+      const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: [] } });
+
+      expect(wrapper.find('tbody').text()).toBe('No data available');
     });
 
-    const header = wrapper.element.firstElementChild as HTMLElement;
-    expect(header.className).toBe('fr-data-table__header d-flex align-center justify-start');
-    expect([...header.children].map((c) => c.className)).toEqual(['heading']);
-    expect(wrapper.classes()).toContain('v-table--has-top');
+    it('shows empty-text', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: [], emptyText: 'No maps found' },
+      });
+
+      expect(wrapper.find('tbody').text()).toBe('No maps found');
+    });
+
+    it('shows the empty slot in place of empty-text', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, emptyText: 'No maps found' },
+        slots: { empty: () => h('span', { class: 'empty' }, 'No plants yet') },
+      });
+
+      expect(wrapper.find('tbody .empty').text()).toBe('No plants yet');
+    });
   });
 
-  it("shows the title on the left of the header bar in a card title's type, before top", () => {
+  it('shows a bar under the headings while loading', () => {
     const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants, title: 'Plants' },
+      props: { columns, items: plants, loading: true },
+    });
+
+    expect(wrapper.classes()).toContain('v-data-table--loading');
+    expect(wrapper.find('thead .v-progress-linear').exists()).toBe(true);
+  });
+
+  describe('label', () => {
+    it('names the table for assistive tech', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants, label: 'Plants' },
+      });
+
+      expect(wrapper.get('table').attributes('aria-label')).toBe('Plants');
+    });
+
+    it('follows a change of label, and leaves the table unnamed without one', async () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants, label: 'Plants' },
+      });
+
+      await wrapper.setProps({ label: 'Herbs' });
+      expect(wrapper.get('table').attributes('aria-label')).toBe('Herbs');
+
+      await wrapper.setProps({ label: undefined });
+      await nextTick();
+      expect(wrapper.get('table').attributes('aria-label')).toBeUndefined();
+    });
+  });
+
+  describe('header bar', () => {
+    it('puts top alone in the header bar above the table, with no actions area', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants },
+        slots: { top: () => h('h3', { class: 'heading' }, 'Plants') },
+      });
+
+      const header = wrapper.element.firstElementChild as HTMLElement;
+      expect(header.className).toBe('fr-data-table__header d-flex align-center justify-start');
+      expect([...header.children].map((c) => c.className)).toEqual(['heading']);
+      expect(wrapper.classes()).toContain('v-table--has-top');
+    });
+
+    it("shows the title on the left in a card title's type, before top, then the actions", () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants, title: 'Plants' },
+        slots: {
+          top: () => h('input', { class: 'search' }),
+          actions: () => h('button', 'Add'),
+        },
+      });
+
+      const header = wrapper.get('.fr-data-table__header');
+      expect([...header.element.children].map((c) => c.className)).toEqual([
+        'fr-data-table__title text-title-large',
+        'search',
+        'fr-data-table__actions d-flex align-center ga-2 ms-auto',
+      ]);
+      expect(header.get('.fr-data-table__title').text()).toBe('Plants');
+      expect(wrapper.attributes('title')).toBeUndefined();
+    });
+
+    it('is built for the title alone, and not without a title, top or actions', () => {
+      const titled = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants, title: 'Plants' },
+      });
+      const plain = mountWithVuetify(FrDataTable, { props: { columns, items: plants } });
+
+      expect(titled.get('.fr-data-table__header').text()).toBe('Plants');
+      expect(plain.find('.fr-data-table__header').exists()).toBe(false);
+    });
+
+    it('puts actions on the right without top', () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: plants },
+        slots: { actions: () => [h('button', 'Add'), h('button', 'Export')] },
+      });
+
+      const actions = wrapper.get('.fr-data-table__header .fr-data-table__actions');
+      expect(actions.classes()).toContain('ms-auto');
+      expect(actions.findAll('button').map((b) => b.text())).toEqual(['Add', 'Export']);
+    });
+  });
+
+  it("doesn't pass on Vuetify's own slots", () => {
+    const wrapper = mountWithVuetify(FrDataTable, {
+      props: { columns, items: plants },
+      // Not FrDataTable's slots, so its type rejects them; passed anyway to prove they're dropped
       slots: {
-        top: () => h('input', { class: 'search' }),
-        actions: () => h('button', 'Add'),
-      },
-    });
-
-    const header = wrapper.get('.fr-data-table__header');
-    expect([...header.element.children].map((c) => c.className)).toEqual([
-      'fr-data-table__title text-title-large',
-      'search',
-      'fr-data-table__actions d-flex align-center ga-2 ms-auto',
-    ]);
-    expect(header.get('.fr-data-table__title').text()).toBe('Plants');
-    expect(wrapper.attributes('title')).toBeUndefined();
-  });
-
-  it('builds a header bar for the title alone, and none without a title, top or actions', () => {
-    const titled = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants, title: 'Plants' },
-    });
-    const plain = mountWithVuetify(FrDataTable, { props: { headers, items: plants } });
-
-    expect(titled.get('.fr-data-table__header').text()).toBe('Plants');
-    expect(titled.classes()).toContain('v-table--has-top');
-    expect(plain.find('.fr-data-table__header').exists()).toBe(false);
-  });
-
-  it('puts top on the left and actions on the right of one header bar', () => {
-    const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants },
-      slots: {
-        top: () => h('h3', { class: 'heading' }, 'Plants'),
-        actions: () => [h('button', 'Add'), h('button', 'Export')],
-      },
-    });
-
-    const header = wrapper.element.firstElementChild as HTMLElement;
-    expect(header.className).toBe('fr-data-table__header d-flex align-center justify-start');
-    expect(header.firstElementChild?.className).toBe('heading');
-    const actions = header.lastElementChild as HTMLElement;
-    expect(actions.className).toBe('fr-data-table__actions d-flex align-center ga-2 ms-auto');
-    expect([...actions.children].map((b) => b.textContent)).toEqual(['Add', 'Export']);
-    expect(wrapper.findAll('.heading')).toHaveLength(1);
-    expect(cells(wrapper)[0]).toEqual(['Tomato', 'Nightshade']);
-  });
-
-  it('puts actions on the right of the header bar without top', () => {
-    const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants },
-      slots: { actions: () => h('button', 'Add') },
-    });
-
-    const header = wrapper.get('.fr-data-table__header');
-    expect(header.element.children).toHaveLength(1);
-    expect(header.get('.fr-data-table__actions').classes()).toContain('ms-auto');
-    expect(wrapper.classes()).toContain('v-table--has-top');
-  });
-
-  it("doesn't pass on row slots, which need Vuetify markup", () => {
-    const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants },
-      // Not one of FrDataTable's slots, so its type rejects it; passed anyway to prove it's dropped
-      slots: { item: () => h('tr', { class: 'custom-row' }, h('td', 'Custom')) } as never,
+        item: () => h('tr', { class: 'custom-row' }, h('td', 'Custom')),
+        'item.name': () => h('i', 'Renamed'),
+      } as never,
     });
 
     expect(wrapper.find('.custom-row').exists()).toBe(false);
     expect(cells(wrapper)[0]).toEqual(['Tomato', 'Nightshade']);
   });
 
-  it('passes VDataTable props through', () => {
+  it("passes VDataTable's other props on, untyped", () => {
     const wrapper = mountWithVuetify(FrDataTable, {
-      props: { headers, items: plants, itemValue: 'id', showSelect: true, itemsPerPage: 1 },
+      props: { columns, items: plants },
+      attrs: { showSelect: true },
     });
 
-    expect(wrapper.findAll('tbody tr')).toHaveLength(1);
     expect(wrapper.find('tbody .v-selection-control').exists()).toBe(true);
   });
 
   it('passes through attributes and classes', () => {
     const wrapper = mountWithVuetify(FrDataTable, {
-      attrs: { class: 'elevation-1', 'data-test': 'table', id: 'plot' },
+      props: { columns },
+      attrs: { class: 'mb-6', 'data-test': 'table', id: 'plot' },
     });
 
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['v-data-table', 'fr-data-table', 'elevation-1']),
+      expect.arrayContaining(['v-data-table', 'fr-data-table', 'mb-6']),
     );
     expect(wrapper.attributes()).toMatchObject({ 'data-test': 'table', id: 'plot' });
   });
