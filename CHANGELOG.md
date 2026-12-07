@@ -481,6 +481,12 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrTile: a small block filled with a colour that says something about it, such as a build's
+  status, its text in the contrasting colour, or a pale tint with `variant="tonal"`.
+  `status-label` reads out what the colour means. `padding` is `medium` (12px), `small` or
+  `none`. `dimmed`, `dashed`, `striped` and `taped` mark it out; `grow`, `wide`, `share` and
+  `fill` size it in a row of tiles. With `href`, `to` or `@click` it is a link or a button and
+  brightens on hover. The `FrTileColor`, `FrTilePadding` and `FrTileVariant` types.
 - FrTable builds its rows from `items`, each through the `row` slot as a whole `<tr>`, under the
   `head` slot's heading cells, with `item-value` (`id` unset) to tell them apart. While
   `loading`, five skeleton rows (or the `loading` slot) show until the first items arrive, and

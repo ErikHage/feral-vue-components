@@ -153,6 +153,7 @@ caller passes wins.
 | `FrStack`            | a flex column `<div>`               | default, the children                                          | 12px gap, children stretched to its width                                   |
 | `FrTable`            | `VTable` in a `<div>`               | `top`, `actions`, `head`, `row`, `loading`, `empty`, `pager-*` | compact; header kept in view under a `height`; bold headings; English pager |
 | `FrTabs`             | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs joined to a surface panel; 48px, 36px with `size="small"`       |
+| `FrTile`             | `VCard`                             | default, the content                                           | filled, padded 12px, `rounded="lg"`; brightens on hover only when it acts   |
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above                                         |
 | `FrTextarea`         | `FrFieldGroup` + `VTextarea`        | none                                                           | as `FrTextField`; `rows="3"`                                                |
 | `FrToggleSwitch`     | `VSwitch`                           | `label`                                                        | compact, primary, inset; fixed                                              |
@@ -938,6 +939,28 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   <fr-timeline :items="runs" :color="toneOf" status-label="outcome">
     <template #item="{ item }">{{ item.title }}</template>
   </fr-timeline>
+  ```
+
+- **`FrTile`**: a small block filled with a colour that says something about it, such as a
+  build's status, its text in the contrasting colour. `color` (required) is a tone, a hue or a
+  registered colour; `neutral` is the page's surface. `variant="tonal"` is a pale tint with its
+  text in the colour. `status-label` says what the colour means, such as Failed, read out before
+  the content as the colour cannot be. `padding` is `medium` (12px, unset), `small` or `none`.
+  `dimmed` makes it recede, `dashed` gives it a dashed edge, `striped` hatches it, and `taped`
+  edges it in hazard tape. In a row of tiles, `grow` takes the spare width ahead of the others,
+  `wide` a whole line, `share` a percentage of the width, and `fill` the full height of what
+  holds it. With `href` (a new tab unless `target` says), `to` or `@click` it is a link or a
+  button, and brightens on hover; otherwise it does not. Muted FrText and text buttons inside
+  take the tile's text colour.
+
+  ```vue
+  <fr-inline wrap>
+    <fr-tile v-for="build in builds" :key="build.id" :color="toneOf(build)"
+             :status-label="build.status" :grow="build.running" :to="`/builds/${build.id}`">
+      <fr-text variant="subtitle2" as="span" weight="bold">{{ build.name }}</fr-text>
+      <fr-text variant="caption" muted>{{ build.duration }}</fr-text>
+    </fr-tile>
+  </fr-inline>
   ```
 
 - **`FrDiary`**: a column of the days that have records, newest first, beside the shown

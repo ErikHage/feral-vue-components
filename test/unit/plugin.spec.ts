@@ -99,6 +99,7 @@ import {
   FrTimeline,
   FrTable,
   FrTabs,
+  FrTile,
   FrTextarea,
   FrTextField,
   FrColorField,
@@ -536,6 +537,12 @@ describe('FeralComponents', () => {
     ]);
   });
 
+  it('registers FrTile globally, so <fr-tile> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-tile color="success" status-label="Passed">Global</fr-tile>');
+
+    expect(wrapper.find('.fr-tile.bg-success .d-sr-only').text()).toBe('Passed');
+  });
+
   it('registers FrTextField globally, so <fr-text-field> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-text-field label="Global" />');
 
@@ -762,6 +769,7 @@ describe('FeralComponents', () => {
     ['FrTimeline', FrTimeline],
     ['FrTable', FrTable],
     ['FrTabs', FrTabs],
+    ['FrTile', FrTile],
     ['FrTextarea', FrTextarea],
     ['FrTextField', FrTextField],
     ['FrColorField', FrColorField],

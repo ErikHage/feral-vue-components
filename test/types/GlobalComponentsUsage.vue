@@ -81,6 +81,7 @@
     </tbody>
   </fr-table>
   <fr-tabs :options="['Details', 'History']" grow />
+  <fr-tile color="success" status-label="Passed">Global</fr-tile>
   <fr-text-field label="Global" clearable />
   <fr-color-field label="Global colour" clearable required />
   <fr-file-drop-zone label="Global photos" multiple @add="(files) => files.length" />
@@ -217,6 +218,8 @@
   <fr-table size="small" />
   <!-- @vue-expect-error global tabs are small or unset -->
   <fr-tabs :options="['Details']" size="large" />
+  <!-- @vue-expect-error a globally registered tile's padding is none, small or medium -->
+  <fr-tile color="success" padding="large" />
   <!-- @vue-expect-error dateOf returns a date string, timestamp or Date -->
   <fr-diary :records="[1]" :date-of="(n) => n > 0" />
   <!-- @vue-expect-error a global timeline's colour key is one of the items' fields -->

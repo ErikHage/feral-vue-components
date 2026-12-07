@@ -119,6 +119,7 @@ const catalogue: CatalogueSection[] = [
       FrTree: 'mdi-file-tree-outline',
       FrDiary: 'mdi-notebook-outline',
       FrTimeline: 'mdi-timeline-outline',
+      FrTile: 'mdi-square-rounded',
       FrChartFrame: 'mdi-chart-line',
       FrAccordion: 'mdi-view-agenda-outline',
       FrAccordionPanel: 'mdi-chevron-down-box-outline',
