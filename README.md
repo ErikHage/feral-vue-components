@@ -147,6 +147,7 @@ caller passes wins.
 | `FrSpacer`           | `VSpacer`                           | none                                                      | none                                                                       |
 | `FrSheet`            | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
 | `FrSpinner`          | `VProgressCircular`                 | none                                                      | spinning, primary, 32px with a 4px ring; named Loading; fixed              |
+| `FrSidebar`          | a wrapping flex `<div>`             | `aside`, default, the main content                        | a 240px aside, 12px gap; wraps once the main content is under half the row |
 | `FrStack`            | a flex column `<div>`               | default, the children                                     | 12px gap, children stretched to its width                                  |
 | `FrTable`            | `VTable`                            | `top`, `actions`, `caption`, default, the rows, `bottom`  | `density="compact"`; a padded header bar                                   |
 | `FrTabs`             | `VTabs`                             | default, below the tabs, given the selected `tab`         | `color="primary"`, `fixed-tabs`                                            |
@@ -1030,6 +1031,25 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
     <fr-text-field v-model="filter" label="Filter" />
     <fr-scroll-area><plant-list :filter="filter" /></fr-scroll-area>
   </fr-stack>
+  ```
+
+- **`FrSidebar`**: a narrow aside (the `aside` slot), such as a menu or filters, beside main
+  content (the default slot) that takes the rest of the row, 12px apart. Once the main content
+  would be narrower than half the row, the aside moves above it, or below it with `side="end"`.
+  `aside-width` is its width: 240 unset, in pixels or any CSS length. `aside-label` makes it an
+  `<aside>` landmark of that name, for screen reader users to jump to. `sticky` keeps it in view
+  as the page scrolls (a number keeps it that many pixels below the top, such as under an app
+  bar), only while it sits beside the main content, so it never covers it. `fill` shares out the
+  height: `both` grow to the taller of the two, such as a card beside a list; `main` grows the
+  main content to at least the aside's height; `aside` makes the aside as tall as the main
+  content and no taller, scrolling within it (a `fill` `FrCard` scrolls its body), and 320px
+  tall once it has moved above or below.
+
+  ```vue
+  <fr-sidebar aside-label="Filters" :sticky="72">
+    <template #aside><plant-filters v-model="filters" /></template>
+    <plant-list :filters="filters" />
+  </fr-sidebar>
   ```
 
 - **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred

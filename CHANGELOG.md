@@ -396,6 +396,11 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrSidebar: a narrow aside, such as a menu or filters, beside main content that takes the rest
+  of the row, the aside moving above it (or below, with `side="end"`) once the main content would
+  be narrower than half the row. `aside-width`, `aside-label` (a named `<aside>` landmark),
+  `sticky` (only while the two sit side by side) and `fill` (`both`, `main` or `aside`) to share
+  out the height. The `FrSidebarFill` and `FrSidebarSide` types.
 - FrSegmentedControl: a few options side by side in one bordered bar, the picked one filled
   primary, such as a chart's Day, Week and Month, with its label above it as every feral
   field's. One is always picked unless `clearable`, and `multiple` picks several; options are

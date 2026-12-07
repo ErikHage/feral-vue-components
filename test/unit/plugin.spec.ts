@@ -115,6 +115,7 @@ import {
   FrProse,
   FrScrollArea,
   FrSegmentedControl,
+  FrSidebar,
   FrText,
   FrCopyField,
   FrCheckboxGroup,
@@ -638,6 +639,15 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-segmented-control [role="group"]').text()).toBe('DayWeek');
   });
 
+  it('registers FrSidebar globally, so <fr-sidebar> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-sidebar aside-label="Menu"><template #aside>Menu</template>Global</fr-sidebar>',
+    );
+
+    expect(wrapper.find('.fr-sidebar > aside.fr-sidebar__aside').text()).toBe('Menu');
+    expect(wrapper.find('.fr-sidebar > .fr-sidebar__main').text()).toBe('Global');
+  });
+
   it('registers FrStack globally, so <fr-stack> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-stack gap="small"><div class="cell">Global</div></fr-stack>');
 
@@ -739,6 +749,7 @@ describe('FeralComponents', () => {
     ['FrProse', FrProse],
     ['FrScrollArea', FrScrollArea],
     ['FrSegmentedControl', FrSegmentedControl],
+    ['FrSidebar', FrSidebar],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
     ['FrCheckboxGroup', FrCheckboxGroup],
