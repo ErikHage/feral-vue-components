@@ -70,6 +70,7 @@ import type { FrProse } from './components/FrProse';
 import type { FrScrollArea } from './components/FrScrollArea';
 import type { FrSegmentedControl } from './components/FrSegmentedControl';
 import type { FrSidebar } from './components/FrSidebar';
+import type { FrSplitter } from './components/FrSplitter';
 import type { FrText } from './components/FrText';
 import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
@@ -241,6 +242,7 @@ export {
   type FrSegmentedControlSlots,
 } from './components/FrSegmentedControl';
 export { FrSidebar, type FrSidebarFill, type FrSidebarSide } from './components/FrSidebar';
+export { FrSplitter, type FrSplitterDirection } from './components/FrSplitter';
 export {
   FrText,
   type FrTextAlign,
@@ -361,6 +363,7 @@ declare module 'vue' {
     FrScrollArea: typeof FrScrollArea;
     FrSegmentedControl: typeof FrSegmentedControl;
     FrSidebar: typeof FrSidebar;
+    FrSplitter: typeof FrSplitter;
     FrText: typeof FrText;
     FrCopyField: typeof FrCopyField;
     FrCheckboxGroup: typeof FrCheckboxGroup;

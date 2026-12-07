@@ -71,6 +71,7 @@ import { FrProse } from './components/FrProse';
 import { FrScrollArea } from './components/FrScrollArea';
 import { FrSegmentedControl } from './components/FrSegmentedControl';
 import { FrSidebar } from './components/FrSidebar';
+import { FrSplitter } from './components/FrSplitter';
 import { FrText } from './components/FrText';
 import { FrCopyField } from './components/FrCopyField';
 import { FrCheckboxGroup } from './components/FrCheckboxGroup';
@@ -171,6 +172,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrScrollArea,
     FrSegmentedControl,
     FrSidebar,
+    FrSplitter,
     FrText,
     FrCopyField,
     FrCheckboxGroup,

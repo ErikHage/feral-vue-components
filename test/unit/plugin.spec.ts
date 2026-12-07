@@ -116,6 +116,7 @@ import {
   FrScrollArea,
   FrSegmentedControl,
   FrSidebar,
+  FrSplitter,
   FrText,
   FrCopyField,
   FrCheckboxGroup,
@@ -648,6 +649,15 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-sidebar > .fr-sidebar__main').text()).toBe('Global');
   });
 
+  it('registers FrSplitter globally, so <fr-splitter> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-splitter label="Log"><template #first>A</template><template #second>B</template></fr-splitter>',
+    );
+
+    expect(wrapper.find('.fr-splitter > [role="separator"]').attributes('aria-label')).toBe('Log');
+    expect(wrapper.findAll('.fr-splitter__pane').map((pane) => pane.text())).toEqual(['A', 'B']);
+  });
+
   it('registers FrStack globally, so <fr-stack> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-stack gap="small"><div class="cell">Global</div></fr-stack>');
 
@@ -750,6 +760,7 @@ describe('FeralComponents', () => {
     ['FrScrollArea', FrScrollArea],
     ['FrSegmentedControl', FrSegmentedControl],
     ['FrSidebar', FrSidebar],
+    ['FrSplitter', FrSplitter],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
     ['FrCheckboxGroup', FrCheckboxGroup],

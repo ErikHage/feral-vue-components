@@ -396,6 +396,11 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrSplitter: two panes side by side, or one above the other with `direction="column"`, with a
+  handle between them dragged, or moved with the arrow keys, to share out the space. `v-model` is
+  the first pane's share in percent, kept between `min` and `max`; `label` names the handle,
+  which is a focusable separator; `height` takes pixels or any CSS length. The
+  `FrSplitterDirection` type.
 - FrSidebar: a narrow aside, such as a menu or filters, beside main content that takes the rest
   of the row, the aside moving above it (or below, with `side="end"`) once the main content would
   be narrower than half the row. `aside-width`, `aside-label` (a named `<aside>` landmark),

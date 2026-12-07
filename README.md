@@ -148,6 +148,7 @@ caller passes wins.
 | `FrSheet`            | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
 | `FrSpinner`          | `VProgressCircular`                 | none                                                      | spinning, primary, 32px with a 4px ring; named Loading; fixed              |
 | `FrSidebar`          | a wrapping flex `<div>`             | `aside`, default, the main content                        | a 240px aside, 12px gap; wraps once the main content is under half the row |
+| `FrSplitter`         | a three-track grid `<div>`          | `first`, `second`, the panes                              | half each, from 10% to 90%; a 12px handle; fills what holds it             |
 | `FrStack`            | a flex column `<div>`               | default, the children                                     | 12px gap, children stretched to its width                                  |
 | `FrTable`            | `VTable`                            | `top`, `actions`, `caption`, default, the rows, `bottom`  | `density="compact"`; a padded header bar                                   |
 | `FrTabs`             | `VTabs`                             | default, below the tabs, given the selected `tab`         | `color="primary"`, `fixed-tabs`                                            |
@@ -1050,6 +1051,22 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
     <template #aside><plant-filters v-model="filters" /></template>
     <plant-list :filters="filters" />
   </fr-sidebar>
+  ```
+
+- **`FrSplitter`**: two panes (the `first` and `second` slots) side by side, or one above the
+  other with `direction="column"`, with a handle between them that the viewer drags, or moves
+  with the arrow keys (Home and End for the limits), to share out the space. `v-model` is the
+  first pane's share, in percent (50 unset), kept between `min` and `max` (10 and 90), so the app
+  can remember it; it updates as the handle moves. `label` names what the handle resizes, such as
+  Instruments, and is required: the handle is a focusable separator. `height` is in pixels or any
+  CSS length; unset, it fills what holds it. Each pane is one cell that what it holds fills, and
+  scrolls past its edges; a `fill` `FrCard` scrolls its own body instead.
+
+  ```vue
+  <fr-splitter v-model="layout.instruments" label="Instruments" height="calc(100vh - 64px)">
+    <template #first><instrument-list /></template>
+    <template #second><reading-chart /></template>
+  </fr-splitter>
   ```
 
 - **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred

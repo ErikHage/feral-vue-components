@@ -35,6 +35,7 @@ const catalogue: CatalogueSection[] = [
       FrCol: 'mdi-table-column',
       FrStack: 'mdi-view-sequential-outline',
       FrSidebar: 'mdi-page-layout-sidebar-left',
+      FrSplitter: 'mdi-arrow-split-vertical',
       FrInline: 'mdi-view-column-outline',
       FrSpacer: 'mdi-arrow-expand-horizontal',
       FrDivider: 'mdi-minus',

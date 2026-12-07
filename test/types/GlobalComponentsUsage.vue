@@ -62,6 +62,7 @@
   <fr-scroll-area max-height="70vh" label="Global">Global</fr-scroll-area>
   <fr-segmented-control :options="['Day', 'Week']" model-value="Day" label="Global" />
   <fr-sidebar aside-label="Global" fill="main"><template #aside>Menu</template>Global</fr-sidebar>
+  <fr-splitter :model-value="40" label="Global" />
   <fr-page title="Global" :max-width="1200">Content</fr-page>
   <fr-page-title title="Global" tag="h2" />
   <fr-progress-bar :value="40" color="success" />
@@ -190,6 +191,8 @@
   <fr-segmented-control :options="[]" size="x-large" />
   <!-- @vue-expect-error a global sidebar's side is start or end -->
   <fr-sidebar side="top" />
+  <!-- @vue-expect-error a global splitter's direction is row or column -->
+  <fr-splitter direction="vertical" label="Global" />
   <!-- @vue-expect-error indeterminate is a boolean -->
   <fr-progress-bar :indeterminate="'yes'" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
