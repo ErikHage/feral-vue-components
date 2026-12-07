@@ -1,8 +1,8 @@
-import type { VDivider } from 'vuetify/components/VDivider';
 import FrDividerComponent from './FrDivider.vue';
 
 /**
- * A Vuetify VDivider. Its default slot, when given, is set in the middle of the line ("or",
- * say). It accepts everything VDivider does, so it is typed as VDivider. It sets no defaults
+ * A thin line between sections, across, or upright with `vertical`. Its default slot is a label
+ * set in the middle of the line, in small, quieter text (`<fr-divider>Sowing</fr-divider>`).
+ * Vuetify's own look: VDivider's `inset`, `thickness`, `color` and `variant` are not taken
  */
-export const FrDivider = FrDividerComponent as unknown as typeof VDivider;
+export const FrDivider = FrDividerComponent;

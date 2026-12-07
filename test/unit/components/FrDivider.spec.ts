@@ -22,48 +22,49 @@ describe('FrDivider', () => {
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-divider', 'fr-divider']));
   });
 
-  it('is a plain line without a slot', () => {
+  it('is a plain line across without a slot', () => {
     const wrapper = mountWithVuetify(FrDivider);
 
     expect(wrapper.element.tagName).toBe('HR');
+    expect(wrapper.classes()).not.toContain('v-divider--vertical');
     expect(wrapper.find('.v-divider__content').exists()).toBe(false);
   });
 
-  it('sets the default slot in the middle of the line', () => {
-    const wrapper = mountWithVuetify(FrDivider, {
-      slots: { default: () => h('span', { class: 'or' }, 'or') },
-    });
+  it('stands upright with vertical', () => {
+    const wrapper = mountWithVuetify(FrDivider, { props: { vertical: true } });
 
-    expect(wrapper.find('.v-divider__content .or').text()).toBe('or');
-    expect(wrapper.findAll('hr.fr-divider, .v-divider__wrapper hr')).toHaveLength(2);
+    expect(wrapper.classes()).toContain('v-divider--vertical');
   });
 
-  it("sets no defaults, so it keeps Vuetify's look", () => {
-    const divider = mountWithVuetify(FrDivider).findComponent(VDivider);
+  it('sets the default slot in the middle of the line as a small, quieter label', () => {
+    const wrapper = mountWithVuetify(FrDivider, { slots: { default: () => 'Sowing' } });
 
-    expect(divider.props()).toMatchObject({ vertical: false, inset: false, variant: 'solid' });
-  });
-
-  it('passes VDivider props through', () => {
-    const wrapper = mountWithVuetify(FrDivider, {
-      props: { vertical: true, inset: true, thickness: 3, variant: 'dashed' },
-    });
-
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['v-divider--vertical', 'v-divider--inset']),
+    const label = wrapper.find('.v-divider__content .fr-divider__label');
+    expect(label.text()).toBe('Sowing');
+    expect(label.classes()).toEqual(
+      expect.arrayContaining(['text-body-small', 'text-medium-emphasis']),
     );
-    expect(wrapper.findComponent(VDivider).props()).toMatchObject({
-      thickness: 3,
-      variant: 'dashed',
-    });
+    expect(wrapper.findAll('.v-divider__wrapper hr')).toHaveLength(2);
+  });
+
+  it('keeps its look whatever VDivider props the caller passes', () => {
+    const divider = mountWithVuetify(FrDivider, {
+      attrs: { inset: true, thickness: 3, color: 'primary', variant: 'dashed', opacity: 1 },
+    }).findComponent(VDivider);
+
+    expect(divider.props()).toMatchObject({ inset: false, variant: 'solid' });
+    expect(divider.props('thickness')).toBeUndefined();
+    expect(divider.props('color')).toBeUndefined();
+    expect(divider.props('opacity')).toBeUndefined();
   });
 
   it('passes through attributes and classes', () => {
     const wrapper = mountWithVuetify(FrDivider, {
       attrs: { class: 'my-4', 'data-test': 'divider' },
+      slots: { default: () => h('span', 'or') },
     });
 
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-divider', 'fr-divider', 'my-4']));
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-divider', 'my-4']));
     expect(wrapper.attributes('data-test')).toBe('divider');
   });
 });

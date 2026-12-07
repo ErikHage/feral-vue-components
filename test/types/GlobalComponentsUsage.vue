@@ -150,8 +150,8 @@
   <fr-dialog size="huge" />
   <!-- @vue-expect-error title is required -->
   <fr-confirmation-dialog />
-  <!-- @vue-expect-error not one of VDivider's variants -->
-  <fr-divider variant="wavy" />
+  <!-- @vue-expect-error a global divider stands upright by a boolean -->
+  <fr-divider vertical="up" />
   <!-- @vue-expect-error group is a boolean -->
   <fr-fade-in :group="'yes'" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->

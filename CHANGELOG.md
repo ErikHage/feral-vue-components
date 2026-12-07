@@ -153,6 +153,10 @@ major version**. Changes users will see without the app changing anything are li
   `fill-height`. It is no longer a VContainer wrapper: `tag` and VContainer's other props are no
   longer typed, and `frContainerDefaults` is removed. FrPage takes the same three props in place
   of VContainer's.
+- **FrDivider has its own props:** `vertical` and the default slot, a label in the middle of the
+  line, now in small, quieter text. It is no longer a VDivider wrapper: `inset`, `thickness`,
+  `color`, `variant`, `opacity` and `length` are no longer typed, and its look ignores them. A
+  labelled divider is a div round the line, which takes the caller's class.
 
 ### Upgrading from 0.x
 
@@ -261,6 +265,9 @@ major version**. Changes users will see without the app changing anything are li
 31. **FrContainer:** remove any use of `frContainerDefaults`. A page centred by an FrRow with
     `justify="center"` around a single FrCol, such as feral-authentication's LoginPage and
     voracious-appetite-app's DashboardPage, can take `max-width` instead.
+32. **FrDivider:** remove `inset`, `thickness`, `color` and `variant`. A label built from two
+    dividers and a span between them, such as vigilant-harvest-app's "Sowing" and "Planting" in
+    PlantingDetailsTab, becomes `<fr-divider class="my-2">Sowing</fr-divider>`.
 
 ### Added
 

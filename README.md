@@ -116,7 +116,7 @@ caller passes wins.
 | `FrDateRangeField` | `FrTextField` + `VMenu`             | none                                                                 | a calendar icon; presets beside the calendar                               |
 | `FrDialog`         | `VDialog` + `VCard`                 | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                             |
 | `FrDiary`          | built from Fr parts                 | `day`, `actions`, `empty`                                            | none                                                                       |
-| `FrDivider`        | `VDivider`                          | default, in the middle of the line                                   | none                                                                       |
+| `FrDivider`        | `VDivider`                          | default, a label in the middle of the line                           | Vuetify's line, fixed; a small, quieter label                              |
 | `FrFab`            | `VBtn`, fixed in a corner           | none                                                                 | large, raised, `rounded="lg"`, primary; 24px from the corner               |
 | `FrFadeIn`         | `VFadeTransition`                   | default, what fades                                                  | `appear`: it fades in on first render too                                  |
 | `FrFieldGroup`     | a `<label>` + content               | `description`, default, the field(s)                                 | `size="default"`                                                           |
@@ -396,9 +396,11 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   </fr-dialog>
   ```
 
-- **`FrDivider`**: a plain line, or, with something in its default slot, a line split around it
-  (`<fr-divider>or</fr-divider>`). It sets no defaults; `vertical`, `inset`, `thickness`,
-  `variant` and the rest pass through.
+- **`FrDivider`**: a thin line between sections, across, or upright with `vertical`. Its default
+  slot is a label set in the middle of the line in small, quieter text
+  (`<fr-divider>Sowing</fr-divider>`). It keeps Vuetify's look: `inset`, `thickness`, `color`
+  and `variant` are not taken. Classes, such as a margin, land on it, or on the div round a
+  labelled line.
 
 - **`FrFab`**: a floating action button, fixed in a corner of the window (`location`:
   `bottom-end`, the default, `bottom-start`, `top-end` or `top-start`), 24px clear of the app bar
