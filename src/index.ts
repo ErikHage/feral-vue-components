@@ -184,7 +184,7 @@ export {
   type FrSelectProps,
   type FrSelectSlots,
 } from './components/FrSelect';
-export { FrSkeleton } from './components/FrSkeleton';
+export { FrSkeleton, type FrSkeletonVariant } from './components/FrSkeleton';
 export { FrSlider, frSliderDefaults, type FrSliderSlots } from './components/FrSlider';
 export { FrSpacer } from './components/FrSpacer';
 export { FrSpinner } from './components/FrSpinner';

@@ -138,7 +138,7 @@ caller passes wins.
 | `FrProgressBar`    | `VProgressLinear`, or a `<div>`     | default, on a pill over the bar                           | primary, 4px, rounded unless `pinned`; fixed                               |
 | `FrRow`            | `VRow`                              | default, the columns                                      | columns 12px apart; `spacing="none"` puts them edge to edge                |
 | `FrSelect`         | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                     | as `FrTextField`; menu `<id>-menu`                                         |
-| `FrSkeleton`       | `VSkeletonLoader`                   | default, shown once not `loading`                         | none                                                                       |
+| `FrSkeleton`       | `VSkeletonLoader`                   | none                                                      | a line of text; a status named Loading; fixed                              |
 | `FrSlider`         | `VSlider`                           | `label`, `prepend`, `append`, `thumb-label`, `tick-label` | `density="compact"`                                                        |
 | `FrSnackbarQueue`  | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message    | `rounded="lg"`, `closable`                                                 |
 | `FrSpacer`         | `VSpacer`                           | default, rarely used                                      | none                                                                       |
@@ -705,17 +705,15 @@ The defaults are exported too (`frSheetDefaults`, `frSliderDefaults`, `frSnackba
   />
   ```
 
-- **`FrSkeleton`**: grey shapes standing in for content still loading; `type` says which
-  (`"heading, paragraph"`, `"card"`, `"table"`...). Wrap the real content in its default slot
-  and it shows that content once `loading` is false, the skeleton while it is true. Without a
-  slot it is always the skeleton. It sets no defaults; `elevation`, `max-width`, `boilerplate`
-  and the rest pass through. Once loaded it renders your content alone, with no element of its
-  own, so classes given to it apply only to the skeleton.
+- **`FrSkeleton`**: grey shapes standing in for content still loading. `variant` is the shape:
+  `text` (a line, the default), `heading`, `paragraph`, `list` (a row) or `article` (a heading
+  and a paragraph), and `rows` stacks that many. `width` is the widest it grows, as `FrImage`'s;
+  it fills the row unset. It is announced as a status named by `label` ("Loading" unset). Show it
+  in place of the content with `v-if`: it has no slot.
 
   ```vue
-  <fr-skeleton :loading="!recipe" type="heading, paragraph" elevation="2" max-width="600">
-    <recipe-details :recipe="recipe" />
-  </fr-skeleton>
+  <recipe-details v-if="recipe" :recipe="recipe" />
+  <fr-skeleton v-else variant="article" width="600" class="mx-auto" />
   ```
 
 - **`FrSlider`**: a slider for a number between `min` and `max` (0 and 100 by default), compact

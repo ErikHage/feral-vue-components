@@ -472,7 +472,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrSkeleton globally, so <fr-skeleton> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-skeleton type="heading" />');
+    const wrapper = mountGlobal('<fr-skeleton variant="heading" />');
 
     expect(wrapper.findComponent(VSkeletonLoader).exists()).toBe(true);
     expect(wrapper.find('.fr-skeleton .v-skeleton-loader__heading').exists()).toBe(true);

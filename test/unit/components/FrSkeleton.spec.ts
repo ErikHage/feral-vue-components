@@ -1,9 +1,6 @@
-import { h } from 'vue';
 import { VSkeletonLoader } from 'vuetify/components';
 import { FrSkeleton } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
-
-const recipe = () => h('article', { class: 'recipe' }, 'Tomato soup');
 
 describe('FrSkeleton', () => {
   let warn: ReturnType<typeof vi.spyOn>;
@@ -17,83 +14,83 @@ describe('FrSkeleton', () => {
     warn.mockRestore();
   });
 
-  it('renders exactly one VSkeletonLoader, the skeleton marked fr-skeleton', () => {
+  it('renders exactly one VSkeletonLoader, marked fr-skeleton', () => {
     const wrapper = mountWithVuetify(FrSkeleton);
 
     expect(wrapper.findAllComponents(VSkeletonLoader)).toHaveLength(1);
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-skeleton-loader', 'fr-skeleton']));
   });
 
-  it('draws the shapes its type names, and announces that it is loading', () => {
-    const wrapper = mountWithVuetify(FrSkeleton, { props: { type: 'heading, paragraph' } });
+  it('is a line of text, announced as Loading, unless told otherwise', () => {
+    const wrapper = mountWithVuetify(FrSkeleton);
 
-    expect(wrapper.find('.v-skeleton-loader__heading').exists()).toBe(true);
-    expect(wrapper.findAll('.v-skeleton-loader__paragraph .v-skeleton-loader__text')).toHaveLength(
-      3,
-    );
-    expect(wrapper.attributes()).toMatchObject({ role: 'alert', 'aria-live': 'polite' });
+    expect(wrapper.findComponent(VSkeletonLoader).props('type')).toBe('text');
+    expect(wrapper.findAll('.v-skeleton-loader__text')).toHaveLength(1);
+    expect(wrapper.attributes()).toMatchObject({ role: 'status', 'aria-label': 'Loading' });
+    expect(wrapper.attributes('aria-live')).toBe('polite');
   });
 
-  it('is always the skeleton without a slot, loading or not', () => {
-    const wrapper = mountWithVuetify(FrSkeleton, { props: { type: 'heading', loading: false } });
+  it.each([
+    ['text', 'text', '.v-skeleton-loader__text'],
+    ['heading', 'heading', '.v-skeleton-loader__heading'],
+    ['paragraph', 'paragraph', '.v-skeleton-loader__paragraph'],
+    ['list', 'list-item', '.v-skeleton-loader__list-item'],
+    ['article', 'article', '.v-skeleton-loader__article'],
+  ] as const)('draws variant %s as Vuetify type %s', (variant, type, selector) => {
+    const wrapper = mountWithVuetify(FrSkeleton, { props: { variant } });
 
-    expect(wrapper.find('.v-skeleton-loader__heading').exists()).toBe(true);
+    expect(wrapper.findComponent(VSkeletonLoader).props('type')).toBe(type);
+    expect(wrapper.find(selector).exists()).toBe(true);
   });
 
-  it('shows the skeleton in place of its slot while loading', () => {
+  it('rejects any other variant', () => {
+    const validator = (
+      FrSkeleton as unknown as { props: { variant: { validator: (v: string) => boolean } } }
+    ).props.variant.validator;
+
+    expect(validator('list')).toBe(true);
+    expect(validator('card')).toBe(false);
+    expect(validator('toString')).toBe(false);
+  });
+
+  it('stacks rows of the shape', () => {
+    const wrapper = mountWithVuetify(FrSkeleton, { props: { variant: 'list', rows: 3 } });
+
+    expect(wrapper.findComponent(VSkeletonLoader).props('type')).toBe('list-item@3');
+    expect(wrapper.findAll('.v-skeleton-loader__list-item')).toHaveLength(3);
+  });
+
+  it('grows no wider than its width', () => {
+    const wrapper = mountWithVuetify(FrSkeleton, { props: { width: 240 } });
+
+    expect(wrapper.attributes('style')).toContain('max-width: 240px');
+    expect(wrapper.attributes('style')).not.toMatch(/(^|[^-])width/);
+  });
+
+  it('says what is loading', () => {
+    const wrapper = mountWithVuetify(FrSkeleton, { props: { label: 'Loading approvals' } });
+
+    expect(wrapper.attributes('aria-label')).toBe('Loading approvals');
+  });
+
+  it('ignores a slot: it is always the skeleton', () => {
     const wrapper = mountWithVuetify(FrSkeleton, {
-      props: { type: 'heading', loading: true },
-      slots: { default: recipe },
-    });
+      slots: { default: '<p class="recipe">Tomato soup</p>' },
+    } as never);
 
-    expect(wrapper.find('.v-skeleton-loader__heading').exists()).toBe(true);
     expect(wrapper.find('.recipe').exists()).toBe(false);
+    expect(wrapper.find('.v-skeleton-loader__text').exists()).toBe(true);
   });
 
-  it('shows its slot alone once not loading, with no element of its own', async () => {
+  it('binds the caller attributes before its own props, so its own win', () => {
     const wrapper = mountWithVuetify(FrSkeleton, {
-      props: { type: 'heading', loading: true },
-      slots: { default: recipe },
-    });
-
-    await wrapper.setProps({ loading: false });
-
-    expect(wrapper.find('.recipe').text()).toBe('Tomato soup');
-    expect(wrapper.find('.v-skeleton-loader').exists()).toBe(false);
-    expect(wrapper.html()).toBe('<article class="recipe">Tomato soup</article>');
-  });
-
-  it("sets no defaults, so it keeps Vuetify's look", () => {
-    const skeleton = mountWithVuetify(FrSkeleton).findComponent(VSkeletonLoader);
-
-    expect(skeleton.props()).toMatchObject({
-      type: 'ossein',
-      elevation: undefined,
-      boilerplate: false,
-      loading: false,
-    });
-  });
-
-  it('passes VSkeletonLoader props through', () => {
-    const wrapper = mountWithVuetify(FrSkeleton, {
-      props: { type: 'heading', elevation: 2, maxWidth: 600, boilerplate: true },
+      attrs: { class: 'mx-auto', elevation: 2, type: 'card', role: 'alert', 'data-test': 'recipe' },
     });
 
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['elevation-2', 'v-skeleton-loader--boilerplate']),
+      expect.arrayContaining(['fr-skeleton', 'mx-auto', 'elevation-2']),
     );
-    expect(wrapper.attributes('style')).toContain('max-width: 600px');
-    expect(wrapper.attributes('role')).toBeUndefined();
-  });
-
-  it('passes through attributes and classes, onto the skeleton', () => {
-    const wrapper = mountWithVuetify(FrSkeleton, {
-      attrs: { class: 'mx-auto', 'data-test': 'recipe' },
-    });
-
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['v-skeleton-loader', 'fr-skeleton', 'mx-auto']),
-    );
-    expect(wrapper.attributes('data-test')).toBe('recipe');
+    expect(wrapper.attributes()).toMatchObject({ role: 'status', 'data-test': 'recipe' });
+    expect(wrapper.findComponent(VSkeletonLoader).props('type')).toBe('text');
   });
 });

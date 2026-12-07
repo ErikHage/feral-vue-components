@@ -204,6 +204,11 @@ major version**. Changes users will see without the app changing anything are li
   typed as VProgressLinear: `buffer-value`, `striped`, `clickable` and its other props are
   dropped. It is `primary`, 4px tall and rounded by default, not Vuetify's uncoloured square
   bar. Its default slot gets no scope and sits on a pill of the page's surface.
+- **FrSkeleton has its own props:** `variant` (`text`, the default, `heading`, `paragraph`,
+  `list` or `article`), `rows`, `width` and `label`. It is no longer typed as VSkeletonLoader:
+  `type` is ignored, and `loading`, `boilerplate` and its other props are no longer typed. It no
+  longer wraps content: its default slot is gone, so show it in place of the content with
+  `v-if`. It is announced as a status named "Loading", not as an alert.
 
 ### Upgrading from 0.x
 
@@ -359,9 +364,16 @@ major version**. Changes users will see without the app changing anything are li
     (`:model-value="12" :max="48"` becomes `:value="25"`); drop `rounded`, and `color="primary"`
     now that it is the default. A slot reading `{ value }` writes its text out instead. No app
     uses FrProgressBar.
+43. **FrSkeleton:** replace `type` with `variant` and `rows`: voracious-appetite-app's
+    RecipeDetailsPage (`type="heading, paragraph, paragraph"`) becomes `variant="article"`, and
+    its `max-width="600"` becomes `width="600"`. A skeleton wrapping content with `:loading`
+    becomes a `v-if` on the skeleton and a `v-else` on the content. A `list-item@3` becomes
+    `variant="list" :rows="3"`.
 
 ### Added
 
+- FrSkeleton: `rows`, stacking the shape, such as a list's; `label`, what is loading, for
+  assistive technology; and the `FrSkeletonVariant` type.
 - FrProgressBar: `segments`, parts of one whole side by side, such as the phases of a run, each
   as wide as its share, named for assistive technology by their labels and shares; `color`
   `contrast`, for a bar on a coloured surface; `pinned` to the `top` or `bottom` edge of its

@@ -62,7 +62,7 @@
   <fr-page-title title="Global" tag="h2" />
   <fr-progress-bar :value="40" color="success" />
   <fr-select :options="['Weekly']" label="Global" />
-  <fr-skeleton type="heading, paragraph" />
+  <fr-skeleton variant="article" />
   <fr-slider :model-value="40" label="Global" />
   <fr-spacer tag="span" />
   <fr-spinner color="primary" />
@@ -182,8 +182,8 @@
   <fr-progress-bar :indeterminate="'yes'" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
   <fr-select size="x-large" />
-  <!-- @vue-expect-error loading is a boolean -->
-  <fr-skeleton :loading="'yes'" />
+  <!-- @vue-expect-error a global skeleton's variant is one of its shapes -->
+  <fr-skeleton variant="table" />
   <!-- @vue-expect-error not one of VSlider's densities -->
   <fr-slider density="tight" />
   <!-- @vue-expect-error tag is an element's name -->
