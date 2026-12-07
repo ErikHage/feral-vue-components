@@ -141,7 +141,7 @@ export { FrDivider } from './components/FrDivider';
 export { FrFab, type FrFabColor, type FrFabLocation } from './components/FrFab';
 export { FrFadeIn } from './components/FrFadeIn';
 export { FrFileField } from './components/FrFileField';
-export { FrForm, type FrFormSlotScope, type FrFormValidationResult } from './components/FrForm';
+export { FrForm, type FrFormSlotScope } from './components/FrForm';
 export { FrIcon } from './components/FrIcon';
 export { FrIconBtn } from './components/FrIconBtn';
 export { FrImage } from './components/FrImage';

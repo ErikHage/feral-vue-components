@@ -157,6 +157,9 @@ major version**. Changes users will see without the app changing anything are li
   line, now in small, quieter text. It is no longer a VDivider wrapper: `inset`, `thickness`,
   `color`, `variant`, `opacity` and `length` are no longer typed, and its look ignores them. A
   labelled divider is a div round the line, which takes the caller's class.
+- **FrForm's `validate()` resolves to `true` or `false`,** not `{ valid, errors }`, and its
+  `submit` event passes the same boolean. Both now move focus to the first failing field. The
+  default slot's `validate` matches. The `FrFormValidationResult` type is removed.
 
 ### Upgrading from 0.x
 
@@ -268,6 +271,11 @@ major version**. Changes users will see without the app changing anything are li
 32. **FrDivider:** remove `inset`, `thickness`, `color` and `variant`. A label built from two
     dividers and a span between them, such as vigilant-harvest-app's "Sowing" and "Planting" in
     PlantingDetailsTab, becomes `<fr-divider class="my-2">Sowing</fr-divider>`.
+33. **FrForm:** replace `const { valid } = await form.validate()` with
+    `const valid = await form.validate()`, and `result.valid` with the result itself
+    (feral-authentication's ApplicationsAdmin, KeysAdmin, RolesAdmin and UsersAdmin). A `submit`
+    handler that read `{ valid }` takes `valid` instead. Remove code that focused the first
+    failing field.
 
 ### Added
 

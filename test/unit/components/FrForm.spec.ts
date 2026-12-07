@@ -22,7 +22,7 @@ function mountForm(value?: string, options: Parameters<typeof mountWithVuetify>[
 }
 
 type FrFormExposed = {
-  validate: () => Promise<{ valid: boolean; errors: unknown[] }>;
+  validate: () => Promise<boolean>;
   reset: () => void;
   resetValidation: () => void;
 };
@@ -72,25 +72,53 @@ describe('FrForm', () => {
     expect(wrapper.find('.state').text()).toBe('null 0 function function function');
   });
 
-  it('emits submit with a failing result when a field fails, without submitting the page', async () => {
+  it('emits submit with false when a field fails, without submitting the page', async () => {
     const wrapper = mountForm();
 
     await wrapper.find('form').trigger('submit');
     await flushPromises();
 
-    const [[result]] = wrapper.emitted('submit') as [[{ valid: boolean; errors: unknown[] }]];
-    expect(result.valid).toBe(false);
-    expect(result.errors).toEqual([{ id: expect.anything(), errorMessages: ['Required'] }]);
+    expect(wrapper.emitted('submit')).toEqual([[false]]);
     expect(wrapper.find('.v-messages').text()).toBe('Required');
   });
 
-  it('emits submit with a passing result when every field passes, without submitting the page', async () => {
+  it('emits submit with true when every field passes, without submitting the page', async () => {
     const wrapper = mountForm('Tomato');
 
     await wrapper.find('form').trigger('submit');
     await flushPromises();
 
-    expect(wrapper.emitted('submit')).toEqual([[{ valid: true, errors: [] }]]);
+    expect(wrapper.emitted('submit')).toEqual([[true]]);
+  });
+
+  it('focuses the first failing field when a submit fails', async () => {
+    const wrapper = mountWithVuetify(FrForm, {
+      attachTo: document.body,
+      slots: {
+        default: () => [
+          h(VTextField, { id: 'name', modelValue: 'Tomato', rules: [required] }),
+          h(VTextField, { id: 'bed', rules: [required] }),
+          h(VTextField, { id: 'row', rules: [required] }),
+        ],
+      },
+    });
+
+    await wrapper.find('form').trigger('submit');
+    await flushPromises();
+
+    expect(document.activeElement?.id).toBe('bed');
+    wrapper.unmount();
+  });
+
+  it('leaves focus alone when a submit passes', async () => {
+    const wrapper = mountForm('Tomato', { attachTo: document.body });
+    const before = document.activeElement;
+
+    await wrapper.find('form').trigger('submit');
+    await flushPromises();
+
+    expect(document.activeElement).toBe(before);
+    wrapper.unmount();
   });
 
   it("reports the form's validity through v-model", async () => {
@@ -127,11 +155,44 @@ describe('FrForm', () => {
   it('exposes validate, which checks the fields and shows their errors', async () => {
     const wrapper = mountForm();
 
-    const result = await (wrapper.vm as unknown as FrFormExposed).validate();
+    const valid = await (wrapper.vm as unknown as FrFormExposed).validate();
     await flushPromises();
 
-    expect(result.valid).toBe(false);
+    expect(valid).toBe(false);
     expect(wrapper.find('.v-messages').text()).toBe('Required');
+  });
+
+  it('exposes validate, which resolves to true when every field passes', async () => {
+    const wrapper = mountForm('Tomato');
+
+    expect(await (wrapper.vm as unknown as FrFormExposed).validate()).toBe(true);
+  });
+
+  it('exposes validate, which focuses the first failing field', async () => {
+    const wrapper = mountWithVuetify(FrForm, {
+      attachTo: document.body,
+      slots: { default: () => h(VTextField, { id: 'plant', rules: [required] }) },
+    });
+
+    await (wrapper.vm as unknown as FrFormExposed).validate();
+
+    expect(document.activeElement?.id).toBe('plant');
+    wrapper.unmount();
+  });
+
+  it("gives the default slot FrForm's validate, which resolves to a boolean", async () => {
+    let validate: FrFormSlotScope['validate'] | undefined;
+    const wrapper = mountWithVuetify(FrForm, {
+      slots: {
+        default: (scope: FrFormSlotScope) => {
+          validate = scope.validate;
+          return h(VTextField, { rules: [required] });
+        },
+      },
+    });
+
+    expect(await validate!()).toBe(false);
+    wrapper.unmount();
   });
 
   it("exposes resetValidation, which clears the fields' errors", async () => {

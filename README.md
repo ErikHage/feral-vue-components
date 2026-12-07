@@ -422,15 +422,18 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   every name on hover, and is clearable unless `:clearable="false"`. `show-size` adds each size.
 
 - **`FrForm`**: a form that never submits the page. Submitting it (Enter in a field, or a button
-  with `type="submit"`) validates its fields and emits `submit` with `{ valid, errors }`, whether
-  or not they passed, so check `valid`. `v-model` is whether every field passes (`null` while some
-  are unchecked). Its ref exposes `validate()`, `reset()` and `resetValidation()`, and the default
-  slot gets the same functions and the form's state (`isValid`, `errors`...). `disabled`,
-  `readonly`, `validate-on` and `fast-fail` pass through.
+  with `type="submit"`) checks its fields and emits `submit` with whether they all passed, so a
+  handler saves only on `true`. When one fails, focus moves to the first failing field, so its
+  message is read out. `v-model` is whether every field passes (`null` while some are
+  unchecked). Its ref exposes `validate()`, which resolves to `true` or `false` and focuses the
+  first failing field too, `reset()`, which clears the values, and `resetValidation()`, which
+  clears only the messages, such as when a dialog opens again. The default slot gets the same
+  functions and the form's state (`isValid`, `errors`...). `disabled`, `readonly`, `validate-on`
+  and `fast-fail` pass through.
 
   ```vue
-  <fr-form ref="form" v-model="valid" @submit="({ valid }) => valid && save()">
-    <fr-autocomplete v-model="plantId" :items="plants" label="Plant" :rules="[required]" />
+  <fr-form ref="form" v-model="valid" @submit="(valid) => valid && save()">
+    <fr-autocomplete v-model="plantId" :options="plants" label="Plant" :rules="[required]" />
     <fr-btn type="submit" label="Save" :disabled="valid === false" />
   </fr-form>
   ```
