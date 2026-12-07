@@ -21,16 +21,10 @@ describe('FrIcon', () => {
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-icon', 'fr-icon']));
   });
 
-  it('shows the icon named in its default slot', () => {
-    const wrapper = mountWithVuetify(FrIcon, { slots: { default: 'mdi-sprout' } });
-
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['mdi', 'mdi-sprout']));
-  });
-
-  it('shows the icon named by the icon prop, without a slot', () => {
+  it('shows the icon named by icon', () => {
     const wrapper = mountWithVuetify(FrIcon, { props: { icon: 'mdi-watering-can' } });
 
-    expect(wrapper.classes()).toContain('mdi-watering-can');
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['mdi', 'mdi-watering-can']));
   });
 
   it('resolves Vuetify icon aliases', () => {
@@ -39,41 +33,97 @@ describe('FrIcon', () => {
     expect(wrapper.classes()).toContain('mdi-close');
   });
 
-  it("sets no defaults, so it keeps Vuetify's look", () => {
-    const wrapper = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout' } });
-
-    expect(wrapper.findComponent(VIcon).props()).toMatchObject({
-      size: 'default',
-      color: undefined,
-      start: false,
-      end: false,
-    });
-    expect(wrapper.classes()).toContain('v-icon--size-default');
-  });
-
-  it('passes VIcon props through', () => {
+  it('ignores text in a slot: the icon prop names it', () => {
     const wrapper = mountWithVuetify(FrIcon, {
-      props: { icon: 'mdi-sprout', size: 'small', color: 'primary', start: true, disabled: true },
-    });
+      props: { icon: 'mdi-sprout' },
+      slots: { default: 'mdi-pencil' },
+    } as never);
 
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining([
-        'v-icon--size-small',
-        'text-primary',
-        'v-icon--start',
-        'v-icon--disabled',
-      ]),
-    );
+    expect(wrapper.classes()).toContain('mdi-sprout');
+    expect(wrapper.classes()).not.toContain('mdi-pencil');
   });
 
-  it('is decorative unless clicked', () => {
+  it('is the size of the text around it, in its colour, unless told otherwise', () => {
+    const icon = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout' } }).findComponent(VIcon);
+
+    expect(icon.props()).toMatchObject({ size: 'default', start: false, end: false });
+    expect(icon.props('color')).toBeUndefined();
+  });
+
+  it.each(['x-small', 'small', 'large', 'x-large'] as const)('takes size %s', (size) => {
+    const wrapper = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', size } });
+
+    expect(wrapper.classes()).toContain(`v-icon--size-${size}`);
+  });
+
+  it.each([32, '32'] as const)('takes a size in pixels, as %j', (size) => {
+    const wrapper = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', size } });
+
+    expect(wrapper.attributes('style')).toContain('font-size: 32px');
+  });
+
+  it('warns about a size it does not know', () => {
+    mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', size: 'huge' as never } });
+
+    expect(String(warn.mock.calls[0]?.[0])).toContain('Invalid prop');
+    warn.mockClear();
+  });
+
+  it.each([
+    ['primary', 'text-primary'],
+    ['danger', 'text-error'],
+    ['green', 'text-green'],
+    ['contrast', 'text-white'],
+  ])('draws color %s in Vuetify colour %s', (color, cls) => {
+    const wrapper = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', color } });
+
+    expect(wrapper.classes()).toContain(cls);
+  });
+
+  it('draws neutral in the colour of the text around it', () => {
+    const icon = mountWithVuetify(FrIcon, {
+      props: { icon: 'mdi-sprout', color: 'neutral' },
+    }).findComponent(VIcon);
+
+    expect(icon.props('color')).toBeUndefined();
+  });
+
+  it('warns about a colour it does not know', () => {
+    mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', color: 'fuchsia' } });
+
+    expect(String(warn.mock.calls[0]?.[0])).toContain('Invalid prop');
+    warn.mockClear();
+  });
+
+  it('spaces itself from text with start and end', () => {
+    const start = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', start: true } });
+    const end = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout', end: true } });
+
+    expect(start.classes()).toContain('v-icon--start');
+    expect(end.classes()).toContain('v-icon--end');
+  });
+
+  it('is decoration, hidden from assistive tech, without a label', () => {
     const wrapper = mountWithVuetify(FrIcon, { props: { icon: 'mdi-sprout' } });
 
     expect(wrapper.attributes('aria-hidden')).toBe('true');
     expect(wrapper.attributes('role')).toBeUndefined();
+    expect(wrapper.attributes('aria-label')).toBeUndefined();
   });
 
-  it('becomes a focusable button with a click handler, and reports the click', async () => {
+  it('is an image named by its label', () => {
+    const wrapper = mountWithVuetify(FrIcon, {
+      props: { icon: 'mdi-alert', label: 'Overdue' },
+    });
+
+    expect(wrapper.attributes()).toMatchObject({
+      role: 'img',
+      'aria-label': 'Overdue',
+      'aria-hidden': 'false',
+    });
+  });
+
+  it("passes a click handler and the caller's aria-label on", async () => {
     const onClick = vi.fn();
     const wrapper = mountWithVuetify(FrIcon, {
       props: { icon: 'mdi-pencil' },
@@ -82,13 +132,7 @@ describe('FrIcon', () => {
 
     await wrapper.trigger('click');
 
-    expect(wrapper.attributes()).toMatchObject({
-      role: 'button',
-      tabindex: '0',
-      'aria-hidden': 'false',
-      'aria-label': 'Edit',
-    });
-    expect(wrapper.classes()).toContain('v-icon--clickable');
+    expect(wrapper.attributes()).toMatchObject({ role: 'button', 'aria-label': 'Edit' });
     expect(onClick).toHaveBeenCalledOnce();
   });
 

@@ -80,9 +80,10 @@ const selected = ref<string[]>([]);
           :title="plant"
         >
           <template #append="{ isSelected }">
-            <fr-icon :color="isSelected ? 'primary' : undefined">
-              {{ isSelected ? 'mdi-check-circle' : 'mdi-circle-outline' }}
-            </fr-icon>
+            <fr-icon
+              :icon="isSelected ? 'mdi-check-circle' : 'mdi-circle-outline'"
+              :color="isSelected ? 'primary' : undefined"
+            />
           </template>
         </fr-list-item>
       </fr-list>

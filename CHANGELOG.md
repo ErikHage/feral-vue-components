@@ -160,6 +160,10 @@ major version**. Changes users will see without the app changing anything are li
 - **FrForm's `validate()` resolves to `true` or `false`,** not `{ valid, errors }`, and its
   `submit` event passes the same boolean. Both now move focus to the first failing field. The
   default slot's `validate` matches. The `FrFormValidationResult` type is removed.
+- **FrIcon has its own props:** `icon` (required), `size`, `color`, `start`, `end` and `label`.
+  It is no longer a VIcon wrapper, and its default slot is gone, so an icon named as slot text
+  (`<fr-icon>mdi-plus</fr-icon>`) shows nothing. `color` takes a tone, a hue or `contrast`, and
+  warns at `error`; VIcon's other props are no longer typed.
 
 ### Upgrading from 0.x
 
@@ -276,6 +280,10 @@ major version**. Changes users will see without the app changing anything are li
     (feral-authentication's ApplicationsAdmin, KeysAdmin, RolesAdmin and UsersAdmin). A `submit`
     handler that read `{ valid }` takes `valid` instead. Remove code that focused the first
     failing field.
+34. **FrIcon:** move the name from the slot to `icon`: `<fr-icon>mdi-plus</fr-icon>` becomes
+    `<fr-icon icon="mdi-plus" />` (feral-authentication's AuthorizationAdmin, twice). Replace
+    `color="error"` with `danger`. An icon that says something on its own, such as a status, takes
+    a `label`.
 
 ### Added
 

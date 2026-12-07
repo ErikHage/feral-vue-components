@@ -142,7 +142,7 @@ export { FrFab, type FrFabColor, type FrFabLocation } from './components/FrFab';
 export { FrFadeIn } from './components/FrFadeIn';
 export { FrFileField } from './components/FrFileField';
 export { FrForm, type FrFormSlotScope } from './components/FrForm';
-export { FrIcon } from './components/FrIcon';
+export { FrIcon, type FrIconColor, type FrIconSize } from './components/FrIcon';
 export { FrIconBtn } from './components/FrIconBtn';
 export { FrImage } from './components/FrImage';
 export { FrImageGallery, type FrImageGalleryImage } from './components/FrImageGallery';

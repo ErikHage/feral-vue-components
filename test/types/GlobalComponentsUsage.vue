@@ -49,7 +49,7 @@
   <fr-divider>or</fr-divider>
   <fr-fade-in><p>Fading</p></fr-fade-in>
   <fr-file-field label="Global" accept=".csv" />
-  <fr-icon size="small">mdi-sprout</fr-icon>
+  <fr-icon icon="mdi-sprout" size="small" color="contrast" label="Growing" />
   <fr-icon-btn icon="mdi-pencil" label="Edit" />
   <fr-image src="/logo.png" alt="Logo" max-width="250" />
   <fr-image-gallery :images="[{ src: '/logo.png', caption: 'Logo' }]" label="Logos" />
@@ -158,8 +158,8 @@
   <fr-file-field size="x-large" />
   <!-- @vue-expect-error v-model is the form's validity: a boolean or null -->
   <fr-form :model-value="'yes'" />
-  <!-- @vue-expect-error start is a boolean -->
-  <fr-icon :start="'yes'" />
+  <!-- @vue-expect-error a global icon must be named -->
+  <fr-icon size="small" />
   <!-- @vue-expect-error cover is a boolean -->
   <fr-image :cover="'yes'" />
   <!-- @vue-expect-error a gallery's aspect ratio is a number, width over height -->

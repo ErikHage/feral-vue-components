@@ -12,7 +12,7 @@ const enableEdit = ref(false);
 
 <template>
   <fr-toggle v-model="enableEdit" color="success" base-color="error" inset hide-details>
-    <template #label><fr-icon>mdi-lock</fr-icon></template>
+    <template #label><fr-icon icon="mdi-lock" /></template>
     <template #thumb="{ icon }">{{ icon }}</template>
     <template #track-true="{ model }">{{ model.value ? 'On' : '' }}</template>
     <template #track-false>Off</template>

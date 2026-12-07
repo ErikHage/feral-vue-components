@@ -33,7 +33,7 @@ const frost = ref(true);
       </h3>
       <fr-toggle id="lock" v-model="enableEdit" color="#00C000" base-color="#C00000" hide-details>
         <template #label>
-          <fr-icon id="lock-icon">{{ enableEdit ? 'mdi-lock-open' : 'mdi-lock' }}</fr-icon>
+          <fr-icon id="lock-icon" :icon="enableEdit ? 'mdi-lock-open' : 'mdi-lock'" />
         </template>
       </fr-toggle>
     </fr-col>
@@ -41,9 +41,7 @@ const frost = ref(true);
       <h3 class="text-body-large mb-2">inset, with thumb and track slots</h3>
       <fr-toggle id="frost" v-model="frost" inset color="primary" label="Frost alerts">
         <template #thumb="{ model }">
-          <fr-icon size="x-small">{{
-            model.value ? 'mdi-snowflake' : 'mdi-sun-thermometer'
-          }}</fr-icon>
+          <fr-icon size="x-small" :icon="model.value ? 'mdi-snowflake' : 'mdi-sun-thermometer'" />
         </template>
         <template #track-true><span class="text-body-small px-1">On</span></template>
         <template #track-false><span class="text-body-small px-1">Off</span></template>

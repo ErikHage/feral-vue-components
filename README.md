@@ -123,7 +123,7 @@ caller passes wins.
 | `FrFileField`      | `FrFieldGroup` + `VFileInput`       | none                                                                 | as `FrTextField`; a paperclip icon; clearable                              |
 | `FrGrid`           | a CSS grid `<div>`                  | default, each child a cell                                           | 240px columns, 12px gap, stretched                                         |
 | `FrForm`           | `VForm`                             | default, the fields, given the form's state                          | none: it never submits the page                                            |
-| `FrIcon`           | `VIcon`                             | default, the icon's name                                             | none                                                                       |
+| `FrIcon`           | `VIcon`                             | none                                                                 | sized by the text, in its colour; `label` names it                         |
 | `FrIconBtn`        | `FrBtn` with `icon`                 | none                                                                 | text, neutral, small; `label` names it                                     |
 | `FrImage`          | `VImg`                              | default, `placeholder`, `error`, `sources`                           | none                                                                       |
 | `FrList`           | `VList`                             | default; `title`, `prepend`... for `items` rows                      | `density="compact"`                                                        |
@@ -438,11 +438,12 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   </fr-form>
   ```
 
-- **`FrIcon`**: an icon, named in its default slot (`<fr-icon>mdi-sprout</fr-icon>`), as the apps
-  write it, or by `icon`. It sets no defaults; `size`, `color`, `start`, `end` and the rest pass
-  through. With `@click` it takes focus, but Enter and Space don't press it: for an icon that does
-  something, use `FrIconBtn`. Vuetify 2's `small` and `left` are gone: use `size="small"` and
-  `start`.
+- **`FrIcon`**: an icon, named by `icon` (`<fr-icon icon="mdi-sprout" />`), sized by the text
+  around it and in its colour. `size` is `x-small`, `small`, `large`, `x-large` or pixels; `color` a
+  tone, a hue or `contrast` (white, on a coloured surface); `start` and `end` space it from text
+  beside it. Without a `label` it is decoration, hidden from assistive tech; with one, such as
+  `label="Overdue"`, it is an image named by it, for an icon that tells something the text around
+  it does not. An icon that does something is an `FrIconBtn`.
 
 - **`FrIconBtn`**: a button showing only an icon, as an edit or delete in a table's row. `icon`
   and `label` are both required: `label` names the button for screen readers (`Edit Tomato`), since
@@ -798,7 +799,7 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
 
   ```vue
   <fr-toggle v-model="enableEdit" color="success" base-color="error">
-    <template #label><fr-icon>{{ enableEdit ? 'mdi-lock-open' : 'mdi-lock' }}</fr-icon></template>
+    <template #label><fr-icon :icon="enableEdit ? 'mdi-lock-open' : 'mdi-lock'" /></template>
   </fr-toggle>
   ```
 

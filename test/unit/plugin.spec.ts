@@ -387,7 +387,7 @@ describe('FeralComponents', () => {
   });
 
   it('registers FrIcon globally, so <fr-icon> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-icon>mdi-sprout</fr-icon>');
+    const wrapper = mountGlobal('<fr-icon icon="mdi-sprout" />');
 
     expect(wrapper.findComponent(VIcon).exists()).toBe(true);
     expect(wrapper.find('.fr-icon').classes()).toContain('mdi-sprout');

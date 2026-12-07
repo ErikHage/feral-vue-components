@@ -16,7 +16,7 @@
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">Two spacers centre the middle item</h3>
       <div id="centred" class="d-flex align-center pa-2 border rounded-lg">
-        <fr-icon>mdi-leaf</fr-icon>
+        <fr-icon icon="mdi-leaf" />
         <fr-spacer />
         <span id="middle">Basil</span>
         <fr-spacer />

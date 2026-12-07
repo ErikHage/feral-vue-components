@@ -69,7 +69,7 @@ const sunTicks = { 0: 'Shade', 1: 'Part sun', 2: 'Full sun' };
         show-ticks="always"
         class="px-4"
       >
-        <template #label><fr-icon start>mdi-weather-sunny</fr-icon>Sun</template>
+        <template #label><fr-icon icon="mdi-weather-sunny" start />Sun</template>
         <template #tick-label="{ tick }">
           <span :class="{ 'text-warning font-weight-bold': tick.value === sun }">
             {{ tick.label }}

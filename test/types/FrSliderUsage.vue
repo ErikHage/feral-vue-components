@@ -22,8 +22,8 @@ const spacing = ref(30);
     color="success"
   >
     <template #label>Spacing</template>
-    <template #prepend><fr-icon>mdi-minus</fr-icon></template>
-    <template #append><fr-icon>mdi-plus</fr-icon></template>
+    <template #prepend><fr-icon icon="mdi-minus" /></template>
+    <template #append><fr-icon icon="mdi-plus" /></template>
     <template #thumb-label="{ modelValue }">{{ modelValue.toFixed(0) }} cm</template>
     <template #tick-label="{ tick, index }">{{ index }} {{ tick.label }}</template>
   </fr-slider>
