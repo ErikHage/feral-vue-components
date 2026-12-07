@@ -231,7 +231,7 @@ export {
 } from './components/FrThemeMenu';
 export { FrSnackbarQueue, frSnackbarQueueDefaults } from './components/FrSnackbarQueue';
 export { FrToggle, frToggleDefaults, type FrToggleSlots } from './components/FrToggle';
-export { FrTooltip } from './components/FrTooltip';
+export { FrTooltip, type FrTooltipProps, type FrTooltipSlots } from './components/FrTooltip';
 export { FrTree, type FrTreeItem, type FrTreeSize, type FrTreeValue } from './components/FrTree';
 export {
   FrFieldGroup,

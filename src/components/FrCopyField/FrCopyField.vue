@@ -43,11 +43,7 @@ const showTooltip = computed(() => props.tooltip && shortened.value);
 <template>
   <span class="fr-copy-field d-inline-flex align-center ga-1">
     <fr-tooltip v-if="showTooltip" :text="text">
-      <template #activator="{ props: tooltipProps }">
-        <span v-bind="tooltipProps" class="fr-copy-field__text" aria-hidden="true">
-          {{ displayText }}
-        </span>
-      </template>
+      <span class="fr-copy-field__text" aria-hidden="true">{{ displayText }}</span>
     </fr-tooltip>
     <span v-else class="fr-copy-field__text" :aria-hidden="shortened || undefined">
       {{ displayText }}

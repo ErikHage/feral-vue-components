@@ -248,6 +248,13 @@ major version**. Changes users will see without the app changing anything are li
   `grow`, `fixed-tabs`, `show-arrows` and `center-active` are typed among VTabs' props, and
   `density` is set by `size`. `frTabsDefaults`, `FrTabsOption` and `FrTabsValue` are removed;
   `FrTabsSlotScope`'s `tab` is now `unknown`.
+- **FrTooltip wraps what it describes** instead of handing out activator props. Its default
+  slot is now what the tooltip describes, wrapped in an inline-flex span, and its content moves
+  to the new `content` slot; the `activator` slot is gone. It opens when focus arrives anywhere
+  inside the wrapper, and describes the first focusable element there by the tooltip unless
+  that element is described already. `location` is `top`, `bottom`, `left` or `right`, and
+  `top` unset (Vuetify's default was `end`). With no text and no content it stays shut. Other
+  VTooltip props, such as `model-value`, `target` and `open-delay`, still pass through.
 
 ### Upgrading from 0.x
 
@@ -451,6 +458,12 @@ major version**. Changes users will see without the app changing anything are li
     tab's content. Drop `color="primary"`, `fixed-tabs` and `bg-color="surface-light"`, which
     the look replaces. HarvestStatsPage's `eager` window items, which kept every tab's content
     rendered, become a `v-show` per tab.
+50. **FrTooltip:** take the element out of `<template #activator="{ props }">`, drop its
+    `v-bind="props"`, and put it straight into the `fr-tooltip`. Move rich content from the
+    default slot into `<template #content>`. Change `location="start"` or `end` to `left` or
+    `right`, and give `location="right"` where the tooltip should keep Vuetify's old side.
+    vigilant-harvest-app's GardenMapDrawing, the only app use, opens its tooltip from code over
+    a `target`: move its plot card into `<template #content>` and keep the rest.
 
 ### Added
 
@@ -633,6 +646,8 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Changed
 
+- FrCopyField's tooltip, shown with `tooltip` on shortened text, now opens above the text, not
+  after it.
 - FrDataTable's headings are bold, as FrTable's are, and its cells have 6px of padding above and
   below, so a cell whose content wraps, such as a row of chips, keeps clear of the lines between
   rows; a one-line row stays as tall as before. A select in a cell is no longer squeezed narrower

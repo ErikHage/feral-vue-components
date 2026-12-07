@@ -93,7 +93,7 @@
   </fr-timeline>
   <fr-snackbar-queue :model-value="['Global']" timeout="2000" />
   <fr-toggle :model-value="true" label="Global" />
-  <fr-tooltip text="Global" location="end" />
+  <fr-tooltip text="Global" location="bottom"><fr-btn label="Hover" /></fr-tooltip>
   <fr-tree :items="[{ id: 1, title: 'Global' }]" label="Global" size="small" />
   <fr-field-group label="Global" size="small"><input /></fr-field-group>
   <fr-grid :max-columns="2"><div>Global</div></fr-grid>
@@ -225,8 +225,8 @@
   <fr-snackbar-queue display-strategy="stack" />
   <!-- @vue-expect-error not one of VSwitch's densities -->
   <fr-toggle density="tight" />
-  <!-- @vue-expect-error disabled is a boolean -->
-  <fr-tooltip :disabled="'yes'" />
+  <!-- @vue-expect-error a global tooltip shows top, bottom, left or right -->
+  <fr-tooltip text="Global" location="end" />
   <!-- @vue-expect-error size is 'small' or unset -->
   <fr-tree size="large" />
   <!-- @vue-expect-error size is 'small' or 'large' -->

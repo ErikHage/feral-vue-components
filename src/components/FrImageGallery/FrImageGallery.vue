@@ -4,8 +4,8 @@ import { FrDialog } from '../FrDialog';
 import { FrGrid } from '../FrGrid';
 import { FrIconBtn } from '../FrIconBtn';
 import { FrText } from '../FrText';
-import { FrTooltip } from '../FrTooltip';
 import { VImg } from 'vuetify/components/VImg';
+import { VTooltip } from 'vuetify/components/VTooltip';
 import type { FrImageGalleryImage } from './types';
 
 // Two roots, the grid and the dialog, so the caller's attributes are bound onto the grid by hand
@@ -71,7 +71,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 
 /**
  * The tooltip's props, without the description it adds: the caption already names the button,
- * so it would be read out twice
+ * so it would be read out twice. Hence VTooltip rather than FrTooltip, which describes the button
  */
 function activatorProps(tooltipProps: Record<string, unknown>) {
   return Object.fromEntries(
@@ -81,7 +81,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
 </script>
 
 <!--
-  An FrGrid list of thumbnail buttons, each named by its caption and showing it in an FrTooltip,
+  An FrGrid list of thumbnail buttons, each named by its caption and showing it in a VTooltip,
   and an FrDialog that shows the picked photo. Opened without an activator, the dialog hands focus
   back to the thumbnail that opened it. The caller's attributes land on the grid
 -->
@@ -94,7 +94,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
     :min-item-width="props.minThumbWidth"
   >
     <div v-for="(image, at) in props.images" :key="at" role="listitem">
-      <fr-tooltip :text="image.caption" location="bottom">
+      <v-tooltip :text="image.caption" location="bottom">
         <template #activator="{ props: tooltipProps }">
           <button
             v-bind="activatorProps(tooltipProps)"
@@ -106,7 +106,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
             <v-img :src="image.src" :alt="image.caption" :aspect-ratio="props.aspectRatio" cover />
           </button>
         </template>
-      </fr-tooltip>
+      </v-tooltip>
     </div>
   </fr-grid>
 

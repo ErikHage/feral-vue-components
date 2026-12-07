@@ -156,7 +156,7 @@ caller passes wins.
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above                                         |
 | `FrTextarea`         | `FrFieldGroup` + `VTextarea`        | none                                                           | as `FrTextField`; `rows="3"`                                                |
 | `FrToggle`           | `VSwitch`                           | `label`, `prepend`, `append`, `thumb`, `track-true`...         | `density="compact"`                                                         |
-| `FrTooltip`          | `VTooltip`                          | `activator`, default, in place of `text`                       | none                                                                        |
+| `FrTooltip`          | `VTooltip` + a `<span>`             | default, what it describes; `content`, in place of `text`      | on top; opens on hover and on focus inside it                               |
 | `FrTimeline`         | `VTimeline`                         | `item`, given the item and its index                           | all on one side, from the start; small dots, grey unless `color` says       |
 | `FrTree`             | `VTreeview`                         | none                                                           | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`  |
 
@@ -985,14 +985,18 @@ The defaults are exported too (`frSnackbarQueueDefaults`, `frToggleDefaults`), f
   </fr-toggle>
   ```
 
-- **`FrTooltip`**: a hint shown while what it describes is hovered or focused. Bind its
-  `activator` slot's `props` onto that element; the tooltip's content is the `text` prop, or the
-  default slot in its place, passed on only when given. It sets no defaults; `location`,
-  `open-delay`, `disabled` and the rest pass through.
+- **`FrTooltip`**: a hint shown while what it wraps is hovered or holds focus. Put what it
+  describes in the default slot: it is wrapped in an inline-flex span, and the first focusable
+  element inside is described by the tooltip unless it is described already. The tooltip shows
+  the `text` prop, or the `content` slot in its place, on the `location` side (`top`, `bottom`,
+  `left` or `right`; `top` unset). `disabled`, or no text and no content, keeps it shut. Without
+  a default slot it opens only from code: other VTooltip props, such as `model-value`, `target`,
+  `open-delay` and `open-on-hover`, pass through. For plain text on one element,
+  `v-fr-tooltip` is shorter.
 
   ```vue
-  <fr-tooltip text="Copy the link" location="end">
-    <template #activator="{ props }"><fr-btn v-bind="props" icon="mdi-content-copy" /></template>
+  <fr-tooltip text="Copy the link">
+    <fr-icon-btn icon="mdi-content-copy" label="Copy" />
   </fr-tooltip>
   ```
 
