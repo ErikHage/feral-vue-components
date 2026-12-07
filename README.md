@@ -757,6 +757,20 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   `auto-grow`. Class and style go on the labelled group; other attributes, such as `counter`, go
   on to VTextarea.
 
+- **`FrDisplayScale`**: shows everything in its default slot larger, for a screen read from
+  across a room, such as a wallboard. The text, from `FrText`'s variants to Vuetify's type
+  classes and card titles, the icons and progress bars grow with the window's width, from 1.1rem up to 1.6rem for
+  body text. `size` is `large`, the default and so far the only size. Give a card more room with
+  `FrCard`'s `padding="large"`.
+
+  ```vue
+  <fr-display-scale>
+    <fr-grid :max-columns="3">
+      <fr-card v-for="bed in beds" :key="bed.id" :title="bed.name">{{ bed.status }}</fr-card>
+    </fr-grid>
+  </fr-display-scale>
+  ```
+
 - **`FrText`**: text in a step of the type scale (`variant`, `body1` by default), rendered as that
   step's element unless `as` names another (`span` within a line). `weight`, `muted`, `color`,
   `align`, `truncate`, `lines` and `max-width` style it. `to` makes it the app's `RouterLink`, so

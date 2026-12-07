@@ -63,6 +63,7 @@ import type { FrFieldGroup } from './components/FrFieldGroup';
 import type { FrGrid } from './components/FrGrid';
 import type { FrInline } from './components/FrInline';
 import type { FrStack } from './components/FrStack';
+import type { FrDisplayScale } from './components/FrDisplayScale';
 import type { FrText } from './components/FrText';
 import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
@@ -214,6 +215,7 @@ export {
   type FrInlineJustify,
 } from './components/FrInline';
 export { FrStack, type FrStackAlign, type FrStackGap } from './components/FrStack';
+export { FrDisplayScale, type FrDisplayScaleSize } from './components/FrDisplayScale';
 export {
   FrText,
   type FrTextAlign,
@@ -327,6 +329,7 @@ declare module 'vue' {
     FrGrid: typeof FrGrid;
     FrInline: typeof FrInline;
     FrStack: typeof FrStack;
+    FrDisplayScale: typeof FrDisplayScale;
     FrText: typeof FrText;
     FrCopyField: typeof FrCopyField;
     FrCheckboxGroup: typeof FrCheckboxGroup;

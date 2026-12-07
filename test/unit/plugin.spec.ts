@@ -109,6 +109,7 @@ import {
   FrGrid,
   FrInline,
   FrStack,
+  FrDisplayScale,
   FrText,
   FrCopyField,
   FrCheckboxGroup,
@@ -590,6 +591,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-inline.ga-1 > .cell').text()).toBe('Global');
   });
 
+  it('registers FrDisplayScale globally, so <fr-display-scale> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-display-scale><p class="body">Big</p></fr-display-scale>');
+
+    expect(wrapper.find('.fr-display-scale.fr-display-scale--large > .body').text()).toBe('Big');
+  });
+
   it('registers FrStack globally, so <fr-stack> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-stack gap="small"><div class="cell">Global</div></fr-stack>');
 
@@ -685,6 +692,7 @@ describe('FeralComponents', () => {
     ['FrGrid', FrGrid],
     ['FrInline', FrInline],
     ['FrStack', FrStack],
+    ['FrDisplayScale', FrDisplayScale],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
     ['FrCheckboxGroup', FrCheckboxGroup],

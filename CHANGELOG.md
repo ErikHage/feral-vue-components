@@ -297,6 +297,8 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrDisplayScale: shows what it holds larger, for a wallboard read from across a room. Its text,
+  icons and progress bars grow with the window's width; `size` is `large`, the only size so far.
 - FrColorField: a labelled field for a colour, typed as hex or picked from the swatch at its
   start, which opens a picker. A picked colour is `#rrggbb` in lower case, and text that is not
   a colour fails the field's own check. It takes FrTextField's label, `required`, `rules`,

@@ -88,6 +88,7 @@
   <fr-grid :max-columns="2"><div>Global</div></fr-grid>
   <fr-inline justify="space-between" wrap><div>Global</div></fr-inline>
   <fr-stack :max-width="480" grow-last><div>Global</div></fr-stack>
+  <fr-display-scale size="large"><p>Global</p></fr-display-scale>
   <fr-text variant="h3" weight="bold" color="danger" truncate="start">Global</fr-text>
   <fr-copy-field text="a1b2c3d4e5f6" truncate tooltip :start-length="4" />
   <fr-checkbox-group label="Crops" :options="['Basil', { label: 'Leek', value: 2 }]" />
