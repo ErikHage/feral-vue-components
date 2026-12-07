@@ -325,7 +325,9 @@ major version**. Changes users will see without the app changing anything are li
     a phone.
 28. **FrDiary:** rename `FrTimeline` to `FrDiary`, `<fr-timeline>` to `<fr-diary>`, the
     `fr-timeline` class to `fr-diary`, and the types `FrTimelineDate` and `FrTimelineDayScope` to
-    `FrDiaryDate` and `FrDiaryDayScope`.
+    `FrDiaryDate` and `FrDiaryDayScope`. `<fr-timeline>` now names a new component (see Added),
+    so a missed rename no longer fails to resolve: search for every `fr-timeline` and
+    `FrTimeline`.
 29. **FrCol:** replace `order` and `align-self` with Vuetify's classes (`order-first`,
     `align-self-center`), and `FrColAlignSelf` with `FrRowAlign`. No app uses them.
 30. **FrRow:** replace `no-gutters` with `spacing="none"`, remove `spacing="default"` and
@@ -409,6 +411,11 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrTimeline, a new component under the name FrDiary gave up: events in order down a line,
+  each marked by a dot, every one on the same side, from the `item` slot. `color` and
+  `status-label` (what the colour means, read out first) are each a key of the item or a
+  function of it; a dot with no colour is grey. `size="small"` makes it compact. Generic over the
+  items' type. The `FrTimelineItemScope` and `FrTimelineReader` types.
 - FrStamp: large words at a slight tilt inside a bordered, tinted frame, like a rubber stamp,
   from `text` or the default slot. `color` is `danger` (the default), `warning`, `success` or
   `info`. With `src` and `alt` it draws that picture through FrImage (up to `width`) with the

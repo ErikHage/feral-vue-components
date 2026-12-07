@@ -157,6 +157,7 @@ caller passes wins.
 | `FrTextarea`         | `FrFieldGroup` + `VTextarea`        | none                                                      | as `FrTextField`; `rows="3"`                                               |
 | `FrToggle`           | `VSwitch`                           | `label`, `prepend`, `append`, `thumb`, `track-true`...    | `density="compact"`                                                        |
 | `FrTooltip`          | `VTooltip`                          | `activator`, default, in place of `text`                  | none                                                                       |
+| `FrTimeline`         | `VTimeline`                         | `item`, given the item and its index                      | all on one side, from the start; small dots, grey unless `color` says      |
 | `FrTree`             | `VTreeview`                         | none                                                      | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"` |
 
 Use them by name, or everywhere once `FeralComponents` is installed:
@@ -900,6 +901,19 @@ The defaults are exported too (`frSnackbarQueueDefaults`, `frTableDefaults`, `fr
 
   ```vue
   <fr-text>Plant out once the <fr-text as="span" to="/frost-dates">last frost</fr-text> passes.</fr-text>
+  ```
+
+- **`FrTimeline`**: events in order down a line, each marked by a dot, every one on the same
+  side, its content from the `item` slot (given the `item` and its `index`). `color` gives each
+  dot's colour, a tone or a hue, and `status-label` what that colour means, such as Failed, read
+  out before the content as the colour cannot be: each is the key of a field of the item, or a
+  function of it. A dot with no colour is a soft grey. `size="small"` makes it compact. It is a
+  list, so its length is read out. Generic over the items' type, so the slot's item is typed.
+
+  ```vue
+  <fr-timeline :items="runs" :color="toneOf" status-label="outcome">
+    <template #item="{ item }">{{ item.title }}</template>
+  </fr-timeline>
   ```
 
 - **`FrDiary`**: a column of the days that have records, newest first, beside the shown

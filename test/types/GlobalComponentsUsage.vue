@@ -88,6 +88,9 @@
   <fr-diary :records="['2026-05-01']" :date-of="(day) => day">
     <template #day="{ records }">{{ records.join(', ') }}</template>
   </fr-diary>
+  <fr-timeline :items="[{ what: 'Sowed', tone: 'success' }]" color="tone" size="small">
+    <template #item="{ item }">{{ item.what }}</template>
+  </fr-timeline>
   <fr-snackbar-queue :model-value="['Global']" timeout="2000" />
   <fr-toggle :model-value="true" label="Global" />
   <fr-tooltip text="Global" location="end" />
@@ -216,6 +219,8 @@
   <fr-tabs :options="[{ title: 'No value' }]" />
   <!-- @vue-expect-error dateOf returns a date string, timestamp or Date -->
   <fr-diary :records="[1]" :date-of="(n) => n > 0" />
+  <!-- @vue-expect-error a global timeline's colour key is one of the items' fields -->
+  <fr-timeline :items="[{ what: 'Sowed' }]" color="tone" />
   <!-- @vue-expect-error displayStrategy is 'hold' or 'overflow' -->
   <fr-snackbar-queue display-strategy="stack" />
   <!-- @vue-expect-error not one of VSwitch's densities -->

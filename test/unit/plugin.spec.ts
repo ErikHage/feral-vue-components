@@ -96,6 +96,7 @@ import {
   FrSpinner,
   FrSurface,
   FrStamp,
+  FrTimeline,
   FrTable,
   FrTabs,
   FrTextarea,
@@ -584,6 +585,17 @@ describe('FeralComponents', () => {
     });
   });
 
+  it('registers FrTimeline globally, so <fr-timeline> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-timeline :items="[\'Sowed\', \'Picked\']"><template #item="{ item }">{{ item }}</template></fr-timeline>',
+    );
+
+    expect(wrapper.findAll('.fr-timeline [role="listitem"]').map((row) => row.text())).toEqual([
+      'Sowed',
+      'Picked',
+    ]);
+  });
+
   it('registers FrTree globally, so <fr-tree> resolves in templates', () => {
     const wrapper = mountGlobal(`<fr-tree :items="[{ id: 1, title: 'Global' }]" />`);
 
@@ -747,6 +759,7 @@ describe('FeralComponents', () => {
     ['FrSpinner', FrSpinner],
     ['FrSurface', FrSurface],
     ['FrStamp', FrStamp],
+    ['FrTimeline', FrTimeline],
     ['FrTable', FrTable],
     ['FrTabs', FrTabs],
     ['FrTextarea', FrTextarea],
