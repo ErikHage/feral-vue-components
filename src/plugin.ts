@@ -56,6 +56,7 @@ import { FrTimeline } from './components/FrTimeline';
 import { FrTable } from './components/FrTable';
 import { FrTabs } from './components/FrTabs';
 import { FrTile } from './components/FrTile';
+import { FrTileActions } from './components/FrTileActions';
 import { FrTextarea } from './components/FrTextarea';
 import { FrTextField } from './components/FrTextField';
 import { FrColorField } from './components/FrColorField';
@@ -160,6 +161,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrTable,
     FrTabs,
     FrTile,
+    FrTileActions,
     FrTextarea,
     FrTextField,
     FrColorField,

@@ -120,6 +120,7 @@ const catalogue: CatalogueSection[] = [
       FrDiary: 'mdi-notebook-outline',
       FrTimeline: 'mdi-timeline-outline',
       FrTile: 'mdi-square-rounded',
+      FrTileActions: 'mdi-dots-horizontal',
       FrChartFrame: 'mdi-chart-line',
       FrAccordion: 'mdi-view-agenda-outline',
       FrAccordionPanel: 'mdi-chevron-down-box-outline',

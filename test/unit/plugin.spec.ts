@@ -100,6 +100,7 @@ import {
   FrTable,
   FrTabs,
   FrTile,
+  FrTileActions,
   FrTextarea,
   FrTextField,
   FrColorField,
@@ -543,6 +544,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-tile.bg-success .d-sr-only').text()).toBe('Passed');
   });
 
+  it('registers FrTileActions globally, so <fr-tile-actions> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-tile-actions shown>Global</fr-tile-actions>');
+
+    expect(wrapper.find('span.fr-tile-actions').text()).toBe('Global');
+  });
+
   it('registers FrTextField globally, so <fr-text-field> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-text-field label="Global" />');
 
@@ -770,6 +777,7 @@ describe('FeralComponents', () => {
     ['FrTable', FrTable],
     ['FrTabs', FrTabs],
     ['FrTile', FrTile],
+    ['FrTileActions', FrTileActions],
     ['FrTextarea', FrTextarea],
     ['FrTextField', FrTextField],
     ['FrColorField', FrColorField],

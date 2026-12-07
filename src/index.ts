@@ -55,6 +55,7 @@ import type { FrTimeline } from './components/FrTimeline';
 import type { FrTable } from './components/FrTable';
 import type { FrTabs } from './components/FrTabs';
 import type { FrTile } from './components/FrTile';
+import type { FrTileActions } from './components/FrTileActions';
 import type { FrTextarea } from './components/FrTextarea';
 import type { FrTextField } from './components/FrTextField';
 import type { FrColorField } from './components/FrColorField';
@@ -224,6 +225,7 @@ export {
   type FrTilePadding,
   type FrTileVariant,
 } from './components/FrTile';
+export { FrTileActions } from './components/FrTileActions';
 export { FrTextarea } from './components/FrTextarea';
 export { FrTextField, type FrTextFieldType } from './components/FrTextField';
 export { FrColorField } from './components/FrColorField';
@@ -370,6 +372,7 @@ declare module 'vue' {
     FrTable: typeof FrTable;
     FrTabs: typeof FrTabs;
     FrTile: typeof FrTile;
+    FrTileActions: typeof FrTileActions;
     FrTextarea: typeof FrTextarea;
     FrTextField: typeof FrTextField;
     FrColorField: typeof FrColorField;

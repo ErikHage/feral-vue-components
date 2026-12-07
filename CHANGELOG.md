@@ -481,6 +481,9 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrTileActions: buttons on an FrTile, see-through until the tile is hovered or holds focus, or
+  always with `shown`. They keep their space and can still be tabbed to, and always show on a
+  screen with no hover. The FrBtns inside are text buttons in the tile's text colour.
 - FrTile: a small block filled with a colour that says something about it, such as a build's
   status, its text in the contrasting colour, or a pale tint with `variant="tonal"`.
   `status-label` reads out what the colour means. `padding` is `medium` (12px), `small` or

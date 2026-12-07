@@ -154,6 +154,7 @@ caller passes wins.
 | `FrTable`            | `VTable` in a `<div>`               | `top`, `actions`, `head`, `row`, `loading`, `empty`, `pager-*` | compact; header kept in view under a `height`; bold headings; English pager |
 | `FrTabs`             | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs joined to a surface panel; 48px, 36px with `size="small"`       |
 | `FrTile`             | `VCard`                             | default, the content                                           | filled, padded 12px, `rounded="lg"`; brightens on hover only when it acts   |
+| `FrTileActions`      | a `<span>`                          | default, the buttons                                           | see-through until the tile is hovered or focused; text `FrBtn`s             |
 | `FrTextField`        | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above                                         |
 | `FrTextarea`         | `FrFieldGroup` + `VTextarea`        | none                                                           | as `FrTextField`; `rows="3"`                                                |
 | `FrToggleSwitch`     | `VSwitch`                           | `label`                                                        | compact, primary, inset; fixed                                              |
@@ -961,6 +962,23 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
       <fr-text variant="caption" muted>{{ build.duration }}</fr-text>
     </fr-tile>
   </fr-inline>
+  ```
+
+- **`FrTileActions`**: buttons on an `FrTile`, see-through until the tile is hovered or holds
+  focus, or always shown with `shown`, such as a pin on a pinned tile. They keep their space
+  while hidden, so the tile does not change shape, and can still be tabbed to; on a screen with
+  no hover they always show. The `FrBtn`s inside are text buttons in the tile's text colour,
+  unless they say otherwise.
+
+  ```vue
+  <fr-tile color="danger" status-label="Failed">
+    <fr-inline gap="small">
+      <span>Build 39</span>
+      <fr-tile-actions :shown="pinned">
+        <fr-icon-btn icon="mdi-pin" label="Pin build 39" size="small" @click="pin" />
+      </fr-tile-actions>
+    </fr-inline>
+  </fr-tile>
   ```
 
 - **`FrDiary`**: a column of the days that have records, newest first, beside the shown
