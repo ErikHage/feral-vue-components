@@ -98,6 +98,7 @@ import {
   FrTabs,
   FrTextarea,
   FrTextField,
+  FrColorField,
   FrThemeMenu,
   FrDiary,
   FrSnackbarQueue,
@@ -520,6 +521,13 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-text-field label').text()).toBe('Global');
   });
 
+  it('registers FrColorField globally, so <fr-color-field> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-color-field id="hue" label="Global" />');
+
+    expect(wrapper.findComponent(VTextField).exists()).toBe(true);
+    expect(wrapper.find('.fr-color-field #hue-swatch').exists()).toBe(true);
+  });
+
   it('registers FrTextarea globally, so <fr-textarea> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-textarea label="Global" />');
 
@@ -666,6 +674,7 @@ describe('FeralComponents', () => {
     ['FrTabs', FrTabs],
     ['FrTextarea', FrTextarea],
     ['FrTextField', FrTextField],
+    ['FrColorField', FrColorField],
     ['FrThemeMenu', FrThemeMenu],
     ['FrDiary', FrDiary],
     ['FrSnackbarQueue', FrSnackbarQueue],

@@ -53,6 +53,7 @@ import type { FrTable } from './components/FrTable';
 import type { FrTabs } from './components/FrTabs';
 import type { FrTextarea } from './components/FrTextarea';
 import type { FrTextField } from './components/FrTextField';
+import type { FrColorField } from './components/FrColorField';
 import type { FrThemeMenu } from './components/FrThemeMenu';
 import type { FrSnackbarQueue } from './components/FrSnackbarQueue';
 import type { FrToggle } from './components/FrToggle';
@@ -186,6 +187,7 @@ export {
 } from './components/FrTabs';
 export { FrTextarea } from './components/FrTextarea';
 export { FrTextField, type FrTextFieldType } from './components/FrTextField';
+export { FrColorField } from './components/FrColorField';
 export type { FrFieldRule, FrFieldSize } from './utils/field-labelling';
 export {
   FrThemeMenu,
@@ -315,6 +317,7 @@ declare module 'vue' {
     FrTabs: typeof FrTabs;
     FrTextarea: typeof FrTextarea;
     FrTextField: typeof FrTextField;
+    FrColorField: typeof FrColorField;
     FrThemeMenu: typeof FrThemeMenu;
     FrSnackbarQueue: typeof FrSnackbarQueue;
     FrToggle: typeof FrToggle;

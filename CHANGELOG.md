@@ -297,6 +297,10 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrColorField: a labelled field for a colour, typed as hex or picked from the swatch at its
+  start, which opens a picker. A picked colour is `#rrggbb` in lower case, and text that is not
+  a colour fails the field's own check. It takes FrTextField's label, `required`, `rules`,
+  `error`, `invalid`, `hint`, `clearable`, `size`, `width` and `id`.
 - `v-fr-tooltip`: Vuetify's tooltip on any element, from its text or `{ text, location }`,
   showing nothing when there is no text. `FeralComponents` registers it; `vFrTooltip` and the
   `FrTooltipValue` and `FrTooltipLocation` types are exported.

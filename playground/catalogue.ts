@@ -87,6 +87,7 @@ const catalogue: CatalogueSection[] = [
       FrTextarea: 'mdi-form-textarea',
       FrCopyField: 'mdi-content-copy',
       FrDateRangeField: 'mdi-calendar-range',
+      FrColorField: 'mdi-palette-outline',
       FrSelect: 'mdi-form-dropdown',
       FrAutocomplete: 'mdi-text-search',
       FrFileField: 'mdi-paperclip',

@@ -111,6 +111,7 @@ caller passes wins.
 | `FrChipGroup`      | `VChipGroup` + a `VChip` per option | `option`                                                             | small tonal filter chips; one always picked unless `clearable`             |
 | `FrCodeBlock`      | a `<pre>`                           | default, the code                                                    | fixed-width, tinted, bordered, rounded; long lines wrap                    |
 | `FrCol`            | `VCol`                              | default, the content                                                 | shares the row equally unless given a span                                 |
+| `FrColorField`     | `FrFieldGroup` + `VTextField`       | none                                                                 | as `FrTextField`; a swatch opening a hex picker                            |
 | `FrContainer`      | `VContainer`                        | default, the content                                                 | fluid; `max-width` centres it; `fill-height`                               |
 | `FrDataTable`      | `VDataTable`                        | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                          |
 | `FrDateRangeField` | `FrTextField` + `VMenu`             | none                                                                 | a calendar icon; presets beside the calendar                               |
@@ -413,6 +414,17 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   renders, not only when it toggles with `v-if`. `:appear="false"`, `mode`, `group` and the rest
   pass through. It renders no element of its own, so it adds no `fr-*` class; that would land on
   your element.
+
+- **`FrColorField`**: a field for a colour, typed as hex (`#rgb` or `#rrggbb`) or picked from
+  the swatch at its start, which shows the colour once the text is one and opens a picker
+  (`<id>-swatch`, named "Pick {label}"). A picked colour is `#rrggbb` in lower case; text that is
+  not a colour says "Enter a color such as #3a7bd5" under the field. Its label, `required`,
+  `rules`, `error`, `invalid`, `hint`, `clearable`, `size`, `width` and `id` are as
+  `FrTextField`'s.
+
+  ```vue
+  <fr-color-field v-model="bed.color" label="Bed colour" required />
+  ```
 
 - **`FrFileField`**: a field for choosing files, with its label above it as `FrTextField`'s, and
   the same label, `required`, `rules`, `error`, `invalid`, `hint`, `size`, `width` and `id`
