@@ -53,13 +53,15 @@ describe('FrPage', () => {
     ).toBe(false);
   });
 
-  it("passes VContainer's props on to the container", () => {
+  it("passes FrContainer's props on to the container", () => {
+    const capped = mountWithVuetify(FrPage, { attrs: { fluid: false } });
     const wrapper = mountWithVuetify(FrPage, {
-      attrs: { fluid: false, maxWidth: 600, class: 'plants', 'data-test': 'page' },
+      attrs: { maxWidth: 600, fillHeight: true, class: 'plants', 'data-test': 'page' },
     });
 
-    expect(wrapper.classes()).not.toContain('v-container--fluid');
+    expect(capped.classes()).not.toContain('v-container--fluid');
     expect((wrapper.element as HTMLElement).style.maxWidth).toBe('600px');
+    expect(wrapper.classes()).toContain('justify-center');
     expect(wrapper.classes()).toContain('plants');
     expect(wrapper.attributes('data-test')).toBe('page');
   });

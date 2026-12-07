@@ -1,5 +1,5 @@
 import type { VNode } from 'vue';
-import type { VContainer } from 'vuetify/components/VGrid';
+import type { FrContainer } from '../FrContainer';
 import FrPageComponent from './FrPage.vue';
 
 export interface FrPageSlots {
@@ -11,9 +11,10 @@ export interface FrPageSlots {
 
 /**
  * A page: a fluid FrContainer holding an FrPageTitle (given a `title`, with the `actions` slot
- * beside it) and then the content. It takes VContainer's props, which go to the container
+ * beside it) and then the content. It takes FrContainer's props (`fluid`, `max-width`,
+ * `fill-height`), which go to the container
  */
 export const FrPage = FrPageComponent as unknown as new () => {
-  $props: InstanceType<typeof VContainer>['$props'] & { title?: string };
+  $props: InstanceType<typeof FrContainer>['$props'] & { title?: string };
   $slots: FrPageSlots;
 };

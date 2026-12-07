@@ -111,7 +111,7 @@ caller passes wins.
 | `FrChipGroup`      | `VChipGroup` + a `VChip` per option | `option`                                                             | small tonal filter chips; one always picked unless `clearable`             |
 | `FrCodeBlock`      | a `<pre>`                           | default, the code                                                    | fixed-width, tinted, bordered, rounded; long lines wrap                    |
 | `FrCol`            | `VCol`                              | default, the content                                                 | shares the row equally unless given a span                                 |
-| `FrContainer`      | `VContainer`                        | default, the content                                                 | `fluid`                                                                    |
+| `FrContainer`      | `VContainer`                        | default, the content                                                 | fluid; `max-width` centres it; `fill-height`                               |
 | `FrDataTable`      | `VDataTable`                        | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                          |
 | `FrDateRangeField` | `FrTextField` + `VMenu`             | none                                                                 | a calendar icon; presets beside the calendar                               |
 | `FrDialog`         | `VDialog` + `VCard`                 | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                             |
@@ -164,7 +164,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
   by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
@@ -547,7 +547,7 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
 
 - **`FrPage`**: a whole page: a fluid `FrContainer`, then an `FrPageTitle` given a `title` (with the
   `actions` slot beside it), then the default slot across the full width, 24px below the title.
-  VContainer's props (`max-width`, `:fluid="false"`) go to the container. On a phone (below
+  FrContainer's props (`max-width`, `:fluid="false"`, `fill-height`) go to the container. On a phone (below
   600px) neither the page nor `FrAppShell` leaves space at the sides: cards run to the edges of
   the window, and the title is inset 24px, in line with their content. Keep text in cards there.
 
@@ -575,9 +575,11 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   (`start`, `center`, `end`, `space-between`, `space-around`, `space-evenly`), rendered as
   Vuetify's utility classes. For alignment at a breakpoint, use the classes (`align-md-center`).
 
-  With `FrContainer` around them, they lay out a page. `FrContainer` is a VContainer that is fluid
-  by default, so the page fills the width at every breakpoint rather than stopping at Vuetify 4's
-  cap (1000px at `lg`); `:fluid="false"` brings the cap back, and `max-width` sets one of your own:
+  With `FrContainer` around them, they lay out a page. `FrContainer` is fluid by default, so the
+  page fills the width at every breakpoint rather than stopping at Vuetify 4's cap (1000px from
+  1145px); `:fluid="false"` brings the cap back, and `max-width` centres it at no wider than
+  that. `fill-height` makes it at least as tall as the window below the app bar, its content
+  centred down it, such as a sign-in form:
 
   ```vue
   <fr-container>
@@ -585,6 +587,10 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
       <fr-col cols="12" md="6">Left</fr-col>
       <fr-col cols="12" md="6">Right</fr-col>
     </fr-row>
+  </fr-container>
+
+  <fr-container fill-height :max-width="420">
+    <fr-card title="Sign in">...</fr-card>
   </fr-container>
   ```
 

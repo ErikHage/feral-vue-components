@@ -1,6 +1,6 @@
 import { h } from 'vue';
 import { VContainer } from 'vuetify/components';
-import { FrCol, FrContainer, frContainerDefaults, FrRow } from '../../../src';
+import { FrCol, FrContainer, FrRow } from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 describe('FrContainer', () => {
@@ -30,28 +30,39 @@ describe('FrContainer', () => {
     expect(wrapper.find('.fr-container > .body').text()).toBe('Plantings');
   });
 
-  it('is fluid by default, so a page fills the width', () => {
+  it('is fluid by default, so a page fills the width, with no style of its own', () => {
     const wrapper = mountWithVuetify(FrContainer);
 
-    expect(wrapper.findComponent(VContainer).props('fluid')).toBe(true);
     expect(wrapper.classes()).toContain('v-container--fluid');
-    expect(frContainerDefaults).toEqual({ fluid: true });
+    expect(wrapper.classes()).not.toContain('d-flex');
+    expect(wrapper.attributes('style')).toBeUndefined();
   });
 
-  it('keeps Vuetify\'s width for the breakpoint given :fluid="false"', () => {
+  it('keeps Vuetify\'s width for the screen given :fluid="false"', () => {
     const wrapper = mountWithVuetify(FrContainer, { props: { fluid: false } });
 
     expect(wrapper.classes()).not.toContain('v-container--fluid');
   });
 
-  it('passes VContainer props through', () => {
-    const wrapper = mountWithVuetify(FrContainer, {
-      props: { maxWidth: 600, tag: 'main' },
-    });
+  it.each([
+    [600, '600px'],
+    ['40rem', '40rem'],
+  ])('centres at no wider than a max-width of %s, fluid up to it', (maxWidth, css) => {
+    const wrapper = mountWithVuetify(FrContainer, { props: { maxWidth, fluid: false } });
 
-    expect(wrapper.element.tagName).toBe('MAIN');
+    expect((wrapper.element as HTMLElement).style.maxWidth).toBe(css);
     expect(wrapper.classes()).toContain('v-container--fluid');
-    expect((wrapper.element as HTMLElement).style.maxWidth).toBe('600px');
+  });
+
+  it('fills the window below the app bar, its content centred down it', () => {
+    const wrapper = mountWithVuetify(FrContainer, { props: { fillHeight: true } });
+
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['d-flex', 'flex-column', 'justify-center']),
+    );
+    expect(wrapper.attributes('style')).toContain(
+      'min-height: calc(100dvh - var(--v-layout-top, 0px) - var(--v-layout-bottom, 0px))',
+    );
   });
 
   it('holds an FrRow of FrCols', () => {
@@ -65,14 +76,15 @@ describe('FrContainer', () => {
     ]);
   });
 
-  it('passes through attributes and classes', () => {
+  it("passes through attributes and classes, but its look wins over the caller's", () => {
     const wrapper = mountWithVuetify(FrContainer, {
-      attrs: { class: 'text-center', 'data-test': 'page', id: 'plot' },
+      attrs: { class: 'text-center', 'data-test': 'page', id: 'plot', tag: 'main' },
     });
 
     expect(wrapper.classes()).toEqual(
       expect.arrayContaining(['v-container', 'fr-container', 'text-center']),
     );
     expect(wrapper.attributes()).toMatchObject({ 'data-test': 'page', id: 'plot' });
+    expect(wrapper.element.tagName).toBe('MAIN');
   });
 });

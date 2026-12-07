@@ -125,7 +125,7 @@ export {
   type FrCommandPaletteSource,
   type FrCommandPaletteSourceItem,
 } from './components/FrCommandPalette';
-export { FrContainer, frContainerDefaults } from './components/FrContainer';
+export { FrContainer } from './components/FrContainer';
 export {
   FrDataTable,
   frDataTableDefaults,

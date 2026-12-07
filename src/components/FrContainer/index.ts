@@ -1,11 +1,9 @@
-import type { VContainer } from 'vuetify/components/VGrid';
 import FrContainerComponent from './FrContainer.vue';
 
-export { frContainerDefaults } from './defaults';
-
 /**
- * A Vuetify VContainer whose default slot is its content. It accepts everything VContainer does
- * (props and its one slot, passed straight through), so it is typed as VContainer. It is fluid
- * by default: `:fluid="false"` brings back Vuetify's width for the breakpoint
+ * Holds a page's content, its one slot. It spans the full width unless `:fluid="false"`, which
+ * stops at Vuetify's width for the screen; `max-width` centres it at no wider than that, such as
+ * a sign-in form; `fill-height` makes it at least as tall as the window below the app bar, its
+ * content centred down it
  */
-export const FrContainer = FrContainerComponent as unknown as typeof VContainer;
+export const FrContainer = FrContainerComponent;

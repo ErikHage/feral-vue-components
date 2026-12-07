@@ -149,6 +149,10 @@ major version**. Changes users will see without the app changing anything are li
   longer a VRow wrapper: the breakpoint forms (`align-md`, `justify-lg`...) and `align-content`
   are no longer typed, and reach VRow's deprecated props. `'default'` is no longer a `spacing`,
   and a caller's `density` or `no-gutters` is ignored. The `FrRowAlignContent` type is removed.
+- **FrContainer has its own props:** `fluid` (still on by default), `max-width` and
+  `fill-height`. It is no longer a VContainer wrapper: `tag` and VContainer's other props are no
+  longer typed, and `frContainerDefaults` is removed. FrPage takes the same three props in place
+  of VContainer's.
 
 ### Upgrading from 0.x
 
@@ -254,9 +258,15 @@ major version**. Changes users will see without the app changing anything are li
     `density`, and replace `align-md`, `justify-lg` and the other breakpoint forms with Vuetify's
     classes (`align-md-center`). Moving raw `v-row`s over (vigilant-harvest-app has 48), expect
     the standard 12px gap.
+31. **FrContainer:** remove any use of `frContainerDefaults`. A page centred by an FrRow with
+    `justify="center"` around a single FrCol, such as feral-authentication's LoginPage and
+    voracious-appetite-app's DashboardPage, can take `max-width` instead.
 
 ### Added
 
+- FrContainer: `fill-height`, at least as tall as the window below the app bar, its content
+  centred down it, such as a sign-in form. A `max-width` keeps it fluid up to that width, so
+  Vuetify's own widths never cap it first.
 - FrConfirmationDialog: an FrDialog that asks one question. It has a required `title`, a
   `message` that screen readers read as its description, `auto-close`, and a `cancel` event that
   fires once whenever the user closes it without confirming.
