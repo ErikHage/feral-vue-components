@@ -1,7 +1,7 @@
 import { h, nextTick } from 'vue';
 import { VBtn, VListItem, VRow } from 'vuetify/components';
-import { FrTimeline } from '../../../src';
-import { dayOf, daysApart } from '../../../src/components/FrTimeline/days';
+import { FrDiary } from '../../../src';
+import { dayOf, daysApart } from '../../../src/components/FrDiary/days';
 import { mountWithVuetify } from '../helpers/mount';
 
 interface Entry {
@@ -18,16 +18,16 @@ const records: Entry[] = [
   { id: 4, date: '2026-05-09T18:30:00', text: 'Weeded' },
 ];
 
-// Acts as a parent's v-model would. FrTimeline tells v-model the shown day during setup, before
-// mount returns, so that first update finds no wrapper yet; the timeline shows the day either way
-function mountTimeline(
+// Acts as a parent's v-model would. FrDiary tells v-model the shown day during setup, before
+// mount returns, so that first update finds no wrapper yet; the diary shows the day either way
+function mountDiary(
   props: Record<string, unknown> = {},
   slots: Record<string, unknown> = {},
   attrs: Record<string, unknown> = {},
 ) {
   let wrapper: ReturnType<typeof mountWithVuetify> | undefined = undefined;
   wrapper = mountWithVuetify(
-    FrTimeline as never,
+    FrDiary as never,
     {
       props: {
         records,
@@ -43,15 +43,15 @@ function mountTimeline(
   return wrapper;
 }
 
-const dayList = (wrapper: ReturnType<typeof mountTimeline>) =>
-  wrapper.findAll('.fr-timeline .v-list .v-list-item').map((item) => item.text());
+const dayList = (wrapper: ReturnType<typeof mountDiary>) =>
+  wrapper.findAll('.fr-diary .v-list .v-list-item').map((item) => item.text());
 
-const shown = (wrapper: ReturnType<typeof mountTimeline>) => wrapper.find('h2').text();
+const shown = (wrapper: ReturnType<typeof mountDiary>) => wrapper.find('h2').text();
 
-const button = (wrapper: ReturnType<typeof mountTimeline>, text: string) =>
+const button = (wrapper: ReturnType<typeof mountDiary>, text: string) =>
   wrapper.findAllComponents(VBtn).find((btn) => btn.text() === text)!;
 
-describe('FrTimeline', () => {
+describe('FrDiary', () => {
   let warn: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
@@ -63,16 +63,16 @@ describe('FrTimeline', () => {
     warn.mockRestore();
   });
 
-  it('renders one row marked fr-timeline, listing the days with records newest first', () => {
-    const wrapper = mountTimeline();
+  it('renders one row marked fr-diary, listing the days with records newest first', () => {
+    const wrapper = mountDiary();
 
     expect(wrapper.findAllComponents(VRow)).toHaveLength(1);
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-row', 'fr-timeline']));
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-row', 'fr-diary']));
     expect(dayList(wrapper)).toEqual(['2026-05-10', '2026-05-09', '...', '2026-05-01']);
   });
 
   it('marks a gap only between days more than one apart, and the gap does nothing', () => {
-    const wrapper = mountTimeline();
+    const wrapper = mountDiary();
     const gap = wrapper.findAllComponents(VListItem)[2]!;
 
     expect(gap.text()).toBe('...');
@@ -81,7 +81,7 @@ describe('FrTimeline', () => {
 
   it('shows the newest day when v-model is empty, and tells v-model', async () => {
     const onUpdate = vi.fn();
-    const wrapper = mountTimeline({ 'onUpdate:modelValue': onUpdate });
+    const wrapper = mountDiary({ 'onUpdate:modelValue': onUpdate });
     await nextTick();
 
     expect(shown(wrapper)).toBe('2026-05-10');
@@ -90,7 +90,7 @@ describe('FrTimeline', () => {
 
   it("shows v-model's day when it has records, telling v-model nothing", async () => {
     const onUpdate = vi.fn();
-    const wrapper = mountTimeline({ modelValue: '2026-05-09', 'onUpdate:modelValue': onUpdate });
+    const wrapper = mountDiary({ modelValue: '2026-05-09', 'onUpdate:modelValue': onUpdate });
     await nextTick();
 
     expect(shown(wrapper)).toBe('2026-05-09');
@@ -101,7 +101,7 @@ describe('FrTimeline', () => {
 
   it('shows the newest day when v-model names a day without records, and tells v-model', async () => {
     const onUpdate = vi.fn();
-    const wrapper = mountTimeline({ modelValue: '2026-04-01', 'onUpdate:modelValue': onUpdate });
+    const wrapper = mountDiary({ modelValue: '2026-04-01', 'onUpdate:modelValue': onUpdate });
     await nextTick();
 
     expect(shown(wrapper)).toBe('2026-05-10');
@@ -109,7 +109,7 @@ describe('FrTimeline', () => {
   });
 
   it('shows a day when it is clicked in the list', async () => {
-    const wrapper = mountTimeline();
+    const wrapper = mountDiary();
 
     await wrapper.findAllComponents(VListItem)[3]!.trigger('click');
 
@@ -118,7 +118,7 @@ describe('FrTimeline', () => {
   });
 
   it('keeps Older and Newer neutral, not the primary of other buttons', () => {
-    const wrapper = mountTimeline();
+    const wrapper = mountDiary();
 
     for (const text of ['Older', 'Newer']) {
       expect(button(wrapper, text).classes()).not.toContain('text-primary');
@@ -126,11 +126,11 @@ describe('FrTimeline', () => {
   });
 
   it("heads the shown day in a card title's type", () => {
-    expect(mountTimeline().find('h2').classes()).toContain('text-title-large');
+    expect(mountDiary().find('h2').classes()).toContain('text-title-large');
   });
 
   it('steps between days with Older and Newer, each disabled at its end', async () => {
-    const wrapper = mountTimeline();
+    const wrapper = mountDiary();
     await nextTick();
 
     expect(button(wrapper, 'Newer').props('disabled')).toBe(true);
@@ -155,7 +155,7 @@ describe('FrTimeline', () => {
     const actions = vi.fn(({ day: shownDay }: { day: string; records: Entry[] }) =>
       h('button', { class: 'edit' }, `Edit ${shownDay}`),
     );
-    const wrapper = mountTimeline({ modelValue: '2026-05-09' }, { day, actions });
+    const wrapper = mountDiary({ modelValue: '2026-05-09' }, { day, actions });
 
     expect(wrapper.findAll('.record').map((p) => p.text())).toEqual(['Watered', 'Weeded']);
     expect(wrapper.find('h2 + .edit').text()).toBe('Edit 2026-05-09');
@@ -165,7 +165,7 @@ describe('FrTimeline', () => {
 
   it('shows the empty slot, and no day, without records', async () => {
     const onUpdate = vi.fn();
-    const wrapper = mountTimeline(
+    const wrapper = mountDiary(
       { records: [], modelValue: '2026-05-09', 'onUpdate:modelValue': onUpdate },
       { empty: () => h('p', { class: 'none' }, 'Nothing logged') },
     );
@@ -179,7 +179,7 @@ describe('FrTimeline', () => {
 
   it('reads Dates, timestamps and local date-times as the local day they fall on', () => {
     const late = new Date(2026, 4, 3, 23, 30);
-    const wrapper = mountTimeline({
+    const wrapper = mountDiary({
       records: [
         { id: 1, date: late, text: 'Date' },
         { id: 2, date: new Date(2026, 4, 4, 0, 15).getTime(), text: 'Timestamp' },
@@ -191,7 +191,7 @@ describe('FrTimeline', () => {
   });
 
   it('leaves out records whose date cannot be read', () => {
-    const wrapper = mountTimeline({
+    const wrapper = mountDiary({
       records: [...records, { id: 5, date: 'not a date', text: 'Lost' }],
     });
 
@@ -199,14 +199,14 @@ describe('FrTimeline', () => {
   });
 
   it('passes through attributes and classes', () => {
-    const wrapper = mountTimeline({}, {}, { class: 'mt-4', 'data-test': 'journal' });
+    const wrapper = mountDiary({}, {}, { class: 'mt-4', 'data-test': 'journal' });
 
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-timeline', 'mt-4']));
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['fr-diary', 'mt-4']));
     expect(wrapper.attributes('data-test')).toBe('journal');
   });
 });
 
-describe('FrTimeline days', () => {
+describe('FrDiary days', () => {
   // vitest.config.ts runs the specs in Los Angeles time, where new Date('2026-05-01') falls on
   // 30 April locally
   it('keeps a date-only string as the day it names, even west of Greenwich', () => {

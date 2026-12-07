@@ -26,6 +26,7 @@ import { FrConfirmationDialog } from './components/FrConfirmationDialog';
 import { FrContainer } from './components/FrContainer';
 import { FrDataTable } from './components/FrDataTable';
 import { FrDialog } from './components/FrDialog';
+import { FrDiary } from './components/FrDiary';
 import { FrDivider } from './components/FrDivider';
 import { FrFab } from './components/FrFab';
 import { FrFadeIn } from './components/FrFadeIn';
@@ -54,7 +55,6 @@ import { FrTabs } from './components/FrTabs';
 import { FrTextarea } from './components/FrTextarea';
 import { FrTextField } from './components/FrTextField';
 import { FrThemeMenu } from './components/FrThemeMenu';
-import { FrTimeline } from './components/FrTimeline';
 import { FrSnackbarQueue } from './components/FrSnackbarQueue';
 import { FrToggle } from './components/FrToggle';
 import { FrTooltip } from './components/FrTooltip';
@@ -110,6 +110,7 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrContainer,
   FrDataTable,
   FrDialog,
+  FrDiary,
   FrDivider,
   FrFab,
   FrFadeIn,
@@ -138,7 +139,6 @@ export const FeralComponents: Plugin = createComponentsPlugin({
   FrTextarea,
   FrTextField,
   FrThemeMenu,
-  FrTimeline,
   FrSnackbarQueue,
   FrToggle,
   FrTooltip,

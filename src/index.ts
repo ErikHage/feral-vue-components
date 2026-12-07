@@ -25,6 +25,7 @@ import type { FrConfirmationDialog } from './components/FrConfirmationDialog';
 import type { FrContainer } from './components/FrContainer';
 import type { FrDataTable } from './components/FrDataTable';
 import type { FrDialog } from './components/FrDialog';
+import type { FrDiary } from './components/FrDiary';
 import type { FrDivider } from './components/FrDivider';
 import type { FrFab } from './components/FrFab';
 import type { FrFadeIn } from './components/FrFadeIn';
@@ -53,7 +54,6 @@ import type { FrTabs } from './components/FrTabs';
 import type { FrTextarea } from './components/FrTextarea';
 import type { FrTextField } from './components/FrTextField';
 import type { FrThemeMenu } from './components/FrThemeMenu';
-import type { FrTimeline } from './components/FrTimeline';
 import type { FrSnackbarQueue } from './components/FrSnackbarQueue';
 import type { FrToggle } from './components/FrToggle';
 import type { FrTooltip } from './components/FrTooltip';
@@ -135,6 +135,7 @@ export {
 } from './components/FrDataTable';
 export { FrConfirmationDialog } from './components/FrConfirmationDialog';
 export { FrDialog, frDialogWidths, type FrDialogSize } from './components/FrDialog';
+export { FrDiary, type FrDiaryDate, type FrDiaryDayScope } from './components/FrDiary';
 export { FrDivider } from './components/FrDivider';
 export { FrFab, type FrFabColor, type FrFabLocation } from './components/FrFab';
 export { FrFadeIn } from './components/FrFadeIn';
@@ -199,7 +200,6 @@ export {
   type FrThemeMenuProps,
   type FrThemeMenuValue,
 } from './components/FrThemeMenu';
-export { FrTimeline, type FrTimelineDate, type FrTimelineDayScope } from './components/FrTimeline';
 export { FrSnackbarQueue, frSnackbarQueueDefaults } from './components/FrSnackbarQueue';
 export { FrToggle, frToggleDefaults, type FrToggleSlots } from './components/FrToggle';
 export { FrTooltip } from './components/FrTooltip';
@@ -276,6 +276,7 @@ declare module 'vue' {
     FrContainer: typeof FrContainer;
     FrDataTable: typeof FrDataTable;
     FrDialog: typeof FrDialog;
+    FrDiary: typeof FrDiary;
     FrDivider: typeof FrDivider;
     FrFab: typeof FrFab;
     FrFadeIn: typeof FrFadeIn;
@@ -304,7 +305,6 @@ declare module 'vue' {
     FrTextarea: typeof FrTextarea;
     FrTextField: typeof FrTextField;
     FrThemeMenu: typeof FrThemeMenu;
-    FrTimeline: typeof FrTimeline;
     FrSnackbarQueue: typeof FrSnackbarQueue;
     FrToggle: typeof FrToggle;
     FrTooltip: typeof FrTooltip;

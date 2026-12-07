@@ -99,7 +99,7 @@ import {
   FrTextarea,
   FrTextField,
   FrThemeMenu,
-  FrTimeline,
+  FrDiary,
   FrSnackbarQueue,
   FrToggle,
   FrTooltip,
@@ -527,12 +527,10 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-textarea textarea').exists()).toBe(true);
   });
 
-  it('registers FrTimeline globally, so <fr-timeline> resolves in templates', () => {
-    const wrapper = mountGlobal(
-      `<fr-timeline :records="['2026-05-01']" :date-of="(day) => day" />`,
-    );
+  it('registers FrDiary globally, so <fr-diary> resolves in templates', () => {
+    const wrapper = mountGlobal(`<fr-diary :records="['2026-05-01']" :date-of="(day) => day" />`);
 
-    expect(wrapper.find('.fr-timeline h2').text()).toBe('2026-05-01');
+    expect(wrapper.find('.fr-diary h2').text()).toBe('2026-05-01');
   });
 
   it('registers FrSnackbarQueue globally, so <fr-snackbar-queue> resolves in templates', () => {
@@ -669,7 +667,7 @@ describe('FeralComponents', () => {
     ['FrTextarea', FrTextarea],
     ['FrTextField', FrTextField],
     ['FrThemeMenu', FrThemeMenu],
-    ['FrTimeline', FrTimeline],
+    ['FrDiary', FrDiary],
     ['FrSnackbarQueue', FrSnackbarQueue],
     ['FrToggle', FrToggle],
     ['FrTooltip', FrTooltip],

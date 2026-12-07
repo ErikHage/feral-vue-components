@@ -1,10 +1,10 @@
-import FrTimelineComponent from './FrTimeline.vue';
+import FrDiaryComponent from './FrDiary.vue';
 
-export type { FrTimelineDate } from './days';
-export type { FrTimelineDayScope } from './types';
+export type { FrDiaryDate } from './days';
+export type { FrDiaryDayScope } from './types';
 
 /**
- * A timeline of the days that have records, newest first, beside the shown day's records. Give
+ * A diary: the days that have records, newest first, beside the shown day's records. Give
  * it `records` and `dateOf`, which reads a record's date (a date string, timestamp or Date) as the
  * local day it falls on. `v-model` holds the shown day, as YYYY-MM-DD; when it names no day with
  * records, the newest is shown and v-model told. Days more than one apart have a gap marked
@@ -12,4 +12,4 @@ export type { FrTimelineDayScope } from './types';
  * both given the `day` and its `records`; `empty` shows when there are none. Generic over the
  * records' type, so the slots' records are typed as given
  */
-export const FrTimeline = FrTimelineComponent;
+export const FrDiary = FrDiaryComponent;

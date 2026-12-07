@@ -107,7 +107,7 @@ const catalogue: CatalogueSection[] = [
       FrListItem: 'mdi-format-list-text',
       FrListHeader: 'mdi-format-list-group',
       FrTree: 'mdi-file-tree-outline',
-      FrTimeline: 'mdi-timeline-outline',
+      FrDiary: 'mdi-notebook-outline',
       FrChartFrame: 'mdi-chart-line',
       FrAccordion: 'mdi-view-agenda-outline',
       FrAccordionPanel: 'mdi-chevron-down-box-outline',

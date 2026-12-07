@@ -138,6 +138,8 @@ major version**. Changes users will see without the app changing anything are li
   props are no longer typed, and its look ignores them. `frCardDefaults` and the `FrCardSlots`
   type are removed.
 - **FrAccordion is flat**, as FrCard now is, not raised.
+- **FrTimeline is renamed FrDiary.** The tag is `<fr-diary>`, the root class `fr-diary`, and the
+  types `FrDiaryDate` and `FrDiaryDayScope`. Only the names change.
 
 ### Upgrading from 0.x
 
@@ -234,6 +236,9 @@ major version**. Changes users will see without the app changing anything are li
     below 600px, or that inset an FrPageTitle (voracious-appetite-app's 15 lines in `App.vue`).
     A page that is not an FrPage, and has text outside a card, needs its own inline padding on
     a phone.
+28. **FrDiary:** rename `FrTimeline` to `FrDiary`, `<fr-timeline>` to `<fr-diary>`, the
+    `fr-timeline` class to `fr-diary`, and the types `FrTimelineDate` and `FrTimelineDayScope` to
+    `FrDiaryDate` and `FrDiaryDayScope`.
 
 ### Added
 
@@ -338,7 +343,7 @@ major version**. Changes users will see without the app changing anything are li
 - FrCodeBlock wraps long lines instead of scrolling sideways, in a fixed-width font at 0.8rem on
   a fainter, bordered panel. Its look moved from an inline style to CSS in Vuetify's components
   layer, so a caller's utility classes, such as `pa-2`, now win over it as `style` does.
-- FrCopyField's failed state and FrTimeline's Older and Newer buttons use FrBtn's colours; they
+- FrCopyField's failed state and FrDiary's Older and Newer buttons use FrBtn's colours; they
   look the same.
 - FrDialog's default width grows from 500px to 560px.
 - FrDialog titles and subtitles wrap instead of ending in an ellipsis.

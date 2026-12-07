@@ -115,6 +115,7 @@ caller passes wins.
 | `FrDataTable`      | `VDataTable`                        | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                          |
 | `FrDateRangeField` | `FrTextField` + `VMenu`             | none                                                                 | a calendar icon; presets beside the calendar                               |
 | `FrDialog`         | `VDialog` + `VCard`                 | `activator`, default, `actions`                                      | `size="small"` (500px); primary action buttons                             |
+| `FrDiary`          | built from Fr parts                 | `day`, `actions`, `empty`                                            | none                                                                       |
 | `FrDivider`        | `VDivider`                          | default, in the middle of the line                                   | none                                                                       |
 | `FrFab`            | `VBtn`, fixed in a corner           | none                                                                 | large, raised, `rounded="lg"`, primary; 24px from the corner               |
 | `FrFadeIn`         | `VFadeTransition`                   | default, what fades                                                  | `appear`: it fades in on first render too                                  |
@@ -144,7 +145,6 @@ caller passes wins.
 | `FrTabs`           | `VTabs`                             | default, below the tabs, given the selected `tab`                    | `color="primary"`, `fixed-tabs`                                            |
 | `FrTextField`      | `FrFieldGroup` + `VTextField`       | `action`                                                             | solo, compact, rounded; label above                                        |
 | `FrTextarea`       | `FrFieldGroup` + `VTextarea`        | none                                                                 | as `FrTextField`; `rows="3"`                                               |
-| `FrTimeline`       | built from Fr parts                 | `day`, `actions`, `empty`                                            | none                                                                       |
 | `FrToggle`         | `VSwitch`                           | `label`, `prepend`, `append`, `thumb`, `track-true`...               | `density="compact"`                                                        |
 | `FrTooltip`        | `VTooltip`                          | `activator`, default, in place of `text`                             | none                                                                       |
 | `FrTree`           | `VTreeview`                         | none                                                                 | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"` |
@@ -746,7 +746,7 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   <fr-text>Plant out once the <fr-text as="span" to="/frost-dates">last frost</fr-text> passes.</fr-text>
   ```
 
-- **`FrTimeline`**: a column of the days that have records, newest first, beside the shown
+- **`FrDiary`**: a column of the days that have records, newest first, beside the shown
   day's records, with Older and Newer buttons either side of its heading. Modelled on
   vigilant-harvest-app's DayTimeline. Give it `records` and `dateOf`, which returns a record's
   date (a date string, timestamp or Date), read as the local day it falls on; a date-only string
@@ -757,12 +757,12 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   records given; `empty` shows when there are none.
 
   ```vue
-  <fr-timeline v-model="selectedDay" :records="journalEntries" :date-of="(e) => e.entryDate">
+  <fr-diary v-model="selectedDay" :records="journalEntries" :date-of="(e) => e.entryDate">
     <template #day="{ records }">
       <p v-for="entry in records" :key="entry.entryId">{{ entry.entry }}</p>
     </template>
     <template #empty><p>No entries yet.</p></template>
-  </fr-timeline>
+  </fr-diary>
   ```
 
 - **`FrSnackbarQueue`**: push messages onto its `v-model` array and it shows them as snackbars,

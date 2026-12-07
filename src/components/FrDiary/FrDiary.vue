@@ -6,16 +6,16 @@ import { FrDivider } from '../FrDivider';
 import { FrList } from '../FrList';
 import { FrListItem } from '../FrListItem';
 import { FrRow } from '../FrRow';
-import { dayOf, daysApart, type FrTimelineDate } from './days';
-import type { FrTimelineDayScope } from './types';
+import { dayOf, daysApart, type FrDiaryDate } from './days';
+import type { FrDiaryDayScope } from './types';
 
-defineOptions({ name: 'FrTimeline' });
+defineOptions({ name: 'FrDiary' });
 
 const props = defineProps<{
-  /** Everything to place on the timeline, in any order */
+  /** Everything to place in the diary, in any order */
   records: readonly Item[];
   /** A record's date: read as the local day it falls on. Records whose date can't be read are left out */
-  dateOf: (record: Item) => FrTimelineDate;
+  dateOf: (record: Item) => FrDiaryDate;
 }>();
 
 /**
@@ -26,9 +26,9 @@ const model = defineModel<string | null>({ default: null });
 
 defineSlots<{
   /** The shown day's content. Given the day and its records */
-  day?: (scope: FrTimelineDayScope<Item>) => VNode[];
+  day?: (scope: FrDiaryDayScope<Item>) => VNode[];
   /** Beside the day's heading: buttons that act on the day. Given the day and its records */
-  actions?: (scope: FrTimelineDayScope<Item>) => VNode[];
+  actions?: (scope: FrDiaryDayScope<Item>) => VNode[];
   /** Shown instead when there are no records */
   empty?: () => VNode[];
 }>();
@@ -84,7 +84,7 @@ watch(
   onto the FrRow at the root
 -->
 <template>
-  <fr-row class="fr-timeline">
+  <fr-row class="fr-diary">
     <fr-col
       cols="5"
       sm="4"

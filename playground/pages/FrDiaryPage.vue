@@ -19,7 +19,7 @@ const edited = ref('');
 </script>
 
 <template>
-  <h2 class="text-headline-small mb-4">FrTimeline</h2>
+  <h2 class="text-headline-small mb-4">FrDiary</h2>
   <p class="text-medium-emphasis mb-6">
     Modelled on vigilant-harvest-app's DayTimeline: the days with records, newest first, beside the
     shown day's records. <code>v-model</code> holds the day; the <code>day</code> and
@@ -32,7 +32,7 @@ const edited = ref('');
     }})
   </h3>
   <fr-card class="mb-6">
-    <fr-timeline id="journal" v-model="day" :records="journal" :date-of="(e) => e.entryDate">
+    <fr-diary id="journal" v-model="day" :records="journal" :date-of="(e) => e.entryDate">
       <template #actions="{ day: shown, records }">
         <fr-btn
           id="edit"
@@ -48,13 +48,13 @@ const edited = ref('');
           {{ entry.entry }}
         </p>
       </template>
-    </fr-timeline>
+    </fr-diary>
   </fr-card>
 
   <h3 class="text-body-large mb-2">No records: the empty slot</h3>
   <fr-card>
-    <fr-timeline id="empty" :records="[]" :date-of="(e: JournalEntry) => e.entryDate">
+    <fr-diary id="empty" :records="[]" :date-of="(e: JournalEntry) => e.entryDate">
       <template #empty><p id="empty-text">No entries yet.</p></template>
-    </fr-timeline>
+    </fr-diary>
   </fr-card>
 </template>

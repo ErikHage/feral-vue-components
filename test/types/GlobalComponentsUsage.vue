@@ -76,9 +76,9 @@
   <fr-tabs :options="['Details', 'History']" grow />
   <fr-text-field label="Global" clearable />
   <fr-textarea label="Global" :rows="4" auto-grow />
-  <fr-timeline :records="['2026-05-01']" :date-of="(day) => day">
+  <fr-diary :records="['2026-05-01']" :date-of="(day) => day">
     <template #day="{ records }">{{ records.join(', ') }}</template>
-  </fr-timeline>
+  </fr-diary>
   <fr-snackbar-queue :model-value="['Global']" timeout="2000" />
   <fr-toggle :model-value="true" label="Global" />
   <fr-tooltip text="Global" location="end" />
@@ -191,7 +191,7 @@
   <!-- @vue-expect-error an option object needs a value -->
   <fr-tabs :options="[{ title: 'No value' }]" />
   <!-- @vue-expect-error dateOf returns a date string, timestamp or Date -->
-  <fr-timeline :records="[1]" :date-of="(n) => n > 0" />
+  <fr-diary :records="[1]" :date-of="(n) => n > 0" />
   <!-- @vue-expect-error displayStrategy is 'hold' or 'overflow' -->
   <fr-snackbar-queue display-strategy="stack" />
   <!-- @vue-expect-error not one of VSwitch's densities -->
