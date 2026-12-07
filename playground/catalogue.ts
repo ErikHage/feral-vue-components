@@ -38,6 +38,7 @@ const catalogue: CatalogueSection[] = [
       FrSpacer: 'mdi-arrow-expand-horizontal',
       FrDivider: 'mdi-minus',
       FrSheet: 'mdi-file-outline',
+      FrScrollArea: 'mdi-arrow-up-down-bold-outline',
       FrCard: 'mdi-card-outline',
     },
   },

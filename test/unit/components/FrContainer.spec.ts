@@ -46,6 +46,7 @@ describe('FrContainer', () => {
 
   it.each([
     [600, '600px'],
+    ['600', '600px'],
     ['40rem', '40rem'],
   ])('centres at no wider than a max-width of %s, fluid up to it', (maxWidth, css) => {
     const wrapper = mountWithVuetify(FrContainer, { props: { maxWidth, fluid: false } });

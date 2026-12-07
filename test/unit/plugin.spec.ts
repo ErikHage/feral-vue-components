@@ -113,6 +113,7 @@ import {
   FrDisplayScale,
   FrOverlay,
   FrProse,
+  FrScrollArea,
   FrText,
   FrCopyField,
   FrCheckboxGroup,
@@ -620,6 +621,14 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-prose.text-body-medium > .step').text()).toBe('Dig');
   });
 
+  it('registers FrScrollArea globally, so <fr-scroll-area> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-scroll-area label="Log"><p class="line">Ok</p></fr-scroll-area>',
+    );
+
+    expect(wrapper.find('.fr-scroll-area[role="region"] > .line').text()).toBe('Ok');
+  });
+
   it('registers FrStack globally, so <fr-stack> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-stack gap="small"><div class="cell">Global</div></fr-stack>');
 
@@ -719,6 +728,7 @@ describe('FeralComponents', () => {
     ['FrDisplayScale', FrDisplayScale],
     ['FrOverlay', FrOverlay],
     ['FrProse', FrProse],
+    ['FrScrollArea', FrScrollArea],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
     ['FrCheckboxGroup', FrCheckboxGroup],

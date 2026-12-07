@@ -138,6 +138,7 @@ caller passes wins.
 | `FrProgressBar`    | `VProgressLinear`, or a `<div>`     | default, on a pill over the bar                           | primary, 4px, rounded unless `pinned`; fixed                               |
 | `FrProse`          | a `<div>`                           | default, the markup, in place of `html`                   | 14px body text, document spacing; links primary                            |
 | `FrRow`            | `VRow`                              | default, the columns                                      | columns 12px apart; `spacing="none"` puts them edge to edge                |
+| `FrScrollArea`     | a `<div>`                           | default, what scrolls                                     | scrolls past `max-height` or `height`; a region when labelled              |
 | `FrSelect`         | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                     | as `FrTextField`; menu `<id>-menu`                                         |
 | `FrSkeleton`       | `VSkeletonLoader`                   | none                                                      | a line of text; a status named Loading; fixed                              |
 | `FrSlider`         | `FrFieldGroup` + `VSlider`          | none                                                      | compact, primary, label above; fixed                                       |
@@ -701,6 +702,18 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
   `'auto'` to fit its content, or a bare attribute (`md`) to share the row equally from there.
   Unset, columns share the row equally. To reorder columns, use Vuetify's classes
   (`order-md-first`).
+
+- **`FrScrollArea`**: scrolls its content within it: across when it is wider, such as a chart
+  drawn at a fixed width, and down past `max-height`, or past `height` when it should be that
+  tall whatever it holds, such as a conversation above its question field. Both take pixels or
+  any CSS length, such as `70vh`. `label` names it as a region and puts it in the tab order, so a
+  keyboard can reach it and scroll it.
+
+  ```vue
+  <fr-scroll-area max-height="75vh" label="Day timeline">
+    <timeline-entry v-for="item in items" :key="item.id" :item="item" />
+  </fr-scroll-area>
+  ```
 
 - **`FrSelect`**: a field that picks from a menu of `options`, with its label above it as
   `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`, `icon`,

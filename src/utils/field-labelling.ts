@@ -1,6 +1,7 @@
 import { computed, type PropType, type Ref, useAttrs, useId } from 'vue';
 import type { ValidationRule } from 'vuetify';
 import type { FrFieldGroupIconColor } from '../components/FrFieldGroup/types';
+import { cssLength } from './css-length';
 
 /** A Vuetify validation rule: a function of the value giving true, or the message to show */
 export type FrFieldRule = ValidationRule;
@@ -120,9 +121,4 @@ export function useFieldLabelling(
   });
 
   return { fieldId, groupAttrs, fieldAttrs };
-}
-
-/** A bare number, even written as a string such as width="320", is in pixels */
-function cssLength(value: number | string): string {
-  return /^\d+(\.\d+)?$/.test(String(value)) ? `${value}px` : String(value);
 }

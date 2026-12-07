@@ -381,6 +381,9 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrScrollArea: scrolls its content within it, across when it is wider and down past
+  `max-height`, or `height` when it should be that tall whatever it holds; `label` names it as a
+  region and puts it in the tab order, so it can be scrolled by keyboard.
 - FrProse: written instructions in plain markup (headings, paragraphs, lists, links, code, keys,
   quotes, tables and images), spaced and indented like a document, so a page writes the words
   without classes; `variant` for 16px body text, and `html` for trusted markup such as markdown
@@ -548,6 +551,8 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Fixed
 
+- FrContainer's `max-width` written as a string of digits, such as `max-width="600"`, is in
+  pixels, as a number is. It was passed on as it is, which CSS ignores.
 - The app shell's menus, drawer and command palette use Vuetify 4's type classes. The MD2
   classes they used before have no styles in Vuetify 4.
 - The clear button of FrTextField and FrDateRangeField is named "Clear" and the field's label

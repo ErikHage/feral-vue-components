@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, type VNode } from 'vue';
 import { VContainer } from 'vuetify/components/VGrid';
+import { cssLength } from '../../utils/css-length';
 
 // The caller's attributes are bound before the look, so the look wins over them
 defineOptions({ name: 'FrContainer', inheritAttrs: false });
@@ -27,10 +28,6 @@ const style = computed(() => ({
     ? { minHeight: 'calc(100dvh - var(--v-layout-top, 0px) - var(--v-layout-bottom, 0px))' }
     : {}),
 }));
-
-function cssLength(value: number | string): string {
-  return typeof value === 'number' ? `${value}px` : value;
-}
 </script>
 
 <!--
