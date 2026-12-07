@@ -1,10 +1,11 @@
 <template>
   <h2 class="text-headline-small mb-4">FrCol</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VCol</code>; its default slot is the column's content. No defaults: the grid props
-    (<code>cols</code>, <code>sm</code>, <code>md</code>, <code>offset</code>...) pass through,
-    while <code>order</code> (also <code>order-md</code>...) and <code>align-self</code> become
-    Vuetify's utility classes. Resize the window to see the breakpoints.
+    A column of an <code>FrRow</code>; its default slot is the column's content. <code>cols</code>,
+    <code>sm</code>, <code>md</code>, <code>lg</code> and <code>xl</code> say how many of the 12
+    columns it spans from that screen size up: 1 to 12, <code>auto</code> to fit its content, or a
+    bare attribute to share the row equally. Unset, columns share the row equally. Resize the window
+    to see the breakpoints.
   </p>
   <h3 class="text-body-large mb-2">cols="12" md="6" lg="3"</h3>
   <fr-row class="mb-6">
@@ -12,12 +13,10 @@
       <fr-card :title="`Column ${n}`">FrCards in FrCols.</fr-card>
     </fr-col>
   </fr-row>
-  <h3 class="text-body-large mb-2">Auto widths, an offset and an order</h3>
+  <h3 class="text-body-large mb-2">Equal, auto and fixed widths</h3>
   <fr-row>
     <fr-col><fr-code-block class="ma-0">fr-col</fr-code-block></fr-col>
-    <fr-col cols="4" offset="1" order="first">
-      <fr-code-block class="ma-0">cols 4, offset 1, order first</fr-code-block>
-    </fr-col>
-    <fr-col><fr-code-block class="ma-0">fr-col</fr-code-block></fr-col>
+    <fr-col cols="auto"><fr-code-block class="ma-0">cols auto</fr-code-block></fr-col>
+    <fr-col cols="4"><fr-code-block class="ma-0">cols 4</fr-code-block></fr-col>
   </fr-row>
 </template>

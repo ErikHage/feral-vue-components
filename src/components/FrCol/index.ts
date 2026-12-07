@@ -1,18 +1,10 @@
-import type { VCol } from 'vuetify/components/VGrid';
 import FrColComponent from './FrCol.vue';
-import type { FrColPlacementProps, frColPlacementProps } from './placement';
 
-export type { FrColAlignSelf } from './placement';
-
-/** VCol's props, less the placement props FrCol declares as its own */
-type VColProps = Omit<InstanceType<typeof VCol>['$props'], keyof typeof frColPlacementProps>;
+export type { FrColSpan } from './span';
 
 /**
- * A Vuetify VCol whose default slot is the column's content. It takes `order` (also at sm and up,
- * `order-md`...) and `align-self`, and renders them as Vuetify's utility classes. Every other VCol
- * prop passes through. It sets no defaults
+ * A column of an FrRow, its one slot the content. `cols`, `sm`, `md`, `lg` and `xl` say how many
+ * of the row's 12 columns it spans, from that screen size up: 1 to 12, `'auto'` to fit its
+ * content, or `true` to share the row equally. Unset, columns share the row equally
  */
-export const FrCol = FrColComponent as unknown as new () => {
-  $props: VColProps & FrColPlacementProps;
-  $slots: InstanceType<typeof VCol>['$slots'];
-};
+export const FrCol = FrColComponent;

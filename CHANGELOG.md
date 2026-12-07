@@ -140,6 +140,11 @@ major version**. Changes users will see without the app changing anything are li
 - **FrAccordion is flat**, as FrCard now is, not raised.
 - **FrTimeline is renamed FrDiary.** The tag is `<fr-diary>`, the root class `fr-diary`, and the
   types `FrDiaryDate` and `FrDiaryDayScope`. Only the names change.
+- **FrCol has its own props:** `cols`, `sm`, `md`, `lg` and `xl`, each a span of 1 to 12,
+  `'auto'` or `true`, typed as `FrColSpan`; a span outside them warns. It is no longer a VCol
+  wrapper: `order` (and `order-md`...), `align-self`, `offset`, `xxl` and fractions such as
+  `'2/5'` are no longer typed. They still reach VCol, where `order` and `align-self` are
+  deprecated. The `FrColAlignSelf` type is removed.
 
 ### Upgrading from 0.x
 
@@ -239,6 +244,8 @@ major version**. Changes users will see without the app changing anything are li
 28. **FrDiary:** rename `FrTimeline` to `FrDiary`, `<fr-timeline>` to `<fr-diary>`, the
     `fr-timeline` class to `fr-diary`, and the types `FrTimelineDate` and `FrTimelineDayScope` to
     `FrDiaryDate` and `FrDiaryDayScope`.
+29. **FrCol:** replace `order` and `align-self` with Vuetify's classes (`order-first`,
+    `align-self-center`), and `FrColAlignSelf` with `FrRowAlign`. No app uses them.
 
 ### Added
 

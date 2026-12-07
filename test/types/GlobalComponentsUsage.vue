@@ -138,8 +138,8 @@
   <fr-chip variant="not-a-variant" />
   <!-- @vue-expect-error chips in a group are x-small, small or large -->
   <fr-chip-group :options="['Tall']" size="tag" />
-  <!-- @vue-expect-error align-self is one of VCol's alignments -->
-  <fr-col align-self="sideways" />
+  <!-- @vue-expect-error a global column spans no more than the row's 12 -->
+  <fr-col cols="13" />
   <!-- @vue-expect-error spacing is 'default' or 'none' -->
   <fr-row spacing="huge" />
   <!-- @vue-expect-error fluid is a boolean -->

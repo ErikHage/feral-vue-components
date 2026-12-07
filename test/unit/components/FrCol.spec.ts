@@ -30,87 +30,49 @@ describe('FrCol', () => {
     expect(wrapper.find('.fr-col > .body').text()).toBe('Tomatoes');
   });
 
-  it('passes the grid props through to their classes', () => {
+  it('spans the columns given at each screen size', () => {
     const wrapper = mountWithVuetify(FrCol, {
-      props: { cols: 12, md: 6, lg: 4, offsetMd: 1, order: 2, alignSelf: 'center' },
+      props: { cols: 12, sm: '8', md: 6, lg: 4, xl: 3 },
     });
 
     expect(wrapper.classes()).toEqual(
       expect.arrayContaining([
         'v-col--cols-12',
+        'v-col--cols-sm-8',
         'v-col--cols-md-6',
         'v-col--cols-lg-4',
-        'v-col--offset-md-1',
-        'order-2',
-        'align-self-center',
+        'v-col--cols-xl-3',
       ]),
     );
   });
 
-  it.each([
-    [2, 'order-2'],
-    ['12', 'order-12'],
-    [0, 'order-0'],
-    ['first', 'order-first'],
-    ['last', 'order-last'],
-  ])('renders order %s as the %s class, with no stray order-- class', (order, className) => {
-    const wrapper = mountWithVuetify(FrCol, { props: { order } });
+  it("fits its content with 'auto', and shares the row from a size up with true", () => {
+    const wrapper = mountWithVuetify(FrCol, { props: { cols: 'auto', md: true } });
 
-    expect(wrapper.classes()).toContain(className);
-    expect(wrapper.classes().filter((name) => name.startsWith('order--'))).toEqual([]);
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-col--cols-auto', 'v-col--md']));
   });
 
-  it.each(['Sm', 'Md', 'Lg', 'Xl', 'Xxl'])('renders the %s order class', (breakpoint) => {
-    const wrapper = mountWithVuetify(FrCol, { props: { [`order${breakpoint}`]: 'last' } });
+  it('reads a bare attribute, such as sm, as true', () => {
+    const wrapper = mountWithVuetify(FrCol, { attrs: { sm: '' } });
 
-    expect(wrapper.classes()).toContain(`order-${breakpoint.toLowerCase()}-last`);
+    expect(wrapper.findComponent(VCol).props('sm')).toBe(true);
+    expect(wrapper.classes()).toContain('v-col--sm');
   });
 
-  it.each(['auto', 'start', 'end', 'center', 'baseline', 'stretch'] as const)(
-    'renders align-self %s as its class',
-    (alignSelf) => {
-      const wrapper = mountWithVuetify(FrCol, { props: { alignSelf } });
+  it('shares the row equally with no span given', () => {
+    const wrapper = mountWithVuetify(FrCol);
 
-      expect(wrapper.classes()).toContain(`align-self-${alignSelf}`);
-    },
-  );
-
-  it('gives VCol none of its deprecated order or align-self props', () => {
-    const names = ['order', 'orderSm', 'orderMd', 'orderLg', 'orderXl', 'orderXxl'];
-    const wrapper = mountWithVuetify(FrCol, {
-      props: { ...Object.fromEntries(names.map((name) => [name, 1])), alignSelf: 'end' },
-    });
-    const colProps: Record<string, unknown> = wrapper.findComponent(VCol).props();
-
-    for (const name of [...names, 'alignSelf']) expect(colProps[name], name).toBeNull();
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['order-1', 'order-xxl-1', 'align-self-end']),
-    );
+    expect(wrapper.classes().filter((name) => name.startsWith('v-col--'))).toEqual([]);
   });
 
-  it('renders no order or align-self class without the props, or for an empty order', () => {
-    const bare = mountWithVuetify(FrCol);
-    const empty = mountWithVuetify(FrCol, { props: { order: '' } });
-
-    for (const wrapper of [bare, empty]) {
-      expect(wrapper.classes().filter((name) => /^(order|align-self)-/.test(name))).toEqual([]);
-    }
-  });
-
-  it('warns about an align-self Vuetify has no class for, as VCol did', () => {
-    // @ts-expect-error not one of the align-self values, on purpose
-    mountWithVuetify(FrCol, { props: { alignSelf: 'sideways' } });
+  it.each([0, 13, 'wide', false])('warns about a span of %s', (span) => {
+    // @ts-expect-error not a span, on purpose
+    mountWithVuetify(FrCol, { props: { cols: span } });
 
     const [message] = warn.mock.calls.map((call: unknown[]) => String(call[0]));
     warn.mockClear();
 
-    expect(message).toContain('custom validator check failed for prop "alignSelf"');
-  });
-
-  it('renders as another tag', () => {
-    const wrapper = mountWithVuetify(FrCol, { props: { tag: 'section' } });
-
-    expect(wrapper.element.tagName).toBe('SECTION');
+    expect(message).toContain('custom validator check failed for prop "cols"');
   });
 
   it('sits in a VRow beside VCols', () => {
@@ -123,12 +85,14 @@ describe('FrCol', () => {
     expect(wrapper.findAll('.v-row > .v-col').map((col) => col.text())).toEqual(['A', 'B']);
   });
 
-  it('passes through attributes and classes', () => {
+  it("passes through attributes and classes, but its spans win over the caller's", () => {
     const wrapper = mountWithVuetify(FrCol, {
+      props: { cols: 6 },
       attrs: { class: 'plot-col', 'data-test': 'col', id: 'plot' },
     });
 
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-col', 'fr-col', 'plot-col']));
     expect(wrapper.attributes()).toMatchObject({ 'data-test': 'col', id: 'plot' });
+    expect(wrapper.classes()).toContain('v-col--cols-6');
   });
 });

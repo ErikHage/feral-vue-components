@@ -116,7 +116,7 @@ export {
   type FrChipGroupSlots,
 } from './components/FrChipGroup';
 export { FrCodeBlock } from './components/FrCodeBlock';
-export { FrCol, type FrColAlignSelf } from './components/FrCol';
+export { FrCol, type FrColSpan } from './components/FrCol';
 export {
   FrCommandPalette,
   type FrCommandPaletteItem,

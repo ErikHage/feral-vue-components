@@ -110,7 +110,7 @@ caller passes wins.
 | `FrChip`           | `VChip`                             | default, in place of `label`                                         | a tonal pill, standard size, neutral unless `color` is set; fixed          |
 | `FrChipGroup`      | `VChipGroup` + a `VChip` per option | `option`                                                             | small tonal filter chips; one always picked unless `clearable`             |
 | `FrCodeBlock`      | a `<pre>`                           | default, the code                                                    | fixed-width, tinted, bordered, rounded; long lines wrap                    |
-| `FrCol`            | `VCol`                              | default, the content                                                 | none                                                                       |
+| `FrCol`            | `VCol`                              | default, the content                                                 | shares the row equally unless given a span                                 |
 | `FrContainer`      | `VContainer`                        | default, the content                                                 | `fluid`                                                                    |
 | `FrDataTable`      | `VDataTable`                        | `top`, `actions`, `item.<key>`, `header.<key>`, `no-data`, `loading` | `density="compact"`, `hover`; a padded header bar                          |
 | `FrDateRangeField` | `FrTextField` + `VMenu`             | none                                                                 | a calendar icon; presets beside the calendar                               |
@@ -590,10 +590,11 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   </fr-container>
   ```
 
-- **`FrCol`**: takes `order` (also at a breakpoint, `order-md`...) and `align-self`, and renders
-  them as Vuetify's utility classes (`order-first`, `order-md-2`, `align-self-center`) rather than
-  passing them to VCol, which deprecates them in Vuetify 4. `order` has a class for 0 to 12,
-  `first` and `last`. Every other VCol prop (`cols`, `md`, `offset`...) passes through.
+- **`FrCol`**: a column of an `FrRow`. `cols`, `sm`, `md`, `lg` and `xl` say how many of the
+  row's 12 columns it spans from that screen size up (600, 840, 1145 and 1545px): 1 to 12,
+  `'auto'` to fit its content, or a bare attribute (`md`) to share the row equally from there.
+  Unset, columns share the row equally. To reorder columns, use Vuetify's classes
+  (`order-md-first`).
 
 - **`FrSelect`**: a field that picks from a menu of `options`, with its label above it as
   `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`, `icon`,

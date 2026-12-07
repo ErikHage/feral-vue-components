@@ -1,23 +1,45 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import type { VNode } from 'vue';
 import { VCol } from 'vuetify/components/VGrid';
-import { frColPlacementProps, placementClasses } from './placement';
+import { GRID_SPAN } from './span';
 
-defineOptions({ name: 'FrCol' });
+// The caller's attributes are bound before the spans, so the spans win over them
+defineOptions({ name: 'FrCol', inheritAttrs: false });
 
-// The placement props are declared so they stop here: Vuetify 4 deprecates them on VCol, so FrCol
-// renders their utility classes itself rather than relying on VCol to
-const placement = defineProps(frColPlacementProps);
+// A column of an FrRow: how many of the 12 grid columns it spans, from the smallest screens up, or
+// auto to fit its content. Unset, columns share the row equally
+const props = defineProps({
+  /** The span on every screen, unless a larger screen's span is given */
+  cols: GRID_SPAN,
+  /** The span from 600px up */
+  sm: GRID_SPAN,
+  /** The span from 840px up */
+  md: GRID_SPAN,
+  /** The span from 1145px up */
+  lg: GRID_SPAN,
+  /** The span from 1545px up */
+  xl: GRID_SPAN,
+});
 
-const classes = computed(() => ['fr-col', ...placementClasses(placement)]);
+defineSlots<{
+  /** The column's content */
+  default?: () => VNode[];
+}>();
 </script>
 
 <!--
-  The caller's other attributes (cols, sm, md, lg, offset...) fall through onto VCol. Its one slot
-  is the column's content
+  One VCol, marked fr-col. The caller's other attributes (class, id...) go on it first
 -->
 <template>
-  <v-col :class="classes">
+  <v-col
+    v-bind="$attrs"
+    class="fr-col"
+    :cols="props.cols"
+    :sm="props.sm"
+    :md="props.md"
+    :lg="props.lg"
+    :xl="props.xl"
+  >
     <slot />
   </v-col>
 </template>

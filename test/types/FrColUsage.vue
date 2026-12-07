@@ -1,20 +1,19 @@
 <!--
-  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get VCol's types, and
-  FrCol's own order and align-self, on an imported FrCol. GlobalComponentsUsage.vue covers the
-  global registration
+  Never run: vue-tsc checks it during `npm run typecheck`, to prove consumers get FrCol's spans on
+  an imported FrCol. GlobalComponentsUsage.vue covers the global registration
 -->
 <script setup lang="ts">
-import { FrCol } from '../../src';
+import { FrCol, FrRow } from '../../src';
 </script>
 
 <template>
-  <v-row>
-    <fr-col cols="12" md="6" :lg="4" offset-md="1" align-self="center">Content</fr-col>
-    <fr-col order="first" :order-md="2" order-xxl="last">Ordered</fr-col>
-  </v-row>
+  <fr-row>
+    <fr-col cols="12" md="6" :lg="4" xl="auto">Content</fr-col>
+    <fr-col :sm="true" class="text-center">Shares the row</fr-col>
+  </fr-row>
 
-  <!-- @vue-expect-error align-self is one of VCol's alignments -->
-  <fr-col align-self="sideways" />
-  <!-- @vue-expect-error order is a column position, not an object -->
-  <fr-col :order="{}" />
+  <!-- @vue-expect-error a span runs from 1 to 12 columns -->
+  <fr-col :cols="13" />
+  <!-- @vue-expect-error a span is never written as a word other than auto -->
+  <fr-col md="half" />
 </template>
