@@ -184,8 +184,8 @@
   <fr-select size="x-large" />
   <!-- @vue-expect-error a global skeleton's variant is one of its shapes -->
   <fr-skeleton variant="table" />
-  <!-- @vue-expect-error not one of VSlider's densities -->
-  <fr-slider density="tight" />
+  <!-- @vue-expect-error a global slider's value is a number -->
+  <fr-slider model-value="40" />
   <!-- @vue-expect-error tag is an element's name -->
   <fr-spacer :tag="3" />
   <!-- @vue-expect-error not one of VProgressCircular's shapes -->

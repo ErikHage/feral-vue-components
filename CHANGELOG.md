@@ -209,6 +209,13 @@ major version**. Changes users will see without the app changing anything are li
   `type` is ignored, and `loading`, `boilerplate` and its other props are no longer typed. It no
   longer wraps content: its default slot is gone, so show it in place of the content with
   `v-if`. It is announced as a status named "Loading", not as an alert.
+- **FrSlider has its own props:** `v-model`, `min`, `max`, `step`, `ticks`, `color`, `disabled`,
+  `readonly`, `id` and the labelled fields' `label`, `description`, `label-icon`,
+  `label-icon-color`, `label-size` and `width`, and the `end` event. It is no longer typed as
+  VSlider: `thumb-label`, `show-ticks`, `density` and its other props are dropped, and its slots
+  (`label`, `prepend`, `append`, `thumb-label`, `tick-label`) are gone. Its label sits above it,
+  as every feral field's, not before the track. It is `primary`, and its ticks show whenever
+  `ticks` is given. `frSliderDefaults` and `FrSliderSlots` are removed.
 
 ### Upgrading from 0.x
 
@@ -369,9 +376,14 @@ major version**. Changes users will see without the app changing anything are li
     its `max-width="600"` becomes `width="600"`. A skeleton wrapping content with `:loading`
     becomes a `v-if` on the skeleton and a `v-else` on the content. A `list-item@3` becomes
     `variant="list" :rows="3"`.
+44. **FrSlider:** drop `show-ticks` (ticks show whenever `ticks` is given), `thumb-label` and
+    `density`. Move anything in its slots out beside it. No app uses FrSlider.
 
 ### Added
 
+- FrSlider: the labelled fields' `description`, `label-icon` and `width`; labelled `ticks` read
+  out by their labels, such as Two rather than 2; and the `FrSliderColor` and `FrSliderTicks`
+  types.
 - FrSkeleton: `rows`, stacking the shape, such as a list's; `label`, what is loading, for
   assistive technology; and the `FrSkeletonVariant` type.
 - FrProgressBar: `segments`, parts of one whole side by side, such as the phases of a run, each

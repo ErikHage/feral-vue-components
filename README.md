@@ -139,7 +139,7 @@ caller passes wins.
 | `FrRow`            | `VRow`                              | default, the columns                                      | columns 12px apart; `spacing="none"` puts them edge to edge                |
 | `FrSelect`         | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                     | as `FrTextField`; menu `<id>-menu`                                         |
 | `FrSkeleton`       | `VSkeletonLoader`                   | none                                                      | a line of text; a status named Loading; fixed                              |
-| `FrSlider`         | `VSlider`                           | `label`, `prepend`, `append`, `thumb-label`, `tick-label` | `density="compact"`                                                        |
+| `FrSlider`         | `FrFieldGroup` + `VSlider`          | none                                                      | compact, primary, label above; fixed                                       |
 | `FrSnackbarQueue`  | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message    | `rounded="lg"`, `closable`                                                 |
 | `FrSpacer`         | `VSpacer`                           | default, rarely used                                      | none                                                                       |
 | `FrSheet`          | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
@@ -167,7 +167,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frSheetDefaults`, `frSliderDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
   by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
@@ -716,16 +716,23 @@ The defaults are exported too (`frSheetDefaults`, `frSliderDefaults`, `frSnackba
   <fr-skeleton v-else variant="article" width="600" class="mx-auto" />
   ```
 
-- **`FrSlider`**: a slider for a number between `min` and `max` (0 and 100 by default), compact
-  by default. Its slots are passed on only when given: `label` in place of the `label` prop,
-  `prepend` and `append` either side, `thumb-label` for the bubble over the thumb (with
-  `thumb-label`), given the value, and `tick-label` for each tick's label (with `show-ticks` and
-  `ticks`), given the tick and its index. `step`, `color`, `disabled` and the rest pass through.
+- **`FrSlider`**: picks a number between `min` and `max` (0 and 100 unset) in `step`s, by
+  dragging or with the arrow keys. Its label sits above it, as `FrTextField`'s, with the same
+  `label`, `description`, `label-icon`, `label-icon-color`, `label-size`, `width` and `id`
+  props, and the thumb is named by it. It reports the value through `v-model` as it moves, and
+  with `end` once let go, such as to save it. `ticks` marks values along the track: an array of
+  values, or an object of value to label, whose labels show under the track and are read out for
+  the value. Compact and `primary`; `color` takes a tone or hue.
 
   ```vue
-  <fr-slider v-model="spacing" :min="10" :max="90" :step="5" label="Spacing" thumb-label>
-    <template #thumb-label="{ modelValue }">{{ modelValue }} cm</template>
-  </fr-slider>
+  <fr-slider v-model="spacing" label="Spacing" :min="10" :max="90" :step="5" @end="save" />
+  <fr-slider
+    v-model="size"
+    label="Bed size"
+    :min="1"
+    :max="3"
+    :ticks="{ 1: 'Small', 2: 'Medium', 3: 'Large' }"
+  />
   ```
 
 - **`FrSpacer`**: an empty element that grows to fill the free space in a flex row, pushing what

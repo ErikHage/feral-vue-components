@@ -1,85 +1,65 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const volume = ref(40);
 const spacing = ref(30);
-const sun = ref(1);
-const sunTicks = { 0: 'Shade', 1: 'Part sun', 2: 'Full sun' };
+const saved = ref<number>();
+const size = ref(2);
+const sizes = { 1: 'Small', 2: 'Medium', 3: 'Large' };
 </script>
 
 <template>
   <h2 class="text-headline-small mb-4">FrSlider</h2>
   <p class="text-medium-emphasis mb-6">
-    Wraps <code>VSlider</code>. Default: <code>density="compact"</code>. Its slots are passed on
-    only when given: <code>label</code>, <code>prepend</code>, <code>append</code>,
-    <code>thumb-label</code> and <code>tick-label</code>.
+    A number between <code>min</code> and <code>max</code>, its label above it as every feral
+    field's. Compact and primary.
   </p>
   <fr-row>
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">
-        Label prop, step 1 (value: <span id="volume">{{ volume }}</span>)
-      </h3>
-      <fr-slider id="plain" v-model="volume" :step="1" label="Water" />
-    </fr-col>
-    <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">
-        Prepend and append buttons, thumb-label slot (spacing:
-        <span id="spacing">{{ spacing }}</span> cm)
+        Spacing <span id="spacing">{{ spacing }}</span>, saved on end
+        <span id="saved">{{ saved ?? '-' }}</span>
       </h3>
       <fr-slider
         id="spacing-slider"
         v-model="spacing"
+        label="Spacing"
+        description="In centimetres"
         :min="10"
         :max="90"
         :step="5"
-        thumb-label="always"
-        color="success"
-      >
-        <template #prepend>
-          <fr-btn
-            icon="mdi-minus"
-            variant="text"
-            size="small"
-            aria-label="Less"
-            @click="spacing = Math.max(10, spacing - 5)"
-          />
-        </template>
-        <template #append>
-          <fr-btn
-            icon="mdi-plus"
-            variant="text"
-            size="small"
-            aria-label="More"
-            @click="spacing = Math.min(90, spacing + 5)"
-          />
-        </template>
-        <template #thumb-label="{ modelValue }">{{ modelValue }} cm</template>
-      </fr-slider>
+        @end="saved = $event"
+      />
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">
-        Ticks with the tick-label and label slots (sun: <span id="sun">{{ sun }}</span>)
-      </h3>
+      <h3 class="text-body-large mb-2">Labelled ticks (size {{ size }})</h3>
       <fr-slider
-        id="sun-slider"
-        v-model="sun"
-        :max="2"
-        :step="1"
-        :ticks="sunTicks"
-        show-ticks="always"
-        class="px-4"
-      >
-        <template #label><fr-icon icon="mdi-weather-sunny" start />Sun</template>
-        <template #tick-label="{ tick }">
-          <span :class="{ 'text-warning font-weight-bold': tick.value === sun }">
-            {{ tick.label }}
-          </span>
-        </template>
-      </fr-slider>
+        id="size-slider"
+        v-model="size"
+        label="Bed size"
+        label-icon="mdi-ruler"
+        :min="1"
+        :max="3"
+        :ticks="sizes"
+        color="success"
+      />
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Overridden: density="default", disabled</h3>
-      <fr-slider id="disabled" :model-value="60" density="default" label="Locked" disabled />
+      <h3 class="text-body-large mb-2">Plain ticks, 320px wide</h3>
+      <fr-slider
+        id="ticks-slider"
+        :model-value="50"
+        label="Fill"
+        :ticks="[0, 25, 50, 75, 100]"
+        :step="25"
+        width="320"
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <h3 class="text-body-large mb-2">Disabled, beside a text field</h3>
+      <fr-inline>
+        <fr-text-field label="Name" model-value="Bed 1" />
+        <fr-slider :model-value="40" label="Shade" disabled />
+      </fr-inline>
     </fr-col>
   </fr-row>
 </template>

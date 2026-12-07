@@ -1,34 +1,12 @@
-import type { VNode } from 'vue';
-import type { VSlider } from 'vuetify/components/VSlider';
 import FrSliderComponent from './FrSlider.vue';
 
-export { frSliderDefaults } from './defaults';
-
-type VSliderInstance = InstanceType<typeof VSlider>;
-type VSliderProps = VSliderInstance['$props'];
-// Vuetify doesn't export its slot types, so they are read off VSlider's own $slots
-type Scope<Name extends keyof VSliderInstance['$slots']> = Parameters<
-  NonNullable<VSliderInstance['$slots'][Name]>
->[0];
-
-export interface FrSliderSlots {
-  /** The label's content, in place of the `label` prop */
-  label?: (scope: Scope<'label'>) => VNode[];
-  /** Before the slider, after its label: an icon, a button */
-  prepend?: (scope: Scope<'prepend'>) => VNode[];
-  /** After the slider: an icon, a button, the value */
-  append?: (scope: Scope<'append'>) => VNode[];
-  /** The bubble over the thumb (with `thumb-label`), in place of the value. Gets the value */
-  'thumb-label'?: (scope: Scope<'thumb-label'>) => VNode[];
-  /** Each tick's label (with `show-ticks` and `ticks`). Gets the tick and its index */
-  'tick-label'?: (scope: Scope<'tick-label'>) => VNode[];
-}
+export type { FrSliderColor, FrSliderTicks } from './types';
 
 /**
- * A Vuetify VSlider, compact by default, with its content slots: `label`, `prepend`, `append`,
- * `thumb-label` and `tick-label`. It accepts every VSlider prop and event
+ * Picks a number between `min` and `max` (0 and 100 unset) in `step`s by dragging or with the
+ * arrow keys, with its label above it as every feral field's (`label`, `description`,
+ * `label-icon`, `width`). It reports the value through `v-model` as it moves, and with `end` once
+ * let go. `ticks` marks values along the track; given as an object of value to label, the labels
+ * show under the track and are read out for the value. `color` is primary unset
  */
-export const FrSlider = FrSliderComponent as unknown as new () => {
-  $props: VSliderProps;
-  $slots: FrSliderSlots;
-};
+export const FrSlider = FrSliderComponent;

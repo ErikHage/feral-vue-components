@@ -482,7 +482,7 @@ describe('FeralComponents', () => {
     const wrapper = mountGlobal('<fr-slider label="Global" />');
 
     expect(wrapper.findComponent(VSlider).exists()).toBe(true);
-    expect(wrapper.find('.fr-slider .v-slider__label').text()).toBe('Global');
+    expect(wrapper.find('.fr-slider label').text()).toBe('Global');
   });
 
   it('registers FrSpacer globally, so <fr-spacer> resolves in templates', () => {
