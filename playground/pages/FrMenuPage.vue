@@ -56,14 +56,14 @@ function openPlotMenu(event: MouseEvent) {
       <h3 class="text-body-large mb-2">
         position: right-click the plot (last action: <span id="last-action">{{ lastAction }}</span>)
       </h3>
-      <fr-sheet
+      <fr-surface
         id="plot"
         class="d-flex align-center justify-center bg-surface-variant"
         height="120"
         @contextmenu.prevent="openPlotMenu"
       >
         North bed
-      </fr-sheet>
+      </fr-surface>
       <fr-menu
         v-model="plotMenu"
         :position="plotAt"

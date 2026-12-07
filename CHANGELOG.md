@@ -223,6 +223,10 @@ major version**. Changes users will see without the app changing anything are li
   show a ring of progress (use FrProgressBar), and `width`, `bg-color`, `rotate` and its other
   props are dropped. Its default slot is gone. It is `primary` by default, not the text's colour
   (`color="contrast"` keeps that), and is named "Loading" for assistive technology.
+- **FrSheet is replaced by FrSurface:** FrSheet, `frSheetDefaults` and `FrSheetPadding` are
+  removed. FrSurface takes the same place, with FrCard's padding sizes (24px by default, not
+  16px) and its own look: `bordered`, `raised` and `color` replace VSheet's `border`,
+  `elevation` and `color`, and win over them.
 
 ### Upgrading from 0.x
 
@@ -393,9 +397,24 @@ major version**. Changes users will see without the app changing anything are li
     `<fr-spinner size="100" color="green" />`, a 4px ring. A spinner showing progress through
     `v-model` becomes an FrProgressBar. Give `label` where "Loading" says too little, such as
     Loading plants.
+47. **FrSheet:** rename `fr-sheet` to `fr-surface`. `padding="default"` (16px) becomes
+    `padding="small"`, `padding="small"` (8px) has no match (`small` is now 16px), and no
+    padding at all is now 24px. `border` becomes `bordered`, and `elevation` becomes `raised`
+    (2) or `floating` (12). No app uses FrSheet, but vigilant-harvest-app's raw `v-sheet`s can
+    move over: PlantingsPage, PlantsPage, PlotsPage, PlantingYearDetailsPage and
+    PlantingYearsPage use `<v-sheet class="pa-4">`, which becomes
+    `<fr-surface padding="small">`, and PlantEditPage's
+    `<v-sheet class="pa-2" height="30vh" elevation="2">` becomes
+    `<fr-surface padding="small" height="30vh" raised>`.
 
 ### Added
 
+- FrSurface: a plain, rounded background for a region of the page, its content inset by
+  `padding` (`none`, `small` 16px, `medium` 24px by default, `large` 32px), 12px from the
+  surface before it. `color`, `transparent`, `bordered`, `raised`, `floating` and `accent` (a
+  stripe down its start edge, as on FrCard). `pinned="bottom"` keeps it at the bottom of the
+  window while what holds it is on screen, such as a save bar. `label` makes it a named region.
+  The `FrSurfacePadding` and `FrSurfacePinned` types.
 - FrSplitter: two panes side by side, or one above the other with `direction="column"`, with a
   handle between them dragged, or moved with the arrow keys, to share out the space. `v-model` is
   the first pane's share in percent, kept between `min` and `max`; `label` names the handle,

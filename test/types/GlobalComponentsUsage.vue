@@ -71,7 +71,7 @@
   <fr-slider :model-value="40" label="Global" />
   <fr-spacer tag="span" />
   <fr-spinner color="primary" />
-  <fr-sheet padding="small" elevation="2">Global</fr-sheet>
+  <fr-surface padding="small" raised accent="success">Global</fr-surface>
   <fr-table hover>
     <tbody>
       <tr>
@@ -205,8 +205,8 @@
   <fr-spacer :tag="3" />
   <!-- @vue-expect-error a global spinner's size is pixels or a size's name -->
   <fr-spinner size="medium" />
-  <!-- @vue-expect-error padding is 'default', 'small' or 'none' -->
-  <fr-sheet padding="large" />
+  <!-- @vue-expect-error a global surface's padding is none, small, medium or large -->
+  <fr-surface padding="default" />
   <!-- @vue-expect-error striped is 'even' or 'odd' -->
   <fr-table striped="all" />
   <!-- @vue-expect-error an option object needs a value -->

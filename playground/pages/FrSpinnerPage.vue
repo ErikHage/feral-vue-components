@@ -24,10 +24,10 @@
     </fr-col>
     <fr-col cols="12" md="6">
       <h3 class="text-body-large mb-2">thin, contrast, on a coloured surface</h3>
-      <fr-sheet color="primary" class="d-inline-flex align-center ga-2">
+      <fr-surface color="primary" class="d-inline-flex align-center ga-2">
         <fr-spinner id="contrast" :size="20" thin color="contrast" label="Saving" />
         Saving
-      </fr-sheet>
+      </fr-surface>
     </fr-col>
   </fr-row>
 </template>

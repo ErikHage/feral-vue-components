@@ -145,7 +145,7 @@ caller passes wins.
 | `FrSlider`           | `FrFieldGroup` + `VSlider`          | none                                                      | compact, primary, label above; fixed                                       |
 | `FrSnackbarQueue`    | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message    | `rounded="lg"`, `closable`                                                 |
 | `FrSpacer`           | `VSpacer`                           | none                                                      | none                                                                       |
-| `FrSheet`            | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
+| `FrSurface`          | `VSheet`                            | default, the content                                      | `rounded="lg"`, 24px padding, 12px from the last surface; fixed            |
 | `FrSpinner`          | `VProgressCircular`                 | none                                                      | spinning, primary, 32px with a 4px ring; named Loading; fixed              |
 | `FrSidebar`          | a wrapping flex `<div>`             | `aside`, default, the main content                        | a 240px aside, 12px gap; wraps once the main content is under half the row |
 | `FrSplitter`         | a three-track grid `<div>`          | `first`, `second`, the panes                              | half each, from 10% to 90%; a 12px handle; fills what holds it             |
@@ -173,7 +173,7 @@ import { FrCard } from '@feral-auth/vue-components';
 </template>
 ```
 
-The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
+The defaults are exported too (`frSnackbarQueueDefaults`, `frTableDefaults`, `frTabsDefaults`, `frToggleDefaults`), for anything that needs to match them.
 
 - **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
   by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
@@ -802,19 +802,6 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
   </div>
   ```
 
-- **`FrSheet`**: a plain surface in the theme's colours, for a page's content or a panel, rounded
-  (`rounded="lg"`) and padded by default. `padding` is `'default'` (16px), `'small'` (8px) or
-  `'none'`; use it rather than a `pa-*` class, which would sit beside the default one rather than
-  replace it. `elevation`, `color`, `border`, `height` and the rest pass through.
-
-  ```vue
-  <fr-sheet elevation="2" height="30vh" padding="small">
-    <fr-list>
-      <fr-list-item v-for="planting in plantings" :key="planting.id" :title="planting.name" />
-    </fr-list>
-  </fr-sheet>
-  ```
-
 - **`FrSpinner`**: shows that something is loading: a spinning ring, `primary` unless `color`
   says otherwise (a tone, a hue, or `contrast` on a coloured surface, which takes the text's
   colour). `size` is in pixels, or `small` (24), `large` (48) or `x-large` (64); 32 unset.
@@ -1067,6 +1054,25 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
     <template #first><instrument-list /></template>
     <template #second><reading-chart /></template>
   </fr-splitter>
+  ```
+
+- **`FrSurface`**: a plain, rounded background for a region of the page, its content inset by
+  `padding` (`none`, `small` 16px, `medium` 24px unset, `large` 32px), as `FrCard`'s is.
+  Surfaces stacked one after another are 12px apart (a flex container's gap spaces them
+  instead). `color` (a tone or a hue), `transparent` (just the padding, such as to inset a card
+  from a drawer's edges), `bordered`, `raised`, `floating` (a deep shadow) and `accent` (a stripe
+  down its start edge) set its look, and win over VSheet's own `border` and `elevation`.
+  `pinned="bottom"` keeps it at the bottom of the window while what holds it is on screen,
+  coming to rest after the content before it, such as a save bar at the end of a form. `label`
+  makes it a region of that name. `height` and the rest of VSheet's attributes pass through.
+
+  ```vue
+  <fr-surface pinned="bottom" floating padding="small">
+    <fr-inline>
+      <fr-spacer />
+      <fr-btn label="Save" color="primary" />
+    </fr-inline>
+  </fr-surface>
   ```
 
 - **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred

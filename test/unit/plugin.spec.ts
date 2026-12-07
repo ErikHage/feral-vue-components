@@ -94,7 +94,7 @@ import {
   FrSlider,
   FrSpacer,
   FrSpinner,
-  FrSheet,
+  FrSurface,
   FrTable,
   FrTabs,
   FrTextarea,
@@ -504,11 +504,11 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-spinner.v-progress-circular--indeterminate').exists()).toBe(true);
   });
 
-  it('registers FrSheet globally, so <fr-sheet> resolves in templates', () => {
-    const wrapper = mountGlobal('<fr-sheet padding="small">Global</fr-sheet>');
+  it('registers FrSurface globally, so <fr-surface> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-surface padding="small" label="Filters">Global</fr-surface>');
 
     expect(wrapper.findComponent(VSheet).exists()).toBe(true);
-    expect(wrapper.find('.fr-sheet.pa-2.rounded-lg').text()).toBe('Global');
+    expect(wrapper.find('.fr-surface.pa-4.rounded-lg[role="region"]').text()).toBe('Global');
   });
 
   it('registers FrTable globally, so <fr-table> resolves in templates', () => {
@@ -738,7 +738,7 @@ describe('FeralComponents', () => {
     ['FrSlider', FrSlider],
     ['FrSpacer', FrSpacer],
     ['FrSpinner', FrSpinner],
-    ['FrSheet', FrSheet],
+    ['FrSurface', FrSurface],
     ['FrTable', FrTable],
     ['FrTabs', FrTabs],
     ['FrTextarea', FrTextarea],

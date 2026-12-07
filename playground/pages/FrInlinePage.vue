@@ -18,9 +18,9 @@ const beds = ['Bed 1', 'Bed 2', 'Bed 3', 'Bed 4', 'Bed 5'];
 
   <h3 class="text-body-large mb-2">gap small, align start</h3>
   <fr-inline id="small" gap="small" align="start" class="mb-6">
-    <fr-sheet border padding="small" style="height: 64px">Tall</fr-sheet>
-    <fr-sheet border padding="small">Short</fr-sheet>
-    <fr-sheet border padding="small">Short</fr-sheet>
+    <fr-surface bordered padding="small" style="height: 64px">Tall</fr-surface>
+    <fr-surface bordered padding="small">Short</fr-surface>
+    <fr-surface bordered padding="small">Short</fr-surface>
   </fr-inline>
 
   <h3 class="text-body-large mb-2">justify space-between</h3>

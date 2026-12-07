@@ -39,7 +39,7 @@ const catalogue: CatalogueSection[] = [
       FrInline: 'mdi-view-column-outline',
       FrSpacer: 'mdi-arrow-expand-horizontal',
       FrDivider: 'mdi-minus',
-      FrSheet: 'mdi-file-outline',
+      FrSurface: 'mdi-file-outline',
       FrScrollArea: 'mdi-arrow-up-down-bold-outline',
       FrCard: 'mdi-card-outline',
     },
