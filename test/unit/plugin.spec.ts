@@ -95,6 +95,7 @@ import {
   FrSpacer,
   FrSpinner,
   FrSurface,
+  FrStamp,
   FrTable,
   FrTabs,
   FrTextarea,
@@ -511,6 +512,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-surface.pa-4.rounded-lg[role="region"]').text()).toBe('Global');
   });
 
+  it('registers FrStamp globally, so <fr-stamp> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-stamp text="Embargo" color="warning" />');
+
+    expect(wrapper.find('span.fr-stamp.fr-stamp__mark--warning').text()).toBe('Embargo');
+  });
+
   it('registers FrTable globally, so <fr-table> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-table><tbody><tr><td>Global</td></tr></tbody></fr-table>');
 
@@ -739,6 +746,7 @@ describe('FeralComponents', () => {
     ['FrSpacer', FrSpacer],
     ['FrSpinner', FrSpinner],
     ['FrSurface', FrSurface],
+    ['FrStamp', FrStamp],
     ['FrTable', FrTable],
     ['FrTabs', FrTabs],
     ['FrTextarea', FrTextarea],

@@ -409,6 +409,10 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrStamp: large words at a slight tilt inside a bordered, tinted frame, like a rubber stamp,
+  from `text` or the default slot. `color` is `danger` (the default), `warning`, `success` or
+  `info`. With `src` and `alt` it draws that picture through FrImage (up to `width`) with the
+  stamp across its middle, sized to the picture. The `FrStampColor` type.
 - FrSurface: a plain, rounded background for a region of the page, its content inset by
   `padding` (`none`, `small` 16px, `medium` 24px by default, `large` 32px), 12px from the
   surface before it. `color`, `transparent`, `bordered`, `raised`, `floating` and `accent` (a

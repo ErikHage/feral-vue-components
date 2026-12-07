@@ -53,6 +53,7 @@ const catalogue: CatalogueSection[] = [
       FrProse: 'mdi-text-long',
       FrDisplayScale: 'mdi-magnify-plus-outline',
       FrOverlay: 'mdi-layers-outline',
+      FrStamp: 'mdi-stamper',
       FrCodeBlock: 'mdi-code-braces',
       FrIcon: 'mdi-shape-outline',
       FrImage: 'mdi-image-outline',

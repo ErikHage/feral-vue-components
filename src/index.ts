@@ -50,6 +50,7 @@ import type { FrSlider } from './components/FrSlider';
 import type { FrSpacer } from './components/FrSpacer';
 import type { FrSpinner } from './components/FrSpinner';
 import type { FrSurface } from './components/FrSurface';
+import type { FrStamp } from './components/FrStamp';
 import type { FrTable } from './components/FrTable';
 import type { FrTabs } from './components/FrTabs';
 import type { FrTextarea } from './components/FrTextarea';
@@ -194,6 +195,7 @@ export { FrSlider, type FrSliderColor, type FrSliderTicks } from './components/F
 export { FrSpacer } from './components/FrSpacer';
 export { FrSpinner, type FrSpinnerColor, type FrSpinnerSize } from './components/FrSpinner';
 export { FrSurface, type FrSurfacePadding, type FrSurfacePinned } from './components/FrSurface';
+export { FrStamp, type FrStampColor } from './components/FrStamp';
 export { FrTable, frTableDefaults, type FrTableSlots } from './components/FrTable';
 export {
   FrTabs,
@@ -343,6 +345,7 @@ declare module 'vue' {
     FrSpacer: typeof FrSpacer;
     FrSpinner: typeof FrSpinner;
     FrSurface: typeof FrSurface;
+    FrStamp: typeof FrStamp;
     FrTable: typeof FrTable;
     FrTabs: typeof FrTabs;
     FrTextarea: typeof FrTextarea;

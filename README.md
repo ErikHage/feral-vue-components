@@ -146,6 +146,7 @@ caller passes wins.
 | `FrSnackbarQueue`    | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message    | `rounded="lg"`, `closable`                                                 |
 | `FrSpacer`           | `VSpacer`                           | none                                                      | none                                                                       |
 | `FrSurface`          | `VSheet`                            | default, the content                                      | `rounded="lg"`, 24px padding, 12px from the last surface; fixed            |
+| `FrStamp`            | a `<span>`, over an `FrImage`       | default, the words                                        | danger, tilted 8deg, 72px words shrinking on a phone; fixed                |
 | `FrSpinner`          | `VProgressCircular`                 | none                                                      | spinning, primary, 32px with a 4px ring; named Loading; fixed              |
 | `FrSidebar`          | a wrapping flex `<div>`             | `aside`, default, the main content                        | a 240px aside, 12px gap; wraps once the main content is under half the row |
 | `FrSplitter`         | a three-track grid `<div>`          | `first`, `second`, the panes                              | half each, from 10% to 90%; a 12px handle; fills what holds it             |
@@ -1073,6 +1074,17 @@ The defaults are exported too (`frSnackbarQueueDefaults`, `frTableDefaults`, `fr
       <fr-btn label="Save" color="primary" />
     </fr-inline>
   </fr-surface>
+  ```
+
+- **`FrStamp`**: large words at a slight tilt inside a bordered, tinted frame, like a rubber
+  stamp, such as Embargo across a wallboard. The words come from `text` or the default slot and
+  show in capitals; with neither, there is no stamp. `color` is `danger` (unset), `warning`,
+  `success` or `info`. Given `src` and `alt`, it draws that picture (an `FrImage`, up to `width`)
+  with the stamp across its middle, sized to the picture's width; alone, the stamp shrinks with
+  the window on a phone.
+
+  ```vue
+  <fr-stamp v-if="report.embargoed" text="Embargo" :src="report.chart" alt="Sales by region" />
   ```
 
 - **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred

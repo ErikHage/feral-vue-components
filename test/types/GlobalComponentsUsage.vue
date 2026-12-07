@@ -72,6 +72,7 @@
   <fr-spacer tag="span" />
   <fr-spinner color="primary" />
   <fr-surface padding="small" raised accent="success">Global</fr-surface>
+  <fr-stamp text="Global" color="info" src="/board.png" alt="Board" />
   <fr-table hover>
     <tbody>
       <tr>
@@ -207,6 +208,8 @@
   <fr-spinner size="medium" />
   <!-- @vue-expect-error a global surface's padding is none, small, medium or large -->
   <fr-surface padding="default" />
+  <!-- @vue-expect-error a global stamp's colour is one of its four tones -->
+  <fr-stamp color="red" />
   <!-- @vue-expect-error striped is 'even' or 'odd' -->
   <fr-table striped="all" />
   <!-- @vue-expect-error an option object needs a value -->
