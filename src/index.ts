@@ -239,6 +239,19 @@ export {
   type FeralVuetifyOptions,
 } from './theme';
 export { useToast, type FrToast, type FrToastAction, type FrToastOptions } from './utils/toast';
+export {
+  formatAge,
+  formatDate,
+  formatDateTime,
+  formatDuration,
+  formatExactTime,
+  formatJson,
+  formatRelativeTime,
+  orDash,
+  PLACEHOLDER,
+  truncateMiddle,
+  type FrTime,
+} from './utils/format';
 
 // Types for the components FeralComponents registers, so `<fr-card>` type-checks in templates
 declare module 'vue' {

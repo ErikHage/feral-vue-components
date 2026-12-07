@@ -874,6 +874,27 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
 </fr-accordion>
 ```
 
+## Helpers
+
+### Formatting
+
+Functions that format values for display the same way in every app. Times take epoch millis, an
+ISO string or a `Date`, and read in the viewer's own locale and time zone; a bare `YYYY-MM-DD`
+is that day wherever the viewer is. A missing value (`null`, `undefined` or `''`) formats as
+`PLACEHOLDER`, an em dash.
+
+| Function                              | Gives                                                     |
+| ------------------------------------- | --------------------------------------------------------- |
+| `orDash(value)`                       | the value, or `—`                                         |
+| `formatDate(time)`                    | Oct 26, 2026                                              |
+| `formatDateTime(time, { seconds? })`  | Oct 26, 2026, 2:05 PM (or 2:05:09 PM)                     |
+| `formatExactTime(time)`               | 2026-10-26 14:05:09.123 UTC, for a tooltip or a copy      |
+| `formatRelativeTime(time, now?)`      | just now, 5m ago, 3h ago, 2d ago                          |
+| `formatDuration(millis)`              | 12m, 1h 5m, 2d 3h                                         |
+| `formatAge(days)`                     | 12d, 5mo, 2y 3mo                                          |
+| `truncateMiddle(value, head?, tail?)` | 0x12ab…9f3e: the first 6 and last 4 characters by default |
+| `formatJson(text)`                    | JSON indented by two spaces, or the text as it was        |
+
 ## Development
 
 | Script                  | Does                                                                     |

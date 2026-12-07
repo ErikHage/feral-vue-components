@@ -264,6 +264,9 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- Formatting functions, the same in every app: `orDash`, `formatDate`, `formatDateTime`,
+  `formatExactTime`, `formatRelativeTime`, `formatDuration`, `formatAge`, `truncateMiddle` and
+  `formatJson`, with `PLACEHOLDER` (an em dash) for a missing value and the `FrTime` type.
 - FrContainer: `fill-height`, at least as tall as the window below the app bar, its content
   centred down it, such as a sign-in form. A `max-width` keeps it fluid up to that width, so
   Vuetify's own widths never cap it first.
