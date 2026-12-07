@@ -895,6 +895,23 @@ is that day wherever the viewer is. A missing value (`null`, `undefined` or `''`
 | `truncateMiddle(value, head?, tail?)` | 0x12ab…9f3e: the first 6 and last 4 characters by default |
 | `formatJson(text)`                    | JSON indented by two spaces, or the text as it was        |
 
+### The screen
+
+`useScreen()`, called in a component's setup, tells an app about the viewer's screen without
+reaching for Vuetify:
+
+- `wide`: true from 840px up, where side-by-side layouts fit;
+- `dark`: true while the current theme is dark;
+- `setDark(dark)`: switches to the app's first dark (or light) theme, such as for a page embedded
+  in a host that says which it uses. The choice is not stored, so the user's own choice in the
+  theme menu comes back on the next visit.
+
+```ts
+const { wide, setDark } = useScreen();
+// An embedded page, opened as page?theme=dark
+setDark(new URLSearchParams(location.search).get('theme') === 'dark');
+```
+
 ## Development
 
 | Script                  | Does                                                                     |

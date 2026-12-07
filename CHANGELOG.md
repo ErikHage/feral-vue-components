@@ -264,6 +264,8 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- `useScreen()`: whether the screen is `wide` (840px and up) and the theme `dark`, and
+  `setDark()`, which switches to the app's first dark or light theme without storing it.
 - Formatting functions, the same in every app: `orDash`, `formatDate`, `formatDateTime`,
   `formatExactTime`, `formatRelativeTime`, `formatDuration`, `formatAge`, `truncateMiddle` and
   `formatJson`, with `PLACEHOLDER` (an em dash) for a missing value and the `FrTime` type.

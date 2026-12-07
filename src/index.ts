@@ -252,6 +252,7 @@ export {
   truncateMiddle,
   type FrTime,
 } from './utils/format';
+export { useScreen } from './utils/screen';
 
 // Types for the components FeralComponents registers, so `<fr-card>` type-checks in templates
 declare module 'vue' {
