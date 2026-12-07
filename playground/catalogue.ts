@@ -98,6 +98,7 @@ const catalogue: CatalogueSection[] = [
       FrFileDropZone: 'mdi-cloud-upload-outline',
       FrCheckbox: 'mdi-checkbox-marked-outline',
       FrCheckboxGroup: 'mdi-checkbox-multiple-marked-outline',
+      FrSegmentedControl: 'mdi-view-parallel-outline',
       FrToggle: 'mdi-toggle-switch-outline',
       FrSlider: 'mdi-tune-variant',
       FrChipGroup: 'mdi-label-multiple-outline',

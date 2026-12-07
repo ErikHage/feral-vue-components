@@ -381,6 +381,13 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrSegmentedControl: a few options side by side in one bordered bar, the picked one filled
+  primary, such as a chart's Day, Week and Month, with its label above it as every feral
+  field's. One is always picked unless `clearable`, and `multiple` picks several; options are
+  read through `option-label`, `option-value` and `option-disabled`, each a key or a function.
+  As tall as an FrBtn, or `small` or `large`; `field-height` makes it as tall as the fields
+  beside it. The `FrSegmentedControlProps`, `FrSegmentedControlSize` and
+  `FrSegmentedControlSlots` types, with the readers and the `option` slot typed by `options`.
 - FrScrollArea: scrolls its content within it, across when it is wider and down past
   `max-height`, or `height` when it should be that tall whatever it holds; `label` names it as a
   region and puts it in the tab order, so it can be scrolled by keyboard.

@@ -114,6 +114,7 @@ import {
   FrOverlay,
   FrProse,
   FrScrollArea,
+  FrSegmentedControl,
   FrText,
   FrCopyField,
   FrCheckboxGroup,
@@ -629,6 +630,14 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-scroll-area[role="region"] > .line').text()).toBe('Ok');
   });
 
+  it('registers FrSegmentedControl globally, so <fr-segmented-control> resolves in templates', () => {
+    const wrapper = mountGlobal(
+      '<fr-segmented-control label="Range" :options="[\'Day\', \'Week\']" />',
+    );
+
+    expect(wrapper.find('.fr-segmented-control [role="group"]').text()).toBe('DayWeek');
+  });
+
   it('registers FrStack globally, so <fr-stack> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-stack gap="small"><div class="cell">Global</div></fr-stack>');
 
@@ -729,6 +738,7 @@ describe('FeralComponents', () => {
     ['FrOverlay', FrOverlay],
     ['FrProse', FrProse],
     ['FrScrollArea', FrScrollArea],
+    ['FrSegmentedControl', FrSegmentedControl],
     ['FrText', FrText],
     ['FrCopyField', FrCopyField],
     ['FrCheckboxGroup', FrCheckboxGroup],
