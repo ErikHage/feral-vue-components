@@ -30,7 +30,7 @@ describe('FrRow', () => {
     expect(wrapper.findAll('.v-row > .fr-col').map((col) => col.text())).toEqual(['A', 'B']);
   });
 
-  it('keeps the gutters and marks fr-row by default', () => {
+  it('keeps the gutters and marks fr-row, for the standard gap, by default', () => {
     const wrapper = mountWithVuetify(FrRow);
 
     expect(wrapper.findComponent(VRow).props('noGutters')).toBe(false);
@@ -46,74 +46,23 @@ describe('FrRow', () => {
     expect(wrapper.classes()).not.toContain('fr-row');
   });
 
-  it('passes align and justify forward', () => {
-    const wrapper = mountWithVuetify(FrRow, {
-      props: { align: 'center', justify: 'space-between' },
-    });
-
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['align-center', 'justify-space-between']),
-    );
-  });
-
   it.each([
     ['align', 'start', 'align-start'],
-    ['align', 'end', 'align-end'],
     ['align', 'center', 'align-center'],
+    ['align', 'end', 'align-end'],
     ['align', 'baseline', 'align-baseline'],
     ['align', 'stretch', 'align-stretch'],
     ['justify', 'start', 'justify-start'],
-    ['justify', 'end', 'justify-end'],
     ['justify', 'center', 'justify-center'],
+    ['justify', 'end', 'justify-end'],
     ['justify', 'space-between', 'justify-space-between'],
     ['justify', 'space-around', 'justify-space-around'],
     ['justify', 'space-evenly', 'justify-space-evenly'],
-    ['alignContent', 'start', 'align-content-start'],
-    ['alignContent', 'end', 'align-content-end'],
-    ['alignContent', 'center', 'align-content-center'],
-    ['alignContent', 'space-between', 'align-content-space-between'],
-    ['alignContent', 'space-around', 'align-content-space-around'],
-    ['alignContent', 'space-evenly', 'align-content-space-evenly'],
-    ['alignContent', 'stretch', 'align-content-stretch'],
-  ])('renders %s %s as the %s class', (prop, value, className) => {
+  ])('renders %s %s as the %s class, not as a VRow prop', (prop, value, className) => {
     const wrapper = mountWithVuetify(FrRow, { props: { [prop]: value } });
 
     expect(wrapper.classes()).toContain(className);
-  });
-
-  it.each(['Sm', 'Md', 'Lg', 'Xl', 'Xxl'])('renders the %s breakpoint classes', (breakpoint) => {
-    const infix = breakpoint.toLowerCase();
-    const wrapper = mountWithVuetify(FrRow, {
-      props: {
-        [`align${breakpoint}`]: 'baseline',
-        [`justify${breakpoint}`]: 'space-evenly',
-        [`alignContent${breakpoint}`]: 'stretch',
-      },
-    });
-
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining([
-        `align-${infix}-baseline`,
-        `justify-${infix}-space-evenly`,
-        `align-content-${infix}-stretch`,
-      ]),
-    );
-  });
-
-  it('gives VRow none of its deprecated alignment props', () => {
-    const names = ['align', 'justify', 'alignContent'].flatMap((prop) =>
-      ['', 'Sm', 'Md', 'Lg', 'Xl', 'Xxl'].map((breakpoint) => prop + breakpoint),
-    );
-    const wrapper = mountWithVuetify(FrRow, {
-      props: Object.fromEntries(names.map((name) => [name, 'center'])),
-    });
-    const rowProps: Record<string, unknown> = wrapper.findComponent(VRow).props();
-
-    expect(names).toHaveLength(18);
-    for (const name of names) expect(rowProps[name], name).toBeNull();
-    expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['align-center', 'justify-xxl-center', 'align-content-md-center']),
-    );
+    expect(wrapper.findComponent(VRow).props(prop as 'align')).toBeNull();
   });
 
   it('renders no alignment class without the props', () => {
@@ -122,27 +71,33 @@ describe('FrRow', () => {
     expect(wrapper.classes().filter((name) => /^(align|justify)-/.test(name))).toEqual([]);
   });
 
-  it('warns about a value Vuetify has no class for, as VRow did', () => {
-    // @ts-expect-error not one of the justify values, on purpose
-    mountWithVuetify(FrRow, { props: { justify: 'sideways' } });
+  it.each([
+    ['spacing', 'huge'],
+    ['align', 'sideways'],
+    ['justify', 'sideways'],
+  ])('warns about a %s of %s', (prop, value) => {
+    mountWithVuetify(FrRow, { props: { [prop]: value } });
 
     const [message] = warn.mock.calls.map((call: unknown[]) => String(call[0]));
     warn.mockClear();
 
-    expect(message).toContain('custom validator check failed for prop "justify"');
+    expect(message).toContain(`custom validator check failed for prop "${prop}"`);
   });
 
-  it('passes other VRow props through', () => {
-    const wrapper = mountWithVuetify(FrRow, { props: { density: 'compact', tag: 'section' } });
+  it("ignores the caller's no-gutters, so the spacing stays the standard gap", () => {
+    const wrapper = mountWithVuetify(FrRow, { attrs: { noGutters: true } });
 
-    expect(wrapper.element.tagName).toBe('SECTION');
-    expect(wrapper.classes()).toContain('v-row--density-compact');
+    expect(wrapper.findComponent(VRow).props('noGutters')).toBe(false);
+    expect(wrapper.classes()).toContain('fr-row');
   });
 
-  it("keeps the caller's classes beside fr-row", () => {
-    const wrapper = mountWithVuetify(FrRow, { attrs: { class: 'plot-row', 'data-test': 'row' } });
+  it("keeps the caller's classes and attributes beside fr-row", () => {
+    const wrapper = mountWithVuetify(FrRow, {
+      attrs: { class: 'plot-row', 'data-test': 'row', tag: 'section' },
+    });
 
     expect(wrapper.classes()).toEqual(expect.arrayContaining(['v-row', 'fr-row', 'plot-row']));
     expect(wrapper.attributes('data-test')).toBe('row');
+    expect(wrapper.element.tagName).toBe('SECTION');
   });
 });

@@ -145,6 +145,10 @@ major version**. Changes users will see without the app changing anything are li
   wrapper: `order` (and `order-md`...), `align-self`, `offset`, `xxl` and fractions such as
   `'2/5'` are no longer typed. They still reach VCol, where `order` and `align-self` are
   deprecated. The `FrColAlignSelf` type is removed.
+- **FrRow has its own props:** `spacing` (`'none'` or unset), `align` and `justify`. It is no
+  longer a VRow wrapper: the breakpoint forms (`align-md`, `justify-lg`...) and `align-content`
+  are no longer typed, and reach VRow's deprecated props. `'default'` is no longer a `spacing`,
+  and a caller's `density` or `no-gutters` is ignored. The `FrRowAlignContent` type is removed.
 
 ### Upgrading from 0.x
 
@@ -246,6 +250,10 @@ major version**. Changes users will see without the app changing anything are li
     `FrDiaryDate` and `FrDiaryDayScope`.
 29. **FrCol:** replace `order` and `align-self` with Vuetify's classes (`order-first`,
     `align-self-center`), and `FrColAlignSelf` with `FrRowAlign`. No app uses them.
+30. **FrRow:** replace `no-gutters` with `spacing="none"`, remove `spacing="default"` and
+    `density`, and replace `align-md`, `justify-lg` and the other breakpoint forms with Vuetify's
+    classes (`align-md-center`). Moving raw `v-row`s over (vigilant-harvest-app has 48), expect
+    the standard 12px gap.
 
 ### Added
 
@@ -341,6 +349,8 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Changed
 
+- FrRow's columns are 12px apart, across the row and down it, and a row is 12px below the row
+  before it. They were Vuetify's 24px.
 - On a phone (below 600px), FrAppShell and FrPage leave no space at the sides, so cards run to
   the edges of the window. FrPage's title is inset 24px, in line with the content of FrCards
   below it. The shell kept 32px a side and FrPage 16px.

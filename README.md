@@ -133,7 +133,7 @@ caller passes wins.
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                                   | fluid; the title 24px above the content                                    |
 | `FrPageTitle`      | a `<div>` + an `<h1>`               | `actions`                                                            | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                    |
 | `FrProgressBar`    | `VProgressLinear`                   | default, over the bar, given `value`                                 | none                                                                       |
-| `FrRow`            | `VRow`                              | default, the columns                                                 | `spacing="default"`: gutters, and the `fr-row` class                       |
+| `FrRow`            | `VRow`                              | default, the columns                                                 | columns 12px apart; `spacing="none"` puts them edge to edge                |
 | `FrSelect`         | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                                | as `FrTextField`; menu `<id>-menu`                                         |
 | `FrSkeleton`       | `VSkeletonLoader`                   | default, shown once not `loading`                                    | none                                                                       |
 | `FrSlider`         | `VSlider`                           | `label`, `prepend`, `append`, `thumb-label`, `tick-label`            | `density="compact"`                                                        |
@@ -569,13 +569,11 @@ The defaults are exported too (`frContainerDefaults`, `frDataTableDefaults`, `fr
   </fr-progress-bar>
   ```
 
-- **`FrRow`**: holds `FrCol`s. It takes `align`, `justify` and `align-content`, each also at a
-  breakpoint (`align-md`, `justify-lg`...), and renders them as Vuetify's utility classes
-  (`align-center`, `justify-md-space-between`) rather than passing them to VRow, which deprecates
-  them in Vuetify 4. It also takes `spacing`: `'none'` removes the gutters between columns
-  (`no-gutters`) and leaves off the `fr-row` class, while the default, `'default'`, keeps
-  Vuetify's gutters and adds `fr-row`. Every other VRow prop (`density`, `tag`...) passes
-  through.
+- **`FrRow`**: holds `FrCol`s, 12px apart across the row and down it, and 12px below the row
+  before it. `spacing="none"` puts them edge to edge. `align` lines them up across the row
+  (`start`, `center`, `end`, `baseline`, `stretch`) and `justify` spreads them along it
+  (`start`, `center`, `end`, `space-between`, `space-around`, `space-evenly`), rendered as
+  Vuetify's utility classes. For alignment at a breakpoint, use the classes (`align-md-center`).
 
   With `FrContainer` around them, they lay out a page. `FrContainer` is a VContainer that is fluid
   by default, so the page fills the width at every breakpoint rather than stopping at Vuetify 4's

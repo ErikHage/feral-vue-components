@@ -140,7 +140,7 @@
   <fr-chip-group :options="['Tall']" size="tag" />
   <!-- @vue-expect-error a global column spans no more than the row's 12 -->
   <fr-col cols="13" />
-  <!-- @vue-expect-error spacing is 'default' or 'none' -->
+  <!-- @vue-expect-error a global row's spacing is none or unset -->
   <fr-row spacing="huge" />
   <!-- @vue-expect-error fluid is a boolean -->
   <fr-container :fluid="'yes'" />

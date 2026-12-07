@@ -1,21 +1,10 @@
-import type { VRow } from 'vuetify/components/VGrid';
 import FrRowComponent from './FrRow.vue';
-import type { frRowAlignmentProps, FrRowAlignmentProps } from './alignment';
-import type { FrRowSpacing } from './spacing';
 
-export type { FrRowAlign, FrRowAlignContent, FrRowJustify } from './alignment';
-export type { FrRowSpacing } from './spacing';
-
-/** VRow's props, less the alignment props FrRow declares as its own */
-type VRowProps = Omit<InstanceType<typeof VRow>['$props'], keyof typeof frRowAlignmentProps>;
+export type { FrRowAlign, FrRowJustify, FrRowSpacing } from './spacing';
 
 /**
- * A Vuetify VRow whose default slot holds the columns. It takes `align`, `justify` and
- * `align-content`, each also at sm and up (`align-md`...), and renders them as Vuetify's utility
- * classes; and `spacing`: `'none'` removes the gutters, anything else keeps them and adds the
- * `fr-row` class. Every other VRow prop passes through
+ * A row of the 12-column grid, its one slot the FrCols, spaced 12px apart (and 12px from the row
+ * before it). `spacing="none"` puts them edge to edge; `align` lines them up across the row and
+ * `justify` spreads them along it
  */
-export const FrRow = FrRowComponent as unknown as new () => {
-  $props: VRowProps & FrRowAlignmentProps & { spacing?: FrRowSpacing };
-  $slots: InstanceType<typeof VRow>['$slots'];
-};
+export const FrRow = FrRowComponent;
