@@ -26,7 +26,7 @@ defineProps({
   },
   /** Let the children wrap onto more rows when they don't fit on one */
   wrap: { type: Boolean, default: false },
-  /** Grow to fill the spare space in a parent flex layout, such as another FrInline */
+  /** The children share the spare width of each line, such as a wall of tiles */
   grow: { type: Boolean, default: false },
 });
 
@@ -59,7 +59,7 @@ defineSlots<{
   display: flex;
 }
 
-.fr-inline--grow {
+.fr-inline--grow > * {
   flex-grow: 1;
 }
 </style>

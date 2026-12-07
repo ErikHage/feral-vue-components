@@ -61,10 +61,11 @@ describe('FrInline', () => {
     expect(mountWithVuetify(FrInline, { props: { wrap: true } }).classes()).toContain('flex-wrap');
   });
 
-  it('grows to fill a parent flex layout with grow', () => {
+  it('marks its children to share the spare width with grow', () => {
     expect(mountWithVuetify(FrInline, { props: { grow: true } }).classes()).toContain(
       'fr-inline--grow',
     );
+    expect(mountWithVuetify(FrInline).classes()).not.toContain('fr-inline--grow');
   });
 
   it("passes through attributes, merging its classes with the caller's", () => {

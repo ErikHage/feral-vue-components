@@ -859,6 +859,12 @@ The defaults are exported too (`frDataTableDefaults`, `frListDefaults`, `frSheet
   </fr-grid>
   ```
 
+- **`FrInline`**: lays its children out side by side, 12px apart (`gap="small"` for 4px), centred
+  vertically unless `align` (`start`, `end`, `baseline`, `stretch`) says otherwise. `justify`
+  shares out the spare width (`space-between`...), `wrap` lets the children wrap onto more lines,
+  and `grow` makes them share the spare width of each line, such as a wall of tiles. To make an
+  `FrInline` fill the spare width of a row it sits in, give it `class="flex-grow-1"`.
+
 - **`FrAccordion`**: holds `FrAccordionPanel`s, each opening to show its content; opening one
   closes the others unless `multiple`. `v-model` is the open panel's `value` (an array with
   `multiple`, and `null` or `[]` closes them all); without it the accordion keeps its own.

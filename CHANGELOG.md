@@ -167,6 +167,8 @@ major version**. Changes users will see without the app changing anything are li
 - **FrImage has its own props:** `src` and `alt`, both required, and `width`, the widest it
   grows. It is no longer a VImg wrapper: `max-width`, `cover`, `aspect-ratio` and VImg's other
   props are no longer typed, and its slots (default, `placeholder`, `error`, `sources`) are gone.
+- **FrInline's `grow` grows its children:** they share the spare width of each line, as a wall
+  of tiles does. It used to make the FrInline itself fill the spare width of a parent flex row.
 
 ### Upgrading from 0.x
 
@@ -290,6 +292,8 @@ major version**. Changes users will see without the app changing anything are li
 35. **FrImage:** rename `max-width` to `width` (feral-authentication's LoginPage and
     ApplicationPicker, voracious-appetite-app's DashboardPage). vigilant-harvest-app's raw
     `v-img` on its LoginPage can become an `FrImage` the same way.
+36. **FrInline:** replace `grow` on an FrInline that should fill its parent row with
+    `class="flex-grow-1"`. No app uses `grow`.
 
 ### Added
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Garlic', 'Peas'];
+const beds = ['Bed 1', 'Bed 2', 'Bed 3', 'Bed 4', 'Bed 5'];
 </script>
 
 <template>
@@ -36,11 +37,8 @@ const crops = ['Tomatoes', 'Basil', 'Beans', 'Courgettes', 'Leeks', 'Chard', 'Ga
     <fr-chip v-for="crop in crops" :key="crop" :label="crop" />
   </fr-inline>
 
-  <h3 class="text-body-large mb-2">grow: the inner row fills the outer row's spare width</h3>
-  <fr-inline id="grow">
-    <span>Orchard</span>
-    <fr-inline grow justify="end" class="pa-2 border">
-      <fr-btn label="Prune" />
-    </fr-inline>
+  <h3 class="text-body-large mb-2">grow: the children share each line's spare width</h3>
+  <fr-inline id="grow" grow wrap gap="small" style="max-width: 480px">
+    <fr-card v-for="bed in beds" :key="bed" :title="bed" bordered padding="small" />
   </fr-inline>
 </template>
