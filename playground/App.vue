@@ -73,7 +73,10 @@ function onCommand(value: string) {
     <template #toolbar-start>
       <fr-breadcrumbs :items="crumbs" />
     </template>
-    <router-view />
+    <!-- The pages are not FrPages, and keep text outside cards: give them a gutter on a phone -->
+    <div class="px-4 px-sm-0">
+      <router-view />
+    </div>
     <template #footer>
       <div class="px-8 py-3 text-body-small text-medium-emphasis">
         @feral-auth/vue-components playground
