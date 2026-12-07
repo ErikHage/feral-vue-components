@@ -136,6 +136,7 @@ caller passes wins.
 | `FrPage`           | `FrContainer` + `FrPageTitle`       | `actions`, default                                        | fluid; the title 24px above the content                                    |
 | `FrPageTitle`      | a `<div>` + an `<h1>`               | `actions`                                                 | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                    |
 | `FrProgressBar`    | `VProgressLinear`, or a `<div>`     | default, on a pill over the bar                           | primary, 4px, rounded unless `pinned`; fixed                               |
+| `FrProse`          | a `<div>`                           | default, the markup, in place of `html`                   | 14px body text, document spacing; links primary                            |
 | `FrRow`            | `VRow`                              | default, the columns                                      | columns 12px apart; `spacing="none"` puts them edge to edge                |
 | `FrSelect`         | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                     | as `FrTextField`; menu `<id>-menu`                                         |
 | `FrSkeleton`       | `VSkeletonLoader`                   | none                                                      | a line of text; a status named Loading; fixed                              |
@@ -651,6 +652,23 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
       { value: 18, label: 'Test' },
     ]"
   />
+  ```
+
+- **`FrProse`**: written instructions in plain markup, spaced and indented like a document, so
+  the page writes the words without classes: `h1` to `h4` (1.5rem down to 1rem), `p`, `ul` and
+  `ol` with their bullets and numbers, `a` (primary, underlined), `code`, `kbd` and `pre` in a
+  monospace font on a tint, `blockquote`, `strong`, `table` and `img` (shrunk to the column).
+  `variant` is the body text's size: `body2` (14px) unset, or `body1` (16px). `html` shows markup
+  in place of the slot, such as markdown rendered to HTML; it is shown as given, so it must be
+  trusted.
+
+  ```vue
+  <fr-prose>
+    <h2>Sowing beans</h2>
+    <p>Sow after the last frost.</p>
+    <ol><li>Dig a trench.</li><li>Run <code>sow</code>.</li></ol>
+  </fr-prose>
+  <fr-prose variant="body1" :html="renderedMarkdown" />
   ```
 
 - **`FrRow`**: holds `FrCol`s, 12px apart across the row and down it, and 12px below the row

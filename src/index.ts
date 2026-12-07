@@ -66,6 +66,7 @@ import type { FrInline } from './components/FrInline';
 import type { FrStack } from './components/FrStack';
 import type { FrDisplayScale } from './components/FrDisplayScale';
 import type { FrOverlay } from './components/FrOverlay';
+import type { FrProse } from './components/FrProse';
 import type { FrText } from './components/FrText';
 import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
@@ -228,6 +229,7 @@ export {
 export { FrStack, type FrStackAlign, type FrStackGap } from './components/FrStack';
 export { FrDisplayScale, type FrDisplayScaleSize } from './components/FrDisplayScale';
 export { FrOverlay, type FrOverlayLocation } from './components/FrOverlay';
+export { FrProse, type FrProseVariant } from './components/FrProse';
 export {
   FrText,
   type FrTextAlign,
@@ -344,6 +346,7 @@ declare module 'vue' {
     FrStack: typeof FrStack;
     FrDisplayScale: typeof FrDisplayScale;
     FrOverlay: typeof FrOverlay;
+    FrProse: typeof FrProse;
     FrText: typeof FrText;
     FrCopyField: typeof FrCopyField;
     FrCheckboxGroup: typeof FrCheckboxGroup;

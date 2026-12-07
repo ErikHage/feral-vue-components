@@ -381,6 +381,10 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- FrProse: written instructions in plain markup (headings, paragraphs, lists, links, code, keys,
+  quotes, tables and images), spaced and indented like a document, so a page writes the words
+  without classes; `variant` for 16px body text, and `html` for trusted markup such as markdown
+  rendered to HTML. The `FrProseVariant` type.
 - FrSlider: the labelled fields' `description`, `label-icon` and `width`; labelled `ticks` read
   out by their labels, such as Two rather than 2; and the `FrSliderColor` and `FrSliderTicks`
   types.
