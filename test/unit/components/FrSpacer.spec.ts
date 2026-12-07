@@ -29,12 +29,12 @@ describe('FrSpacer', () => {
     expect(wrapper.element.childNodes).toHaveLength(0);
   });
 
-  it('renders the default slot inside it, given one', () => {
+  it('stays empty, given content', () => {
     const wrapper = mountWithVuetify(FrSpacer, {
       slots: { default: () => h('span', { class: 'gap' }, 'gap') },
     });
 
-    expect(wrapper.find('.fr-spacer .gap').text()).toBe('gap');
+    expect(wrapper.element.childNodes).toHaveLength(0);
   });
 
   it('passes the tag through', () => {

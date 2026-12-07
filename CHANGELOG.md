@@ -216,6 +216,8 @@ major version**. Changes users will see without the app changing anything are li
   (`label`, `prepend`, `append`, `thumb-label`, `tick-label`) are gone. Its label sits above it,
   as every feral field's, not before the track. It is `primary`, and its ticks show whenever
   `ticks` is given. `frSliderDefaults` and `FrSliderSlots` are removed.
+- **FrSpacer holds nothing:** its default slot is gone, so content given it is not shown. It is
+  always an empty element that takes the free space in a flex row.
 
 ### Upgrading from 0.x
 
@@ -378,6 +380,7 @@ major version**. Changes users will see without the app changing anything are li
     `variant="list" :rows="3"`.
 44. **FrSlider:** drop `show-ticks` (ticks show whenever `ticks` is given), `thumb-label` and
     `density`. Move anything in its slots out beside it. No app uses FrSlider.
+45. **FrSpacer:** move any content out of an `fr-spacer` to beside it. No app gives one content.
 
 ### Added
 

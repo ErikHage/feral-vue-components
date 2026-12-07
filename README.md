@@ -144,7 +144,7 @@ caller passes wins.
 | `FrSkeleton`         | `VSkeletonLoader`                   | none                                                      | a line of text; a status named Loading; fixed                              |
 | `FrSlider`           | `FrFieldGroup` + `VSlider`          | none                                                      | compact, primary, label above; fixed                                       |
 | `FrSnackbarQueue`    | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message    | `rounded="lg"`, `closable`                                                 |
-| `FrSpacer`           | `VSpacer`                           | default, rarely used                                      | none                                                                       |
+| `FrSpacer`           | `VSpacer`                           | none                                                      | none                                                                       |
 | `FrSheet`            | `VSheet`                            | default, the content                                      | `rounded="lg"`, `padding="default"` (16px)                                 |
 | `FrSpinner`          | `VProgressCircular`                 | default, in the middle, given `value`                     | `indeterminate`, unless given a value                                      |
 | `FrTable`            | `VTable`                            | `top`, `actions`, `caption`, default, the rows, `bottom`  | `density="compact"`; a padded header bar                                   |
@@ -789,7 +789,7 @@ The defaults are exported too (`frSheetDefaults`, `frSnackbarQueueDefaults`, `fr
   ```
 
 - **`FrSpacer`**: an empty element that grows to fill the free space in a flex row, pushing what
-  follows it to the far end. It sets no defaults; `tag` passes through.
+  follows it to the far end. It sets no defaults and holds nothing; `tag` passes through.
 
   ```vue
   <div class="d-flex">
