@@ -77,7 +77,9 @@ const region = computed(() =>
 -->
 <style>
 @layer vuetify-components {
+  /* No margin: Vuetify 4 leaves the browser's on a pre, and the caller sets the spacing */
   .fr-code-block {
+    margin: 0;
     padding: 16px;
     border: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
     border-radius: 8px;

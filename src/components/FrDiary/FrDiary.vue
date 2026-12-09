@@ -119,7 +119,7 @@ watch(
             @click="model = olderDay"
           />
           <div class="d-flex align-center ga-3">
-            <h2 class="text-title-large">{{ shownDay }}</h2>
+            <h2 class="fr-diary__day text-title-large">{{ shownDay }}</h2>
             <slot name="actions" :day="shownDay" :records="recordsByDay[shownDay]!" />
           </div>
           <fr-btn
@@ -139,3 +139,12 @@ watch(
     </fr-col>
   </fr-row>
 </template>
+
+<!-- The day's heading has no margin: Vuetify 4 leaves the browser's on an h2 -->
+<style>
+@layer vuetify-components {
+  .fr-diary__day {
+    margin: 0;
+  }
+}
+</style>

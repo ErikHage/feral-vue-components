@@ -79,7 +79,11 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
       <v-icon v-if="icon" :icon="icon" :color="vuetifyColor(iconColor)" size="small" class="mr-2" />
       {{ label }}<span v-if="required" aria-hidden="true">&nbsp;*</span>
     </label>
-    <p v-if="hasDescription" :id="descriptionId" class="text-body-small text-medium-emphasis mb-2">
+    <p
+      v-if="hasDescription"
+      :id="descriptionId"
+      class="field-group__description text-body-small text-medium-emphasis mb-2"
+    >
       <slot name="description">{{ description }}</slot>
     </p>
     <div v-if="boxId" :id="boxId">
@@ -94,6 +98,16 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
   that build on FrFieldGroup, and scoped styles would not reach them
 -->
 <style>
+/*
+  The description has no margin of its own: Vuetify 4 leaves the browser's on a p. Its mb-2 and
+  the label's mb-1 set the spacing
+*/
+@layer vuetify-components {
+  .field-group__description {
+    margin: 0;
+  }
+}
+
 .field-group--field {
   flex: 1 1 auto;
   min-width: 0;

@@ -198,6 +198,14 @@ onMounted(() => {
 -->
 <style>
 @layer vuetify-components {
+  /*
+    Vuetify 4 leaves the browser's own margins on a p or a heading. The parent's gap or the
+    caller's margin classes set the spacing, and a list keeps its indent
+  */
+  .fr-text {
+    margin: 0;
+  }
+
   .fr-text-h1,
   .fr-text-h2,
   .fr-text-h3,

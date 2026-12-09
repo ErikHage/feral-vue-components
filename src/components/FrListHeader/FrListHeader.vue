@@ -38,3 +38,15 @@ defineSlots<{
     </template>
   </v-list-subheader>
 </template>
+
+<!--
+  No margin with heading-level: Vuetify 4 leaves the browser's on an h2 to h6. In Vuetify's
+  components layer, so the caller's margin classes still win
+-->
+<style>
+@layer vuetify-components {
+  .fr-list-header {
+    margin: 0;
+  }
+}
+</style>

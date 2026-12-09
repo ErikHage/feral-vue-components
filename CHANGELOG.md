@@ -8,6 +8,27 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased] - 1.0.1
+
+### Fixed
+
+- **Text elements no longer get the browser's margins.** Vuetify 4 clears the margin on `html`
+  and `body` only, so headings, paragraphs and `pre` got the browser's default margin. These
+  components now set no margin of their own:
+  - **FrText**, for each variant and each `as` element. A list keeps its indent.
+  - The **FrCard** title with `heading-level`. The header spacing now comes from FrCard's
+    padding only, the same as without `heading-level`. A VCardTitle in the default slot does not
+    change.
+  - **FrListHeader** with `heading-level`.
+  - The day heading of **FrDiary**. The header row is about 36px lower.
+  - The description of **FrFieldGroup**. It is now 4px under the label, not 12px.
+  - **FrCodeBlock**.
+
+  The caller's margin classes (`mt-4`, `mb-2` ...) still win. **Look at your spacing:**
+  paragraphs next to each other move closer. For example, two body1 FrText in an FrStack with
+  `gap="small"` were 36px apart, and now they are 4px apart. If you used the browser's margin
+  as spacing, add a gap to the parent or a margin class to the element.
+
 ## [1.0.0] - 2026-12-07
 
 ### Breaking changes

@@ -202,6 +202,16 @@ function pressable() {
 </template>
 
 <style>
+/*
+  The header's title has no margin at any heading level: Vuetify 4 leaves the browser's on an h2
+  to h6, and FrCard's padding sets the header's spacing. A title in the default slot keeps its own
+*/
+@layer vuetify-components {
+  .fr-card > .v-card-item .v-card-title {
+    margin: 0;
+  }
+}
+
 .fr-card + .fr-card {
   margin-top: 12px;
 }
