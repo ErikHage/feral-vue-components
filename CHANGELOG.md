@@ -29,6 +29,9 @@ major version**. Changes users will see without the app changing anything are li
   `gap="small"` were 36px apart, and now they are 4px apart. If you used the browser's margin
   as spacing, add a gap to the parent or a margin class to the element.
 
+- **A margin class on an FrCard or FrSurface now wins over the 12px gap between two of them.**
+  Before, `class="mt-4"` on the second card gave 12px, not 16px, and `mt-0` gave 12px, not 0.
+
 ## [1.0.0] - 2026-12-07
 
 ### Breaking changes

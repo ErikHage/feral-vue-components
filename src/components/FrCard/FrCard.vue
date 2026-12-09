@@ -212,16 +212,21 @@ function pressable() {
   }
 }
 
-.fr-card + .fr-card {
-  margin-top: 12px;
-}
+/*
+  In Vuetify's components layer, so the caller's margin classes (mt-4 ...) win over the 12px.
+  A flex container, FrStack, FrInline or FrGrid spaces its own children, with a gap
+*/
+@layer vuetify-components {
+  .fr-card + .fr-card {
+    margin-top: 12px;
+  }
 
-/* A flex container, FrStack, FrInline or FrGrid spaces its own children, with a gap */
-.d-flex > .fr-card + .fr-card,
-.fr-stack > .fr-card + .fr-card,
-.fr-inline > .fr-card + .fr-card,
-.fr-grid > .fr-card + .fr-card {
-  margin-top: 0;
+  .d-flex > .fr-card + .fr-card,
+  .fr-stack > .fr-card + .fr-card,
+  .fr-inline > .fr-card + .fr-card,
+  .fr-grid > .fr-card + .fr-card {
+    margin-top: 0;
+  }
 }
 
 /* Above the content scrolling under it */

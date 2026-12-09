@@ -80,16 +80,21 @@ const landmark = computed(() => (props.label ? { role: 'region', 'aria-label': p
 </template>
 
 <style>
-.fr-surface + .fr-surface {
-  margin-top: 12px;
-}
+/*
+  In Vuetify's components layer, so the caller's margin classes (mt-4 ...) win over the 12px.
+  A flex container, FrStack, FrInline or FrGrid spaces its own children, with a gap
+*/
+@layer vuetify-components {
+  .fr-surface + .fr-surface {
+    margin-top: 12px;
+  }
 
-/* A flex container or grid spaces its own children, with a gap */
-.d-flex > .fr-surface + .fr-surface,
-.fr-stack > .fr-surface + .fr-surface,
-.fr-inline > .fr-surface + .fr-surface,
-.fr-grid > .fr-surface + .fr-surface {
-  margin-top: 0;
+  .d-flex > .fr-surface + .fr-surface,
+  .fr-stack > .fr-surface + .fr-surface,
+  .fr-inline > .fr-surface + .fr-surface,
+  .fr-grid > .fr-surface + .fr-surface {
+    margin-top: 0;
+  }
 }
 
 .fr-surface--accented {
