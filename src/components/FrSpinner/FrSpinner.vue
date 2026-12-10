@@ -3,10 +3,13 @@ import { computed, type PropType } from 'vue';
 import { VProgressCircular } from 'vuetify/components/VProgressCircular';
 import { isColor, vuetifyColor } from '../../utils/colors';
 import type { FrSpinnerColor, FrSpinnerSize } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 // The caller's attributes (an id, a class...) are bound before FrSpinner's own props, so its own
 // win: it always spins
 defineOptions({ name: 'FrSpinner', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 // Shows that something is loading
 const props = defineProps({
@@ -28,7 +31,7 @@ const props = defineProps({
   /** A 2px ring rather than 4px, suiting a small spinner inside a field or a button */
   thin: { type: Boolean, default: false },
   /** What is loading, for assistive technology, such as Loading plants */
-  label: { type: String, default: 'Loading' },
+  label: { type: String, default: undefined },
 });
 
 // contrast, and neutral, leave Vuetify's colour unset, so the ring is drawn in the text's colour
@@ -44,6 +47,6 @@ const color = computed(() => (props.color === 'contrast' ? undefined : vuetifyCo
     :size="props.size"
     :width="props.thin ? 2 : undefined"
     :color="color"
-    :aria-label="props.label"
+    :aria-label="props.label ?? labels.loading"
   />
 </template>

@@ -14,8 +14,11 @@ import {
 import { FieldClearIcon } from '../../utils/field-clear';
 import { requiredRules } from '../../utils/required-rules';
 import { HEX_COLOR, hexColorRules } from './hex';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrColorField', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 // A colour typed as hex (#rgb or #rrggbb), or picked from the swatch at the start of the field
 const props = defineProps({
@@ -64,7 +67,7 @@ const swatch = computed(() =>
   props.modelValue && HEX_COLOR.test(props.modelValue) ? props.modelValue : undefined,
 );
 
-const swatchLabel = computed(() => (props.label ? `Pick ${props.label}` : 'Pick a color'));
+const swatchLabel = computed(() => labels.value.colorField.pick(props.label || undefined));
 
 function pick(value: unknown) {
   if (typeof value === 'string') {

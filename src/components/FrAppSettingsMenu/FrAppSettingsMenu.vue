@@ -4,8 +4,11 @@ import { VBtn } from 'vuetify/components/VBtn';
 import { VCard } from 'vuetify/components/VCard';
 import { VList } from 'vuetify/components/VList';
 import { VMenu } from 'vuetify/components/VMenu';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrAppSettingsMenu', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 defineSlots<{
   /** The menu's rows, usually FrListItems */
@@ -26,7 +29,7 @@ defineSlots<{
         icon="mdi-cog-outline"
         variant="text"
         density="comfortable"
-        aria-label="Settings"
+        :aria-label="labels.appSettingsMenu.settings"
       />
     </template>
     <v-card min-width="220" class="pa-2">

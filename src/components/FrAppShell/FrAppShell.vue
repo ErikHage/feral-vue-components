@@ -41,8 +41,11 @@ import {
   storageKeys,
 } from './storage';
 import type { FrAppShellCommand } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrAppShell' });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   /** The app's name: in the drawer, and the window's title when the page has none */
@@ -71,7 +74,7 @@ const props = defineProps({
    */
   search: { type: String, default: undefined },
   /** The search box's placeholder and name */
-  searchLabel: { type: String, default: 'Search...' },
+  searchLabel: { type: String, default: undefined },
   /** Where the command palette asks for more results as the user types */
   searchSources: { type: Array as PropType<FrCommandPaletteSource[]>, default: () => [] },
   /** The window's title for the view, in place of its link's title */
@@ -378,7 +381,7 @@ onBeforeUnmount(() => {
       <v-app-bar-nav-icon
         v-if="mobile"
         id="app-nav-toggle"
-        aria-label="Menu"
+        :aria-label="labels.appShell.menu"
         aria-controls="app-nav"
         :aria-expanded="String(drawerOpen)"
         variant="text"
@@ -395,7 +398,7 @@ onBeforeUnmount(() => {
         icon="mdi-magnify"
         variant="text"
         density="comfortable"
-        aria-label="Search"
+        :aria-label="labels.appShell.search"
         @click="commandPaletteOpen = true"
       />
       <v-text-field
@@ -403,8 +406,8 @@ onBeforeUnmount(() => {
         id="app-search"
         ref="searchField"
         :model-value="search"
-        :placeholder="searchLabel"
-        :aria-label="searchLabel"
+        :placeholder="searchLabel ?? labels.appShell.searchPlaceholder"
+        :aria-label="searchLabel ?? labels.appShell.searchPlaceholder"
         :aria-keyshortcuts="slashShortcut ? '/' : undefined"
         prepend-inner-icon="mdi-magnify"
         variant="plain"
@@ -422,7 +425,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="fr-app-shell__shortcut"
-            aria-label="Open the command palette (Ctrl+K)"
+            :aria-label="labels.appShell.commandPalette"
             aria-keyshortcuts="Control+K"
             @click="commandPaletteOpen = true"
           >

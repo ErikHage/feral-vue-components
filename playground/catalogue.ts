@@ -23,6 +23,7 @@ const catalogue: CatalogueSection[] = [
       FrAppSettingsMenu: 'mdi-cog-outline',
       FrThemeMenu: 'mdi-palette-outline',
       FrCommandPalette: 'mdi-apple-keyboard-command',
+      FrLabelsProvider: 'mdi-translate',
     },
   },
   {

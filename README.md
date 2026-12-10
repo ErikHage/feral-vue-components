@@ -128,6 +128,7 @@ caller passes wins.
 | `FrIcon`             | `VIcon`                             | none                                                           | sized by the text, in its colour; `label` names it                          |
 | `FrIconBtn`          | `FrBtn` with `icon`                 | none                                                           | text, neutral, small; `label` names it                                      |
 | `FrImage`            | `VImg`                              | none                                                           | shown whole; fills its width, up to `width`                                 |
+| `FrLabelsProvider`   | renders only its slot               | default, the components it labels                              | English labels; nested providers merge                                      |
 | `FrList`             | `VList`                             | default, the rows                                              | compact, fixed; `nav` rounds and insets the rows                            |
 | `FrListHeader`       | `VListSubheader`                    | default, the heading's text                                    | Vuetify's; a `<div>` unless `heading-level` makes it a heading              |
 | `FrListItem`         | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`              | compact; `detail` small and quieter; `highlighted` a primary edge           |
@@ -535,6 +536,21 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
     :images="[{ src: '/coop.jpg', caption: 'The finished coop' }]"
     label="Chickens"
   />
+  ```
+
+- **`FrLabelsProvider`**: gives the components in its slot their built-in text, such as for
+  another language. It renders only its slot. `labels` holds only the labels to change, in
+  groups, such as `{ table: { next: 'Weiter' } }`. A label that holds a value is a function of
+  it, such as `chip.remove`, which takes the chip's label. Each label that it does not give keeps
+  the outer provider's, or the English one in `frDefaultLabels`. A component's own prop, such as
+  `FrBackToTop`'s `label` or `FrTable`'s `pager-labels`, wins over the provider. Put one round
+  the app to change the labels everywhere. `FrDialog`'s Close and Cancel come from Vuetify's
+  locale, as before. `useFrLabels()` gives a component of yours the same labels.
+
+  ```vue
+  <fr-labels-provider :labels="{ loading: 'Wird geladen', table: { next: 'Weiter' } }">
+    <router-view />
+  </fr-labels-provider>
   ```
 
 - **`FrList`**: a compact list. Write its rows in the default slot: `FrListItem`, with

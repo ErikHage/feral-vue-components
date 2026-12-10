@@ -3,8 +3,11 @@ import { computed, type PropType } from 'vue';
 import { VBreadcrumbs } from 'vuetify/components/VBreadcrumbs';
 import { VIcon } from 'vuetify/components/VIcon';
 import type { FrBreadcrumbItem } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrBreadcrumbs' });
+
+const labels = useFrLabels();
 
 // The trail to the current page. Each item is { title, to } (a route location) or
 // { title, href }; an item with neither, or with disabled, is not a link (such as the current
@@ -29,7 +32,7 @@ const trail = computed(() =>
   at the edge. The caller's attributes (id, class...) land on the nav
 -->
 <template>
-  <nav class="fr-breadcrumbs" aria-label="Breadcrumb">
+  <nav class="fr-breadcrumbs" :aria-label="labels.breadcrumbs">
     <v-breadcrumbs
       :items="trail"
       density="compact"

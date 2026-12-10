@@ -81,6 +81,7 @@ import {
   FrIcon,
   FrIconBtn,
   FrImage,
+  FrLabelsProvider,
   FrList,
   FrListHeader,
   FrListItem,
@@ -427,6 +428,15 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-image img').attributes('alt')).toBe('Logo');
   });
 
+  it('registers FrLabelsProvider globally, so <fr-labels-provider> resolves in templates', async () => {
+    const wrapper = mountGlobal(
+      '<div><fr-labels-provider :labels="{ backToTop: \'Nach oben\' }"><fr-back-to-top :threshold="-1" /></fr-labels-provider></div>',
+    );
+    await nextTick();
+
+    expect(wrapper.find('.fr-back-to-top').attributes('aria-label')).toBe('Nach oben');
+  });
+
   it('registers FrList globally, so <fr-list> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-list><fr-list-item title="Tomato" /></fr-list>');
 
@@ -765,6 +775,7 @@ describe('FeralComponents', () => {
     ['FrIcon', FrIcon],
     ['FrIconBtn', FrIconBtn],
     ['FrImage', FrImage],
+    ['FrLabelsProvider', FrLabelsProvider],
     ['FrList', FrList],
     ['FrListHeader', FrListHeader],
     ['FrListItem', FrListItem],

@@ -9,11 +9,14 @@ import { VMenu } from 'vuetify/components/VMenu';
 import { FrTextField } from '../FrTextField';
 import { type FrFieldSize, LABEL_PROPS } from '../../utils/field-labelling';
 import type { FrDateRange, FrDateRangePreset } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 // A field showing a range of days, picked from a calendar that opens under it. The model is
 // [start, end] as YYYY-MM-DD days in the viewer's calendar, so a host can read them as UTC days
 // or local ones as it needs
 defineOptions({ name: 'FrDateRangeField', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   ...LABEL_PROPS,
@@ -183,14 +186,14 @@ function choose(start: unknown, end: unknown) {
       :id="`${fieldId}-menu`"
       :data-month="shownMonth"
       role="dialog"
-      :aria-label="label || 'Choose dates'"
+      :aria-label="label || labels.dateRangeField.choose"
     >
       <div class="d-flex flex-column flex-sm-row">
         <v-list
           v-if="presets.length"
           :id="`${fieldId}-presets`"
           density="compact"
-          aria-label="Preset ranges"
+          :aria-label="labels.dateRangeField.presets"
           class="py-2"
         >
           <v-list-item

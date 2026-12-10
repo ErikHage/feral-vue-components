@@ -25,8 +25,11 @@ import type {
   FrCommandPaletteSource,
   FrCommandPaletteSourceItem,
 } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrCommandPalette' });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   /** Shown */
@@ -117,7 +120,7 @@ const activeOptionId = computed(() => {
 const resultsAnnouncement = computed(() => {
   if (!props.open) return '';
   const count = flatResults.value.length;
-  return count === 0 ? 'No matches found' : `${count} ${count === 1 ? 'result' : 'results'}`;
+  return labels.value.commandPalette.count(count);
 });
 
 function firstValue() {
@@ -250,7 +253,7 @@ function close() {
     class="fr-command-palette"
     max-width="560"
     transition="dialog-top-transition"
-    aria-label="Command palette"
+    :aria-label="labels.commandPalette.title"
     @after-enter="onOpened"
     @after-leave="onClosed"
   >
@@ -282,7 +285,7 @@ function close() {
         v-if="flatResults.length > 0"
         :id="listId"
         role="listbox"
-        aria-label="Results"
+        :aria-label="labels.commandPalette.results"
         density="compact"
         class="overflow-y-auto"
         style="max-height: 400px"

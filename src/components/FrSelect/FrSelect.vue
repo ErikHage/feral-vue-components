@@ -13,8 +13,11 @@ import {
 } from '../../utils/field-labelling';
 import { OPTION_PROPS, optionItemProps } from '../../utils/field-options';
 import { requiredRules } from '../../utils/required-rules';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrSelect', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 type VSelectProps = InstanceType<typeof VSelect>['$props'];
 
@@ -73,7 +76,9 @@ const itemProps = computed(() => optionItemProps(props));
 // Names the list when there is no label above the field to name it
 const listProps = computed(
   () =>
-    ({ 'aria-label': props.label || props.placeholder || 'Options' }) as VSelectProps['listProps'],
+    ({
+      'aria-label': props.label || props.placeholder || labels.value.options,
+    }) as VSelectProps['listProps'],
 );
 
 defineExpose({

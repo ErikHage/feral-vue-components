@@ -7,9 +7,12 @@ import { FrText } from '../FrText';
 import { VImg } from 'vuetify/components/VImg';
 import { VTooltip } from 'vuetify/components/VTooltip';
 import type { FrImageGalleryImage } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 // Two roots, the grid and the dialog, so the caller's attributes are bound onto the grid by hand
 defineOptions({ name: 'FrImageGallery', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   /** The photos, in order. Each caption is the photo's alt text, tooltip and caption */
@@ -31,7 +34,7 @@ const index = ref(0);
 
 const current = computed<FrImageGalleryImage | undefined>(() => props.images[index.value]);
 const count = computed(() => props.images.length);
-const position = computed(() => `${index.value + 1} of ${count.value}`);
+const position = computed(() => labels.value.imageGallery.position(index.value + 1, count.value));
 // Read out when the photo changes, in place of the caption and count that are shown
 const announcement = ref('');
 
@@ -119,14 +122,14 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
       <fr-icon-btn
         class="fr-image-gallery__previous"
         icon="$prev"
-        label="Previous photo"
+        :label="labels.imageGallery.previous"
         @click="step(-1)"
       />
       <fr-text as="span" class="flex-grow-1" align="center" muted tabular>{{ position }}</fr-text>
       <fr-icon-btn
         class="fr-image-gallery__next"
         icon="$next"
-        label="Next photo"
+        :label="labels.imageGallery.next"
         @click="step(1)"
       />
     </div>

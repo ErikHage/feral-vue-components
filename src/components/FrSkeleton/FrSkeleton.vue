@@ -2,10 +2,13 @@
 import { computed, type PropType } from 'vue';
 import { VSkeletonLoader } from 'vuetify/components/VSkeletonLoader';
 import type { FrSkeletonVariant } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 // The caller's attributes (elevation, a class...) are bound before FrSkeleton's own props, so its
 // own win
 defineOptions({ name: 'FrSkeleton', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 /** The VSkeletonLoader type each variant is drawn as */
 const VUETIFY_TYPES: Record<FrSkeletonVariant, string> = {
@@ -30,7 +33,7 @@ const props = defineProps({
   /** The widest it grows, in pixels or any CSS length, as FrImage's width; unset, it fills its row */
   width: { type: [Number, String], default: undefined },
   /** What is loading, for assistive technology, such as Loading approvals */
-  label: { type: String, default: 'Loading' },
+  label: { type: String, default: undefined },
 });
 
 const type = computed(() => {
@@ -50,6 +53,6 @@ const type = computed(() => {
     :type="type"
     :max-width="props.width"
     role="status"
-    :aria-label="props.label"
+    :aria-label="props.label ?? labels.loading"
   />
 </template>

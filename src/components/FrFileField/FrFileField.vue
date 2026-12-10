@@ -11,8 +11,11 @@ import {
   useFieldLabelling,
 } from '../../utils/field-labelling';
 import { requiredRules } from '../../utils/required-rules';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrFileField', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   ...LABEL_PROPS,
@@ -105,7 +108,9 @@ defineExpose({
       :model-value="modelValue"
       :accept="accept"
       :multiple="multiple"
-      :placeholder="placeholder ?? (multiple ? 'Choose files' : 'Choose a file')"
+      :placeholder="
+        placeholder ?? (multiple ? labels.fileField.chooseMany : labels.fileField.chooseOne)
+      "
       :hint="hint"
       :persistent-hint="persistentHint"
       :rules="[...requiredRules(required), ...fileRules]"

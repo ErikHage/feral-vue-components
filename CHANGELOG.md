@@ -12,6 +12,11 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- **FrLabelsProvider**, which gives the components in its slot their built-in text, such as for
+  another language. Give only the labels to change, such as
+  `:labels="{ table: { next: 'Weiter' } }"`. A nested provider changes only its own labels. A
+  component's own prop, such as FrBackToTop's `label`, still wins. `frDefaultLabels` holds the
+  English text, and `useFrLabels()` gives your own components the same labels.
 - **One set of words for props.** Each old name still works (see **Deprecated**):
   - FrDialog and FrConfirmationDialog `size`: `small`, `medium`, `large` and `x-large`.
   - FrAccordion `size="small"`, FrAlert `color`, FrOverlay `backdrop`, FrTree `item-label`, and

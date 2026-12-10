@@ -11,8 +11,11 @@ import {
   type FrThemeMenuOption,
   type FrThemeMenuValue,
 } from './options';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrThemeMenu', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   /**
@@ -73,11 +76,11 @@ watch(
         :icon="selectedIcon"
         variant="text"
         density="comfortable"
-        aria-label="Theme"
+        :aria-label="labels.themeMenu.theme"
       />
     </template>
     <v-card min-width="160" class="fr-theme-menu pa-2">
-      <v-list density="compact" nav role="menu" aria-label="Theme">
+      <v-list density="compact" nav role="menu" :aria-label="labels.themeMenu.theme">
         <v-list-item
           v-for="option in options"
           :key="option.value"

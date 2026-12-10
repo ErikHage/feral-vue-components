@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { FrFab } from '../FrFab';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrBackToTop' });
+
+const labels = useFrLabels();
 
 // A button floating in the window's corner that scrolls a long page back to its top, shown once
 // the page has scrolled past threshold pixels. Its other attributes (id, location...) reach FrFab
@@ -10,7 +13,7 @@ const props = defineProps({
   /** How far down, in pixels, the page must scroll before the button shows */
   threshold: { type: Number, default: 400 },
   /** The button's accessible name */
-  label: { type: String, default: 'Back to top' },
+  label: { type: String, default: undefined },
 });
 
 defineSlots<Record<never, never>>();
@@ -57,7 +60,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', update));
     :model-value="shown"
     class="fr-back-to-top"
     icon="mdi-arrow-up"
-    :label="props.label"
+    :label="props.label ?? labels.backToTop"
     @click="toTop"
   />
 </template>

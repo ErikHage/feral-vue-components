@@ -3,8 +3,11 @@ import { computed, ref, type VNode } from 'vue';
 import { VIcon } from 'vuetify/components/VIcon';
 import { FrFieldGroup } from '../FrFieldGroup';
 import { LABEL_PROPS, useFieldLabelling } from '../../utils/field-labelling';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrFileDropZone', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 // A roomy area to drop files on or click to choose them, for a form where adding files is the main
 // thing to do. It keeps no files itself: each pick or drop emits add with the Files, for the host
@@ -17,7 +20,7 @@ const props = defineProps({
   /** Many files at once; without it, add passes only the first */
   multiple: { type: Boolean, default: false },
   /** The call to action in the middle of the area */
-  prompt: { type: String, default: 'Click or drag files here' },
+  prompt: { type: String, default: undefined },
   /** A quieter line under it, such as the formats and sizes accepted */
   hint: { type: String, default: undefined },
   /** A message under the area, which marks it invalid, such as a file the host turned down */
@@ -122,7 +125,7 @@ function pick(event: Event) {
         @change="pick"
       />
       <v-icon :icon="icon" size="32" class="fr-file-drop-zone__icon" />
-      <span class="fr-file-drop-zone__prompt">{{ prompt }}</span>
+      <span class="fr-file-drop-zone__prompt">{{ prompt ?? labels.fileDropZone.prompt }}</span>
       <span v-if="hint" :id="`${fieldId}-hint`" class="fr-file-drop-zone__hint">{{ hint }}</span>
       <div v-if="$slots.default" class="fr-file-drop-zone__files" @click.prevent>
         <slot />

@@ -4,9 +4,12 @@ import { VIcon } from 'vuetify/components/VIcon';
 import { VTab, VTabs } from 'vuetify/components/VTabs';
 import { type FrOptionReader, readOption } from '../../utils/field-options';
 import type { FrTabsSize } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 // Class and style dress the wrapping div; every other attribute goes on to the tabs, under the look
 defineOptions({ name: 'FrTabs', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 // A row of folder tabs to pick one of, the selected one in the surface colour. Content passed in
 // sits on a panel the selected tab joins onto
@@ -37,7 +40,7 @@ const props = defineProps({
     default: undefined,
   },
   /** The close button's name, followed by the tab's label */
-  closeLabel: { type: String, default: 'Close' },
+  closeLabel: { type: String, default: undefined },
   /** What the tabs choose between, for assistive technology, such as Approval status */
   label: { type: String, default: undefined },
   /** Given, each tab's id is this followed by its option's value */
@@ -166,7 +169,7 @@ function close(option: unknown) {
           :id="props.idPrefix === undefined ? undefined : `${tabId(option, index)}-close`"
           class="fr-tabs__close"
           role="button"
-          :aria-label="`${props.closeLabel} ${labelOf(option)}`"
+          :aria-label="`${props.closeLabel ?? labels.tabs.close} ${labelOf(option)}`"
           @click.stop="close(option)"
         >
           <v-icon icon="mdi-close" size="small" />

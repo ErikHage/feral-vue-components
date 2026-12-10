@@ -9,8 +9,11 @@ import { FrRow } from '../FrRow';
 import { cssLength } from '../../utils/css-length';
 import { dayOf, daysApart, type FrDiaryDate } from './days';
 import type { FrDiaryDayScope } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrDiary' });
+
+const labels = useFrLabels();
 
 const props = defineProps<{
   /** Everything to place in the diary, in any order */
@@ -96,7 +99,7 @@ watch(
       class="d-flex flex-column border-e"
       style="max-height: 70vh; overflow: hidden"
     >
-      <fr-list nav class="flex-grow-1 overflow-y-auto" aria-label="Days">
+      <fr-list nav class="flex-grow-1 overflow-y-auto" :aria-label="labels.diary.days">
         <template v-for="entry in entries" :key="entry.day">
           <fr-list-item v-if="entry.gap" title="..." class="text-center" disabled />
           <fr-list-item
@@ -124,7 +127,7 @@ watch(
             variant="tonal"
             color="neutral"
             icon="mdi-chevron-left"
-            label="Older"
+            :label="labels.diary.older"
             :disabled="!olderDay"
             @click="model = olderDay"
           />
@@ -137,7 +140,7 @@ watch(
             color="neutral"
             icon="mdi-chevron-right"
             icon-position="end"
-            label="Newer"
+            :label="labels.diary.newer"
             :disabled="!newerDay"
             @click="model = newerDay"
           />

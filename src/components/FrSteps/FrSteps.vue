@@ -6,8 +6,11 @@ import { FrProgressBar } from '../FrProgressBar';
 import { FrText } from '../FrText';
 import { type FrOptionReader, readOption } from '../../utils/field-options';
 import type { FrStepsOrientation } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrSteps' });
+
+const labels = useFrLabels();
 
 // The steps of a process in order, such as a wizard's, each marked done, current or still to
 // come, with a connector between them. Picking a step emits its value, unless readonly
@@ -142,7 +145,7 @@ function pick(step: unknown) {
               {{ descriptionOf(step) }}
             </fr-text>
             <span v-if="stateOf(index) !== 'current'" class="d-sr-only">
-              {{ stateOf(index) === 'done' ? 'completed' : 'not started' }}
+              {{ stateOf(index) === 'done' ? labels.steps.done : labels.steps.toCome }}
             </span>
           </div>
         </component>

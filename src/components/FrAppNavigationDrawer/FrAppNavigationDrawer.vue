@@ -9,8 +9,11 @@ import { VTooltip } from 'vuetify/components/VTooltip';
 import { VExpandTransition } from 'vuetify/components/transitions';
 import { FrAppLogo } from '../FrAppLogo';
 import type { FrAppNavigationItem, FrAppNavigationSection } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrAppNavigationDrawer' });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   /** The app's name, beside the logo */
@@ -98,7 +101,7 @@ function onEscape() {
   <v-navigation-drawer
     id="app-nav"
     class="fr-app-navigation-drawer"
-    aria-label="Main"
+    :aria-label="labels.appNavigationDrawer.main"
     color="surface"
     :border="0"
     :permanent="!props.mobile"
@@ -124,7 +127,7 @@ function onEscape() {
         variant="text"
         class="fr-app-navigation-drawer__collapse flex-shrink-0"
         style="opacity: var(--v-medium-emphasis-opacity)"
-        aria-label="Collapse navigation"
+        :aria-label="labels.appNavigationDrawer.collapse"
         aria-expanded="true"
         @click="emit('update:rail', true)"
       >
@@ -135,7 +138,7 @@ function onEscape() {
       v-else
       type="button"
       class="fr-app-navigation-drawer__brand fr-app-navigation-drawer__brand--rail"
-      aria-label="Expand navigation"
+      :aria-label="labels.appNavigationDrawer.expand"
       aria-expanded="false"
       @click="emit('update:rail', false)"
     >

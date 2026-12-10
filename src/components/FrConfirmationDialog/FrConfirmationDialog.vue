@@ -2,8 +2,11 @@
 import { useId, type VNode } from 'vue';
 import type { FrBtnColor } from '../FrBtn';
 import { FrDialog, type FrDialogSize } from '../FrDialog';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrConfirmationDialog' });
+
+const labels = useFrLabels();
 
 const props = withDefaults(
   defineProps<{
@@ -36,7 +39,7 @@ const props = withDefaults(
   {
     subtitle: undefined,
     message: undefined,
-    confirmText: 'Confirm',
+    confirmText: undefined,
     cancelText: undefined,
     confirmColor: 'primary',
     autoClose: true,
@@ -96,7 +99,7 @@ function confirm() {
     :subtitle="props.subtitle"
     :size="props.size"
     closable
-    :confirm-text="props.confirmText"
+    :confirm-text="props.confirmText ?? labels.confirmationDialog.confirm"
     :cancel-text="props.cancelText"
     :confirm-color="props.confirmColor"
     :confirm-disabled="props.confirmDisabled"

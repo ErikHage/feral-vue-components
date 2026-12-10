@@ -7,8 +7,11 @@ import { FrSelect } from '../FrSelect';
 import { FrSkeleton } from '../FrSkeleton';
 import { cssLength } from '../../utils/css-length';
 import type { FrTableItemValue, FrTablePage, FrTablePagerLabels, FrTableSlots } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrTable' });
+
+const labels = useFrLabels();
 
 // A table, either of the caller's own <thead> and <tbody> markup, or of items through the head
 // and row slots. Paged, it adds First / Previous / Next / Last buttons; its ids (paginated-table,
@@ -89,17 +92,10 @@ const { t } = useLocale();
 
 const bounded = computed(() => props.height !== undefined && props.height !== 'auto');
 
-const PAGER_LABELS: Record<FrTablePage, string> = {
-  first: 'First',
-  previous: 'Previous',
-  next: 'Next',
-  last: 'Last',
-};
-
 const PAGES: readonly FrTablePage[] = ['first', 'previous', 'next', 'last'];
 
 function pagerLabel(page: FrTablePage): string {
-  return props.pagerLabels[page] ?? PAGER_LABELS[page];
+  return props.pagerLabels[page] ?? labels.value.table[page];
 }
 
 function pageDisabled(page: FrTablePage): boolean {
@@ -269,7 +265,7 @@ watch(
             :id="`${props.pagerId}-page-size-label`"
             :for="`${props.pagerId}-page-size`"
             class="text-body-medium text-medium-emphasis text-no-wrap"
-            >Page size</label
+            >{{ labels.table.pageSize }}</label
           >
           <fr-select
             :id="`${props.pagerId}-page-size`"

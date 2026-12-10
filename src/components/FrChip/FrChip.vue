@@ -3,9 +3,12 @@ import { computed, nextTick, type PropType, useAttrs, type VNode } from 'vue';
 import { VChip } from 'vuetify/components/VChip';
 import { isColor, vuetifyColor } from '../../utils/colors';
 import type { FrChipColor, FrChipSize, FrChipVariant } from './types';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 // The caller's attributes are bound before the look, so the look wins over them
 defineOptions({ name: 'FrChip', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 const props = defineProps({
   /** The chip's text; use the default slot for richer content */
@@ -103,7 +106,7 @@ function remove(event: MouseEvent) {
     :target="props.target"
     :rel="props.href && props.target === '_blank' ? 'noopener noreferrer' : undefined"
     :closable="props.removable"
-    :close-label="props.label == null ? undefined : `Remove ${props.label}`"
+    :close-label="props.label == null ? undefined : labels.chip.remove(String(props.label))"
     :disabled="props.disabled"
     :role="role"
     :model-value="true"

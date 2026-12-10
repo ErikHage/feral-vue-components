@@ -16,8 +16,11 @@ import {
 } from '../../utils/field-labelling';
 import { OPTION_PROPS, optionItemProps } from '../../utils/field-options';
 import { requiredRules } from '../../utils/required-rules';
+import { useFrLabels } from '../FrLabelsProvider/labels';
 
 defineOptions({ name: 'FrAutocomplete', inheritAttrs: false });
+
+const labels = useFrLabels();
 
 type VAutocompleteProps = InstanceType<typeof VAutocomplete>['$props'];
 
@@ -152,7 +155,7 @@ const customFilter = computed<VAutocompleteProps['customFilter']>(() => {
 const listProps = computed(
   () =>
     ({
-      'aria-label': props.label || props.placeholder || 'Options',
+      'aria-label': props.label || props.placeholder || labels.value.options,
     }) as VAutocompleteProps['listProps'],
 );
 

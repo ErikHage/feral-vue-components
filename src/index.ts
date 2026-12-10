@@ -36,6 +36,7 @@ import type { FrIcon } from './components/FrIcon';
 import type { FrIconBtn } from './components/FrIconBtn';
 import type { FrImage } from './components/FrImage';
 import type { FrImageGallery } from './components/FrImageGallery';
+import type { FrLabelsProvider } from './components/FrLabelsProvider';
 import type { FrList } from './components/FrList';
 import type { FrListHeader } from './components/FrListHeader';
 import type { FrListItem } from './components/FrListItem';
@@ -166,6 +167,13 @@ export { FrIcon, type FrIconColor, type FrIconSize } from './components/FrIcon';
 export { FrIconBtn } from './components/FrIconBtn';
 export { FrImage } from './components/FrImage';
 export { FrImageGallery, type FrImageGalleryImage } from './components/FrImageGallery';
+export {
+  FrLabelsProvider,
+  frDefaultLabels,
+  useFrLabels,
+  type FrLabels,
+  type FrLabelsOverride,
+} from './components/FrLabelsProvider';
 export { FrList } from './components/FrList';
 export { FrListHeader } from './components/FrListHeader';
 export { FrListItem, type FrListItemPadding, type FrListItemScope } from './components/FrListItem';
@@ -364,6 +372,7 @@ declare module 'vue' {
     FrIconBtn: typeof FrIconBtn;
     FrImage: typeof FrImage;
     FrImageGallery: typeof FrImageGallery;
+    FrLabelsProvider: typeof FrLabelsProvider;
     FrList: typeof FrList;
     FrListHeader: typeof FrListHeader;
     FrListItem: typeof FrListItem;
