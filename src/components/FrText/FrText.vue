@@ -196,6 +196,7 @@ onMounted(() => {
   monospace sets Vuetify's font variables as well as the font: the type scale's classes take
   their font from those variables, in a higher layer than this one
 -->
+<style src="../../styles/hues.css"></style>
 <style src="../../styles/tokens.css"></style>
 <style>
 @layer vuetify-components {

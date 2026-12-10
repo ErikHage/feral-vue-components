@@ -84,7 +84,7 @@ const region = computed(() =>
     padding: 16px;
     border: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
     border-radius: var(--fr-radius-medium);
-    background: rgba(var(--v-theme-on-surface), 0.04);
+    background: rgba(var(--v-theme-on-surface), var(--fr-tint-faint));
     font-family: var(--fr-font-mono);
     font-size: 0.8rem;
     line-height: 1.5;

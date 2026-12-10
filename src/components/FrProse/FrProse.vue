@@ -117,7 +117,7 @@ defineSlots<{
   .fr-prose pre {
     font-family: var(--fr-font-mono);
     border-radius: var(--fr-radius-small);
-    background: rgba(var(--v-theme-on-surface), 0.06);
+    background: rgba(var(--v-theme-on-surface), var(--fr-tint-subtle));
   }
 
   .fr-prose code,

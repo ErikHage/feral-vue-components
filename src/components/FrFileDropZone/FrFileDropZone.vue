@@ -158,7 +158,7 @@ function pick(event: Event) {
     text-align: center;
     border: 2px dashed rgba(var(--v-theme-on-surface), 0.24);
     border-radius: var(--fr-radius-medium);
-    background: rgba(var(--v-theme-on-surface), 0.03);
+    background: rgba(var(--v-theme-on-surface), var(--fr-tint-faint));
     cursor: pointer;
     transition:
       border-color var(--fr-duration-medium) ease,
@@ -172,7 +172,7 @@ function pick(event: Event) {
 
   .fr-file-drop-zone__area--over {
     border-color: rgb(var(--v-theme-primary));
-    background: rgba(var(--v-theme-primary), 0.08);
+    background: rgba(var(--v-theme-primary), var(--fr-tint-primary));
   }
 
   /* danger, which the feral themes call error. It stays on hover, focus and a drag over it */

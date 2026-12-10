@@ -112,6 +112,7 @@ const slots = defineSlots<{
   </v-list-item>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 .fr-list-item--edged {
   border-inline-start: 3px solid transparent;
@@ -131,11 +132,11 @@ const slots = defineSlots<{
 }
 
 .fr-list-item--dimmed {
-  opacity: 0.7;
+  opacity: var(--fr-dimmed-opacity);
 }
 
 .fr-list-item--highlighted {
-  background-color: rgba(var(--v-theme-primary), 0.06);
+  background-color: rgba(var(--v-theme-primary), var(--fr-tint-primary));
   border-inline-start-color: rgb(var(--v-theme-primary));
 }
 </style>

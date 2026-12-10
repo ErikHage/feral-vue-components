@@ -138,7 +138,7 @@ function isInteractive() {
   }
 
   .v-card.fr-tile--dimmed {
-    opacity: 0.45;
+    opacity: var(--fr-dimmed-opacity);
   }
 
   /* Edges are drawn in the tile's text colour, so they show on pale tiles as well as strong ones */

@@ -1,0 +1,94 @@
+/*
+  A hue as text is blended with the theme's text colour. The raw material colours (amber, cyan,
+  grey ...) are too pale to read on a light page, and some (indigo, purple) are too dark on a dark
+  one. The blend is darker in a light theme and lighter in a dark one, so each hue stays its hue
+  but reads at 6:1 or more. The hues are Vuetify's, which its text-<hue> classes set.
+
+  Unlayered, so it beats those classes, which are in Vuetify's utilities layer. A filled or
+  elevated chip keeps Vuetify's own pairing of colour and text, and a tonal chip's tint follows
+  the blend
+*/
+:is(.fr-chip, .fr-text, .fr-icon).text-red {
+  --fr-hue: #f44336;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-orange {
+  --fr-hue: #ff9800;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-amber {
+  --fr-hue: #ffc107;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-green {
+  --fr-hue: #4caf50;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-teal {
+  --fr-hue: #009688;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-cyan {
+  --fr-hue: #00bcd4;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-blue {
+  --fr-hue: #2196f3;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-indigo {
+  --fr-hue: #3f51b5;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-purple {
+  --fr-hue: #9c27b0;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-deep-purple {
+  --fr-hue: #673ab7;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-pink {
+  --fr-hue: #e91e63;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-grey {
+  --fr-hue: #9e9e9e;
+}
+
+:is(.fr-chip, .fr-text, .fr-icon).text-blue-grey {
+  --fr-hue: #607d8b;
+}
+
+.fr-chip:is(
+    .text-red,
+    .text-orange,
+    .text-amber,
+    .text-green,
+    .text-teal,
+    .text-cyan,
+    .text-blue,
+    .text-indigo,
+    .text-purple,
+    .text-deep-purple,
+    .text-pink,
+    .text-grey,
+    .text-blue-grey
+  ):not(.v-chip--variant-flat, .v-chip--variant-elevated),
+:is(.fr-text, .fr-icon):is(
+  .text-red,
+  .text-orange,
+  .text-amber,
+  .text-green,
+  .text-teal,
+  .text-cyan,
+  .text-blue,
+  .text-indigo,
+  .text-purple,
+  .text-deep-purple,
+  .text-pink,
+  .text-grey,
+  .text-blue-grey
+) {
+  color: color-mix(in srgb, var(--fr-hue) 45%, rgb(var(--v-theme-on-surface)));
+}

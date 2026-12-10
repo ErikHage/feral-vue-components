@@ -1320,11 +1320,13 @@ every component.
   component that uses it adds `<style src="../../styles/<file>.css"></style>`, and the build
   keeps one copy. Do not import a CSS file from TypeScript, because the build of the type
   declarations fails on it.
-  - `tokens.css`: fonts, radii, the focus-ring width, the stacking order (`z-index`) and the
-    animation durations, as custom properties. Use the duration tokens for every transition: they become 0s when the user asks
+  - `tokens.css`: fonts, radii, the focus-ring width, background tints, the dimmed opacity,
+    the stacking order (`z-index`) and the animation durations, as custom properties. Use the duration tokens for every transition: they become 0s when the user asks
     for less motion. Theme colours are not tokens, because Vuetify sets them on each theme's
     class and not on `:root`.
   - `patterns.css`: the layout patterns (field height, fill column, plain button).
   - `surfaces.css`: what FrCard and FrSurface share.
   - `tables.css`: what FrTable and FrDataTable share.
   - `tones.css`: the colour of each tone, as `--fr-tone` and `--fr-on-tone`.
+  - `hues.css`: a hue as text (FrChip, FrText, FrIcon), blended with the text colour so that
+    it is easy to read on every theme.

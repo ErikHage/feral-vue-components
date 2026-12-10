@@ -62,3 +62,5 @@ const boundAttrs = computed(() =>
     :end="props.end"
   />
 </template>
+
+<style src="../../styles/hues.css"></style>

@@ -221,7 +221,7 @@ function pick(step: unknown) {
 
 .fr-steps__step:disabled {
   cursor: default;
-  opacity: 0.6;
+  opacity: var(--v-disabled-opacity);
 }
 
 .fr-steps__marker {

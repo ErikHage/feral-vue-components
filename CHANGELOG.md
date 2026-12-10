@@ -14,13 +14,25 @@ major version**. Changes users will see without the app changing anything are li
 
 - **FrDiary `max-height`**, the tallest the shown day grows before it scrolls (75vh if not
   given).
-- **Stacking-order tokens in `tokens.css`:** `--fr-z-sticky`, `--fr-z-pinned`, `--fr-z-fab`,
-  `--fr-z-overlay` and `--fr-z-skip-link`. Use them in your own CSS to match the components.
+- **Theme tokens in `tokens.css`:** background tints (`--fr-tint-faint`, `--fr-tint-subtle`,
+  `--fr-tint-primary`), `--fr-dimmed-opacity` and the stacking order (`--fr-z-sticky` ...
+  `--fr-z-skip-link`). Use them in your own CSS to match the components.
 - **The README documents an FrTable depth that is not a step of 2:** keep `data-depth` and set
   `--fr-depth`, such as `style="--fr-depth: 37%"`.
 
 ### Changed
 
+- **Colour words as text are easier to read.** FrText and FrIcon now blend a hue (`amber`,
+  `cyan`, `indigo` ...) with the theme's text colour, as FrChip already did. Each hue is now 6:1
+  or more against the page. Before, amber text on a light theme was 1.6:1. The tones (`primary`,
+  `danger` ...) do not change.
+- **Some tints and faded items have new values**, from the new tokens:
+  - The FrFileDropZone area and FrTable detail rows: from 3% to 4%. FrTable row-group headings:
+    from 5% to 6%.
+  - FrListItem `highlighted`: from 6% to 8% primary, the same as a selected FrTable row.
+  - FrListItem and FrTile `dimmed`: 0.6 (it was 0.7 and 0.45).
+  - Disabled FrTable rows and FrSteps steps: Vuetify's disabled opacity (it was 0.5 and 0.6).
+    The high-contrast theme now makes them clearer.
 - **The search shortcut button in FrAppShell has no padding.** It lines up with the shortcut
   text that shows when there is no search field.
 - **FrAppNavigationDrawer, FrAppShell, FrCommandPalette and FrCopyField no longer use scoped

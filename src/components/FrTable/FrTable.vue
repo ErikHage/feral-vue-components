@@ -336,21 +336,21 @@ watch(
     <th scope="rowgroup"> heads the rows grouped under it
   */
   .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr[aria-selected='true'] > * {
-    background: rgba(var(--v-theme-primary), 0.08);
+    background: rgba(var(--v-theme-primary), var(--fr-tint-primary));
   }
 
   .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr[aria-disabled='true'] > * {
-    opacity: 0.5;
+    opacity: var(--v-disabled-opacity);
   }
 
   .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > th[scope='rowgroup'],
   .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr > th[scope='rowgroup'] ~ * {
-    background: rgba(var(--v-theme-on-surface), 0.05);
+    background: rgba(var(--v-theme-on-surface), var(--fr-tint-subtle));
   }
 
   /* A row marked data-details, opened under the row it tells more of, sits on a faint tint */
   .v-table.fr-table__table > .v-table__wrapper > table > tbody > tr[data-details] > * {
-    background: rgba(var(--v-theme-on-surface), 0.03);
+    background: rgba(var(--v-theme-on-surface), var(--fr-tint-faint));
   }
 
   /*

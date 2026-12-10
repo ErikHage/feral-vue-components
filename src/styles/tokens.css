@@ -13,6 +13,17 @@
     /* The keyboard focus outline, drawn in the primary colour */
     --fr-focus-ring-width: 2px;
 
+    /*
+      Background tints, as alphas: rgba(var(--v-theme-on-surface), var(--fr-tint-faint)). faint
+      sets an area apart, subtle marks a heading row or inline code, primary marks a picked item
+    */
+    --fr-tint-faint: 0.04;
+    --fr-tint-subtle: 0.06;
+    --fr-tint-primary: 0.08;
+
+    /* A dimmed item, still in use. A disabled one takes Vuetify's --v-disabled-opacity */
+    --fr-dimmed-opacity: 0.6;
+
     --fr-radius-small: 4px;
     --fr-radius-medium: 8px;
     --fr-radius-pill: 9999px;
