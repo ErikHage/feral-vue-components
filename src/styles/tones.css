@@ -1,0 +1,36 @@
+/*
+  The colour of each tone, as --fr-tone and the text colour on it as --fr-on-tone. Both are
+  Vuetify's rgb triplets, so a component draws with rgb(var(--fr-tone)) or rgba(var(--fr-tone),
+  0.1). The feral themes call danger `error`. Each selector names the element that carries the
+  tone in its component
+*/
+@layer vuetify-components {
+  .fr-table__table [data-tone='primary'] {
+    --fr-tone: var(--v-theme-primary);
+    --fr-on-tone: var(--v-theme-on-primary);
+  }
+
+  .fr-table__table [data-tone='success'],
+  .fr-stamp__mark--success {
+    --fr-tone: var(--v-theme-success);
+    --fr-on-tone: var(--v-theme-on-success);
+  }
+
+  .fr-table__table [data-tone='info'],
+  .fr-stamp__mark--info {
+    --fr-tone: var(--v-theme-info);
+    --fr-on-tone: var(--v-theme-on-info);
+  }
+
+  .fr-table__table [data-tone='warning'],
+  .fr-stamp__mark--warning {
+    --fr-tone: var(--v-theme-warning);
+    --fr-on-tone: var(--v-theme-on-warning);
+  }
+
+  .fr-table__table [data-tone='danger'],
+  .fr-stamp__mark--danger {
+    --fr-tone: var(--v-theme-error);
+    --fr-on-tone: var(--v-theme-on-error);
+  }
+}

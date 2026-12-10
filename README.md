@@ -833,7 +833,9 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   `FrDataTable`. Cells take `shrink` and `data-align="end"` or `"center"`; rows take
   `aria-selected`, `aria-disabled`, `data-details`, `data-tone` (`primary` ... `danger`, with
   `data-tone-level` 2–4 and `data-tone-filled`) and `data-depth` (0–100 in steps of 2, with
-  `data-depth-from="end"`). For a table sorted and paged in the browser, use `FrDataTable`.
+  `data-depth-from="end"`). For a share that is not a step of 2, keep `data-depth` and set
+  `--fr-depth` in the row's style, such as `style="--fr-depth: 37%"`. For a table sorted and
+  paged in the browser, use `FrDataTable`.
 
   ```vue
   <fr-table
@@ -990,7 +992,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   holds the shown day as YYYY-MM-DD; when it names no day with records, the newest is shown and
   v-model told. Days more than one apart have a `...` between them. The `day` slot (the day's
   content) and `actions` (beside its heading) get the `day` and its `records`, typed by the
-  records given; `empty` shows when there are none.
+  records given; `empty` shows when there are none. The shown day scrolls past `max-height`
+  (75vh unless given: a CSS length, or pixels).
 
   ```vue
   <fr-diary v-model="selectedDay" :records="journalEntries" :date-of="(e) => e.entryDate">
@@ -1324,3 +1327,4 @@ every component.
   - `patterns.css`: the layout patterns (field height, fill column, plain button).
   - `surfaces.css`: what FrCard and FrSurface share.
   - `tables.css`: what FrTable and FrDataTable share.
+  - `tones.css`: the colour of each tone, as `--fr-tone` and `--fr-on-tone`.

@@ -198,6 +198,15 @@ describe('FrDiary', () => {
     expect(dayList(wrapper)).toEqual(['2026-05-10', '2026-05-09', '...', '2026-05-01']);
   });
 
+  it('holds the shown day to max-height, 75vh unless given, scrolling past it', () => {
+    const page = (props: Record<string, unknown>) => mountDiary(props).find('.fr-diary__page');
+
+    expect(page({}).attributes('style')).toContain('max-height: 75vh');
+    expect(page({}).classes()).toContain('overflow-y-auto');
+    expect(page({ maxHeight: 480 }).attributes('style')).toContain('max-height: 480px');
+    expect(page({ maxHeight: '60vh' }).attributes('style')).toContain('max-height: 60vh');
+  });
+
   it('passes through attributes and classes', () => {
     const wrapper = mountDiary({}, {}, { class: 'mt-4', 'data-test': 'journal' });
 

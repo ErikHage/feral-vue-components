@@ -287,6 +287,7 @@ watch(
 </template>
 
 <!-- The look FrTable shares, its cells and header bar -->
+<style src="../../styles/tones.css"></style>
 <style src="../../styles/tokens.css"></style>
 <style src="../../styles/tables.css"></style>
 
@@ -357,26 +358,7 @@ watch(
     that moves quickly, such as an order book's bids and asks; data-tone-level (2-4) deepens the
     tint, and data-tone-filled fills it solid with text in the tone's contrast
   */
-  .fr-table__table [data-tone='primary'] {
-    --fr-tone: var(--v-theme-primary);
-    --fr-on-tone: var(--v-theme-on-primary);
-  }
-  .fr-table__table [data-tone='success'] {
-    --fr-tone: var(--v-theme-success);
-    --fr-on-tone: var(--v-theme-on-success);
-  }
-  .fr-table__table [data-tone='info'] {
-    --fr-tone: var(--v-theme-info);
-    --fr-on-tone: var(--v-theme-on-info);
-  }
-  .fr-table__table [data-tone='warning'] {
-    --fr-tone: var(--v-theme-warning);
-    --fr-on-tone: var(--v-theme-on-warning);
-  }
-  .fr-table__table [data-tone='danger'] {
-    --fr-tone: var(--v-theme-error);
-    --fr-on-tone: var(--v-theme-on-error);
-  }
+  /* The tones themselves are in tones.css */
   .fr-table__table [data-tone-level='2'] {
     --fr-tone-alpha: 0.2;
   }

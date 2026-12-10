@@ -12,8 +12,12 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- **FrDiary `max-height`**, the tallest the shown day grows before it scrolls (75vh if not
+  given).
 - **Stacking-order tokens in `tokens.css`:** `--fr-z-sticky`, `--fr-z-pinned`, `--fr-z-fab`,
   `--fr-z-overlay` and `--fr-z-skip-link`. Use them in your own CSS to match the components.
+- **The README documents an FrTable depth that is not a step of 2:** keep `data-depth` and set
+  `--fr-depth`, such as `style="--fr-depth: 37%"`.
 
 ### Changed
 

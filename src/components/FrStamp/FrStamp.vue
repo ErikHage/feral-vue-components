@@ -62,6 +62,7 @@ const frameStyle = computed(() =>
   </span>
 </template>
 
+<style src="../../styles/tones.css"></style>
 <style>
 @layer vuetify-components {
   .fr-stamp--over {
@@ -79,9 +80,8 @@ const frameStyle = computed(() =>
     font-size: clamp(1rem, 12cqi, 4.5rem);
   }
 
+  /* Its colour is the tone in tones.css, from the fr-stamp__mark--<color> class */
   .fr-stamp__mark {
-    --fr-stamp-color: var(--v-theme-error);
-
     display: inline-block;
     /* Shrinks with the window on a phone; over a picture, with the picture instead */
     font-size: clamp(2rem, 9vw, 4.5rem);
@@ -94,31 +94,19 @@ const frameStyle = computed(() =>
     text-transform: uppercase;
     text-align: center;
     white-space: nowrap;
-    color: rgb(var(--fr-stamp-color));
+    color: rgb(var(--fr-tone));
     /* A heavy outer ring and a thin inner one, like the frame of a rubber stamp */
-    border: max(2px, 0.083em) solid rgb(var(--fr-stamp-color));
+    border: max(2px, 0.083em) solid rgb(var(--fr-tone));
     border-radius: 0.17em;
-    outline: max(1px, 0.028em) solid rgb(var(--fr-stamp-color));
+    outline: max(1px, 0.028em) solid rgb(var(--fr-tone));
     outline-offset: -0.2em;
     /* A tint over an opaque surface, so it reads the same over whatever it covers */
     background:
-      linear-gradient(rgba(var(--fr-stamp-color), 0.1), rgba(var(--fr-stamp-color), 0.1)),
+      linear-gradient(rgba(var(--fr-tone), 0.1), rgba(var(--fr-tone), 0.1)),
       rgb(var(--v-theme-surface));
     /* Speckles where the ink didn't take */
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mask-size: 240px 240px;
-  }
-
-  .fr-stamp__mark--warning {
-    --fr-stamp-color: var(--v-theme-warning);
-  }
-
-  .fr-stamp__mark--success {
-    --fr-stamp-color: var(--v-theme-success);
-  }
-
-  .fr-stamp__mark--info {
-    --fr-stamp-color: var(--v-theme-info);
   }
 }
 </style>

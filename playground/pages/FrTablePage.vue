@@ -55,7 +55,7 @@ reload();
 
 const book = [
   { price: 101.5, size: 12, depth: 20, side: 'ask' },
-  { price: 101.25, size: 30, depth: 70, side: 'ask' },
+  { price: 101.25, size: 30, depth: 37, side: 'ask' },
   { price: 101.0, size: 8, depth: 84, side: 'ask' },
   { price: 100.75, size: 14, depth: 24, side: 'bid' },
   { price: 100.5, size: 22, depth: 62, side: 'bid' },
@@ -213,7 +213,7 @@ const book = [
       </fr-table>
     </fr-col>
     <fr-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">Depth: an order book</h3>
+      <h3 class="text-body-large mb-2">Depth: an order book (101.25 at 37% with --fr-depth)</h3>
       <fr-table id="book">
         <thead>
           <tr>
@@ -228,6 +228,7 @@ const book = [
             :data-tone="level.side === 'ask' ? 'danger' : 'success'"
             :data-depth="level.depth"
             :data-depth-from="level.side === 'ask' ? 'end' : undefined"
+            :style="level.depth % 2 ? { '--fr-depth': `${level.depth}%` } : undefined"
           >
             <td data-align="end">{{ level.price.toFixed(2) }}</td>
             <td data-align="end">{{ level.size }}</td>

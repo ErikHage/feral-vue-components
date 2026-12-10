@@ -6,6 +6,7 @@ import { FrDivider } from '../FrDivider';
 import { FrList } from '../FrList';
 import { FrListItem } from '../FrListItem';
 import { FrRow } from '../FrRow';
+import { cssLength } from '../../utils/css-length';
 import { dayOf, daysApart, type FrDiaryDate } from './days';
 import type { FrDiaryDayScope } from './types';
 
@@ -16,6 +17,8 @@ const props = defineProps<{
   records: readonly Item[];
   /** A record's date: read as the local day it falls on. Records whose date can't be read are left out */
   dateOf: (record: Item) => FrDiaryDate;
+  /** The tallest the shown day grows before it scrolls: a CSS length, or pixels. 75vh if not given */
+  maxHeight?: number | string;
 }>();
 
 /**
@@ -107,7 +110,14 @@ watch(
       </fr-list>
     </fr-col>
 
-    <fr-col cols="7" sm="8" md="9" xl="10" class="pa-5 overflow-y-auto" style="max-height: 75vh">
+    <fr-col
+      cols="7"
+      sm="8"
+      md="9"
+      xl="10"
+      class="fr-diary__page pa-5 overflow-y-auto"
+      :style="{ maxHeight: cssLength(props.maxHeight ?? '75vh') }"
+    >
       <div v-if="shownDay">
         <div class="d-flex flex-wrap justify-space-between align-center ga-2">
           <fr-btn
