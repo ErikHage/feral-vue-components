@@ -29,6 +29,8 @@ major version**. Changes users will see without the app changing anything are li
   `class="d-none d-md-flex"` did not hide an FrInline. This also applies to the FrCard `sticky`
   position, and to the padding, opacity and height of FrTile. **Look at FrSteps:** a margin class
   on it now applies. Before, the component's own −6px margin won.
+- **An FrCard and an FrSurface next to each other now get the 12px gap.** Before, only two
+  FrCards or two FrSurfaces got it, so an FrCard straight after an FrSurface touched it.
 
 ## [1.0.1] - 2026-12-08
 

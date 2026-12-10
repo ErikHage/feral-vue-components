@@ -201,6 +201,7 @@ function pressable() {
   </v-card>
 </template>
 
+<style src="../../styles/surfaces.css"></style>
 <style>
 /*
   The header's title has no margin at any heading level: Vuetify 4 leaves the browser's on an h2
@@ -209,23 +210,6 @@ function pressable() {
 @layer vuetify-components {
   .fr-card > .v-card-item .v-card-title {
     margin: 0;
-  }
-}
-
-/*
-  In Vuetify's components layer, so the caller's margin classes (mt-4 ...) win over the 12px.
-  A flex container, FrStack, FrInline or FrGrid spaces its own children, with a gap
-*/
-@layer vuetify-components {
-  .fr-card + .fr-card {
-    margin-top: 12px;
-  }
-
-  .d-flex > .fr-card + .fr-card,
-  .fr-stack > .fr-card + .fr-card,
-  .fr-inline > .fr-card + .fr-card,
-  .fr-grid > .fr-card + .fr-card {
-    margin-top: 0;
   }
 }
 
@@ -255,16 +239,6 @@ function pressable() {
   flex-grow: 1;
   min-height: 0;
   overflow-y: auto;
-}
-
-/* A stripe down the start edge, in the accent's colour; the card's corners clip it */
-.fr-card__accent {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 4px;
-  background: currentColor;
-  pointer-events: none;
 }
 
 .fr-card--selectable {

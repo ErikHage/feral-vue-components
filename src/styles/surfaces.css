@@ -1,0 +1,34 @@
+/*
+  The rules FrCard and FrSurface share. In Vuetify's components layer, so the caller's margin
+  classes (mt-4 ...) win over the 12px. A flex container, FrStack, FrInline or FrGrid spaces its
+  own children, with a gap
+*/
+@layer vuetify-components {
+  /* A card after a surface, or a surface after a card, gets the gap too */
+  :is(.fr-card, .fr-surface) + :is(.fr-card, .fr-surface) {
+    margin-top: 12px;
+  }
+
+  :is(.d-flex, .fr-stack, .fr-inline, .fr-grid)
+    > :is(.fr-card, .fr-surface)
+    + :is(.fr-card, .fr-surface) {
+    margin-top: 0;
+  }
+}
+
+/* A stripe down the start edge, in the accent's colour */
+.fr-card__accent,
+.fr-surface__accent {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: currentColor;
+  pointer-events: none;
+}
+
+/* A card's corners clip its stripe. A surface does not clip, so its stripe takes its corners */
+.fr-surface__accent {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
