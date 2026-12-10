@@ -135,6 +135,7 @@ function pick(event: Event) {
 </template>
 
 <!-- Not scoped: the files slot's content is the host's. In Vuetify's components layer, so a caller's utility classes win -->
+<style src="../../styles/tokens.css"></style>
 <style>
 @layer vuetify-components {
   /* It fills the height it is given, such as a grid cell stretched beside a card, so the area is
@@ -156,12 +157,12 @@ function pick(event: Event) {
     padding: 24px;
     text-align: center;
     border: 2px dashed rgba(var(--v-theme-on-surface), 0.24);
-    border-radius: 8px;
+    border-radius: var(--fr-radius-medium);
     background: rgba(var(--v-theme-on-surface), 0.03);
     cursor: pointer;
     transition:
-      border-color 0.15s ease,
-      background-color 0.15s ease;
+      border-color var(--fr-duration-medium) ease,
+      background-color var(--fr-duration-medium) ease;
   }
 
   .fr-file-drop-zone__area:hover,

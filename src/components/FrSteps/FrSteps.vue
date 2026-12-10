@@ -170,6 +170,7 @@ function pick(step: unknown) {
   </div>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 /*
   In a row, the connectors shrink and the labels wrap between words to fit. A row too long even
@@ -197,7 +198,7 @@ function pick(step: unknown) {
   max-width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--fr-radius-medium);
   background: none;
   color: inherit;
   font: inherit;
@@ -206,7 +207,7 @@ function pick(step: unknown) {
 }
 
 .fr-steps__step:focus-visible {
-  outline: 2px solid rgb(var(--v-theme-primary));
+  outline: var(--fr-focus-ring-width) solid rgb(var(--v-theme-primary));
   outline-offset: 4px;
 }
 

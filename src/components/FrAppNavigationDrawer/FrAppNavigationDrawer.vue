@@ -218,6 +218,7 @@ function onEscape() {
   </v-navigation-drawer>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style scoped>
 .fr-app-navigation-drawer :deep(.v-navigation-drawer__content) {
   scrollbar-width: none;
@@ -252,7 +253,7 @@ function onEscape() {
   flex: 1 1 auto;
   min-width: 0;
   margin-left: 12px;
-  font-family: Inter, sans-serif;
+  font-family: var(--fr-font-display);
   line-height: 1.15;
 }
 
@@ -311,22 +312,16 @@ function onEscape() {
 .fr-app-navigation-drawer__brand--rail:focus-visible,
 .fr-app-navigation-drawer__item:focus-visible,
 .fr-app-navigation-drawer__section:focus-visible {
-  outline: 2px solid rgb(var(--v-theme-primary));
+  outline: var(--fr-focus-ring-width) solid rgb(var(--v-theme-primary));
   outline-offset: -2px;
-  border-radius: 4px;
+  border-radius: var(--fr-radius-small);
 }
 
 .fr-app-navigation-drawer__section-chevron {
   opacity: 0;
   transition:
-    opacity 0.15s,
-    transform 0.2s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fr-app-navigation-drawer__section-chevron {
-    transition: none;
-  }
+    opacity var(--fr-duration-medium),
+    transform var(--fr-duration-slow);
 }
 
 .fr-app-navigation-drawer__section:hover .fr-app-navigation-drawer__section-chevron,

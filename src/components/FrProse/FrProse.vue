@@ -39,6 +39,7 @@ defineSlots<{
   <div v-else class="fr-prose" :class="TYPE_SCALE[props.variant].style"><slot /></div>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 /* In Vuetify's components layer, above its reset, so a caller's utility classes still win */
 @layer vuetify-components {
@@ -114,9 +115,8 @@ defineSlots<{
   .fr-prose code,
   .fr-prose kbd,
   .fr-prose pre {
-    font-family:
-      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-    border-radius: 4px;
+    font-family: var(--fr-font-mono);
+    border-radius: var(--fr-radius-small);
     background: rgba(var(--v-theme-on-surface), 0.06);
   }
 

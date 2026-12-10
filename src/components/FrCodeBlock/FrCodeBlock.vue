@@ -75,6 +75,7 @@ const region = computed(() =>
   In Vuetify's components layer, below its utility classes and any style outside a layer: a
   caller's pa-2, rounded-0 or style still wins. styles.css must load after vuetify/styles
 -->
+<style src="../../styles/tokens.css"></style>
 <style>
 @layer vuetify-components {
   /* No margin: Vuetify 4 leaves the browser's on a pre, and the caller sets the spacing */
@@ -82,10 +83,9 @@ const region = computed(() =>
     margin: 0;
     padding: 16px;
     border: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
-    border-radius: 8px;
+    border-radius: var(--fr-radius-medium);
     background: rgba(var(--v-theme-on-surface), 0.04);
-    font-family:
-      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-family: var(--fr-font-mono);
     font-size: 0.8rem;
     line-height: 1.5;
     overflow: auto;

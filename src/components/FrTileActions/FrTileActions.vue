@@ -25,12 +25,13 @@ defineSlots<{
   </span>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 .fr-tile-actions {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--fr-duration-slow);
 }
 
 /*

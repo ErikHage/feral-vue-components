@@ -485,6 +485,7 @@ onBeforeUnmount(() => {
   </v-app>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style scoped>
 .fr-app-shell__skip-link {
   position: fixed;
@@ -492,7 +493,7 @@ onBeforeUnmount(() => {
   left: 8px;
   z-index: 2000;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: var(--fr-radius-small);
   background: rgb(var(--v-theme-primary));
   color: rgb(var(--v-theme-on-primary));
   transform: translateY(-200%);
@@ -523,16 +524,11 @@ onBeforeUnmount(() => {
   width: 200px;
   height: 36px;
   padding: 0 12px;
-  border-radius: 9999px;
+  border-radius: var(--fr-radius-pill);
   background-color: rgba(var(--v-theme-on-surface), 0.12);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: width 0.2s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fr-app-shell__search {
-    transition: none;
-  }
+  transition: width var(--fr-duration-slow);
 }
 .fr-app-shell__search:focus-within,
 .fr-app-shell__search--filled {

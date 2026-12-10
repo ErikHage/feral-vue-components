@@ -117,6 +117,7 @@ const barColor = computed(() =>
   </v-progress-linear>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 /* In Vuetify's components layer, so a caller's utility classes win */
 @layer vuetify-components {
@@ -133,7 +134,7 @@ const barColor = computed(() =>
   /* A label sits on a pill of the page's surface, so it reads over the filled and empty parts alike */
   .fr-progress-bar__label {
     padding: 0 8px;
-    border-radius: 999px;
+    border-radius: var(--fr-radius-pill);
     background: rgb(var(--v-theme-surface));
     color: rgb(var(--v-theme-on-surface));
     font-size: 0.75rem;

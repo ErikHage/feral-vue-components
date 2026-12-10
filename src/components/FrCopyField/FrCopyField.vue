@@ -66,23 +66,18 @@ const showTooltip = computed(() => props.tooltip && shortened.value);
   The button stays hidden until the field is hovered, on devices that can hover. A touch screen
   can't, so there it always shows
 -->
+<style src="../../styles/tokens.css"></style>
 <style scoped>
 @media (hover: hover) {
   .fr-copy-field__button {
     opacity: 0;
-    transition: opacity 0.15s ease;
+    transition: opacity var(--fr-duration-medium) ease;
   }
 
   .fr-copy-field:hover .fr-copy-field__button,
   .fr-copy-field__button:focus-visible,
   .fr-copy-field__button--shown {
     opacity: 1;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: reduce) {
-  .fr-copy-field__button {
-    transition: none;
   }
 }
 </style>

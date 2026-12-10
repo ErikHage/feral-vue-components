@@ -112,6 +112,7 @@ function isInteractive() {
   </v-card>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 .fr-tile {
   display: flex;
@@ -120,7 +121,7 @@ function isInteractive() {
   overflow: hidden;
   /* In the tile's text colour, so it shows on pale tiles and strong ones, in either theme */
   border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-  transition: filter 0.2s;
+  transition: filter var(--fr-duration-slow);
 }
 
 .fr-tile--interactive:hover {

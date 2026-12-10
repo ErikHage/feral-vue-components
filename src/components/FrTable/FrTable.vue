@@ -287,6 +287,7 @@ watch(
 </template>
 
 <!-- The look FrTable shares, its cells and header bar -->
+<style src="../../styles/tokens.css"></style>
 <style src="../../styles/tables.css"></style>
 
 <style>
@@ -300,7 +301,7 @@ watch(
   }
 
   .fr-table--clickable-rows > .v-table__wrapper > table > tbody > tr:focus-visible {
-    outline: 2px solid rgb(var(--v-theme-primary));
+    outline: var(--fr-focus-ring-width) solid rgb(var(--v-theme-primary));
     outline-offset: -2px;
   }
 

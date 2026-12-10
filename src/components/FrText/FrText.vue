@@ -196,6 +196,7 @@ onMounted(() => {
   monospace sets Vuetify's font variables as well as the font: the type scale's classes take
   their font from those variables, in a higher layer than this one
 -->
+<style src="../../styles/tokens.css"></style>
 <style>
 @layer vuetify-components {
   /*
@@ -210,7 +211,7 @@ onMounted(() => {
   .fr-text-h2,
   .fr-text-h3,
   .fr-text-h4 {
-    font-family: Inter, sans-serif;
+    font-family: var(--fr-font-display);
     font-weight: 400;
     line-height: 1.25;
     letter-spacing: normal;
@@ -265,8 +266,6 @@ onMounted(() => {
   }
 
   .fr-text--mono {
-    --fr-font-mono:
-      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
     --v-font-body: var(--fr-font-mono);
     --v-font-heading: var(--fr-font-mono);
     font-family: var(--fr-font-mono);

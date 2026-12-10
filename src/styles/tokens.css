@@ -1,0 +1,33 @@
+/*
+  The values that more than one component uses. Each component that reads one pulls this file in
+  with <style src>, and the build keeps one copy. Theme colours are not here: Vuetify sets them on
+  each theme's class, so a value taken on :root would ignore a nested theme. In Vuetify's
+  components layer, so an app's own :root rule wins
+*/
+@layer vuetify-components {
+  :root {
+    --fr-font-mono:
+      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    --fr-font-display: Inter, sans-serif;
+
+    /* The keyboard focus outline, drawn in the primary colour */
+    --fr-focus-ring-width: 2px;
+
+    --fr-radius-small: 4px;
+    --fr-radius-medium: 8px;
+    --fr-radius-pill: 9999px;
+
+    --fr-duration-fast: 0.1s;
+    --fr-duration-medium: 0.15s;
+    --fr-duration-slow: 0.2s;
+  }
+
+  /* No component animates for a user who asks for less motion */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --fr-duration-fast: 0s;
+      --fr-duration-medium: 0s;
+      --fr-duration-slow: 0s;
+    }
+  }
+}

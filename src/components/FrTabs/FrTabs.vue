@@ -185,6 +185,7 @@ function close(option: unknown) {
   </div>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 .fr-tabs > .v-tabs {
   height: auto;
@@ -197,7 +198,7 @@ function close(option: unknown) {
     rgb(var(--v-theme-background))
   );
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--fr-radius-small) var(--fr-radius-small) 0 0;
   margin-inline-end: 8px;
   text-transform: none;
   letter-spacing: normal;
@@ -243,7 +244,7 @@ function close(option: unknown) {
   background-color: rgb(var(--v-theme-surface));
   color: rgb(var(--v-theme-on-surface));
   /* Square where the first tab joins it */
-  border-radius: 0 4px 4px;
+  border-radius: 0 var(--fr-radius-small) var(--fr-radius-small);
   padding: 24px;
 }
 

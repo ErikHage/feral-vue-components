@@ -134,6 +134,7 @@ defineExpose({
   </fr-field-group>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 @layer vuetify-components {
   .fr-color-field__swatch {
@@ -145,7 +146,7 @@ defineExpose({
     /* The colour is set inline, which wins over this */
     background-color: transparent;
     border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-    border-radius: 4px;
+    border-radius: var(--fr-radius-small);
     cursor: pointer;
   }
 
@@ -164,7 +165,7 @@ defineExpose({
   }
 
   .fr-color-field__swatch:focus-visible {
-    outline: 2px solid rgb(var(--v-theme-primary));
+    outline: var(--fr-focus-ring-width) solid rgb(var(--v-theme-primary));
     outline-offset: 2px;
   }
 }

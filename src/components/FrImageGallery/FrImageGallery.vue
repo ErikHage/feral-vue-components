@@ -139,6 +139,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
   button: no border, padding or background of its own, only the photo, rounded lg, with the
   primary colour around it while it has keyboard focus
 -->
+<style src="../../styles/tokens.css"></style>
 <style>
 @layer vuetify-components {
   .fr-image-gallery__thumb {
@@ -146,7 +147,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
     width: 100%;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--fr-radius-medium);
     overflow: hidden;
     background: none;
     cursor: pointer;
@@ -157,7 +158,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
   }
 
   .fr-image-gallery__thumb:focus-visible {
-    outline: 2px solid rgb(var(--v-theme-primary));
+    outline: var(--fr-focus-ring-width) solid rgb(var(--v-theme-primary));
     outline-offset: 2px;
   }
 

@@ -91,6 +91,7 @@ onBeforeUnmount(() => window.removeEventListener('mousemove', onMouseMove));
   </div>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style>
 /*
  * Above the app shell's bar and drawer (Vuetify's layout sits near 1000), below Vuetify's
@@ -104,7 +105,7 @@ onBeforeUnmount(() => window.removeEventListener('mousemove', onMouseMove));
     z-index: 2000;
     display: flex;
     pointer-events: none;
-    transition: opacity 0.1s;
+    transition: opacity var(--fr-duration-fast);
   }
 
   .fr-overlay > * {

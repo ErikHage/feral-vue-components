@@ -8,6 +8,13 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **FrTile, FrTileActions, FrOverlay and FrFileDropZone no longer animate when the user asks for
+  less motion** (`prefers-reduced-motion: reduce`). The other components already did not.
+
 ## [1.0.1] - 2026-12-08
 
 ### Fixed
