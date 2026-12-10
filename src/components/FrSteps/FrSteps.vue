@@ -170,6 +170,7 @@ function pick(step: unknown) {
   </div>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style src="../../styles/tokens.css"></style>
 <style>
 /*
@@ -205,14 +206,8 @@ function pick(step: unknown) {
   align-items: center;
   gap: 4px;
   max-width: 100%;
-  padding: 0;
-  border: 0;
   border-radius: var(--fr-radius-medium);
-  background: none;
-  color: inherit;
-  font: inherit;
   text-align: center;
-  cursor: pointer;
 }
 
 .fr-steps__step:focus-visible {

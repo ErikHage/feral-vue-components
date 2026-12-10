@@ -106,6 +106,7 @@ const asideStyle = computed(() => ({
   </div>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style>
 /* In Vuetify's components layer, so a caller's utility classes win */
 @layer vuetify-components {
@@ -134,22 +135,9 @@ const asideStyle = computed(() => ({
     min-width: 50%;
   }
 
-  /* Both grow to the taller of the two, and what each holds with it */
+  /* Both grow to the taller of the two, and what each holds with it (see patterns.css) */
   .fr-sidebar--fill-both {
     align-items: stretch;
-  }
-
-  .fr-sidebar--fill-both > .fr-sidebar__aside,
-  .fr-sidebar--fill-both > .fr-sidebar__main,
-  .fr-sidebar--fill-main > .fr-sidebar__main {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .fr-sidebar--fill-both > .fr-sidebar__aside > *,
-  .fr-sidebar--fill-both > .fr-sidebar__main > *,
-  .fr-sidebar--fill-main > .fr-sidebar__main > * {
-    flex-grow: 1;
   }
 
   /* The main content grows to at least the aside's height, which keeps its own */
@@ -164,8 +152,6 @@ const asideStyle = computed(() => ({
 
   .fr-sidebar--fill-aside > .fr-sidebar__aside {
     contain: size;
-    display: flex;
-    flex-direction: column;
     overflow-y: auto;
   }
 
@@ -175,7 +161,6 @@ const asideStyle = computed(() => ({
   }
 
   .fr-sidebar--fill-aside > .fr-sidebar__aside > * {
-    flex-grow: 1;
     min-height: 0;
   }
 }

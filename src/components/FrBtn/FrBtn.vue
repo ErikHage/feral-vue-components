@@ -210,20 +210,8 @@ onMounted(() => {
   </component>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style>
-/* Stretches to the row, so the button takes its height from the fields beside it */
-.fr-btn-field {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  flex-shrink: 0;
-}
-
-.fr-btn-field > .v-btn.fr-btn--field-height {
-  flex: 1 1 auto;
-  height: auto;
-}
-
 /*
   Centred on the button's corner, whatever its width. VBadge pins its own corner just inside the
   button's, so it covers the button and wide counts drift to the side. translate, not transform,

@@ -167,6 +167,7 @@ function isSelected(option: unknown) {
   </fr-field-group>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style>
 .fr-segmented-control--small > .v-btn-group {
   height: 28px;
@@ -176,21 +177,7 @@ function isSelected(option: unknown) {
   height: 44px;
 }
 
-/* Stretches to the row, so the options take their height from the fields beside them */
-@layer vuetify-components {
-  .fr-segmented-control.fr-segmented-control--field-height {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-    flex-shrink: 0;
-  }
-}
-
-.fr-segmented-control--field-height > .v-btn-group {
-  flex: 1 1 auto;
-  height: auto;
-}
-
+/* With field-height (see patterns.css), each option is as tall as the bar */
 .fr-segmented-control--field-height > .v-btn-group > .v-btn {
   height: auto;
 }

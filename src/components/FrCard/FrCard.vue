@@ -201,6 +201,7 @@ function pressable() {
   </v-card>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style src="../../styles/surfaces.css"></style>
 <style>
 /*
@@ -214,19 +215,14 @@ function pressable() {
 }
 
 /*
-  In Vuetify's components layer, so a caller's utility classes (d-none ...) win. .v-card puts
-  each rule ahead of VCard's own, whichever loads first
+  Above the content scrolling under it. In Vuetify's components layer, so a caller's utility
+  classes win. .v-card puts it ahead of VCard's own position, whichever loads first. fill is in
+  patterns.css
 */
 @layer vuetify-components {
-  /* Above the content scrolling under it */
   .v-card.fr-card--sticky {
     position: sticky;
     z-index: 2;
-  }
-
-  .v-card.fr-card--fill {
-    display: flex;
-    flex-direction: column;
   }
 }
 

@@ -1,0 +1,61 @@
+/*
+  Layout patterns that more than one component uses. Each selector names the component's own
+  element, so its specificity is the same as when the rule was in the component. A rule that only
+  one component needs stays in that component, beside the selectors it adds to here
+*/
+@layer vuetify-components {
+  /*
+    Field height: it stretches to the row, so a button or the options take their height from the
+    fields beside them. The child rules are below, outside the layer
+  */
+  .fr-btn-field,
+  .fr-segmented-control.fr-segmented-control--field-height {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+
+  /* Fill column: a column that the content in it grows to fill */
+  .v-card.fr-card--fill,
+  .fr-tabs--fill,
+  .fr-tabs--fill > .fr-tabs__panel,
+  .fr-sidebar--fill-both > .fr-sidebar__aside,
+  .fr-sidebar--fill-both > .fr-sidebar__main,
+  .fr-sidebar--fill-main > .fr-sidebar__main,
+  .fr-sidebar--fill-aside > .fr-sidebar__aside {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fr-tabs--fill > .fr-tabs__panel > *,
+  .fr-sidebar--fill-both > .fr-sidebar__aside > *,
+  .fr-sidebar--fill-both > .fr-sidebar__main > *,
+  .fr-sidebar--fill-main > .fr-sidebar__main > *,
+  .fr-sidebar--fill-aside > .fr-sidebar__aside > * {
+    flex-grow: 1;
+  }
+
+  /*
+    Plain button: a native button with no box of its own. Vuetify's reset already gives a button
+    the font, colour and pointer of its parent. :where adds no specificity, so each component's
+    own padding or border still wins
+  */
+  :where(
+    .fr-app-navigation-drawer__brand--rail,
+    .fr-app-navigation-drawer__section,
+    .fr-image-gallery__thumb,
+    .fr-steps__step
+  ) {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+/* Field height: unlayered, so the control's height beats Vuetify's density heights */
+.fr-btn-field > .v-btn.fr-btn--field-height,
+.fr-segmented-control--field-height > .v-btn-group {
+  flex: 1 1 auto;
+  height: auto;
+}

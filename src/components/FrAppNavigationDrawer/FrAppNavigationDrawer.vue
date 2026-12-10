@@ -218,6 +218,7 @@ function onEscape() {
   </v-navigation-drawer>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style src="../../styles/tokens.css"></style>
 <style scoped>
 .fr-app-navigation-drawer :deep(.v-navigation-drawer__content) {
@@ -235,10 +236,6 @@ function onEscape() {
   justify-content: center;
   width: 100%;
   padding: 0;
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
 }
 
 .fr-app-navigation-drawer__mark {
@@ -298,9 +295,6 @@ function onEscape() {
   justify-content: space-between;
   width: 100%;
   padding: 16px 32px 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
   text-align: left;
   color: rgb(var(--v-theme-icon, 117, 117, 117));
 }

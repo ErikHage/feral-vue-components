@@ -185,6 +185,7 @@ function close(option: unknown) {
   </div>
 </template>
 
+<style src="../../styles/patterns.css"></style>
 <style src="../../styles/tokens.css"></style>
 <style>
 .fr-tabs > .v-tabs {
@@ -255,8 +256,6 @@ function close(option: unknown) {
 /* In Vuetify's components layer, so a caller's utility classes (d-none ...) win */
 @layer vuetify-components {
   .fr-tabs--fill {
-    display: flex;
-    flex-direction: column;
     height: 100%;
     min-height: 0;
   }
@@ -266,15 +265,13 @@ function close(option: unknown) {
   flex-shrink: 0;
 }
 
+/* The panel and its content fill the rest (see patterns.css) */
 .fr-tabs--fill > .fr-tabs__panel {
   flex: 1 1 0;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .fr-tabs--fill > .fr-tabs__panel > * {
-  flex-grow: 1;
   min-height: 0;
 }
 </style>

@@ -1296,3 +1296,32 @@ file left out of the tarball, a broken `exports` entry, or types that don't reso
 Each component has its own page, listed in the playground's left-hand menu. A page is a file
 named `playground/pages/<Component>Page.vue`, e.g. `FrCardPage.vue`. It is picked up
 automatically and served at the component's name in kebab case (`#/fr-card`).
+
+### CSS conventions
+
+Each component's CSS follows these rules, so that a caller's utility classes behave the same on
+every component.
+
+- **Classes:** BEM names with the `fr-` prefix (`fr-card`, `fr-card__accent`, `fr-card--fill`),
+  in an unscoped `<style>` block. FrAppNavigationDrawer, FrAppShell, FrCommandPalette and
+  FrCopyField still use `scoped` with `:deep()`.
+- **Layer:** put the rules in `@layer vuetify-components`. Vuetify's utility classes (`d-none`,
+  `pa-4`, `mt-2` ...) are in a later layer. So they win over the component, as the caller
+  expects. Write a rule outside the layer only when it must win over a utility class or over
+  Vuetify's own component CSS. Say why in a comment.
+- **Specificity:** Vuetify's component CSS is in the same layer and can load after ours. A rule
+  on a Vuetify element must have more specificity than Vuetify's rule, for example
+  `.v-card.fr-tile`, not `.fr-tile`.
+- **Margins:** Vuetify 4 clears the margin of `html` and `body` only. A component that renders a
+  heading, `p`, list, `pre` or `figure` clears that element's margin itself.
+- **Shared CSS:** a rule that more than one component uses goes in `src/styles/`. Each
+  component that uses it adds `<style src="../../styles/<file>.css"></style>`, and the build
+  keeps one copy. Do not import a CSS file from TypeScript, because the build of the type
+  declarations fails on it.
+  - `tokens.css`: fonts, radii, the focus-ring width and the animation durations, as custom
+    properties. Use the duration tokens for every transition: they become 0s when the user asks
+    for less motion. Theme colours are not tokens, because Vuetify sets them on each theme's
+    class and not on `:root`.
+  - `patterns.css`: the layout patterns (field height, fill column, plain button).
+  - `surfaces.css`: what FrCard and FrSurface share.
+  - `tables.css`: what FrTable and FrDataTable share.
