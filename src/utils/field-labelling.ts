@@ -83,7 +83,7 @@ export function useFieldLabelling(
     // acceptance drivers click to open it
     boxId: props.id ? `${props.id}-box` : undefined,
     // A wrapped field grows to fill a flex row, as the bare field would
-    class: ['field-group--field', attrs.class],
+    class: ['fr-field-group--field', 'field-group--field', attrs.class],
     style:
       props.width === undefined
         ? attrs.style

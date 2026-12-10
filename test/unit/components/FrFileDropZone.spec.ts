@@ -45,7 +45,9 @@ describe('FrFileDropZone', () => {
     const wrapper = mountZone({ label: 'Photos', description: 'Of the beds' });
 
     expect(wrapper.findComponent(FrFieldGroup).exists()).toBe(true);
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['field-group', 'fr-file-drop-zone']));
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['fr-field-group', 'field-group', 'fr-file-drop-zone']),
+    );
     expect(wrapper.find('label').attributes('for')).toBe('photos');
     expect(input(wrapper).attributes()).toMatchObject({ id: 'photos', type: 'file' });
     expect(wrapper.text()).toContain('Of the beds');

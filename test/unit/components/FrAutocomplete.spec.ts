@@ -93,7 +93,13 @@ describe('FrAutocomplete', () => {
 
     expect(wrapper.findComponent(FrFieldGroup).exists()).toBe(true);
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['field-group', 'fr-autocomplete', 'field-group--field']),
+      expect.arrayContaining([
+        'fr-field-group',
+        'field-group',
+        'fr-autocomplete',
+        'fr-field-group--field',
+        'field-group--field',
+      ]),
     );
     expect(wrapper.findAllComponents(VAutocomplete)).toHaveLength(1);
     expect(wrapper.findComponent(VCombobox).exists()).toBe(false);

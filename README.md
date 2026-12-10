@@ -1060,13 +1060,13 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   a div with that id. `size="small"` gives a smaller label. The label and description get ids of
   their own. Use it directly only to label a group of fields, such as an hour and a minute
   picker; the single fields will build it in. Give each field in a flex row the
-  `field-group--field` class (from `styles.css`) to share the width without overflowing.
+  `fr-field-group--field` class (from `styles.css`) to share the width without overflowing.
 
   ```vue
   <fr-field-group label="Sowing time" description="24-hour clock">
     <div class="d-flex ga-2">
-      <fr-select v-model="hour" :items="hours" class="field-group--field" />
-      <fr-select v-model="minute" :items="minutes" class="field-group--field" />
+      <fr-select v-model="hour" :items="hours" class="fr-field-group--field" />
+      <fr-select v-model="minute" :items="minutes" class="fr-field-group--field" />
     </div>
   </fr-field-group>
   ```

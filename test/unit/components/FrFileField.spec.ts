@@ -35,7 +35,13 @@ describe('FrFileField', () => {
 
     expect(wrapper.findComponent(FrFieldGroup).exists()).toBe(true);
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['field-group', 'fr-file-field', 'field-group--field']),
+      expect.arrayContaining([
+        'fr-field-group',
+        'field-group',
+        'fr-file-field',
+        'fr-field-group--field',
+        'field-group--field',
+      ]),
     );
     expect(wrapper.findAllComponents(VFileInput)).toHaveLength(1);
   });

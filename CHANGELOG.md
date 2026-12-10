@@ -10,6 +10,15 @@ major version**. Changes users will see without the app changing anything are li
 
 ## [Unreleased]
 
+### Deprecated
+
+- **The FrFieldGroup classes `field-group`, `field-group__description` and
+  `field-group--field`.** Their new names are `fr-field-group`, `fr-field-group__description` and
+  `fr-field-group--field`, the same as the classes of the other components. FrFieldGroup and the
+  fields that build on it put on the old names too, and `field-group--field` on your own fields
+  still works. 2.0 removes the old names. Change `field-group--field` to `fr-field-group--field`
+  in your templates, and `.field-group` in your CSS and test selectors.
+
 ### Fixed
 
 - **FrTile, FrTileActions, FrOverlay and FrFileDropZone no longer animate when the user asks for

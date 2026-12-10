@@ -36,7 +36,7 @@ describe('FrCheckboxGroup', () => {
   it('is an FrFieldGroup marked fr-checkbox-group, with a checkbox per option in a group', () => {
     const wrapper = mountGroup({ label: 'Crops' });
 
-    expect(wrapper.classes()).toEqual(['field-group', 'fr-checkbox-group']);
+    expect(wrapper.classes()).toEqual(['fr-field-group', 'field-group', 'fr-checkbox-group']);
     expect(wrapper.find('.field-group > label').text()).toBe('Crops');
     expect(labels(wrapper)).toEqual(CROPS);
     expect(wrapper.find('[role="group"]').classes()).toEqual(
@@ -169,7 +169,12 @@ describe('FrCheckboxGroup', () => {
   it("passes through attributes, merging its classes with the caller's", () => {
     const wrapper = mountGroup({}, { attrs: { class: 'mb-4', id: 'crops', 'data-test': 'crops' } });
 
-    expect(wrapper.classes()).toEqual(['field-group', 'fr-checkbox-group', 'mb-4']);
+    expect(wrapper.classes()).toEqual([
+      'fr-field-group',
+      'field-group',
+      'fr-checkbox-group',
+      'mb-4',
+    ]);
     expect(wrapper.attributes()).toMatchObject({ id: 'crops', 'data-test': 'crops' });
   });
 });

@@ -24,7 +24,7 @@ describe('FrFieldGroup', () => {
     });
 
     expect(wrapper.element.tagName).toBe('DIV');
-    expect(wrapper.classes()).toEqual(['field-group']);
+    expect(wrapper.classes()).toEqual(['fr-field-group', 'field-group']);
     expect(wrapper.element.firstElementChild?.tagName).toBe('LABEL');
     expect(wrapper.find('label').text()).toBe('Sowing time');
     expect(wrapper.findAll('.field-group > input')).toHaveLength(2);
@@ -204,7 +204,7 @@ describe('FrFieldGroup', () => {
       attrs: { class: 'mb-4', 'data-test': 'time', role: 'group' },
     });
 
-    expect(wrapper.classes()).toEqual(['field-group', 'mb-4']);
+    expect(wrapper.classes()).toEqual(['fr-field-group', 'field-group', 'mb-4']);
     expect(wrapper.attributes()).toMatchObject({ 'data-test': 'time', role: 'group' });
   });
 });

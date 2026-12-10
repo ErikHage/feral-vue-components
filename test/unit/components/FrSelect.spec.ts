@@ -51,7 +51,13 @@ describe('FrSelect', () => {
 
     expect(wrapper.findComponent(FrFieldGroup).exists()).toBe(true);
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['field-group', 'fr-select', 'field-group--field']),
+      expect.arrayContaining([
+        'fr-field-group',
+        'field-group',
+        'fr-select',
+        'fr-field-group--field',
+        'field-group--field',
+      ]),
     );
     expect(wrapper.findAllComponents(VSelect)).toHaveLength(1);
   });

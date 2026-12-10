@@ -16,8 +16,8 @@ import { FrFieldGroup, FrSelect } from '../../src';
     box-id="sowing-time"
   >
     <template #description>24-hour clock</template>
-    <fr-select :items="[6, 7, 8]" class="field-group--field" />
-    <fr-select :items="[0, 30]" class="field-group--field" />
+    <fr-select :items="[6, 7, 8]" class="fr-field-group--field" />
+    <fr-select :items="[0, 30]" class="fr-field-group--field" />
   </fr-field-group>
   <fr-field-group
     label="Hour"

@@ -30,8 +30,8 @@ const name = ref('');
         box-id="sowing-box"
       >
         <div class="d-flex ga-2">
-          <fr-select id="hour" v-model="hour" :items="hours" class="field-group--field" />
-          <fr-select id="minute" v-model="minute" :items="minutes" class="field-group--field" />
+          <fr-select id="hour" v-model="hour" :items="hours" class="fr-field-group--field" />
+          <fr-select id="minute" v-model="minute" :items="minutes" class="fr-field-group--field" />
         </div>
       </fr-field-group>
     </fr-col>

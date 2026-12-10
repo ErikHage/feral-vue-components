@@ -60,10 +60,11 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
 <!--
   A label above a field, with an optional icon, required mark and description under it. Use it
   directly only to label a group of fields, such as an hour and a minute picker; single fields
-  (FrTextField, FrTextArea...) build it in. The caller's attributes fall through onto the root div
+  (FrTextField, FrTextArea...) build it in. The caller's attributes fall through onto the root div.
+  field-group and its modifiers are the class names before 1.0.2, kept until 2.0
 -->
 <template>
-  <div class="field-group">
+  <div class="fr-field-group field-group">
     <label
       v-if="label"
       :id="labelId"
@@ -82,7 +83,7 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
     <p
       v-if="hasDescription"
       :id="descriptionId"
-      class="field-group__description text-body-small text-medium-emphasis mb-2"
+      class="fr-field-group__description field-group__description text-body-small text-medium-emphasis mb-2"
     >
       <slot name="description">{{ description }}</slot>
     </p>
@@ -94,7 +95,7 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
 </template>
 
 <!--
-  Not scoped: field-group--field goes on the fields placed in the default slot by the components
+  Not scoped: fr-field-group--field goes on the fields placed in the default slot by the components
   that build on FrFieldGroup, and scoped styles would not reach them
 -->
 <style>
@@ -103,11 +104,13 @@ const hasDescription = computed(() => Boolean(props.description || slots.descrip
   the label's mb-1 set the spacing
 */
 @layer vuetify-components {
-  .field-group__description {
+  .fr-field-group__description {
     margin: 0;
   }
 }
 
+/* field-group--field is its name before 1.0.2, which callers may still give their own fields */
+.fr-field-group--field,
 .field-group--field {
   flex: 1 1 auto;
   min-width: 0;

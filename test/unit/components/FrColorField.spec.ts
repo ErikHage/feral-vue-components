@@ -38,7 +38,9 @@ describe('FrColorField', () => {
     const wrapper = mountField({ label: 'Bed colour' });
 
     expect(wrapper.findComponent(FrFieldGroup).exists()).toBe(true);
-    expect(wrapper.classes()).toEqual(expect.arrayContaining(['field-group', 'fr-color-field']));
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['fr-field-group', 'field-group', 'fr-color-field']),
+    );
     expect(wrapper.findAllComponents(VTextField)).toHaveLength(1);
     expect(wrapper.find('label').attributes('for')).toBe('hue');
     expect(input(wrapper).attributes('id')).toBe('hue');
