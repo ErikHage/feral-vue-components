@@ -66,10 +66,11 @@ defineSlots<Record<never, never>>();
   page sits in sets; outside one, the button sits in the window's corner. z-index 999 keeps it
   under the app's bars, drawers and scrims (1000 and up), as the page's own content is
 -->
+<style src="../../styles/tokens.css"></style>
 <style>
 .fr-fab {
   position: fixed;
-  z-index: 999;
+  z-index: var(--fr-z-fab);
 }
 
 .fr-fab--bottom-end {

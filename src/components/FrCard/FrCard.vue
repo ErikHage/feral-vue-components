@@ -201,6 +201,7 @@ function pressable() {
   </v-card>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style src="../../styles/patterns.css"></style>
 <style src="../../styles/surfaces.css"></style>
 <style>
@@ -222,7 +223,7 @@ function pressable() {
 @layer vuetify-components {
   .v-card.fr-card--sticky {
     position: sticky;
-    z-index: 2;
+    z-index: var(--fr-z-sticky);
   }
 }
 

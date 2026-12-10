@@ -328,7 +328,7 @@ function close() {
   </v-dialog>
 </template>
 
-<style scoped>
+<style>
 .fr-command-palette__item.v-list-item--active {
   box-shadow: inset 3px 0 0 rgb(var(--v-theme-primary));
 }

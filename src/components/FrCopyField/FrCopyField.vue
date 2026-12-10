@@ -67,7 +67,7 @@ const showTooltip = computed(() => props.tooltip && shortened.value);
   can't, so there it always shows
 -->
 <style src="../../styles/tokens.css"></style>
-<style scoped>
+<style>
 @media (hover: hover) {
   .fr-copy-field__button {
     opacity: 0;

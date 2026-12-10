@@ -486,12 +486,13 @@ onBeforeUnmount(() => {
 </template>
 
 <style src="../../styles/tokens.css"></style>
-<style scoped>
+<style src="../../styles/patterns.css"></style>
+<style>
 .fr-app-shell__skip-link {
   position: fixed;
   top: 8px;
   left: 8px;
-  z-index: 2000;
+  z-index: var(--fr-z-skip-link);
   padding: 8px 16px;
   border-radius: var(--fr-radius-small);
   background: rgb(var(--v-theme-primary));
@@ -502,7 +503,7 @@ onBeforeUnmount(() => {
   transform: none;
 }
 .fr-app-shell__main:focus,
-.fr-app-shell__main :deep(h1:focus) {
+.fr-app-shell__main h1:focus {
   outline: none;
 }
 .fr-app-shell__search-pill {
@@ -534,38 +535,32 @@ onBeforeUnmount(() => {
 .fr-app-shell__search--filled {
   width: 320px;
 }
-.fr-app-shell__search :deep(.v-input__control),
-.fr-app-shell__search :deep(.v-field) {
+.fr-app-shell__search .v-input__control,
+.fr-app-shell__search .v-field {
   height: 36px;
   font: inherit;
   letter-spacing: inherit;
 }
-.fr-app-shell__search :deep(.v-field__input) {
+.fr-app-shell__search .v-field__input {
   min-height: 36px;
   padding: 0;
   font-size: inherit;
   font-weight: inherit;
 }
-.fr-app-shell__search :deep(.v-field__input::placeholder) {
+.fr-app-shell__search .v-field__input::placeholder {
   color: inherit;
   opacity: 1;
 }
-.fr-app-shell__search :deep(.v-field__prepend-inner),
-.fr-app-shell__search :deep(.v-field__append-inner),
-.fr-app-shell__search :deep(.v-field__clearable) {
+.fr-app-shell__search .v-field__prepend-inner,
+.fr-app-shell__search .v-field__append-inner,
+.fr-app-shell__search .v-field__clearable {
   align-items: center;
   padding-top: 0;
 }
-.fr-app-shell__search :deep(.v-field__prepend-inner > .v-icon) {
+.fr-app-shell__search .v-field__prepend-inner > .v-icon {
   font-size: 18px;
   opacity: 1;
   margin-inline: -3px 6px;
-}
-.fr-app-shell__search .fr-app-shell__shortcut {
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
 }
 </style>
 

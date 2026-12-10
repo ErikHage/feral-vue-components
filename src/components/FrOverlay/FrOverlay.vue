@@ -102,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('mousemove', onMouseMove));
   .fr-overlay {
     position: fixed;
     inset: 0;
-    z-index: 2000;
+    z-index: var(--fr-z-overlay);
     display: flex;
     pointer-events: none;
     transition: opacity var(--fr-duration-fast);

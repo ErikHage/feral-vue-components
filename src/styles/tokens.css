@@ -17,6 +17,13 @@
     --fr-radius-medium: 8px;
     --fr-radius-pill: 9999px;
 
+    /* The stacking order of what sits over the page, lowest first */
+    --fr-z-sticky: 2;
+    --fr-z-pinned: 4;
+    --fr-z-fab: 999;
+    --fr-z-overlay: 2000;
+    --fr-z-skip-link: 2000;
+
     --fr-duration-fast: 0.1s;
     --fr-duration-medium: 0.15s;
     --fr-duration-slow: 0.2s;

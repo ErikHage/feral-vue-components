@@ -44,6 +44,7 @@
   :where(
     .fr-app-navigation-drawer__brand--rail,
     .fr-app-navigation-drawer__section,
+    .fr-app-shell__search .fr-app-shell__shortcut,
     .fr-image-gallery__thumb,
     .fr-steps__step
   ) {

@@ -10,6 +10,18 @@ major version**. Changes users will see without the app changing anything are li
 
 ## [Unreleased]
 
+### Added
+
+- **Stacking-order tokens in `tokens.css`:** `--fr-z-sticky`, `--fr-z-pinned`, `--fr-z-fab`,
+  `--fr-z-overlay` and `--fr-z-skip-link`. Use them in your own CSS to match the components.
+
+### Changed
+
+- **The search shortcut button in FrAppShell has no padding.** It lines up with the shortcut
+  text that shows when there is no search field.
+- **FrAppNavigationDrawer, FrAppShell, FrCommandPalette and FrCopyField no longer use scoped
+  CSS.** Their classes are the same, but the rules no longer have a `data-v-` attribute.
+
 ### Deprecated
 
 - **The FrFieldGroup classes `field-group`, `field-group__description` and

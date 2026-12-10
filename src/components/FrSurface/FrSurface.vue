@@ -79,6 +79,7 @@ const landmark = computed(() => (props.label ? { role: 'region', 'aria-label': p
   </v-sheet>
 </template>
 
+<style src="../../styles/tokens.css"></style>
 <style src="../../styles/surfaces.css"></style>
 <style>
 .fr-surface--accented {
@@ -92,6 +93,6 @@ const landmark = computed(() => (props.label ? { role: 'region', 'aria-label': p
 .fr-surface--pinned-bottom {
   position: sticky;
   bottom: 0;
-  z-index: 4;
+  z-index: var(--fr-z-pinned);
 }
 </style>

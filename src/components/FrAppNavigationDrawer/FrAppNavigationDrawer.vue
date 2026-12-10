@@ -220,8 +220,8 @@ function onEscape() {
 
 <style src="../../styles/patterns.css"></style>
 <style src="../../styles/tokens.css"></style>
-<style scoped>
-.fr-app-navigation-drawer :deep(.v-navigation-drawer__content) {
+<style>
+.fr-app-navigation-drawer .v-navigation-drawer__content {
   scrollbar-width: none;
 }
 
@@ -284,8 +284,8 @@ function onEscape() {
   padding-inline: 0;
 }
 
-.fr-app-navigation-drawer__nav--rail .fr-app-navigation-drawer__item :deep(.v-list-item__spacer),
-.fr-app-navigation-drawer__nav--rail .fr-app-navigation-drawer__item :deep(.v-list-item__content) {
+.fr-app-navigation-drawer__nav--rail .fr-app-navigation-drawer__item .v-list-item__spacer,
+.fr-app-navigation-drawer__nav--rail .fr-app-navigation-drawer__item .v-list-item__content {
   display: none;
 }
 
@@ -338,7 +338,7 @@ function onEscape() {
   box-shadow: inset 3px 0 0 rgb(var(--v-theme-primary));
 }
 
-.fr-app-navigation-drawer__item.v-list-item--active :deep(.v-list-item__overlay) {
+.fr-app-navigation-drawer__item.v-list-item--active .v-list-item__overlay {
   opacity: 0;
 }
 </style>
