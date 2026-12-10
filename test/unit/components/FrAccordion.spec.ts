@@ -48,21 +48,24 @@ describe('FrAccordion', () => {
     expect(wrapper.classes()).toContain('v-expansion-panels--flat');
   });
 
-  it("keeps Vuetify's rows unless compact, which keeps a title's height when it opens", () => {
-    const plain = mountWithVuetify(FrAccordion, { slots: { default: panels } });
-    expect(plain.classes()).not.toContain('fr-accordion--compact');
-    expect(plain.findComponent(VExpansionPanels).props('static')).toBe(false);
-    plain.unmount();
+  it.each([{ size: 'small' }, { density: 'compact' }] as const)(
+    "keeps Vuetify's rows unless %o, which keeps a title's height when it opens",
+    (small) => {
+      const plain = mountWithVuetify(FrAccordion, { slots: { default: panels } });
+      expect(plain.classes()).not.toContain('fr-accordion--compact');
+      expect(plain.findComponent(VExpansionPanels).props('static')).toBe(false);
+      plain.unmount();
 
-    const compact = mountWithVuetify(FrAccordion, {
-      props: { density: 'compact' },
-      slots: { default: panels },
-    });
-    expect(compact.classes()).toContain('fr-accordion--compact');
-    expect(compact.find('.v-expansion-panel-title').classes()).toContain(
-      'v-expansion-panel-title--static',
-    );
-  });
+      const compact = mountWithVuetify(FrAccordion, {
+        props: small,
+        slots: { default: panels },
+      });
+      expect(compact.classes()).toContain('fr-accordion--compact');
+      expect(compact.find('.v-expansion-panel-title').classes()).toContain(
+        'v-expansion-panel-title--static',
+      );
+    },
+  );
 
   it('opens its panels from v-model and emits the change', async () => {
     const onUpdate = vi.fn();

@@ -100,7 +100,10 @@ describe('FrImageGallery', () => {
     await openAt(wrapper, 1);
 
     expect(card()?.querySelector('.v-card-title')?.textContent).toBe('Chickens');
-    expect(wrapper.findComponent(FrDialog).props()).toMatchObject({ size: 'lg', closable: true });
+    expect(wrapper.findComponent(FrDialog).props()).toMatchObject({
+      size: 'large',
+      closable: true,
+    });
     const photo = wrapper.findAllComponents(VImg).at(-1)!;
     expect(photo.props()).toMatchObject({
       src: '/hens.jpg',

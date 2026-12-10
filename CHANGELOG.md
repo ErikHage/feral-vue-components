@@ -12,6 +12,16 @@ major version**. Changes users will see without the app changing anything are li
 
 ### Added
 
+- **One set of words for props.** Each old name still works (see **Deprecated**):
+  - FrDialog and FrConfirmationDialog `size`: `small`, `medium`, `large` and `x-large`.
+  - FrAccordion `size="small"`, FrAlert `color`, FrOverlay `backdrop`, FrTree `item-label`, and
+    FrSurface `sticky="bottom"`.
+  - FrCard and FrSurface take the same look flags: `tonal`, `transparent`, `bordered`, `raised`
+    and `floating`. FrCard gets `tonal`, `transparent` and `floating`, and FrSurface gets
+    `tonal`.
+  - `padding` has one scale: `none`, `xx-small` (6px by 8px), `x-small` (12px), `small` (16px),
+    `medium` (24px) and `large` (32px). FrCard, FrSurface and FrListItem get `x-small`, and
+    FrTile gets `xx-small` and `x-small`.
 - **FrDiary `max-height`**, the tallest the shown day grows before it scrolls (75vh if not
   given).
 - **Theme tokens in `tokens.css`:** background tints (`--fr-tint-faint`, `--fr-tint-subtle`,
@@ -33,6 +43,8 @@ major version**. Changes users will see without the app changing anything are li
   - FrListItem and FrTile `dimmed`: 0.6 (it was 0.7 and 0.45).
   - Disabled FrTable rows and FrSteps steps: Vuetify's disabled opacity (it was 0.5 and 0.6).
     The high-contrast theme now makes them clearer.
+- **The FrSurface class `fr-surface--pinned-bottom` is now `fr-surface--sticky-bottom`,** for
+  `sticky="bottom"` and the deprecated `pinned="bottom"` alike.
 - **The search shortcut button in FrAppShell has no padding.** It lines up with the shortcut
   text that shows when there is no search field.
 - **FrAppNavigationDrawer, FrAppShell, FrCommandPalette and FrCopyField no longer use scoped
@@ -46,6 +58,19 @@ major version**. Changes users will see without the app changing anything are li
   fields that build on it put on the old names too, and `field-group--field` on your own fields
   still works. 2.0 removes the old names. Change `field-group--field` to `fr-field-group--field`
   in your templates, and `.field-group` in your CSS and test selectors.
+- **These props and values.** Each one still works, and 2.0 removes it:
+  - FrDialog and FrConfirmationDialog `size` `sm`, `md`, `lg` and `xl`. Use `small`, `medium`,
+    `large` and `x-large`.
+  - FrAccordion `density="compact"`. Use `size="small"`.
+  - FrAlert `type`. Use `color`.
+  - FrOverlay `dimmed`. Use `backdrop`.
+  - FrTree `item-title`. Use `item-label`.
+  - FrSurface `pinned="bottom"`. Use `sticky="bottom"`.
+  - FrCard `variant`. Use `tonal`, or `transparent` with `bordered` for `outlined`.
+  - FrTile `padding` `small` and `medium`. Use `xx-small` and `x-small`.
+- **FrListItem `padding` `small`, `medium` and `large` will change size in 2.0.** Today they
+  are 12px, 16px and 24px. In 2.0 they are on the shared scale: 16px, 24px and 32px. Use
+  `x-small` for 12px now.
 
 ### Fixed
 

@@ -13,16 +13,17 @@ const starred = ref(false);
     their edges line up. Buttons in <code>actions</code> are text buttons unless they say otherwise.
     Cards one after another space themselves 12px apart.
   </p>
-  <h3 class="text-body-large mb-2">Variants, raised and bordered</h3>
+  <h3 class="text-body-large mb-2">tonal, transparent, bordered, raised and floating</h3>
   <fr-grid :min-item-width="220" class="mb-6">
     <fr-card id="card-flat" title="Flat" subtitle="The default">Content inset 24px.</fr-card>
     <fr-card id="card-raised" title="Raised" raised>A shadow lifts it off the page.</fr-card>
     <fr-card id="card-bordered" title="Bordered" bordered>A thin border.</fr-card>
-    <fr-card id="card-tonal" title="Tonal" variant="tonal">A tinted surface.</fr-card>
-    <fr-card id="card-outlined" title="Outlined" variant="outlined">See-through.</fr-card>
-    <fr-card id="card-color" title="Coloured" color="success" variant="tonal">
-      A tone or a hue.
-    </fr-card>
+    <fr-card id="card-tonal" title="Tonal" tonal>A tinted surface.</fr-card>
+    <fr-card id="card-outlined" title="Transparent and bordered" transparent bordered
+      >See-through.</fr-card
+    >
+    <fr-card id="card-floating" title="Floating" floating>A deep shadow.</fr-card>
+    <fr-card id="card-color" title="Coloured" color="success" tonal> A tone or a hue. </fr-card>
   </fr-grid>
   <h3 class="text-body-large mb-2">Header slots, headings and actions</h3>
   <fr-grid :min-item-width="300" class="mb-6">
@@ -43,7 +44,7 @@ const starred = ref(false);
       </template>
     </fr-card>
     <fr-card id="card-nested" title="Plot" bordered>
-      <fr-card id="card-inner" title="A card within a card" title-size="small" variant="tonal">
+      <fr-card id="card-inner" title="A card within a card" title-size="small" tonal>
         <code>title-size="small"</code> for a section of what the outer card holds.
       </fr-card>
     </fr-card>
@@ -88,7 +89,7 @@ const starred = ref(false);
       <p v-for="n in 8" :key="n">Line {{ n }} of a long body that scrolls within the card.</p>
     </fr-card>
     <div style="height: 200px; overflow-y: auto" class="border rounded-lg">
-      <fr-card id="card-sticky" sticky padding="small" variant="tonal">Sticky filters</fr-card>
+      <fr-card id="card-sticky" sticky padding="small" tonal>Sticky filters</fr-card>
       <p v-for="n in 20" :key="n" class="px-4">Row {{ n }}</p>
     </div>
   </fr-grid>

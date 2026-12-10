@@ -10,7 +10,7 @@ const one = ref<string | null>('harvest');
   <p class="text-medium-emphasis mb-6">
     <code>FrAccordionPanel</code>s that each open to show their content, in <code>FrCard</code>'s
     look. Opening one closes the others, unless <code>multiple</code>. Its own props are
-    <code>v-model</code>, <code>multiple</code> and <code>density="compact"</code>.
+    <code>v-model</code>, <code>multiple</code> and <code>size="small"</code>.
   </p>
   <v-row>
     <v-col cols="12" md="6">
@@ -39,8 +39,8 @@ const one = ref<string | null>('harvest');
       </fr-accordion>
     </v-col>
     <v-col cols="12" md="6">
-      <h3 class="text-body-large mb-2">density="compact"</h3>
-      <fr-accordion id="compact" density="compact">
+      <h3 class="text-body-large mb-2">size="small"</h3>
+      <fr-accordion id="compact" size="small">
         <fr-accordion-panel title="Seeds" text="Sow in March." />
         <fr-accordion-panel title="Harvest" text="Pick in August." />
         <fr-accordion-panel title="Compost" text="Turn it monthly." />

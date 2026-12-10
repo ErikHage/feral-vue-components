@@ -286,6 +286,10 @@ describe('FrDialog', () => {
   });
 
   it.each([
+    ['small', 420],
+    ['medium', 560],
+    ['large', 800],
+    ['x-large', 1140],
     ['sm', 420],
     ['md', 560],
     ['lg', 800],
@@ -298,7 +302,7 @@ describe('FrDialog', () => {
     expect(frDialogWidths[size]).toBe(width);
   });
 
-  it('is md by default, and max-width overrides the size', async () => {
+  it('is medium by default, and max-width overrides the size', async () => {
     const plain = await mountOpen();
     expect(plain.findComponent(VDialog).props('maxWidth')).toBe(560);
 

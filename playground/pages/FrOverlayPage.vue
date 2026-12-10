@@ -4,7 +4,7 @@ import type { FrOverlayLocation } from '../../src';
 
 const shown = ref(false);
 const location = ref<FrOverlayLocation>('bottom-end');
-const dimmed = ref(false);
+const backdrop = ref(false);
 const clearOfShell = ref(true);
 const fadeOnHover = ref(true);
 const clicks = ref(0);
@@ -27,7 +27,7 @@ const locations: FrOverlayLocation[] = [
   <fr-stack>
     <fr-inline>
       <fr-toggle-switch id="shown" v-model="shown" label="Show the overlay" />
-      <fr-toggle-switch id="dimmed" v-model="dimmed" label="dimmed" />
+      <fr-toggle-switch id="backdrop" v-model="backdrop" label="backdrop" />
       <fr-toggle-switch id="clear" v-model="clearOfShell" label="clear-of-shell" />
       <fr-toggle-switch id="fade" v-model="fadeOnHover" label="fade-on-hover" />
     </fr-inline>
@@ -48,7 +48,7 @@ const locations: FrOverlayLocation[] = [
     v-if="shown"
     id="overlay"
     :location="location"
-    :dimmed="dimmed"
+    :backdrop="backdrop"
     :clear-of-shell="clearOfShell"
     :fade-on-hover="fadeOnHover"
   >

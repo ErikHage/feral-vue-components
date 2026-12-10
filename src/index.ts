@@ -82,7 +82,11 @@ import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import type { FrDateRangeField } from './components/FrDateRangeField';
 import type { vFrTooltip } from './utils/tooltip-directive';
 
-export { FrAccordion, type FrAccordionDensity } from './components/FrAccordion';
+export {
+  FrAccordion,
+  type FrAccordionDensity,
+  type FrAccordionSize,
+} from './components/FrAccordion';
 export {
   FrAccordionPanel,
   type FrAccordionPanelSlots,
@@ -198,7 +202,12 @@ export { FrSkeleton, type FrSkeletonVariant } from './components/FrSkeleton';
 export { FrSlider, type FrSliderColor, type FrSliderTicks } from './components/FrSlider';
 export { FrSpacer } from './components/FrSpacer';
 export { FrSpinner, type FrSpinnerColor, type FrSpinnerSize } from './components/FrSpinner';
-export { FrSurface, type FrSurfacePadding, type FrSurfacePinned } from './components/FrSurface';
+export {
+  FrSurface,
+  type FrSurfacePadding,
+  type FrSurfacePinned,
+  type FrSurfaceSticky,
+} from './components/FrSurface';
 export { FrStamp, type FrStampColor } from './components/FrStamp';
 export { FrSteps, type FrStepsOrientation, type FrStepsProps } from './components/FrSteps';
 export {

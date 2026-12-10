@@ -65,7 +65,7 @@ const props = withDefaults(
   {
     title: undefined,
     subtitle: undefined,
-    size: 'md',
+    size: 'medium',
     maxWidth: undefined,
     id: undefined,
     confirmText: undefined,

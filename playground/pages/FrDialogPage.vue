@@ -68,7 +68,7 @@ function save() {
     </fr-dialog>
 
     <fr-dialog
-      v-for="size in ['sm', 'md', 'lg', 'xl', 'auto'] as const"
+      v-for="size in ['small', 'medium', 'large', 'x-large', 'auto'] as const"
       :key="size"
       :size="size"
       :title="`size=&quot;${size}&quot;`"

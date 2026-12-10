@@ -27,7 +27,7 @@ const about = ref(false);
   <p class="text-medium-emphasis">
     Compact rows: <span id="compact-state">{{ compact }}</span>
   </p>
-  <fr-dialog v-model="about" title="About" closable size="sm">
+  <fr-dialog v-model="about" title="About" closable size="small">
     Feral components playground.
   </fr-dialog>
 </template>

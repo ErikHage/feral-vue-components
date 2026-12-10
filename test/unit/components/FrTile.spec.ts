@@ -68,6 +68,7 @@ describe('FrTile', () => {
   });
 
   it.each([
+    ['xx-small', 'fr-tile--small'],
     ['small', 'fr-tile--small'],
     ['none', undefined],
   ] as const)('takes padding %s', (padding, padded) => {
@@ -81,7 +82,12 @@ describe('FrTile', () => {
     }
   });
 
-  it('warns of a padding that is not none, small or medium', () => {
+  it('takes x-small, or medium, its deprecated name, as 12px', () => {
+    expect(mountTile({ padding: 'x-small' }).classes()).toContain('pa-3');
+    expect(mountTile({ padding: 'medium' }).classes()).toContain('pa-3');
+  });
+
+  it('warns of a padding that is not on its scale', () => {
     mountTile({ padding: 'large' });
 
     expect(warned().some((message: string) => message.includes('"padding"'))).toBe(true);

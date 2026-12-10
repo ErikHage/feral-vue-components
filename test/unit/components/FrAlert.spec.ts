@@ -56,6 +56,14 @@ describe('FrAlert', () => {
     expect(wrapper.find('.v-alert__prepend .v-icon').exists()).toBe(true);
   });
 
+  it('takes its colour from color, which wins over the deprecated type', () => {
+    const alert = (props: Record<string, unknown>) =>
+      mountWithVuetify(FrAlert, { props }).findComponent(VAlert).props('type');
+
+    expect(alert({ color: 'danger' })).toBe('error');
+    expect(alert({ color: 'success', type: 'warning' })).toBe('success');
+  });
+
   it('shows the given icon in place of the type icon', () => {
     const wrapper = mountWithVuetify(FrAlert, { props: { type: 'danger', icon: 'mdi-sprout' } });
 

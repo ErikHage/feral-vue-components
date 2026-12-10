@@ -10,12 +10,14 @@ import { FrSurface } from '../../src';
   <fr-surface padding="small" raised bordered color="success" accent="danger" label="Failures">
     Plants
   </fr-surface>
-  <fr-surface padding="none" transparent floating pinned="bottom" height="30vh" />
+  <fr-surface padding="none" transparent floating sticky="bottom" height="30vh" />
 
   <!-- @vue-expect-error a surface's padding is none, small, medium or large -->
   <fr-surface padding="default" />
   <!-- @vue-expect-error a surface is only pinned to the bottom -->
   <fr-surface pinned="top" />
+  <!-- @vue-expect-error a surface is only pinned to the bottom -->
+  <fr-surface sticky="top" />
   <!-- @vue-expect-error a surface is raised or not -->
   <fr-surface raised="2" />
 </template>

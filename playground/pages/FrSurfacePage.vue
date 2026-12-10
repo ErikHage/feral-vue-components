@@ -21,6 +21,7 @@ const fields = Array.from({ length: 16 }, (_, index) => `Field ${index + 1}`);
         <fr-surface id="bordered" bordered>bordered</fr-surface>
         <fr-surface id="raised" raised>raised</fr-surface>
         <fr-surface id="floating" floating>floating</fr-surface>
+        <fr-surface id="tonal" tonal color="info">tonal info</fr-surface>
       </fr-stack>
     </fr-col>
     <fr-col cols="12" md="6">
@@ -34,19 +35,19 @@ const fields = Array.from({ length: 16 }, (_, index) => `Field ${index + 1}`);
       <fr-surface id="colored" color="success" padding="small" class="mb-3"
         >color success</fr-surface
       >
-      <fr-card variant="tonal" padding="none">
+      <fr-card tonal padding="none">
         <fr-surface id="transparent" transparent padding="small"
           >transparent, padding small</fr-surface
         >
       </fr-card>
     </fr-col>
     <fr-col cols="12">
-      <h3 class="text-body-large mb-2">pinned bottom: a save bar after a long form</h3>
+      <h3 class="text-body-large mb-2">sticky bottom: a save bar after a long form</h3>
       <fr-stack>
         <fr-surface v-for="field in fields" :key="field" bordered padding="small">
           {{ field }}
         </fr-surface>
-        <fr-surface id="pinned" pinned="bottom" floating padding="small">
+        <fr-surface id="sticky" sticky="bottom" floating padding="small">
           <fr-inline>
             <fr-spacer />
             <fr-btn label="Cancel" variant="text" />

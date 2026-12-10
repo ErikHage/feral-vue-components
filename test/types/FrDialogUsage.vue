@@ -48,8 +48,8 @@ const open = ref(false);
     @close="() => {}"
   />
 
-  <!-- @vue-expect-error size is sm, md, lg, xl or auto -->
-  <fr-dialog size="small" />
+  <!-- @vue-expect-error size is small, medium, large, x-large or auto -->
+  <fr-dialog size="huge" />
   <!-- @vue-expect-error closable is a boolean -->
   <fr-dialog :closable="'yes'" />
   <!-- @vue-expect-error hide-cancel is a boolean -->

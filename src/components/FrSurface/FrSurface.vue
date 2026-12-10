@@ -2,7 +2,7 @@
 import { computed, type PropType, type VNode } from 'vue';
 import { VSheet } from 'vuetify/components/VSheet';
 import { isColor, vuetifyColor } from '../../utils/colors';
-import type { FrSurfacePadding, FrSurfacePinned } from './types';
+import type { FrSurfacePadding, FrSurfaceSticky } from './types';
 
 // The caller's attributes are bound before the look, so the look wins over them
 defineOptions({ name: 'FrSurface', inheritAttrs: false });
@@ -16,7 +16,7 @@ const props = defineProps({
   padding: {
     type: String as PropType<FrSurfacePadding>,
     default: 'medium',
-    validator: (value: string) => ['none', 'small', 'medium', 'large'].includes(value),
+    validator: (value: string) => ['none', 'x-small', 'small', 'medium', 'large'].includes(value),
   },
   /** No background of its own, just the padding, such as to inset a card from a drawer's edges */
   transparent: { type: Boolean, default: false },
@@ -26,12 +26,20 @@ const props = defineProps({
   raised: { type: Boolean, default: false },
   /** A deep shadow, for something that floats over the page, such as a save bar */
   floating: { type: Boolean, default: false },
+  /** A pale tint of `color`, with its text in the colour */
+  tonal: { type: Boolean, default: false },
   /**
    * Stays at the bottom of the window while what holds it is on screen, coming to rest after the
    * content before it, such as a save bar at the end of a form
    */
+  sticky: {
+    type: String as PropType<FrSurfaceSticky>,
+    default: undefined,
+    validator: (value: string) => ['bottom'].includes(value),
+  },
+  /** Deprecated, kept until 2.0: use sticky */
   pinned: {
-    type: String as PropType<FrSurfacePinned>,
+    type: String as PropType<FrSurfaceSticky>,
     default: undefined,
     validator: (value: string) => ['bottom'].includes(value),
   },
@@ -46,7 +54,13 @@ defineSlots<{
   default?: () => VNode[];
 }>();
 
-const PADDINGS = { none: undefined, small: 'pa-4', medium: 'pa-6', large: 'pa-8' };
+const PADDINGS = {
+  none: undefined,
+  'x-small': 'pa-3',
+  small: 'pa-4',
+  medium: 'pa-6',
+  large: 'pa-8',
+};
 
 const accentColor = computed(() => vuetifyColor(props.accent));
 
@@ -66,10 +80,12 @@ const landmark = computed(() => (props.label ? { role: 'region', 'aria-label': p
       PADDINGS[props.padding],
       {
         'fr-surface--accented': accentColor,
-        'fr-surface--pinned-bottom': props.pinned === 'bottom',
+        'fr-surface--tonal': props.tonal && !props.transparent,
+        [`text-${vuetifyColor(props.color)}`]: props.tonal && props.color && !props.transparent,
+        'fr-surface--sticky-bottom': (props.sticky ?? props.pinned) === 'bottom',
       },
     ]"
-    :color="props.transparent ? 'transparent' : vuetifyColor(props.color)"
+    :color="props.transparent ? 'transparent' : props.tonal ? undefined : vuetifyColor(props.color)"
     :elevation="props.floating ? 12 : props.raised ? 2 : undefined"
     :border="props.bordered || undefined"
     rounded="lg"
@@ -86,11 +102,20 @@ const landmark = computed(() => (props.label ? { role: 'region', 'aria-label': p
   position: relative;
 }
 
+/* As Vuetify draws a tonal card: the text colour at the activated opacity, over the surface */
+.fr-surface.fr-surface--tonal {
+  background-color: color-mix(
+    in srgb,
+    currentColor calc(var(--v-activated-opacity) * 100%),
+    rgb(var(--v-theme-surface))
+  );
+}
+
 /*
   Sticky, not fixed: it keeps the page's width (clear of a navigation drawer), sits below menus
   and dialogs, and comes to rest after the content, so nothing hides behind it
 */
-.fr-surface--pinned-bottom {
+.fr-surface--sticky-bottom {
   position: sticky;
   bottom: 0;
   z-index: var(--fr-z-pinned);

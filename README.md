@@ -115,7 +115,7 @@ caller passes wins.
 | `FrContainer`        | `VContainer`                        | default, the content                                           | fluid; `max-width` centres it; `fill-height`                                |
 | `FrDataTable`        | `VDataTable`                        | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; bold headings; 10 rows a page; a padded header bar |
 | `FrDateRangeField`   | `FrTextField` + `VMenu`             | none                                                           | a calendar icon; presets beside the calendar                                |
-| `FrDialog`           | `VDialog` + `VCard`                 | `activator`, default, `actions`                                | `size="small"` (500px); primary action buttons                              |
+| `FrDialog`           | `VDialog` + `VCard`                 | `activator`, default, `actions`                                | `size="medium"` (560px); primary action buttons                             |
 | `FrDiary`            | built from Fr parts                 | `day`, `actions`, `empty`                                      | none                                                                        |
 | `FrDivider`          | `VDivider`                          | default, a label in the middle of the line                     | Vuetify's line, fixed; a small, quieter label                               |
 | `FrFab`              | `VBtn`, fixed in a corner           | none                                                           | large, raised, `rounded="lg"`, primary; 24px from the corner                |
@@ -180,26 +180,30 @@ import { FrCard } from '@feral-auth/vue-components';
 
 FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for anything that needs to match them.
 
-- **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset
-  by `padding` (`none`, `small` 16px, `medium` 24px, the default, or `large` 32px; `none` for a
-  table or a list that runs to the edges). `title` and `subtitle` make its header, or the `title`
-  slot in their place; `heading-level` (2-6) makes the title a heading, and `title-size="small"`
-  suits a card within a card. `title-end` sits just after the title, such as a status chip, and
-  `header-end` at the far end, such as a star or a menu. The header, the body (the default slot)
-  and the actions share the inset, so their edges line up. `actions` lines its content up at the
-  end and `actions-start` at the start; the `FrBtn`s in either are text buttons, primary unless
-  they say otherwise: give a destructive one `color="danger"`. `variant` is `flat`, `tonal` or
-  `outlined`; `raised` adds a shadow, `bordered` a border, `color` a background (a tone or a hue).
-  `selectable` makes it a button that can be picked (Enter and Space press it), its border
-  primary on hover and while `selected`, which screen readers hear as pressed; a card with an
-  `@click` is a button too. `accent` draws a 4px stripe down its start edge in a tone or a hue.
-  `fill` stretches its content to its height, scrolling within it when the card is held to one;
-  `width` holds it at a width, narrower when there is less room; `sticky` (or a number of pixels
-  from the top) keeps it in view as the page scrolls. Cards one after another are 12px apart,
-  except in a flex container, `FrStack`, `FrInline` or `FrGrid`, which space their own children.
-  Its look is fixed: a caller's `rounded` or `elevation` is ignored.
-- **`FrAlert`**: a message in a tinted, rounded box. `type` is `success`, `info` (the default),
-  `warning` or `danger`, which sets its colour and icon; `icon` replaces the icon. `title` and
+- **`FrCard`**: a surface that groups related content: flat and rounded `lg`, its content inset by
+  `padding` (`none`, `x-small` 12px, `small` 16px, `medium` 24px, the default, or `large` 32px;
+  `none` for a table or a list that runs to the edges). `title` and `subtitle` make its header, or
+  the `title` slot in their place; `heading-level` (2-6) makes the title a heading, and
+  `title-size="small"` suits a card within a card. `title-end` sits just after the title, such as a
+  status chip, and `header-end` at the far end, such as a star or a menu. The header, the body (the
+  default slot) and the actions share the inset, so their edges line up. `actions` lines its content
+  up at the end and `actions-start` at the start; the `FrBtn`s in either are text buttons, primary
+  unless they say otherwise: give a destructive one `color="danger"`. Its look takes the same flags
+  as `FrSurface`'s: `color` (a tone or a hue) sets the background, `tonal` makes it a pale tint of
+  `color` with its text in the colour, `transparent` takes the background off, `bordered` adds a
+  border, `raised` a shadow and `floating` a deep one. `variant` (`tonal`, or `outlined` for
+  `transparent` with `bordered`) still works, but is deprecated. `selectable` makes it a button that
+  can be picked (Enter and Space press it), its border primary on hover and while `selected`, which
+  screen readers hear as pressed; a card with an `@click` is a button too. `accent` draws a 4px
+  stripe down its start edge in a tone or a hue. `fill` stretches its content to its height,
+  scrolling within it when the card is held to one; `width` holds it at a width, narrower when there
+  is less room; `sticky` (or a number of pixels from the top) keeps it in view as the page scrolls.
+  Cards one after another are 12px apart, except in a flex container, `FrStack`, `FrInline` or
+  `FrGrid`, which space their own children. Its look is fixed: a caller's `rounded` or `elevation`
+  is ignored.
+- **`FrAlert`**: a message in a tinted, rounded box. `color` is `success`, `info` (the default),
+  `warning` or `danger`, which sets its colour and icon (`type` still works, but is
+  deprecated); `icon` replaces the icon. `title` and
   `text` give its content, or the `title` slot and the default slot; `action` sits beside the
   message on the right, before the close button, for a Retry button, say. `closable` adds a close
   button that hides the alert (`v-model`, `true` by default) and emits `close`. `live` (on by
@@ -390,8 +394,9 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   - `title` and `subtitle` fill the header; `closable` adds a close button there (an `FrBtn`).
   - `v-model` opens and closes it. Without one, the `activator` slot opens it on its own, and the
     close button still closes it.
-  - `size` is `small` (500px, the default), `medium` (600px) or `large` (800px); `max-width`
-    overrides it.
+  - `size` is `small` (420px), `medium` (560px, the default), `large` (800px), `x-large`
+    (1140px) or `auto` to fit its content; `max-width` overrides it. `sm`, `md`, `lg` and `xl`
+    still work, but are deprecated.
   - `dividers` puts a divider under the header and above the actions.
   - `persistent` and `scrollable` go to the dialog, both off by default; `id` goes on the card.
   - `cancel-text` adds a Cancel button in the danger colour, neutral when the confirm
@@ -520,7 +525,7 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 - **`FrImageGallery`**: a grid of photo thumbnails (`images`, each `{ src, caption }`), cropped
   to `aspect-ratio` (1, square) and at least `min-thumb-width` wide (160px). Each thumbnail is a
   button named by its caption, which shows in a tooltip. Picking one opens the photo whole in an
-  `FrDialog` (`lg`) titled `label`, with the caption under it and "n of m" between Previous and
+  `FrDialog` (`large`) titled `label`, with the caption under it and "n of m" between Previous and
   Next buttons; the Left and Right arrow keys step too, and both wrap at the ends. Closing hands
   focus back to the thumbnail. `label` (required) also names the grid as a list. It never
   collapses: put it in an `FrAccordionPanel` to hide it.
@@ -562,15 +567,16 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   ```
 
 - **`FrListItem`**: one compact row of an `FrList`, from `title` and `subtitle`, or their slots.
-  `icon` puts an icon at the start and `detail` short, quieter text at the end, such as a count;
-  the `prepend` and `append` slots take their places (an `FrAvatar`, `FrBtn`s). The default slot
-  goes under the title. The slots get the row's state (`isActive`, `isSelected`...). `active`
-  marks the current row (`aria-current`), `href` and `to` make it a link (`target="_blank"` opens
-  a new tab, with `rel="noopener noreferrer"`), and `@click` makes it clickable. `highlighted`
-  tints it with a primary edge at the start, such as an unread notification; `false` keeps the
-  edge's space, so it lines up with highlighted rows. `dimmed` makes it recede, and `padding`
-  (`none`, `small`, `medium`, `large`) sets the space round its content. VListItem's other props,
-  such as `value` and `rounded`, still reach it but are not typed.
+  `icon` puts an icon at the start and `detail` short, quieter text at the end, such as a count; the
+  `prepend` and `append` slots take their places (an `FrAvatar`, `FrBtn`s). The default slot goes
+  under the title. The slots get the row's state (`isActive`, `isSelected`...). `active` marks the
+  current row (`aria-current`), `href` and `to` make it a link (`target="_blank"` opens a new tab,
+  with `rel="noopener noreferrer"`), and `@click` makes it clickable. `highlighted` tints it with a
+  primary edge at the start, such as an unread notification; `false` keeps the edge's space, so it
+  lines up with highlighted rows. `dimmed` makes it recede, and `padding` sets the space round its
+  content: `none`, or `x-small` (12px). `small` (12px), `medium` (16px) and `large` (24px) keep
+  their sizes until 2.0, which moves them onto the shared scale. VListItem's other props, such as
+  `value` and `rounded`, still reach it but are not typed.
 
   ```vue
   <fr-list lines="two">
@@ -609,7 +615,7 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 - **`FrOverlay`**: holds its default slot over the whole window, such as a stamp or a mascot in a
   corner of a wallboard, while clicks pass through it to the page beneath. `location` centres it
   (the default) or puts it in a corner: `top-start`, `top-end`, `bottom-start` or `bottom-end`.
-  `dimmed` shades the page a little; `clear-of-shell` keeps it to the page, clear of the app
+  `backdrop` shades the page a little (`dimmed` still works, but is deprecated); `clear-of-shell` keeps it to the page, clear of the app
   shell's bar, drawer and pinned footer (outside an app layout it covers the window); and
   `fade-on-hover` fades it out while the pointer is over its content, so it never hides what
   lies beneath for long. It sits above the app shell and below dialogs, menus and snackbars. Its
@@ -949,7 +955,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   build's status, its text in the contrasting colour. `color` (required) is a tone, a hue or a
   registered colour; `neutral` is the page's surface. `variant="tonal"` is a pale tint with its
   text in the colour. `status-label` says what the colour means, such as Failed, read out before
-  the content as the colour cannot be. `padding` is `medium` (12px, unset), `small` or `none`.
+  the content as the colour cannot be. `padding` is `x-small` (12px, unset), `xx-small` (6px
+  by 8px) or `none`; `medium` and `small` still work for those two, but are deprecated.
   `dimmed` makes it recede, `dashed` gives it a dashed edge, `striped` hatches it, and `taped`
   edges it in hazard tape. In a row of tiles, `grow` takes the spare width ahead of the others,
   `wide` a whole line, `share` a percentage of the width, and `fill` the full height of what
@@ -1049,8 +1056,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 - **`FrTree`**: items nested under one another, each opening by its arrow to show its children.
   Clicking an item makes it the current one, held by `v-model` (`null` for none); clicking it
   again keeps it. When `v-model` points at an item inside shut branches, they open so it shows.
-  `item-title` (default `title`), `item-value` (default `id`) and `item-children` (default
-  `children`) name the keys read from each item. `label` names the tree for assistive tech, and
+  `item-label` (default `title`), `item-value` (default `id`) and `item-children` (default
+  `children`) name the keys read from each item. `item-title` still works, but is deprecated. `label` names the tree for assistive tech, and
   `size="small"` gives compact rows. It has no slots.
 
   ```vue
@@ -1146,17 +1153,20 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   ```
 
 - **`FrSurface`**: a plain, rounded background for a region of the page, its content inset by
-  `padding` (`none`, `small` 16px, `medium` 24px unset, `large` 32px), as `FrCard`'s is.
+  `padding` (`none`, `x-small` 12px, `small` 16px, `medium` 24px unset, `large` 32px), as
+  `FrCard`'s is.
   Surfaces stacked one after another are 12px apart (a flex container's gap spaces them
-  instead). `color` (a tone or a hue), `transparent` (just the padding, such as to inset a card
-  from a drawer's edges), `bordered`, `raised`, `floating` (a deep shadow) and `accent` (a stripe
-  down its start edge) set its look, and win over VSheet's own `border` and `elevation`.
-  `pinned="bottom"` keeps it at the bottom of the window while what holds it is on screen,
+  instead). `color` (a tone or a hue), `tonal` (a pale tint of `color`, its text in the colour),
+  `transparent` (just the padding, such as to inset a card from a drawer's edges), `bordered`,
+  `raised`, `floating` (a deep shadow) and `accent` (a stripe down its start edge) set its look,
+  as on `FrCard`, and win over VSheet's own `border` and `elevation`.
+  `sticky="bottom"` keeps it at the bottom of the window while what holds it is on screen,
   coming to rest after the content before it, such as a save bar at the end of a form. `label`
   makes it a region of that name. `height` and the rest of VSheet's attributes pass through.
+  `pinned="bottom"` still works as `sticky="bottom"`, but is deprecated.
 
   ```vue
-  <fr-surface pinned="bottom" floating padding="small">
+  <fr-surface sticky="bottom" floating padding="small">
     <fr-inline>
       <fr-spacer />
       <fr-btn label="Save" color="primary" />
@@ -1197,12 +1207,12 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   and `grow` makes them share the spare width of each line, such as a wall of tiles. To make an
   `FrInline` fill the spare width of a row it sits in, give it `class="flex-grow-1"`.
 
-- **`FrAccordion`**: holds `FrAccordionPanel`s, each opening to show its content; opening one
-  closes the others unless `multiple`. `v-model` is the open panel's `value` (an array with
-  `multiple`, and `null` or `[]` closes them all); without it the accordion keeps its own.
-  `density="compact"` gives short titles (40px) that keep their height when opened, for long
-  lists. Its look is `FrCard`'s and is fixed: a caller's `variant`, `elevation` or `rounded` is
-  ignored.
+- **`FrAccordion`**: holds `FrAccordionPanel`s, each opening to show its content; opening one closes
+  the others unless `multiple`. `v-model` is the open panel's `value` (an array with `multiple`, and
+  `null` or `[]` closes them all); without it the accordion keeps its own. `size="small"` gives
+  short titles (40px) that keep their height when opened, for long lists. `density="compact"` still
+  works, but is deprecated. Its look is `FrCard`'s and is fixed: a caller's `variant`, `elevation`
+  or `rounded` is ignored.
 
 - **`FrAccordionPanel`**: one panel of an `FrAccordion`. Its props are `title`, `text`, `value`
   (what the accordion's `v-model` holds while it is open; without one it goes by position),
@@ -1330,3 +1340,18 @@ every component.
   - `tones.css`: the colour of each tone, as `--fr-tone` and `--fr-on-tone`.
   - `hues.css`: a hue as text (FrChip, FrText, FrIcon), blended with the text colour so that
     it is easy to read on every theme.
+
+### Prop conventions
+
+- **Declaration:** declare props at runtime, with `defineProps({ ... })`, and give a list of
+  words a `validator`. Use type-based props (`defineProps<{ ... }>()`) only for a component
+  that is generic over its items, such as FrDataTable, FrDiary and FrTable. FrDialog,
+  FrConfirmationDialog and FrTimeline are older exceptions.
+- **Words:** a size is `size` with `small`, `medium`, `large` or `x-large`. A colour is
+  `color` with a tone (`primary`, `success`, `info`, `warning`, `danger`) or a hue.
+- **Padding:** `padding` uses one scale: `none`, `xx-small` (6px by 8px), `x-small` (12px),
+  `small` (16px), `medium` (24px) and `large` (32px). A component takes the part of the scale
+  that suits it. FrListItem's `small`, `medium` and `large` are older sizes, which 2.0 moves
+  onto the scale.
+- **Renames:** keep the old name as a deprecated alias until the next major release. Say so
+  in the prop's comment, the README and the CHANGELOG's **Deprecated** section.

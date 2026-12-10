@@ -110,7 +110,7 @@ function activatorProps(tooltipProps: Record<string, unknown>) {
     </div>
   </fr-grid>
 
-  <fr-dialog v-model="open" :title="props.label" size="lg" closable>
+  <fr-dialog v-model="open" :title="props.label" size="large" closable>
     <figure v-if="current" class="fr-image-gallery__figure">
       <v-img :src="current.src" :alt="current.caption" :max-height="PHOTO_HEIGHT" />
       <fr-text as="figcaption" class="mt-3">{{ current.caption }}</fr-text>

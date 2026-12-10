@@ -48,6 +48,26 @@ describe('FrCard', () => {
     ).toMatchObject({ variant, elevation: 2 });
   });
 
+  it.each([
+    [{ tonal: true }, { variant: 'tonal' }],
+    [
+      { transparent: true, bordered: true },
+      { variant: 'outlined', border: undefined },
+    ],
+    [{ transparent: true }, { variant: 'text', border: undefined }],
+    [{ floating: true }, { variant: 'elevated', elevation: 12 }],
+    [
+      { raised: true, floating: true },
+      { variant: 'elevated', elevation: 12 },
+    ],
+    [
+      { tonal: true, raised: true },
+      { variant: 'tonal', elevation: 2 },
+    ],
+  ])('draws the look flags %o as %o', (flags, drawn) => {
+    expect(cardOf(mountWithVuetify(FrCard, { props: flags })).props()).toMatchObject(drawn);
+  });
+
   it('has a border when bordered', () => {
     expect(cardOf(mountWithVuetify(FrCard, { props: { bordered: true } })).props('border')).toBe(
       true,
@@ -64,6 +84,7 @@ describe('FrCard', () => {
 
   it.each([
     ['none', []],
+    ['x-small', ['pa-3']],
     ['small', ['pa-4']],
     ['medium', ['pa-6']],
     ['large', ['pa-8']],
@@ -103,6 +124,7 @@ describe('FrCard', () => {
   });
 
   it.each([
+    ['x-small', 'px-3 pt-3 pb-2', 'px-3 pb-3'],
     ['small', 'px-4 pt-4 pb-2', 'px-4 pb-4'],
     ['large', 'px-8 pt-8 pb-4', 'px-8 pb-8'],
   ] as const)('insets the header and actions to match padding %s', (padding, header, actions) => {

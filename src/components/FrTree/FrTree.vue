@@ -10,8 +10,10 @@ defineOptions({ name: 'FrTree' });
 // current item
 const props = defineProps({
   items: { type: Array as PropType<FrTreeItem[]>, default: () => [] },
-  /** The key of an item's title */
-  itemTitle: { type: String, default: 'title' },
+  /** The key of an item's label. 'title' if not given */
+  itemLabel: { type: String, default: undefined },
+  /** Deprecated, kept until 2.0: use itemLabel */
+  itemTitle: { type: String, default: undefined },
   /** The key of an item's value, which v-model holds for the current item */
   itemValue: { type: String, default: 'id' },
   /** The key of an item's children, an array of items like it */
@@ -77,7 +79,7 @@ function pick(values: unknown) {
     v-model:opened="opened"
     class="fr-tree"
     :items="items"
-    :item-title="itemTitle"
+    :item-title="itemLabel ?? itemTitle ?? 'title'"
     :item-value="itemValue"
     :item-children="itemChildren"
     :activated="model === undefined || model === null ? [] : [model]"

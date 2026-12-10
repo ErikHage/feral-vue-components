@@ -16,7 +16,7 @@ const size: FrAlertSize = 'small';
   <fr-alert
     v-model="shown"
     title="Imported"
-    :type="type"
+    :color="type"
     :size="size"
     icon="mdi-sprout"
     :live="false"
@@ -28,6 +28,8 @@ const size: FrAlertSize = 'small';
     <template #action>Retry</template>
   </fr-alert>
 
+  <!-- @vue-expect-error danger, not Vuetify's error -->
+  <fr-alert color="error" />
   <!-- @vue-expect-error danger, not Vuetify's error -->
   <fr-alert type="error" />
   <!-- @vue-expect-error size is 'small' or unset -->

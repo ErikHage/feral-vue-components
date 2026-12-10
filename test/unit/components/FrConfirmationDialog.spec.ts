@@ -42,7 +42,7 @@ describe('FrConfirmationDialog', () => {
     expect(dialog.props()).toMatchObject({
       title: 'Delete the map?',
       subtitle: 'Garden',
-      size: 'sm',
+      size: 'small',
       closable: true,
       confirmText: 'Confirm',
       confirmColor: 'primary',

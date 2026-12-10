@@ -52,8 +52,8 @@ describe('FrOverlay', () => {
     warn.mockReset();
   });
 
-  it('shades the page with dimmed', () => {
-    const wrapper = mountWithVuetify(FrOverlay, { props: { dimmed: true } });
+  it.each(['backdrop', 'dimmed'])('shades the page with %s', (prop) => {
+    const wrapper = mountWithVuetify(FrOverlay, { props: { [prop]: true } });
 
     expect(wrapper.classes()).toContain('fr-overlay--dimmed');
   });

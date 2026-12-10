@@ -12,7 +12,7 @@ const current = ref<FrTreeValue | null>(null);
 
 <template>
   <fr-tree v-model="current" :items="plots" label="Plots" size="small" />
-  <fr-tree :items="plots" item-title="name" item-value="key" item-children="rows" />
+  <fr-tree :items="plots" item-label="name" item-value="key" item-children="rows" />
 
   <!-- @vue-expect-error size is 'small' or unset -->
   <fr-tree size="large" />

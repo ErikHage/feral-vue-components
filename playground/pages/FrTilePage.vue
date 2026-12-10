@@ -37,8 +37,8 @@ const clicks = ref(0);
   <h3 class="text-body-large mb-2">Tonal, and padding small and none</h3>
   <fr-inline id="tonal" wrap class="mb-6">
     <fr-tile color="success" variant="tonal">Tonal success</fr-tile>
-    <fr-tile color="purple" variant="tonal" padding="small">Tonal purple, small</fr-tile>
-    <fr-tile color="neutral" padding="small">Neutral, small</fr-tile>
+    <fr-tile color="purple" variant="tonal" padding="xx-small">Tonal purple, xx-small</fr-tile>
+    <fr-tile color="neutral" padding="xx-small">Neutral, xx-small</fr-tile>
     <fr-tile color="warning" padding="none">None</fr-tile>
   </fr-inline>
 
@@ -54,9 +54,9 @@ const clicks = ref(0);
 
   <h3 class="text-body-large mb-2">share: bars sized by their value</h3>
   <fr-stack id="shares" gap="small" class="mb-6">
-    <fr-tile color="teal" padding="small" :share="80">Tomatoes 80%</fr-tile>
-    <fr-tile color="teal" padding="small" :share="45">Beans 45%</fr-tile>
-    <fr-tile color="teal" padding="small" :share="20">Leeks 20%</fr-tile>
+    <fr-tile color="teal" padding="xx-small" :share="80">Tomatoes 80%</fr-tile>
+    <fr-tile color="teal" padding="xx-small" :share="45">Beans 45%</fr-tile>
+    <fr-tile color="teal" padding="xx-small" :share="20">Leeks 20%</fr-tile>
   </fr-stack>
 
   <h3 class="text-body-large mb-2">wide: a whole line of a wrapping row</h3>
@@ -83,7 +83,7 @@ const clicks = ref(0);
 
   <h3 class="text-body-large mb-2">Text buttons take the tile's colour</h3>
   <fr-inline id="buttons" wrap>
-    <fr-tile color="danger" padding="small">
+    <fr-tile color="danger" padding="xx-small">
       <fr-inline gap="small">
         <span>Build 39</span>
         <fr-btn label="Retry" variant="text" size="small" />

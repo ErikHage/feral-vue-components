@@ -24,6 +24,8 @@ const props = defineProps({
       ['center', 'bottom-end', 'bottom-start', 'top-end', 'top-start'].includes(value),
   },
   /** Shades the page beneath a little */
+  backdrop: { type: Boolean, default: false },
+  /** Deprecated, kept until 2.0: use backdrop */
   dimmed: { type: Boolean, default: false },
   /** Keeps to the page, clear of the app shell's bar, drawer and pinned footer, rather than the whole window */
   clearOfShell: { type: Boolean, default: false },
@@ -83,7 +85,7 @@ onBeforeUnmount(() => window.removeEventListener('mousemove', onMouseMove));
     class="fr-overlay"
     :class="[
       `fr-overlay--${props.location}`,
-      { 'fr-overlay--dimmed': props.dimmed, 'fr-overlay--faded': hovered },
+      { 'fr-overlay--dimmed': props.backdrop || props.dimmed, 'fr-overlay--faded': hovered },
     ]"
     :style="insets"
   >

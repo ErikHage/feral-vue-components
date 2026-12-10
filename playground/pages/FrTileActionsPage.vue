@@ -31,7 +31,7 @@ function togglePin(name: string) {
       :key="build.name"
       :color="build.color"
       :status-label="build.status"
-      padding="small"
+      padding="xx-small"
     >
       <fr-inline gap="small">
         <fr-text variant="subtitle2" as="span" weight="bold">{{ build.name }}</fr-text>

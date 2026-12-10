@@ -15,23 +15,23 @@ const closes = ref(0);
     readers read it out as it appears.
   </p>
   <div class="d-flex flex-column ga-4">
-    <fr-alert id="plain" title="Defaults" text="type info, the standard height." />
+    <fr-alert id="plain" title="Defaults" text="color info, the standard height." />
     <fr-alert
       v-for="type in ['success', 'info', 'warning', 'danger'] as const"
       :id="`type-${type}`"
       :key="type"
-      :type="type"
+      :color="type"
       :title="type"
-      :text="`type=&quot;${type}&quot;`"
+      :text="`color=&quot;${type}&quot;`"
     />
-    <fr-alert id="small" type="warning" size="small" text='size="small": compact.' />
+    <fr-alert id="small" color="warning" size="small" text='size="small": compact.' />
     <fr-alert id="note" :live="false" title="A note" text="live off: role note, not alert." />
-    <fr-alert id="icon" type="success" icon="mdi-sprout" text="icon replaces the type's own." />
-    <fr-alert id="slots" type="warning">
+    <fr-alert id="icon" color="success" icon="mdi-sprout" text="icon replaces the type's own." />
+    <fr-alert id="slots" color="warning">
       <template #title>Title slot: <em class="ml-1">frost tonight</em></template>
       The message is the default slot, so anything can go here.
     </fr-alert>
-    <fr-alert id="action" type="danger" title="Couldn't load the plots" closable>
+    <fr-alert id="action" color="danger" title="Couldn't load the plots" closable>
       The action slot sits on the right, before the close button.
       <template #action>
         <fr-btn variant="text" color="danger" label="Retry" />

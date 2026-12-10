@@ -35,8 +35,8 @@ const open = ref(false);
 
   <!-- @vue-expect-error title is required -->
   <fr-confirmation-dialog message="No question" />
-  <!-- @vue-expect-error size is sm, md, lg, xl or auto -->
-  <fr-confirmation-dialog title="Sure?" size="small" />
+  <!-- @vue-expect-error size is small, medium, large, x-large or auto -->
+  <fr-confirmation-dialog title="Sure?" size="huge" />
   <!-- @vue-expect-error auto-close is a boolean -->
   <fr-confirmation-dialog title="Sure?" :auto-close="'yes'" />
 </template>

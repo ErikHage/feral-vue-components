@@ -27,8 +27,9 @@ const props = defineProps({
   to: { type: [String, Object] as PropType<RouteTo>, default: undefined },
   padding: {
     type: String as PropType<FrTilePadding>,
-    default: 'medium',
-    validator: (value: string) => ['none', 'small', 'medium'].includes(value),
+    default: 'x-small',
+    validator: (value: string) =>
+      ['none', 'xx-small', 'x-small', 'small', 'medium'].includes(value),
   },
   /** Filled in the colour, or tonal: a pale tint with its text in the colour, for a quiet tile */
   variant: {
@@ -65,6 +66,8 @@ const attrs = useAttrs();
 
 const PADDINGS: Record<FrTilePadding, string | undefined> = {
   none: undefined,
+  'xx-small': 'fr-tile--small',
+  'x-small': 'pa-3',
   small: 'fr-tile--small',
   medium: 'pa-3',
 };

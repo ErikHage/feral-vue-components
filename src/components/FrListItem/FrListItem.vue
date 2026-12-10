@@ -10,6 +10,7 @@ type RouteTo = InstanceType<typeof VListItem>['$props']['to'];
 
 const PADDINGS: Record<FrListItemPadding, string> = {
   none: 'pa-0',
+  'x-small': 'pa-3',
   small: 'pa-3',
   medium: 'pa-4',
   large: 'pa-6',
@@ -43,7 +44,7 @@ const props = defineProps({
   padding: {
     type: String as PropType<FrListItemPadding>,
     default: undefined,
-    validator: (value: string) => ['none', 'small', 'medium', 'large'].includes(value),
+    validator: (value: string) => ['none', 'x-small', 'small', 'medium', 'large'].includes(value),
   },
 });
 

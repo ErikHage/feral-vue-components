@@ -31,6 +31,7 @@ describe('FrSurface', () => {
 
   it.each([
     [undefined, 'pa-6'],
+    ['x-small', 'pa-3'],
     ['small', 'pa-4'],
     ['medium', 'pa-6'],
     ['large', 'pa-8'],
@@ -99,6 +100,18 @@ describe('FrSurface', () => {
     expect(warned().some((message: string) => message.includes('"color"'))).toBe(true);
   });
 
+  it('is a pale tint of its colour, its text in the colour, when tonal', () => {
+    const wrapper = mountWithVuetify(FrSurface, { props: { tonal: true, color: 'success' } });
+
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['fr-surface--tonal', 'text-success']),
+    );
+    expect(wrapper.classes()).not.toContain('bg-success');
+    expect(mountWithVuetify(FrSurface, { props: { tonal: true } }).classes()).toContain(
+      'fr-surface--tonal',
+    );
+  });
+
   it('has no background when transparent, even with a colour', () => {
     const wrapper = mountWithVuetify(FrSurface, { props: { transparent: true, color: 'success' } });
 
@@ -125,11 +138,11 @@ describe('FrSurface', () => {
     expect(neutral.classes()).not.toContain('fr-surface--accented');
   });
 
-  it('is pinned to the bottom when asked', () => {
-    expect(mountWithVuetify(FrSurface, { props: { pinned: 'bottom' } }).classes()).toContain(
-      'fr-surface--pinned-bottom',
+  it.each(['sticky', 'pinned'])('sticks to the bottom with %s="bottom"', (prop) => {
+    expect(mountWithVuetify(FrSurface, { props: { [prop]: 'bottom' } }).classes()).toContain(
+      'fr-surface--sticky-bottom',
     );
-    expect(mountWithVuetify(FrSurface).classes()).not.toContain('fr-surface--pinned-bottom');
+    expect(mountWithVuetify(FrSurface).classes()).not.toContain('fr-surface--sticky-bottom');
   });
 
   it('warns of a place to pin it that it does not know', () => {

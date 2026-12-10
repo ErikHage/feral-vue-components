@@ -40,7 +40,7 @@ const props = withDefaults(
     cancelText: undefined,
     confirmColor: 'primary',
     autoClose: true,
-    size: 'sm',
+    size: 'small',
     id: undefined,
   },
 );

@@ -1,6 +1,6 @@
 import FrSurfaceComponent from './FrSurface.vue';
 
-export type { FrSurfacePadding, FrSurfacePinned } from './types';
+export type { FrSurfacePadding, FrSurfacePinned, FrSurfaceSticky } from './types';
 
 /**
  * A plain background for a region of the page, rounded, its content inset by `padding` (24px by

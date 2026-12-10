@@ -33,6 +33,7 @@ const props = defineProps({
     default: undefined,
     validator: (value: string) => ['small'].includes(value),
   },
+  /** Deprecated, kept until 2.0: tonal is `tonal`, and outlined is `transparent` with `bordered` */
   variant: {
     type: String as PropType<FrCardVariant>,
     default: 'flat',
@@ -42,12 +43,18 @@ const props = defineProps({
   padding: {
     type: String as PropType<FrCardPadding>,
     default: 'medium',
-    validator: (value: string) => ['none', 'small', 'medium', 'large'].includes(value),
+    validator: (value: string) => ['none', 'x-small', 'small', 'medium', 'large'].includes(value),
   },
-  /** A thin border, keeping the card's own background (outlined cards are see-through) */
+  /** A thin border */
   bordered: { type: Boolean, default: false },
   /** A shadow, lifting the card off the page, such as a dialog's */
   raised: { type: Boolean, default: false },
+  /** A deep shadow, for something that floats over the page. Wins over raised */
+  floating: { type: Boolean, default: false },
+  /** No background of its own */
+  transparent: { type: Boolean, default: false },
+  /** A pale tint of `color`, with its text in the colour */
+  tonal: { type: Boolean, default: false },
   /** Its background: a tone or a hue */
   color: { type: String, default: undefined, validator: isColor },
   /** Picked by clicking: a pointer, and its border tints with the primary colour on hover */
@@ -89,16 +96,24 @@ const slots = defineSlots<{
   'actions-start'?: () => VNode[];
 }>();
 
-const PADDINGS = { none: undefined, small: 'pa-4', medium: 'pa-6', large: 'pa-8' };
+const PADDINGS = {
+  none: undefined,
+  'x-small': 'pa-3',
+  small: 'pa-4',
+  medium: 'pa-6',
+  large: 'pa-8',
+};
 // The header and actions share the body's inset, so their edges line up with it
 const HEADER_PADDINGS = {
   none: undefined,
+  'x-small': 'px-3 pt-3 pb-2',
   small: 'px-4 pt-4 pb-2',
   medium: 'px-6 pt-6 pb-3',
   large: 'px-8 pt-8 pb-4',
 };
 const ACTIONS_PADDINGS = {
   none: undefined,
+  'x-small': 'px-3 pb-3',
   small: 'px-4 pb-4',
   medium: 'px-6 pb-6',
   large: 'px-8 pb-8',
@@ -116,6 +131,16 @@ const hasActions = computed(() => Boolean(allSlots.actions || allSlots['actions-
 const hasHeaderOrActions = computed(() => hasHeader.value || hasActions.value);
 const titleTag = computed(() => (props.headingLevel ? `h${props.headingLevel}` : undefined));
 const accentColor = computed(() => vuetifyColor(props.accent));
+
+// The look flags, with the deprecated variant read as them
+const tonal = computed(() => props.tonal || props.variant === 'tonal');
+const transparent = computed(() => props.transparent || props.variant === 'outlined');
+const vuetifyVariant = computed(() => {
+  if (tonal.value) return 'tonal';
+  if (props.variant === 'outlined' || (props.transparent && props.bordered)) return 'outlined';
+  if (props.transparent) return 'text';
+  return props.raised || props.floating ? 'elevated' : 'flat';
+});
 
 const cardStyle = computed(() => ({
   ...(props.width === undefined
@@ -153,9 +178,9 @@ function pressable() {
         'fr-card--sticky': props.sticky !== false,
       },
     ]"
-    :variant="props.variant === 'flat' && props.raised ? 'elevated' : props.variant"
-    :elevation="props.raised ? 2 : undefined"
-    :border="props.bordered || props.selectable || props.selected || undefined"
+    :variant="vuetifyVariant"
+    :elevation="props.floating ? 12 : props.raised ? 2 : undefined"
+    :border="(props.bordered && !transparent) || props.selectable || props.selected || undefined"
     :color="vuetifyColor(props.color)"
     rounded="lg"
     :aria-pressed="props.selectable ? String(props.selected) : undefined"

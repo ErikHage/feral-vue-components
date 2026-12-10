@@ -10,7 +10,7 @@ const corner: FrOverlayLocation = 'bottom-end';
 
 <template>
   <fr-overlay>Paid</fr-overlay>
-  <fr-overlay :location="corner" dimmed clear-of-shell fade-on-hover>Mascot</fr-overlay>
+  <fr-overlay :location="corner" backdrop clear-of-shell fade-on-hover>Mascot</fr-overlay>
 
   <!-- @vue-expect-error an overlay sits centred or in a corner, not in the middle -->
   <fr-overlay location="middle" />

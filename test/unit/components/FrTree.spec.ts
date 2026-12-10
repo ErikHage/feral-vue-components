@@ -86,26 +86,29 @@ describe('FrTree', () => {
     expect(onUpdate).toHaveBeenLastCalledWith(2);
   });
 
-  it('reads titles, values and children under the keys it is given', async () => {
-    const onUpdate = vi.fn();
-    const wrapper = mountTree({
-      items: [{ key: 'bed', name: 'North bed', rows: [{ key: 'row', name: 'Row 1' }] }],
-      itemTitle: 'name',
-      itemValue: 'key',
-      itemChildren: 'rows',
-      modelValue: 'row',
-      'onUpdate:modelValue': onUpdate,
-    });
+  it.each(['itemLabel', 'itemTitle'])(
+    'reads labels (as %s), values and children under the keys it is given',
+    async (labelKey) => {
+      const onUpdate = vi.fn();
+      const wrapper = mountTree({
+        items: [{ key: 'bed', name: 'North bed', rows: [{ key: 'row', name: 'Row 1' }] }],
+        [labelKey]: 'name',
+        itemValue: 'key',
+        itemChildren: 'rows',
+        modelValue: 'row',
+        'onUpdate:modelValue': onUpdate,
+      });
 
-    expect(rows(wrapper)).toEqual(['North bed', 'Row 1']);
-    expect(current(wrapper)).toEqual(['Row 1']);
+      expect(rows(wrapper)).toEqual(['North bed', 'Row 1']);
+      expect(current(wrapper)).toEqual(['Row 1']);
 
-    // A branch's row takes clicks only once VTreeviewItem has its VListItem, a tick after mount
-    await flushPromises();
-    await row(wrapper, 'North bed').trigger('click');
+      // A branch's row takes clicks only once VTreeviewItem has its VListItem, a tick after mount
+      await flushPromises();
+      await row(wrapper, 'North bed').trigger('click');
 
-    expect(onUpdate).toHaveBeenLastCalledWith('bed');
-  });
+      expect(onUpdate).toHaveBeenLastCalledWith('bed');
+    },
+  );
 
   it('opens the branches above a current item it is given, so it shows', () => {
     const wrapper = mountTree({ modelValue: 111 });

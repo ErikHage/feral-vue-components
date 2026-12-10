@@ -8,6 +8,13 @@ defineOptions({ name: 'FrAlert', inheritAttrs: false });
 
 // A message in a tinted box, coloured by its type
 const props = defineProps({
+  /** Sets its colour and icon. info if not given */
+  color: {
+    type: String as PropType<FrAlertType>,
+    default: undefined,
+    validator: (value: string) => ['success', 'info', 'warning', 'danger'].includes(value),
+  },
+  /** Deprecated, kept until 2.0: use color. color wins when both are given */
   type: {
     type: String as PropType<FrAlertType>,
     default: 'info',
@@ -65,7 +72,7 @@ const VUETIFY_TYPES = {
     v-bind="$attrs"
     v-model="shown"
     class="fr-alert text-body-medium"
-    :type="VUETIFY_TYPES[props.type]"
+    :type="VUETIFY_TYPES[props.color ?? props.type]"
     variant="tonal"
     rounded="lg"
     :density="props.size === 'small' ? 'compact' : 'default'"

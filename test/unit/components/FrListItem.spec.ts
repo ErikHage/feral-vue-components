@@ -216,6 +216,7 @@ describe('FrListItem', () => {
 
   it.each([
     ['none', 'pa-0'],
+    ['x-small', 'pa-3'],
     ['small', 'pa-3'],
     ['medium', 'pa-4'],
     ['large', 'pa-6'],
