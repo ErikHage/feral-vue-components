@@ -229,15 +229,21 @@ function pressable() {
   }
 }
 
-/* Above the content scrolling under it */
-.fr-card--sticky {
-  position: sticky;
-  z-index: 2;
-}
+/*
+  In Vuetify's components layer, so a caller's utility classes (d-none ...) win. .v-card puts
+  each rule ahead of VCard's own, whichever loads first
+*/
+@layer vuetify-components {
+  /* Above the content scrolling under it */
+  .v-card.fr-card--sticky {
+    position: sticky;
+    z-index: 2;
+  }
 
-.fr-card--fill {
-  display: flex;
-  flex-direction: column;
+  .v-card.fr-card--fill {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 /*

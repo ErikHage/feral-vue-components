@@ -178,14 +178,23 @@ function pick(step: unknown) {
   reach, and the padding (taken back by the margin) keeps a focused step's outline clear of the
   scrolling edge
 */
-.fr-steps {
-  display: flex;
-  justify-content: safe center;
-  align-items: flex-start;
-  gap: 12px;
-  overflow-x: auto;
-  margin: -6px;
-  padding: 6px;
+@layer vuetify-components {
+  .fr-steps {
+    display: flex;
+    justify-content: safe center;
+    align-items: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    margin: -6px;
+    padding: 6px;
+  }
+
+  .fr-steps--vertical {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 4px;
+  }
 }
 
 /* Positioned, so the words read out in place of colour stay inside a row that scrolls */
@@ -235,13 +244,6 @@ function pick(step: unknown) {
 
 .fr-steps__connector > :first-child {
   flex-grow: 1;
-}
-
-.fr-steps--vertical {
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-  gap: 4px;
 }
 
 .fr-steps--vertical .fr-steps__step {

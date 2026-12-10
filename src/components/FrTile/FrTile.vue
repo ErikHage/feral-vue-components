@@ -114,23 +114,48 @@ function isInteractive() {
 
 <style src="../../styles/tokens.css"></style>
 <style>
-.fr-tile {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  /* In the tile's text colour, so it shows on pale tiles and strong ones, in either theme */
-  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-  transition: filter var(--fr-duration-slow);
+/*
+  In Vuetify's components layer, so a caller's utility classes (d-none, pa-2 ...) win. .v-card
+  puts each rule ahead of VCard's own, whichever loads first
+*/
+@layer vuetify-components {
+  .v-card.fr-tile {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    /* In the tile's text colour, so it shows on pale tiles and strong ones, in either theme */
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    transition: filter var(--fr-duration-slow);
+  }
+
+  .v-card.fr-tile--interactive:hover {
+    filter: brightness(1.25);
+  }
+
+  .v-card.fr-tile--small {
+    padding: 6px 8px 5px;
+  }
+
+  .v-card.fr-tile--dimmed {
+    opacity: 0.45;
+  }
+
+  /* Edges are drawn in the tile's text colour, so they show on pale tiles as well as strong ones */
+  .v-card.fr-tile--dashed {
+    border-style: dashed;
+    border-color: color-mix(in srgb, currentColor 65%, transparent);
+  }
+
+  .v-card.fr-tile--fill {
+    height: 100%;
+  }
 }
 
-.fr-tile--interactive:hover {
-  filter: brightness(1.25);
-}
-
-.fr-tile--small {
-  padding: 6px 8px 5px;
-}
+/*
+  Unlayered: these must beat the utility classes inside the tile, and FrInline grow's rule on
+  the tiles in its row
+*/
 
 /* Secondary text stays in the tile's own contrasting colour, only a little softer, so it still reads at AA */
 .fr-tile .text-medium-emphasis {
@@ -143,16 +168,7 @@ function isInteractive() {
   color: inherit;
 }
 
-.fr-tile--dimmed {
-  opacity: 0.45;
-}
-
-/* Edges and hatching are drawn in the tile's text colour, so they show on pale tiles as well as strong ones */
-.fr-tile--dashed {
-  border-style: dashed;
-  border-color: color-mix(in srgb, currentColor 65%, transparent);
-}
-
+/* Hatching is drawn in the tile's text colour, so it shows on pale tiles as well as strong ones */
 .fr-tile--striped::after {
   content: '';
   position: absolute;
@@ -184,10 +200,6 @@ function isInteractive() {
 /* Ahead of a row that shares its spare width evenly, such as FrInline grow */
 .fr-tile.fr-tile--grow {
   flex: 100 1 0;
-}
-
-.fr-tile--fill {
-  height: 100%;
 }
 
 .fr-tile.fr-tile--wide {

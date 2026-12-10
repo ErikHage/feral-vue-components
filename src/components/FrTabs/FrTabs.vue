@@ -252,11 +252,14 @@ function close(option: unknown) {
   padding: 16px;
 }
 
-.fr-tabs--fill {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
+/* In Vuetify's components layer, so a caller's utility classes (d-none ...) win */
+@layer vuetify-components {
+  .fr-tabs--fill {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
 }
 
 .fr-tabs--fill > .v-tabs {

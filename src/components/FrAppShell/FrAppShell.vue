@@ -571,10 +571,12 @@ onBeforeUnmount(() => {
 
 <style>
 /* For an app's own svg icons, in its links or slots: sized and aligned as an mdi icon is */
-.fr-app-shell-svg-icon {
-  display: inline-flex;
-  width: 1em;
-  height: 1em;
+@layer vuetify-components {
+  .fr-app-shell-svg-icon {
+    display: inline-flex;
+    width: 1em;
+    height: 1em;
+  }
 }
 
 .fr-app-shell-svg-icon > svg {

@@ -27,11 +27,14 @@ defineSlots<{
 
 <style src="../../styles/tokens.css"></style>
 <style>
-.fr-tile-actions {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  transition: opacity var(--fr-duration-slow);
+/* In Vuetify's components layer, so a caller's utility classes (d-none ...) win */
+@layer vuetify-components {
+  .fr-tile-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: opacity var(--fr-duration-slow);
+  }
 }
 
 /*

@@ -14,6 +14,12 @@ major version**. Changes users will see without the app changing anything are li
 
 - **FrTile, FrTileActions, FrOverlay and FrFileDropZone no longer animate when the user asks for
   less motion** (`prefers-reduced-motion: reduce`). The other components already did not.
+- **Utility classes now win over the layout of these components:** FrInline, FrGrid, FrSteps,
+  FrTile, FrTileActions, FrButtonGroup with `full-width`, FrSegmentedControl with
+  `field-height`, and FrCard and FrTabs with `fill`. Before, the component's own CSS won, so
+  `class="d-none d-md-flex"` did not hide an FrInline. This also applies to the FrCard `sticky`
+  position, and to the padding, opacity and height of FrTile. **Look at FrSteps:** a margin class
+  on it now applies. Before, the component's own −6px margin won.
 
 ## [1.0.1] - 2026-12-08
 

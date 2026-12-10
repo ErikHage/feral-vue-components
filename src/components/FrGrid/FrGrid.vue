@@ -110,9 +110,14 @@ const style = computed(() => {
   grid wider than its columns
 -->
 <style>
-.fr-grid {
-  display: grid;
+/* In Vuetify's components layer, so a caller's utility classes (d-none ...) win */
+@layer vuetify-components {
+  .fr-grid {
+    display: grid;
+  }
 }
+
+/* Unlayered, so it beats a child's own min-width, such as VBtn's */
 
 .fr-grid > * {
   min-width: 0;

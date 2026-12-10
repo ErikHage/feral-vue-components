@@ -58,9 +58,12 @@ defineSlots<{
   height: 44px;
 }
 
-.fr-button-group.fr-button-group--full {
-  display: flex;
-  width: 100%;
+/* In Vuetify's components layer, so a caller's utility classes (d-none ...) win */
+@layer vuetify-components {
+  .fr-button-group.fr-button-group--full {
+    display: flex;
+    width: 100%;
+  }
 }
 
 .fr-button-group--full > .v-btn {

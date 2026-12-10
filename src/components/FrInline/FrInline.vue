@@ -55,9 +55,14 @@ defineSlots<{
 </template>
 
 <style>
-.fr-inline {
-  display: flex;
+/* In Vuetify's components layer, so a caller's utility classes (d-none ...) win */
+@layer vuetify-components {
+  .fr-inline {
+    display: flex;
+  }
 }
+
+/* Unlayered, so it beats a child's own flex, such as VCard's */
 
 .fr-inline--grow > * {
   flex-grow: 1;

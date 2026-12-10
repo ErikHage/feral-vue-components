@@ -177,11 +177,13 @@ function isSelected(option: unknown) {
 }
 
 /* Stretches to the row, so the options take their height from the fields beside them */
-.fr-segmented-control.fr-segmented-control--field-height {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  flex-shrink: 0;
+@layer vuetify-components {
+  .fr-segmented-control.fr-segmented-control--field-height {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
 }
 
 .fr-segmented-control--field-height > .v-btn-group {
