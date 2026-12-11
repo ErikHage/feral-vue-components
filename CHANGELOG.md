@@ -8,7 +8,7 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-11
 
 ### Added
 
