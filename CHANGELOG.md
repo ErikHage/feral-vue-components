@@ -8,6 +8,21 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Added
+
+- **FrDiary `fill`**, which makes the diary take the rest of the window below where it starts,
+  less what follows it on the page, so the page does not scroll. Each column scrolls on its own,
+  and the border between them runs the full height. It is never less than 300px.
+
+### Changed
+
+- **FrDiary's days column now stops at `max-height` too**, as the shown day does. The default is
+  75vh for both. Before, the days column stopped at 70vh, and nothing could change it.
+- **FrDiary's heights are now layer rules, not inline styles,** so a class can change them with
+  no `!important`. Set `--fr-diary-max-height`, or `--fr-diary-min-height` for `fill`.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added

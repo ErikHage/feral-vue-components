@@ -1048,8 +1048,12 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   holds the shown day as YYYY-MM-DD; when it names no day with records, the newest is shown and
   v-model told. Days more than one apart have a `...` between them. The `day` slot (the day's
   content) and `actions` (beside its heading) get the `day` and its `records`, typed by the
-  records given; `empty` shows when there are none. The shown day scrolls past `max-height`
-  (75vh unless given: a CSS length, or pixels).
+  records given; `empty` shows when there are none. Each column scrolls past `max-height`
+  (75vh unless given: a CSS length, or pixels). With `fill`, the diary takes the rest of the
+  window below where it starts, less what follows it on the page, so the page does not scroll.
+  It measures again when the window or the page changes size, but not when the page scrolls.
+  It is never less than 300px, and `max-height` has no effect. To change the two heights with
+  a class, set `--fr-diary-max-height` or `--fr-diary-min-height` on the diary.
 
   ```vue
   <fr-diary v-model="selectedDay" :records="journalEntries" :date-of="(e) => e.entryDate">

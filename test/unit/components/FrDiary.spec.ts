@@ -24,6 +24,7 @@ function mountDiary(
   props: Record<string, unknown> = {},
   slots: Record<string, unknown> = {},
   attrs: Record<string, unknown> = {},
+  options: Record<string, unknown> = {},
 ) {
   let wrapper: ReturnType<typeof mountWithVuetify> | undefined = undefined;
   wrapper = mountWithVuetify(
@@ -38,6 +39,7 @@ function mountDiary(
       },
       slots,
       attrs,
+      ...options,
     } as never,
   );
   return wrapper;
@@ -198,13 +200,131 @@ describe('FrDiary', () => {
     expect(dayList(wrapper)).toEqual(['2026-05-10', '2026-05-09', '...', '2026-05-01']);
   });
 
-  it('holds the shown day to max-height, 75vh unless given, scrolling past it', () => {
-    const page = (props: Record<string, unknown>) => mountDiary(props).find('.fr-diary__page');
+  it('sets --fr-diary-max-height for both columns only when max-height is given', () => {
+    const root = (props: Record<string, unknown>) => mountDiary(props).attributes('style') ?? '';
 
-    expect(page({}).attributes('style')).toContain('max-height: 75vh');
-    expect(page({}).classes()).toContain('overflow-y-auto');
-    expect(page({ maxHeight: 480 }).attributes('style')).toContain('max-height: 480px');
-    expect(page({ maxHeight: '60vh' }).attributes('style')).toContain('max-height: 60vh');
+    expect(root({})).not.toContain('--fr-diary-max-height');
+    expect(root({ maxHeight: 480 })).toContain('--fr-diary-max-height: 480px');
+    expect(root({ maxHeight: '60vh' })).toContain('--fr-diary-max-height: 60vh');
+
+    const wrapper = mountDiary({ maxHeight: 480 });
+    for (const column of ['.fr-diary__days', '.fr-diary__page']) {
+      expect(wrapper.find(column).attributes('style') ?? '').not.toContain('max-height');
+    }
+    expect(wrapper.find('.fr-diary__page').classes()).toContain('overflow-y-auto');
+  });
+
+  describe('fill', () => {
+    // jsdom has no layout: the diary starts 200px down the page, is as tall as its style says
+    // (400px if none), and 40px of page follow it
+    const TOP = 200;
+    const BELOW = 40;
+    let innerHeight: number;
+
+    beforeEach(() => {
+      innerHeight = window.innerHeight;
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        const height = parseFloat(this.style.height) || 400;
+        return { top: TOP, bottom: TOP + height } as DOMRect;
+      });
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockImplementation(() => {
+        const diary = document.querySelector<HTMLElement>('.fr-diary')!;
+        return diary.getBoundingClientRect().bottom + BELOW;
+      });
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      window.innerHeight = innerHeight;
+    });
+
+    const resize = (height: number) => {
+      window.innerHeight = height;
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    it('takes the window less the space above and below the diary', async () => {
+      window.innerHeight = 900;
+      const wrapper = mountDiary({ fill: true }, {}, {}, { attachTo: document.body });
+      await nextTick();
+
+      expect(wrapper.classes()).toContain('fr-diary--fill');
+      expect(wrapper.attributes('style')).toContain('--fr-diary-height: 660px');
+      wrapper.unmount();
+    });
+
+    it('measures again when the window changes size, and stops once unmounted', async () => {
+      window.innerHeight = 900;
+      const wrapper = mountDiary({ fill: true }, {}, {}, { attachTo: document.body });
+      await nextTick();
+
+      resize(700);
+      await nextTick();
+      expect(wrapper.attributes('style')).toContain('--fr-diary-height: 460px');
+
+      const remove = vi.spyOn(window, 'removeEventListener');
+      wrapper.unmount();
+      expect(remove).toHaveBeenCalledWith('resize', expect.any(Function));
+    });
+
+    it('measures when fill is turned on after mount', async () => {
+      window.innerHeight = 900;
+      const wrapper = mountDiary({}, {}, {}, { attachTo: document.body });
+      await wrapper.setProps({ fill: true } as never);
+
+      expect(wrapper.attributes('style')).toContain('--fr-diary-height: 660px');
+      wrapper.unmount();
+    });
+
+    it('measures again when the diary or an ancestor changes size, and stops once unmounted', async () => {
+      // A stand-in, since jsdom has none
+      const observers: { callback: () => void; observed: Element[]; disconnect: () => void }[] = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observed: Element[] = [];
+          disconnect = vi.fn();
+          constructor(public callback: () => void) {
+            observers.push(this);
+          }
+          observe(target: Element) {
+            this.observed.push(target);
+          }
+        },
+      );
+      window.innerHeight = 900;
+      const wrapper = mountDiary({ fill: true }, {}, {}, { attachTo: document.body });
+      await nextTick();
+      const [observer] = observers;
+      const ancestors = [];
+      for (let el: Element | null = wrapper.element; el !== document.documentElement;) {
+        ancestors.push(el!);
+        el = el!.parentElement;
+      }
+      expect(observer!.observed).toEqual(ancestors);
+      expect(observer!.observed.at(-1)).toBe(document.body);
+
+      window.innerHeight = 800;
+      observer!.callback();
+      await nextTick();
+      expect(wrapper.attributes('style')).toContain('--fr-diary-height: 560px');
+
+      wrapper.unmount();
+      expect(observer!.disconnect).toHaveBeenCalled();
+      vi.unstubAllGlobals();
+    });
+
+    it('lets go of the height when fill is turned off', async () => {
+      const wrapper = mountDiary({ fill: true }, {}, {}, { attachTo: document.body });
+      await nextTick();
+      await wrapper.setProps({ fill: false } as never);
+
+      expect(wrapper.classes()).not.toContain('fr-diary--fill');
+      expect(wrapper.attributes('style') ?? '').not.toContain('--fr-diary-height');
+      wrapper.unmount();
+    });
   });
 
   it('passes through attributes and classes', () => {
