@@ -1,0 +1,59 @@
+/*
+  What the app frames share: the skip link of FrAppShell and FrAppFrame, and the app's name beside
+  the logo in FrAppNavigationDrawer and FrAppFrame. The rules are outside the layer, as they were
+  in FrAppShell and FrAppNavigationDrawer before they moved here
+*/
+.fr-app-shell__skip-link,
+.fr-app-frame__skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: var(--fr-z-skip-link);
+  padding: 8px 16px;
+  border-radius: var(--fr-radius-small);
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+  transform: translateY(-200%);
+}
+
+.fr-app-shell__skip-link:focus,
+.fr-app-frame__skip-link:focus {
+  transform: none;
+}
+
+/* The logo's column */
+.fr-app-navigation-drawer__mark,
+.fr-app-frame__mark {
+  display: flex;
+  justify-content: center;
+  flex: 0 0 40px;
+}
+
+/* The app's name, its title over its subtitle */
+.fr-app-navigation-drawer__name,
+.fr-app-frame__name {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 12px;
+  font-family: var(--fr-font-display);
+  line-height: 1.15;
+}
+
+.fr-app-navigation-drawer__title,
+.fr-app-frame__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fr-app-navigation-drawer__subtitle,
+.fr-app-frame__subtitle {
+  font-size: 0.75rem;
+  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
+}

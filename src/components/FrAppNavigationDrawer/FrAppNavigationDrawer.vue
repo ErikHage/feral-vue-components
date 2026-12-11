@@ -223,6 +223,7 @@ function onEscape() {
 
 <style src="../../styles/patterns.css"></style>
 <style src="../../styles/tokens.css"></style>
+<style src="../../styles/app-frames.css"></style>
 <style>
 .fr-app-navigation-drawer .v-navigation-drawer__content {
   scrollbar-width: none;
@@ -239,37 +240,6 @@ function onEscape() {
   justify-content: center;
   width: 100%;
   padding: 0;
-}
-
-.fr-app-navigation-drawer__mark {
-  display: flex;
-  justify-content: center;
-  flex: 0 0 40px;
-}
-
-.fr-app-navigation-drawer__name {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-width: 0;
-  margin-left: 12px;
-  font-family: var(--fr-font-display);
-  line-height: 1.15;
-}
-
-.fr-app-navigation-drawer__title {
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.fr-app-navigation-drawer__subtitle {
-  font-size: 0.75rem;
-  color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
 }
 
 .fr-app-navigation-drawer__nav {

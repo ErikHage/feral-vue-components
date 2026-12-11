@@ -12,7 +12,7 @@ import {
   type PropType,
   type VNode,
 } from 'vue';
-import { useDisplay, useTheme } from 'vuetify';
+import { useDisplay } from 'vuetify';
 import { VApp } from 'vuetify/components/VApp';
 import { VAppBar, VAppBarNavIcon } from 'vuetify/components/VAppBar';
 import { VBtn } from 'vuetify/components/VBtn';
@@ -29,17 +29,15 @@ import type { FrCommandPaletteItem, FrCommandPaletteSource } from '../FrCommandP
 import type { FrCommandPaletteSourceItem } from '../FrCommandPalette/types';
 import { FrSnackbarQueue } from '../FrSnackbarQueue';
 import { FrThemeMenu } from '../FrThemeMenu';
-import type { FrThemeMenuValue } from '../FrThemeMenu/options';
-import { feralThemes } from '../../theme';
-import { useFeralThemes, type RegisteredFeralTheme } from '../../theme/registered';
+import { appBarProps } from './bar';
 import {
   isTyping,
   readCollapsedSections,
   readDrawerRail,
   readSlashShortcut,
-  readThemePreference,
   storageKeys,
 } from './storage';
+import { useStoredTheme } from './theme';
 import type { FrAppShellCommand } from './types';
 import { useFrLabels } from '../FrLabelsProvider/labels';
 
@@ -109,7 +107,6 @@ const slots = defineSlots<{
   footer?: () => VNode[];
 }>();
 
-const theme = useTheme();
 const { smAndDown: mobile } = useDisplay();
 const router = getCurrentInstance()!.appContext.config.globalProperties.$router as
   { push: (to: unknown) => unknown } | undefined;
@@ -120,18 +117,12 @@ const collapsedSections = ref(readCollapsedSections(props.storagePrefix));
 const drawerOpen = ref(false);
 const commandPaletteOpen = ref(false);
 const slashShortcut = ref(readSlashShortcut(props.storagePrefix));
-const isDark = computed(() => theme.current.value.dark);
-const feral = useFeralThemes();
-const storedTheme = readThemePreference(props.storagePrefix, [
-  ...feral.themes.value.map(({ id }) => id),
-  ...(feral.hasSystem.value ? (['system'] as const) : []),
-]);
-/** Until the user picks one, the theme the app started in */
-const themePreference = ref<FrThemeMenuValue>(
-  storedTheme ??
-    Object.values(feralThemes).find(({ name }) => name === theme.name.value)?.id ??
-    (isDark.value ? 'dark' : 'light'),
-);
+const {
+  preference: themePreference,
+  apply: applyTheme,
+  toggleTarget,
+  hasSystem,
+} = useStoredTheme(() => props.storagePrefix);
 
 const searchField = useTemplateRef<InstanceType<typeof VTextField>>('searchField');
 const main = useTemplateRef<ComponentPublicInstance>('main');
@@ -139,32 +130,6 @@ const hostSearch = computed(() => props.search !== undefined);
 const rail = computed(
   () => !mobile.value && !props.fixedDrawer && (drawerRail.value || props.railLocked),
 );
-
-const systemLight =
-  typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-color-scheme: light)')
-    : null;
-
-/**
- * The name of the Vuetify theme that a preference shows. `system` follows the device: the app's
- * first light theme or first dark theme, dark when it can't tell
- */
-function themeName(preference: FrThemeMenuValue) {
-  if (preference !== 'system') {
-    return feralThemes[preference].name;
-  }
-  const entry = systemLight?.matches ? feral.firstLight.value : feral.firstDark.value;
-  return entry!.name;
-}
-
-/** The theme that the toggle command changes to: the first one of the other kind */
-const toggleTarget = computed<RegisteredFeralTheme | undefined>(() =>
-  isDark.value ? feral.firstLight.value : feral.firstDark.value,
-);
-
-if (storedTheme) {
-  theme.change(themeName(storedTheme));
-}
 
 const commandItems = computed<FrCommandPaletteItem[]>(() => {
   const items: FrCommandPaletteItem[] = props.sections.flatMap((section) =>
@@ -182,7 +147,7 @@ const commandItems = computed<FrCommandPaletteItem[]>(() => {
   for (const command of props.commands) {
     items.push({ section: 'ACTIONS', ...command, type: 'command' });
   }
-  if (feral.hasSystem.value) {
+  if (hasSystem.value) {
     items.push({
       value: 'toggle-theme',
       title: `${toggleTarget.value!.title} theme`,
@@ -269,18 +234,6 @@ function setCollapsedSections(labels: string[]) {
   localStorage.setItem(keys.value.collapsedSections, JSON.stringify(labels));
 }
 
-function applyTheme(preference: FrThemeMenuValue) {
-  themePreference.value = preference;
-  localStorage.setItem(keys.value.theme, preference);
-  theme.change(themeName(preference));
-}
-
-function onSystemThemeChange() {
-  if (themePreference.value === 'system') {
-    theme.change(themeName('system'));
-  }
-}
-
 function onGlobalKeydown(event: KeyboardEvent) {
   if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
     event.preventDefault();
@@ -327,12 +280,10 @@ function onCommandSelect(picked: FrCommandPaletteItem) {
 }
 
 onMounted(() => {
-  systemLight?.addEventListener('change', onSystemThemeChange);
   window.addEventListener('keydown', onGlobalKeydown);
 });
 
 onBeforeUnmount(() => {
-  systemLight?.removeEventListener('change', onSystemThemeChange);
   window.removeEventListener('keydown', onGlobalKeydown);
   // Gives the page back its own title, so a shell mounted after this one (a hot reload, say)
   // doesn't take the view's title as its base
@@ -371,13 +322,7 @@ onBeforeUnmount(() => {
       </template>
     </fr-app-navigation-drawer>
 
-    <v-app-bar
-      color="background"
-      :height="72"
-      scroll-behavior="elevate"
-      scroll-threshold="1"
-      class="ps-4 pe-8"
-    >
+    <v-app-bar v-bind="appBarProps">
       <v-app-bar-nav-icon
         v-if="mobile"
         id="app-nav-toggle"
@@ -490,21 +435,8 @@ onBeforeUnmount(() => {
 
 <style src="../../styles/tokens.css"></style>
 <style src="../../styles/patterns.css"></style>
+<style src="../../styles/app-frames.css"></style>
 <style>
-.fr-app-shell__skip-link {
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: var(--fr-z-skip-link);
-  padding: 8px 16px;
-  border-radius: var(--fr-radius-small);
-  background: rgb(var(--v-theme-primary));
-  color: rgb(var(--v-theme-on-primary));
-  transform: translateY(-200%);
-}
-.fr-app-shell__skip-link:focus {
-  transform: none;
-}
 .fr-app-shell__main:focus,
 .fr-app-shell__main h1:focus {
   outline: none;
