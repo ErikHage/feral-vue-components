@@ -230,8 +230,9 @@ describe('FrDiary', () => {
         return { top: TOP, bottom: TOP + height } as DOMRect;
       });
       vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockImplementation(() => {
-        const diary = document.querySelector<HTMLElement>('.fr-diary')!;
-        return diary.getBoundingClientRect().bottom + BELOW;
+        // none when the diary is mounted outside the document
+        const diary = document.querySelector<HTMLElement>('.fr-diary');
+        return (diary ? diary.getBoundingClientRect().bottom : 0) + BELOW;
       });
     });
 
@@ -313,6 +314,28 @@ describe('FrDiary', () => {
 
       wrapper.unmount();
       expect(observer!.disconnect).toHaveBeenCalled();
+      vi.unstubAllGlobals();
+    });
+
+    // A page's unit test mounts it outside the document, as Vue Test Utils does by default. The
+    // ancestors then stop short of the body
+    it('mounts outside the document, observing the ancestors it has', async () => {
+      const observed: Element[] = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe(target: Element) {
+            observed.push(target);
+          }
+          disconnect() {}
+        },
+      );
+      const wrapper = mountDiary({ fill: true });
+      await nextTick();
+
+      expect(observed[0]).toBe(wrapper.element);
+      expect(observed).not.toContain(document.body);
+      wrapper.unmount();
       vi.unstubAllGlobals();
     });
 

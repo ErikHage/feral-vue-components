@@ -8,6 +8,14 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **FrDiary `fill` no longer throws when the diary is mounted outside the document**, as a page's
+  unit test mounts it by default. It looked for the body among the diary's ancestors and read past
+  the top of the tree. It now observes the ancestors up to the body, or up to the top of the tree.
+
 ## [1.3.0] - 2026-12-11
 
 ### Added

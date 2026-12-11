@@ -103,13 +103,12 @@ function startFill() {
   window.addEventListener('resize', measure);
   // Content above or below the diary changes the size of an ancestor that holds both. Not always
   // the body's: while the page fits the window, a min-height (such as v-app's) keeps the body
-  // the window's height
+  // the window's height. Up to the body, or to the top of the tree where the diary is mounted
+  // outside the document, as in a page's unit test
   observer = new ResizeObserver(measure);
-  let el: HTMLElement = root.value!.$el;
-  observer.observe(el);
-  while (el !== document.body) {
-    el = el.parentElement!;
+  for (let el: HTMLElement | null = root.value!.$el; el && el !== document.documentElement; ) {
     observer.observe(el);
+    el = el.parentElement;
   }
 }
 
