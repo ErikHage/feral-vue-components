@@ -1,6 +1,7 @@
 import type { FrAccordion } from './components/FrAccordion';
 import type { FrAccordionPanel } from './components/FrAccordionPanel';
 import type { FrAlert } from './components/FrAlert';
+import type { FrAppFrame } from './components/FrAppFrame';
 import type { FrAppLogo } from './components/FrAppLogo';
 import type { FrAppNavigationDrawer } from './components/FrAppNavigationDrawer';
 import type { FrAppShell } from './components/FrAppShell';
@@ -94,6 +95,7 @@ export {
   type FrAccordionPanelTitleScope,
 } from './components/FrAccordionPanel';
 export { FrAlert, type FrAlertSize, type FrAlertType } from './components/FrAlert';
+export { FrAppFrame, type FrAppFrameProps, type FrAppFrameSlots } from './components/FrAppFrame';
 export { FrAppLogo, type FrAppLogoProps } from './components/FrAppLogo';
 export {
   FrAppNavigationDrawer,
@@ -337,6 +339,7 @@ declare module 'vue' {
     FrAccordion: typeof FrAccordion;
     FrAccordionPanel: typeof FrAccordionPanel;
     FrAlert: typeof FrAlert;
+    FrAppFrame: typeof FrAppFrame;
     FrAppLogo: typeof FrAppLogo;
     FrAppNavigationDrawer: typeof FrAppNavigationDrawer;
     FrAppSettingsMenu: typeof FrAppSettingsMenu;

@@ -11,6 +11,8 @@ export const shellOptions = reactive({
   pinnedFooter: false,
   railLocked: false,
   fixedDrawer: false,
+  /** The playground runs in FrAppFrame instead, as an app's login page would; FrAppFrame's page sets it */
+  frame: false,
   /** What the shell's `command` event last reported */
   lastCommand: '',
 });

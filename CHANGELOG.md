@@ -8,6 +8,16 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Added
+
+- **FrAppFrame**, the frame for the pages shown to someone not logged in, such as the login page
+  or a page not found. It has FrAppShell's bar with the logo, `title` and `subtitle`, a `toolbar`
+  slot, the view padded as in FrAppShell, a skip link, and the app's toasts. With
+  `storage-prefix`, it has the theme menu and keeps the theme under the same key as FrAppShell,
+  so a user who picked a theme in the app sees it on the login page too.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

@@ -72,12 +72,13 @@ createVuetify(createFeralVuetifyOptions({ themes: ['dark', 'light', 'dim'] }));
   `['dark', 'light']`.
 - The first theme is the default theme. A `theme.defaultTheme` in the options replaces it.
 - An empty list, or an id that is not in the table, causes an error.
-- The theme menu (in `FrThemeMenu` and `FrAppShell`) shows the themes in the order of the list.
-  Then it shows System.
+- The theme menu (in `FrThemeMenu`, `FrAppShell` and `FrAppFrame`) shows the themes in the order
+  of the list. Then it shows System.
 - System follows the light or dark setting of the device. It uses the first light theme and the
   first dark theme in the list. The menu shows System only if the list has a light theme and a
   dark theme.
-- `FrAppShell` ignores a stored theme that is not in the list, and uses the default theme.
+- `FrAppShell` and `FrAppFrame` ignore a stored theme that is not in the list, and use the
+  default theme.
 - The command palette of `FrAppShell` changes to the first theme of the other kind (light or
   dark). The palette shows this command only if the list has a light theme and a dark theme.
 
@@ -211,6 +212,38 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   default) has screen readers read it out as it appears; turn it off for a note that is part of
   the page from the start. `size="small"` makes it compact. Its look is fixed: a caller's
   `variant`, `density` or `rounded` is ignored.
+- **`FrAppFrame`**: the frame for the pages shown to someone not logged in, such as the login
+  page or a page not found. It renders its own `v-app`, so it goes at the root of the app, in
+  place of one, beside `FrAppShell`. It has `FrAppShell`'s bar (the page's colour, 72px tall, a
+  shadow once the page scrolls) with the Feral logo and `title` over an optional `subtitle`, as in
+  `FrAppShell`'s drawer. The `toolbar` slot sits at the bar's end. The default slot is the view,
+  padded as in `FrAppShell`: none at the sides on a phone (below 600px), 32px from 600px up, and
+  32px below. A skip link leads to it. It shows the app's toasts (`useToast`). Give it
+  `storage-prefix` for the theme menu: it applies the theme stored as `<storage-prefix>.theme`
+  and keeps the one the user picks there. Give `FrAppShell`'s prefix, so both frames show the
+  same theme. Without it, the bar has no theme menu and the frame changes no theme. The window
+  keeps its title.
+
+  ```vue
+  <fr-app-shell
+    v-if="loggedInPage"
+    title="Feral"
+    subtitle="Authentication"
+    storage-prefix="feral-authentication"
+    ...
+  >
+    <router-view />
+  </fr-app-shell>
+  <fr-app-frame
+    v-else
+    title="Feral"
+    subtitle="Authentication"
+    storage-prefix="feral-authentication"
+  >
+    <router-view />
+  </fr-app-frame>
+  ```
+
 - **`FrAutocomplete`**: a field that narrows its `options` as you type, with its label above
   it as `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`,
   `size`, `width` and `id` props. It reads options as `FrSelect` does. `option-group` heads its

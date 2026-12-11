@@ -22,6 +22,10 @@
   >
     <template #default="{ activeView }">{{ activeView }}</template>
   </fr-app-shell>
+  <fr-app-frame title="Global" subtitle="Frame" storage-prefix="global">
+    <template #toolbar>Help</template>
+    View
+  </fr-app-frame>
   <fr-app-settings-menu id="settings"><fr-list-item title="Global" /></fr-app-settings-menu>
   <fr-app-user-menu name="Ada Lovelace" detail="Admin" />
   <fr-theme-menu id="theme" model-value="system" />

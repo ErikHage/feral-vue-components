@@ -48,6 +48,7 @@ import {
   FrAccordion,
   FrAccordionPanel,
   FrAlert,
+  FrAppFrame,
   FrAppLogo,
   FrAppNavigationDrawer,
   FrAppSettingsMenu,
@@ -229,6 +230,13 @@ describe('FeralComponents', () => {
     );
 
     expect(wrapper.find('.fr-app-shell #app-main').text()).toBe('View');
+    wrapper.unmount();
+  });
+
+  it('registers FrAppFrame globally, so <fr-app-frame> resolves', () => {
+    const wrapper = mountGlobal('<fr-app-frame title="Global">View</fr-app-frame>');
+
+    expect(wrapper.find('.fr-app-frame #app-main').text()).toBe('View');
     wrapper.unmount();
   });
 
@@ -742,6 +750,7 @@ describe('FeralComponents', () => {
     ['FrAccordion', FrAccordion],
     ['FrAccordionPanel', FrAccordionPanel],
     ['FrAlert', FrAlert],
+    ['FrAppFrame', FrAppFrame],
     ['FrAppLogo', FrAppLogo],
     ['FrAppNavigationDrawer', FrAppNavigationDrawer],
     ['FrAppSettingsMenu', FrAppSettingsMenu],

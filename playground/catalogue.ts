@@ -17,6 +17,7 @@ const catalogue: CatalogueSection[] = [
     title: 'App shell',
     components: {
       FrAppShell: 'mdi-application-outline',
+      FrAppFrame: 'mdi-dock-top',
       FrAppNavigationDrawer: 'mdi-page-layout-sidebar-left',
       FrAppLogo: 'mdi-alpha-f-circle-outline',
       FrAppUserMenu: 'mdi-account-circle-outline',

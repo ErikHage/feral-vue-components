@@ -54,7 +54,19 @@ function onCommand(value: string) {
 </script>
 
 <template>
+  <!-- FrAppFrame's page swaps the shell for the frame, as an app does for its logged-out pages -->
+  <fr-app-frame
+    v-if="shellOptions.frame"
+    title="Feral components"
+    subtitle="Playground"
+    storage-prefix="feral-playground"
+  >
+    <div class="px-4 px-sm-0">
+      <router-view />
+    </div>
+  </fr-app-frame>
   <fr-app-shell
+    v-else
     title="Feral components"
     subtitle="Playground"
     storage-prefix="feral-playground"
