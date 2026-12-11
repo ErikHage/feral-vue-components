@@ -106,7 +106,7 @@ function startFill() {
   // the window's height. Up to the body, or to the top of the tree where the diary is mounted
   // outside the document, as in a page's unit test
   observer = new ResizeObserver(measure);
-  for (let el: HTMLElement | null = root.value!.$el; el && el !== document.documentElement; ) {
+  for (let el: HTMLElement | null = root.value!.$el; el && el !== document.documentElement;) {
     observer.observe(el);
     el = el.parentElement;
   }
