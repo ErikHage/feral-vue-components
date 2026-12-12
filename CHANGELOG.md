@@ -21,6 +21,14 @@ major version**. Changes users will see without the app changing anything are li
   **`FrFieldDefaultsProvider`**. A field's own `label-position` wins. `FrSlider`,
   `FrSegmentedControl`, `FrFileDropZone` and `FrFieldGroup` keep their label above.
 
+### Changed
+
+- **FrTabs' selected tab is marked in primary**: primary text and a 3px primary bar along its top
+  edge, which keeps it joined to its panel. The unselected tabs are now filled a shade towards the
+  text colour rather than towards the background, so the row stands out from the page on every
+  theme. Before, on the light theme the unselected tabs were the page's white, and on the dark
+  themes the selected tab was hard to pick out.
+
 ## [1.3.1] - 2026-12-11
 
 ### Fixed

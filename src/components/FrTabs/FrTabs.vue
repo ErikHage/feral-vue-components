@@ -11,8 +11,8 @@ defineOptions({ name: 'FrTabs', inheritAttrs: false });
 
 const labels = useFrLabels();
 
-// A row of folder tabs to pick one of, the selected one in the surface colour. Content passed in
-// sits on a panel the selected tab joins onto
+// A row of folder tabs to pick one of, the selected one in the surface colour and marked in
+// primary. Content passed in sits on a panel the selected tab joins onto
 const props = defineProps({
   /** Plain values, or objects read through optionLabel and optionValue */
   options: { type: Array as PropType<readonly unknown[]>, required: true },
@@ -130,8 +130,9 @@ function close(option: unknown) {
 
 <!--
   A div holding one VTabs and, given a default slot, the panel. Unselected tabs are filled a
-  shade off the surface, towards the background; the selected one is in the surface colour, as
-  the panel is, and joins it, so no slider is drawn. The caller's attributes (align-tabs, grow...)
+  shade off the surface, towards the text colour, so they stand out from the page on any theme;
+  the selected one is in the surface colour, as the panel is, and joins it. It has primary text
+  and a primary bar along its top edge in place of Vuetify's slider, which would sit on the join. The caller's attributes (align-tabs, grow...)
   go onto VTabs before the look. The close button is no tab stop of its own: a button inside a
   tab is read out badly, so the keyboard closes a tab with Delete
 -->
@@ -196,10 +197,11 @@ function close(option: unknown) {
 }
 
 .fr-tabs .v-tab.v-btn {
+  /* Towards the text colour, not the background: on some themes the two are the same */
   background-color: color-mix(
     in srgb,
-    rgb(var(--v-theme-surface)) 65%,
-    rgb(var(--v-theme-background))
+    rgb(var(--v-theme-on-surface)) 8%,
+    rgb(var(--v-theme-surface))
   );
   color: rgba(var(--v-theme-on-surface), var(--v-medium-emphasis-opacity));
   border-radius: var(--fr-radius-small) var(--fr-radius-small) 0 0;
@@ -221,10 +223,12 @@ function close(option: unknown) {
 
 .fr-tabs .v-tab--selected.v-btn {
   background-color: rgb(var(--v-theme-surface));
-  color: rgb(var(--v-theme-on-surface));
+  color: rgb(var(--v-theme-primary));
+  box-shadow: inset 0 3px 0 rgb(var(--v-theme-primary));
 }
 
-/* The selected tab is told by its fill, so the hover and press overlay does not stay on it */
+/* The selected tab is told by its fill and bar, so the hover and press overlay does not stay on
+   it */
 .fr-tabs .v-tab--selected > .v-btn__overlay {
   opacity: 0;
 }

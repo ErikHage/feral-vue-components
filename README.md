@@ -160,7 +160,7 @@ caller passes wins.
 | `FrSplitter`              | a three-track grid `<div>`          | `first`, `second`, the panes                                   | half each, from 10% to 90%; a 12px handle; fills what holds it              |
 | `FrStack`                 | a flex column `<div>`               | default, the children                                          | 12px gap, children stretched to its width                                   |
 | `FrTable`                 | `VTable` in a `<div>`               | `top`, `actions`, `head`, `row`, `loading`, `empty`, `pager-*` | compact; header kept in view under a `height`; bold headings; English pager |
-| `FrTabs`                  | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs joined to a surface panel; 48px, 36px with `size="small"`       |
+| `FrTabs`                  | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs on a surface panel, the picked one in primary; 48px, small 36px |
 | `FrTile`                  | `VCard`                             | default, the content                                           | filled, padded 12px, `rounded="lg"`; brightens on hover only when it acts   |
 | `FrTileActions`           | a `<span>`                          | default, the buttons                                           | see-through until the tile is hovered or focused; text `FrBtn`s             |
 | `FrTextField`             | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above, or inside                              |
@@ -934,9 +934,9 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   </fr-table>
   ```
 
-- **`FrTabs`**: a row of folder tabs to pick one of, the selected one in the surface colour,
-  joined to a panel that holds the default slot, given the selected value as `tab`, so show each
-  tab's content with `v-if` there. Without a default slot there is no panel. Options are plain
+- **`FrTabs`**: a row of folder tabs to pick one of, the selected one in the surface colour
+  with primary text and a primary bar along its top, joined to a panel that holds the default
+  slot, given the selected value as `tab`, so show each tab's content with `v-if` there. Without a default slot there is no panel. Options are plain
   values, or objects read through `option-label` (default `label`), `option-value` (default
   `value`), `option-disabled` and `option-closable`, each a key or a function. A closable tab has
   a close button, and Delete closes it from the keyboard: the tabs emit `close` with its value
