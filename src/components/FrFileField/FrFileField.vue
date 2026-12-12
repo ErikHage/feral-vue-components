@@ -7,9 +7,11 @@ import {
   fieldLook,
   type FrFieldRule,
   type FrFieldSize,
+  LABEL_POSITION_PROP,
   LABEL_PROPS,
   useFieldLabelling,
 } from '../../utils/field-labelling';
+import { FieldInsideLabel } from '../../utils/field-inside-label';
 import { requiredRules } from '../../utils/required-rules';
 import { useFrLabels } from '../FrLabelsProvider/labels';
 
@@ -19,6 +21,7 @@ const labels = useFrLabels();
 
 const props = defineProps({
   ...LABEL_PROPS,
+  ...LABEL_POSITION_PROP,
   /** The chosen File, or null; an array of them with multiple. The host reads their content */
   modelValue: { type: [Object, Array] as PropType<File | File[] | null>, default: null },
   /** The file types offered, as the input's accept attribute, such as ".csv" or "text/csv" */
@@ -70,7 +73,9 @@ defineSlots<Record<never, never>>();
 const FULL_NAME = 1000;
 
 const field = ref<InstanceType<typeof VFileInput> | null>(null);
-const { fieldId, groupAttrs, fieldAttrs } = useFieldLabelling(props, field);
+const { fieldId, groupAttrs, fieldAttrs, insideLabel } = useFieldLabelling(props, field, {
+  canBeInside: true,
+});
 
 // Vuetify hands back a File or an array depending on multiple, and nothing once cleared; the
 // host always gets one shape
@@ -95,8 +100,8 @@ defineExpose({
 </script>
 
 <!--
-  The label, description and required mark go above the field through FrFieldGroup. The
-  caller's class and style land on that group; its other attributes go on to VFileInput, before
+  The label, description and required mark go above the field through FrFieldGroup, or the
+  label inside it, as FrTextField's. The caller's class and style land on that group; its other attributes go on to VFileInput, before
   the look, so the look always wins. The whole field opens the file picker
 -->
 <template>
@@ -138,6 +143,9 @@ defineExpose({
         <span class="fr-file-field__names" :title="fileNames.join(', ')">
           {{ fileNames.join(', ') }}
         </span>
+      </template>
+      <template v-if="insideLabel" #label>
+        <field-inside-label v-bind="insideLabel" />
       </template>
     </v-file-input>
   </fr-field-group>

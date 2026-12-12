@@ -7,8 +7,9 @@ type ClearActions = Record<string, unknown> & { onClick?: (event: Event) => void
 
 /**
  * A field's clear button, for VField's `clear` slot. Vuetify names its own "Clear {label}" from
- * the label it draws inside the field, which a labelled Fr field never passes it, so the button
- * was named "Clear " alone. This one is named from the label above the field instead. Its icon
+ * the label it draws inside the field, which an Fr field with its label above never passes it,
+ * so the button was named "Clear " alone. This one is named from the field's label wherever it
+ * goes. Its icon
  * comes from VField, which provides it through defaults
  */
 export const FieldClearIcon = defineComponent({

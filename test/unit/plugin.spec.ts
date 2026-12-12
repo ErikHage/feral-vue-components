@@ -113,6 +113,7 @@ import {
   FrToggleSwitch,
   FrTooltip,
   FrTree,
+  FrFieldDefaultsProvider,
   FrFieldGroup,
   FrGrid,
   FrInline,
@@ -642,6 +643,14 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-tree .v-list-item-title').text()).toBe('Global');
   });
 
+  it('registers FrFieldDefaultsProvider globally, so <fr-field-defaults-provider> resolves', () => {
+    const wrapper = mountGlobal(
+      '<fr-field-defaults-provider label-position="inside"><fr-text-field label="Global" /></fr-field-defaults-provider>',
+    );
+
+    expect(wrapper.find('.v-field label.v-field-label').text()).toBe('Global');
+  });
+
   it('registers FrFieldGroup globally, so <fr-field-group> resolves in templates', () => {
     const wrapper = mountGlobal('<fr-field-group label="Global"><input /></fr-field-group>');
 
@@ -815,6 +824,7 @@ describe('FeralComponents', () => {
     ['FrToggleSwitch', FrToggleSwitch],
     ['FrTooltip', FrTooltip],
     ['FrTree', FrTree],
+    ['FrFieldDefaultsProvider', FrFieldDefaultsProvider],
     ['FrFieldGroup', FrFieldGroup],
     ['FrGrid', FrGrid],
     ['FrInline', FrInline],

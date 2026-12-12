@@ -93,6 +93,7 @@ const catalogue: CatalogueSection[] = [
     components: {
       FrForm: 'mdi-clipboard-edit-outline',
       FrFieldGroup: 'mdi-group',
+      FrFieldDefaultsProvider: 'mdi-form-select',
       FrTextField: 'mdi-form-textbox',
       FrTextarea: 'mdi-form-textarea',
       FrCopyField: 'mdi-content-copy',

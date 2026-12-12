@@ -8,9 +8,11 @@ import {
   fieldLook,
   type FrFieldRule,
   type FrFieldSize,
+  LABEL_POSITION_PROP,
   LABEL_PROPS,
   useFieldLabelling,
 } from '../../utils/field-labelling';
+import { FieldInsideLabel } from '../../utils/field-inside-label';
 import { FieldClearIcon } from '../../utils/field-clear';
 import { requiredRules } from '../../utils/required-rules';
 import { HEX_COLOR, hexColorRules } from './hex';
@@ -23,6 +25,7 @@ const labels = useFrLabels();
 // A colour typed as hex (#rgb or #rrggbb), or picked from the swatch at the start of the field
 const props = defineProps({
   ...LABEL_PROPS,
+  ...LABEL_POSITION_PROP,
   /** The colour as typed, or as picked: #rrggbb in lower case */
   modelValue: { type: String as PropType<string | null>, default: undefined },
   placeholder: { type: String, default: undefined },
@@ -60,7 +63,9 @@ const emit = defineEmits<{
 
 const field = ref<InstanceType<typeof VTextField> | null>(null);
 const open = ref(false);
-const { fieldId, groupAttrs, fieldAttrs } = useFieldLabelling(props, field);
+const { fieldId, groupAttrs, fieldAttrs, insideLabel } = useFieldLabelling(props, field, {
+  canBeInside: true,
+});
 
 // The swatch shows the typed colour once it is one
 const swatch = computed(() =>
@@ -82,8 +87,8 @@ defineExpose({
 </script>
 
 <!--
-  The label, description and required mark go above the field through FrFieldGroup, as
-  FrTextField's do. The caller's class and style land on that group; its other attributes go on
+  The label, description and required mark go above the field through FrFieldGroup, or the
+  label inside it, as FrTextField's do. The caller's class and style land on that group; its other attributes go on
   to VTextField, before the look, so the look always wins. The swatch at the start of the field
   is a button of its own, opening the picker in a menu that stays open while colours are tried
 -->
@@ -132,6 +137,9 @@ defineExpose({
       </template>
       <template v-if="clearable" #clear="{ props: clearActions }">
         <field-clear-icon :label="label" :actions="clearActions" />
+      </template>
+      <template v-if="insideLabel" #label>
+        <field-inside-label v-bind="insideLabel" />
       </template>
     </v-text-field>
   </fr-field-group>

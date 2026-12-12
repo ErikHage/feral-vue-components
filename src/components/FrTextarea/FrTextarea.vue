@@ -6,15 +6,18 @@ import {
   fieldLook,
   type FrFieldRule,
   type FrFieldSize,
+  LABEL_POSITION_PROP,
   LABEL_PROPS,
   useFieldLabelling,
 } from '../../utils/field-labelling';
+import { FieldInsideLabel } from '../../utils/field-inside-label';
 import { requiredRules } from '../../utils/required-rules';
 
 defineOptions({ name: 'FrTextarea', inheritAttrs: false });
 
 const props = defineProps({
   ...LABEL_PROPS,
+  ...LABEL_POSITION_PROP,
   modelValue: { type: String, default: undefined },
   /** How many lines tall it starts */
   rows: { type: [Number, String], default: 3 },
@@ -55,7 +58,9 @@ const emit = defineEmits<{
 defineSlots<Record<never, never>>();
 
 const field = ref<InstanceType<typeof VTextarea> | null>(null);
-const { fieldId, groupAttrs, fieldAttrs } = useFieldLabelling(props, field);
+const { fieldId, groupAttrs, fieldAttrs, insideLabel } = useFieldLabelling(props, field, {
+  canBeInside: true,
+});
 
 defineExpose({
   /** Moves focus into the textarea */
@@ -64,8 +69,8 @@ defineExpose({
 </script>
 
 <!--
-  The label, description and required mark go above the field through FrFieldGroup, as
-  FrTextField's. The caller's class and style land on that group; its other attributes (listeners,
+  The label, description and required mark go above the field through FrFieldGroup, or the
+  label inside it, as FrTextField's. The caller's class and style land on that group; its other attributes (listeners,
   aria-*, counter, maxlength...) go on to VTextarea, before the look, so the look always wins
 -->
 <template>
@@ -88,6 +93,10 @@ defineExpose({
       :required="required"
       hide-details="auto"
       @update:model-value="(value: string) => emit('update:modelValue', value)"
-    />
+    >
+      <template v-if="insideLabel" #label>
+        <field-inside-label v-bind="insideLabel" />
+      </template>
+    </v-textarea>
   </fr-field-group>
 </template>

@@ -2,6 +2,7 @@ import { computed, type PropType, type Ref, useAttrs, useId } from 'vue';
 import type { ValidationRule } from 'vuetify';
 import type { FrFieldGroupIconColor } from '../components/FrFieldGroup/types';
 import { cssLength } from './css-length';
+import { type FrLabelPosition, useFieldDefaults } from './field-defaults';
 
 /** A Vuetify validation rule: a function of the value giving true, or the message to show */
 export type FrFieldRule = ValidationRule;
@@ -12,9 +13,12 @@ export type FrFieldRule = ValidationRule;
  */
 export type FrFieldSize = 'small' | 'large';
 
-/** Props every labelled field shares. The label always goes above the field, never inside it */
+/**
+ * Props every labelled field shares. The label goes above the field, unless the field also takes
+ * LABEL_POSITION_PROP and puts it inside
+ */
 export const LABEL_PROPS = {
-  /** The label above the field */
+  /** The label above the field, or inside it with labelPosition 'inside' */
   label: { type: String, default: undefined },
   /** A line of help between the label and the field */
   description: { type: String, default: undefined },
@@ -37,6 +41,20 @@ export const LABEL_PROPS = {
   width: { type: [Number, String], default: undefined },
 };
 
+/** The prop of a field with a box, which can take its label inside */
+export const LABEL_POSITION_PROP = {
+  /**
+   * 'inside' puts the label in the field, floating to its top edge once the field holds a value.
+   * Unset, the app's default (the plugin's labelPosition or an FrFieldDefaultsProvider), else
+   * 'above'
+   */
+  labelPosition: {
+    type: String as PropType<FrLabelPosition>,
+    default: undefined,
+    validator: (value: string) => ['above', 'inside'].includes(value),
+  },
+};
+
 /** The props useFieldLabelling reads */
 interface LabelledFieldProps {
   readonly label?: string;
@@ -50,6 +68,15 @@ interface LabelledFieldProps {
   readonly invalid?: boolean;
   readonly error?: string;
   readonly size?: FrFieldSize;
+  readonly labelPosition?: FrLabelPosition;
+}
+
+/** What a field draws in its inside label: the label, its icon and the required mark */
+export interface FrInsideLabel {
+  label: string;
+  icon?: string;
+  iconColor?: FrFieldGroupIconColor;
+  required: boolean;
 }
 
 /** The feral field look every labelled field shares: solo, rounded, compact unless 'large' */
@@ -64,16 +91,32 @@ export function fieldLook(size: FrFieldSize | undefined) {
 /**
  * The field sits inside an FrFieldGroup, so class and style lay out the group and every other
  * attribute, such as listeners and aria-*, goes on to the field. `field` is a ref to the Vuetify
- * field, read for whether its own rules, such as required, have failed
+ * field, read for whether its own rules, such as required, have failed. `canBeInside` is for the
+ * fields with a box, which take LABEL_POSITION_PROP: their label moves into the Vuetify field when
+ * labelPosition, or the app's default, is 'inside'. Then the group keeps only the description, and
+ * `insideLabel` says what the field's label slot draws
  */
 export function useFieldLabelling(
   props: LabelledFieldProps,
   field?: Ref<{ isValid?: boolean | null } | null>,
+  { canBeInside = false }: { canBeInside?: boolean } = {},
 ) {
   const attrs = useAttrs();
+  const defaults = useFieldDefaults();
+  const insideLabel = computed<FrInsideLabel | undefined>(() =>
+    canBeInside && props.label && (props.labelPosition ?? defaults.value.labelPosition) === 'inside'
+      ? {
+          label: props.label,
+          icon: props.labelIcon,
+          iconColor: props.labelIconColor,
+          required: Boolean(props.required),
+        }
+      : undefined,
+  );
   const generatedId = useId();
   const fieldId = computed(() => props.id || generatedId);
-  const labelId = computed(() => (props.label ? `${fieldId.value}-label` : undefined));
+  const labelAbove = computed(() => (insideLabel.value ? undefined : props.label));
+  const labelId = computed(() => (labelAbove.value ? `${fieldId.value}-label` : undefined));
   const descriptionId = computed(() =>
     props.description ? `${fieldId.value}-description` : undefined,
   );
@@ -88,12 +131,12 @@ export function useFieldLabelling(
       props.width === undefined
         ? attrs.style
         : [attrs.style, { width: cssLength(props.width), flex: '0 0 auto' }],
-    label: props.label,
+    label: labelAbove.value,
     fieldId: fieldId.value,
     labelId: labelId.value,
     descriptionId: descriptionId.value,
     description: props.description,
-    required: Boolean(props.label) && props.required,
+    required: Boolean(labelAbove.value) && props.required,
     icon: props.labelIcon,
     iconColor: props.labelIconColor,
     size: props.labelSize ?? (props.size === 'small' ? ('small' as const) : undefined),
@@ -117,8 +160,12 @@ export function useFieldLabelling(
     rest['aria-invalid'] =
       props.invalid || props.error || field?.value?.isValid === false ? 'true' : undefined;
     rest['aria-required'] = props.required ? 'true' : undefined;
+    // Vuetify draws the label inside, floating, and points it at the input
+    if (insideLabel.value) {
+      rest.label = insideLabel.value.label;
+    }
     return rest;
   });
 
-  return { fieldId, groupAttrs, fieldAttrs };
+  return { fieldId, groupAttrs, fieldAttrs, insideLabel };
 }

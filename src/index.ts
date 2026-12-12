@@ -67,6 +67,7 @@ import type { FrSnackbarQueue } from './components/FrSnackbarQueue';
 import type { FrToggleSwitch } from './components/FrToggleSwitch';
 import type { FrTooltip } from './components/FrTooltip';
 import type { FrTree } from './components/FrTree';
+import type { FrFieldDefaultsProvider } from './components/FrFieldDefaultsProvider';
 import type { FrFieldGroup } from './components/FrFieldGroup';
 import type { FrGrid } from './components/FrGrid';
 import type { FrInline } from './components/FrInline';
@@ -264,6 +265,11 @@ export { FrToggleSwitch, type FrToggleSwitchSize } from './components/FrToggleSw
 export { FrTooltip, type FrTooltipProps, type FrTooltipSlots } from './components/FrTooltip';
 export { FrTree, type FrTreeItem, type FrTreeSize, type FrTreeValue } from './components/FrTree';
 export {
+  FrFieldDefaultsProvider,
+  type FrFieldDefaults,
+  type FrLabelPosition,
+} from './components/FrFieldDefaultsProvider';
+export {
   FrFieldGroup,
   type FrFieldGroupIconColor,
   type FrFieldGroupSize,
@@ -302,7 +308,7 @@ export {
   type FrDateRange,
   type FrDateRangePreset,
 } from './components/FrDateRangeField';
-export { FeralComponents } from './plugin';
+export { FeralComponents, type FeralComponentsOptions } from './plugin';
 export {
   createFeralVuetifyOptions,
   defaultFeralThemeIds,
@@ -405,6 +411,7 @@ declare module 'vue' {
     FrToggleSwitch: typeof FrToggleSwitch;
     FrTooltip: typeof FrTooltip;
     FrTree: typeof FrTree;
+    FrFieldDefaultsProvider: typeof FrFieldDefaultsProvider;
     FrFieldGroup: typeof FrFieldGroup;
     FrGrid: typeof FrGrid;
     FrInline: typeof FrInline;

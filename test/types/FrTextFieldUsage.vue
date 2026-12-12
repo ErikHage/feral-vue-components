@@ -32,6 +32,7 @@ const nameRules: FrFieldRule[] = [(value: string) => value.length < 20 || 'Too l
     @end-icon-click="shown = !shown"
   />
   <fr-text-field v-model.number="count" type="number" min="1" size="large" suffix="kg" />
+  <fr-text-field label="Weight" label-position="inside" />
   <fr-text-field prefix="$" size="small" error="Too much" invalid>
     <template #action><button type="button">Remove</button></template>
   </fr-text-field>
@@ -40,6 +41,8 @@ const nameRules: FrFieldRule[] = [(value: string) => value.length < 20 || 'Too l
   <fr-text-field type="colour" />
   <!-- @vue-expect-error size is 'small', 'large' or unset -->
   <fr-text-field size="x-large" />
+  <!-- @vue-expect-error the label position is above or inside -->
+  <fr-text-field label-position="floating" />
   <!-- @vue-expect-error the label icon colour is one of the tones -->
   <fr-text-field label-icon-color="red" />
 </template>

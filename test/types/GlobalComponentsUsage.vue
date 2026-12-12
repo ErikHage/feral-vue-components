@@ -102,6 +102,9 @@
   <fr-toggle-switch :model-value="true" label="Global" size="small" />
   <fr-tooltip text="Global" location="bottom"><fr-btn label="Hover" /></fr-tooltip>
   <fr-tree :items="[{ id: 1, title: 'Global' }]" label="Global" size="small" />
+  <fr-field-defaults-provider label-position="inside">
+    <fr-text-field label="Global" label-position="above" />
+  </fr-field-defaults-provider>
   <fr-field-group label="Global" size="small"><input /></fr-field-group>
   <fr-grid :max-columns="2"><div>Global</div></fr-grid>
   <fr-inline justify="space-between" wrap><div>Global</div></fr-inline>
@@ -242,6 +245,8 @@
   <fr-tooltip text="Global" location="end" />
   <!-- @vue-expect-error size is 'small' or unset -->
   <fr-tree size="large" />
+  <!-- @vue-expect-error the defaults' label position is above or inside -->
+  <fr-field-defaults-provider label-position="floating" />
   <!-- @vue-expect-error size is 'small' or 'large' -->
   <fr-field-group size="default" />
   <!-- @vue-expect-error gap is 'small' or unset -->

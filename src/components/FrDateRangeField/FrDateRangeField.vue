@@ -7,7 +7,7 @@ import { VDatePicker } from 'vuetify/components/VDatePicker';
 import { VList, VListItem } from 'vuetify/components/VList';
 import { VMenu } from 'vuetify/components/VMenu';
 import { FrTextField } from '../FrTextField';
-import { type FrFieldSize, LABEL_PROPS } from '../../utils/field-labelling';
+import { type FrFieldSize, LABEL_POSITION_PROP, LABEL_PROPS } from '../../utils/field-labelling';
 import type { FrDateRange, FrDateRangePreset } from './types';
 import { useFrLabels } from '../FrLabelsProvider/labels';
 
@@ -20,6 +20,7 @@ const labels = useFrLabels();
 
 const props = defineProps({
   ...LABEL_PROPS,
+  ...LABEL_POSITION_PROP,
   /** [start, end], each YYYY-MM-DD; empty shows no range */
   modelValue: { type: Array as unknown as PropType<FrDateRange>, default: () => [] },
   /** The earliest day that can be picked, YYYY-MM-DD */
@@ -166,6 +167,7 @@ function choose(start: unknown, end: unknown) {
         :label-icon="labelIcon"
         :label-icon-color="labelIconColor"
         :label-size="labelSize"
+        :label-position="labelPosition"
         :width="width"
         :placeholder="placeholder"
         :icon="icon"

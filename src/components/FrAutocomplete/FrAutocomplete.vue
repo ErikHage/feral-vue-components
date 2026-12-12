@@ -11,9 +11,11 @@ import {
   fieldLook,
   type FrFieldRule,
   type FrFieldSize,
+  LABEL_POSITION_PROP,
   LABEL_PROPS,
   useFieldLabelling,
 } from '../../utils/field-labelling';
+import { FieldInsideLabel } from '../../utils/field-inside-label';
 import { OPTION_PROPS, optionItemProps } from '../../utils/field-options';
 import { requiredRules } from '../../utils/required-rules';
 import { useFrLabels } from '../FrLabelsProvider/labels';
@@ -26,6 +28,7 @@ type VAutocompleteProps = InstanceType<typeof VAutocomplete>['$props'];
 
 const props = defineProps({
   ...LABEL_PROPS,
+  ...LABEL_POSITION_PROP,
   ...OPTION_PROPS,
   /** The chosen option's value, the option itself with returnObject, or an array with multiple */
   modelValue: { type: null as unknown as PropType<unknown>, default: undefined },
@@ -160,7 +163,9 @@ const listProps = computed(
 );
 
 const field = ref<InstanceType<typeof VAutocomplete> | null>(null);
-const { fieldId, groupAttrs, fieldAttrs } = useFieldLabelling(props, field);
+const { fieldId, groupAttrs, fieldAttrs, insideLabel } = useFieldLabelling(props, field, {
+  canBeInside: true,
+});
 
 function onEndSeen(isIntersecting: boolean) {
   if (isIntersecting) {
@@ -177,7 +182,7 @@ defineExpose({
 <!--
   The label, description and required mark go above the field through FrFieldGroup, and the
   menu's list is labelled by that label too: Vuetify points it at <id>-label, which is the
-  group's label. With allow-custom the field is a VCombobox, which keeps typed text. The caller's
+  group's label, or Vuetify's own when the label is inside. With allow-custom the field is a VCombobox, which keeps typed text. The caller's
   class and style land on the group; its other attributes go on to the field, before the look,
   so the look always wins. The menu is <id>-menu, where the acceptance drivers find its options
 -->
@@ -231,6 +236,9 @@ defineExpose({
         <div v-intersect="onEndSeen" class="d-flex justify-center pa-2">
           <v-progress-circular indeterminate size="20" width="2" />
         </div>
+      </template>
+      <template v-if="insideLabel" #label>
+        <field-inside-label v-bind="insideLabel" />
       </template>
     </component>
   </fr-field-group>

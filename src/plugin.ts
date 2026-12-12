@@ -1,4 +1,4 @@
-import type { Component, Directive, Plugin } from 'vue';
+import { type App, type Component, computed, type Directive, type Plugin } from 'vue';
 import { FrAccordion } from './components/FrAccordion';
 import { FrAccordionPanel } from './components/FrAccordionPanel';
 import { FrAlert } from './components/FrAlert';
@@ -68,6 +68,7 @@ import { FrSnackbarQueue } from './components/FrSnackbarQueue';
 import { FrToggleSwitch } from './components/FrToggleSwitch';
 import { FrTooltip } from './components/FrTooltip';
 import { FrTree } from './components/FrTree';
+import { FrFieldDefaultsProvider } from './components/FrFieldDefaultsProvider';
 import { FrFieldGroup } from './components/FrFieldGroup';
 import { FrGrid } from './components/FrGrid';
 import { FrInline } from './components/FrInline';
@@ -83,6 +84,7 @@ import { FrText } from './components/FrText';
 import { FrCopyField } from './components/FrCopyField';
 import { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import { FrDateRangeField } from './components/FrDateRangeField';
+import { FR_FIELD_DEFAULTS, type FrFieldDefaults } from './utils/field-defaults';
 import { vFrTooltip } from './utils/tooltip-directive';
 
 export function createComponentsPlugin(
@@ -101,11 +103,10 @@ export function createComponentsPlugin(
   };
 }
 
-/**
- * Registers every Fr* component globally, so `<fr-card>` works in any template without an
- * import, and the `v-fr-tooltip` directive. Named imports work without it.
- */
-export const FeralComponents: Plugin = createComponentsPlugin(
+/** What FeralComponents takes: the app-wide defaults */
+export type FeralComponentsOptions = FrFieldDefaults;
+
+const registerAll = createComponentsPlugin(
   {
     FrAccordion,
     FrAccordionPanel,
@@ -176,6 +177,7 @@ export const FeralComponents: Plugin = createComponentsPlugin(
     FrToggleSwitch,
     FrTooltip,
     FrTree,
+    FrFieldDefaultsProvider,
     FrFieldGroup,
     FrGrid,
     FrInline,
@@ -194,3 +196,20 @@ export const FeralComponents: Plugin = createComponentsPlugin(
   },
   { 'fr-tooltip': vFrTooltip as Directive },
 );
+
+/**
+ * Registers every Fr* component globally, so `<fr-card>` works in any template without an
+ * import, and the `v-fr-tooltip` directive. Named imports work without it. Its options are the
+ * app-wide defaults, such as `{ labelPosition: 'inside' }` to put field labels inside the fields;
+ * an FrFieldDefaultsProvider changes them for part of a page
+ */
+export const FeralComponents: Plugin<[FeralComponentsOptions?]> = {
+  install(app: App, options: FeralComponentsOptions = {}) {
+    app.use(registerAll);
+    const defaults = { labelPosition: options.labelPosition };
+    app.provide(
+      FR_FIELD_DEFAULTS,
+      computed(() => defaults),
+    );
+  },
+};

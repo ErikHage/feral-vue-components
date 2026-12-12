@@ -8,6 +8,19 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Added
+
+- **Field labels inside the field.** `label-position="inside"` on `FrTextField`, `FrTextarea`,
+  `FrSelect`, `FrAutocomplete`, `FrColorField`, `FrFileField` and `FrDateRangeField` puts the
+  label inside the field as Vuetify's floating label, which moves to the top edge once the field
+  holds a value. The field stays as tall and the label still names the input. The label icon and
+  the required asterisk go inside too; the description stays above. Set it for the whole app with
+  `app.use(FeralComponents, { labelPosition: 'inside' })`, or for part of a page with the new
+  **`FrFieldDefaultsProvider`**. A field's own `label-position` wins. `FrSlider`,
+  `FrSegmentedControl`, `FrFileDropZone` and `FrFieldGroup` keep their label above.
+
 ## [1.3.1] - 2026-12-11
 
 ### Fixed

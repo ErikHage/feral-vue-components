@@ -7,9 +7,11 @@ import {
   fieldLook,
   type FrFieldRule,
   type FrFieldSize,
+  LABEL_POSITION_PROP,
   LABEL_PROPS,
   useFieldLabelling,
 } from '../../utils/field-labelling';
+import { FieldInsideLabel } from '../../utils/field-inside-label';
 import { FieldClearIcon } from '../../utils/field-clear';
 import { requiredRules } from '../../utils/required-rules';
 import type { FrTextFieldType } from './types';
@@ -18,6 +20,7 @@ defineOptions({ name: 'FrTextField', inheritAttrs: false });
 
 const props = defineProps({
   ...LABEL_PROPS,
+  ...LABEL_POSITION_PROP,
   modelValue: { type: [String, Number] as PropType<string | number | null>, default: undefined },
   type: {
     type: String as PropType<FrTextFieldType>,
@@ -88,7 +91,9 @@ defineSlots<{
 }>();
 
 const field = ref<InstanceType<typeof VTextField> | null>(null);
-const { fieldId, groupAttrs, fieldAttrs } = useFieldLabelling(props, field);
+const { fieldId, groupAttrs, fieldAttrs, insideLabel } = useFieldLabelling(props, field, {
+  canBeInside: true,
+});
 
 defineExpose({
   /** Moves focus into the input */
@@ -97,8 +102,9 @@ defineExpose({
 </script>
 
 <!--
-  The label, description and required mark go above the field through FrFieldGroup. The
-  caller's class and style land on that group; its other attributes (listeners, aria-*, counter,
+  The label, description and required mark go above the field through FrFieldGroup, or with
+  labelPosition 'inside' the label and mark go in Vuetify's floating label and only the
+  description stays above. The caller's class and style land on that group; its other attributes (listeners, aria-*, counter,
   maxlength...) go on to VTextField, before the look, so the look always wins
 -->
 <template>
@@ -142,6 +148,9 @@ defineExpose({
       </template>
       <template v-if="$slots.action" #append>
         <slot name="action" />
+      </template>
+      <template v-if="insideLabel" #label>
+        <field-inside-label v-bind="insideLabel" />
       </template>
     </v-text-field>
   </fr-field-group>
