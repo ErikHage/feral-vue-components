@@ -4,6 +4,8 @@ import { ref } from 'vue';
 const hue = ref<string | null>('#3a7bd5');
 const empty = ref<string | null>(null);
 const typed = ref<string | null>('blue');
+const insideHue = ref<string | null>('#4caf50');
+const insideEmpty = ref<string | null>(null);
 </script>
 
 <template>
@@ -48,6 +50,32 @@ const typed = ref<string | null>('blue');
     </fr-col>
     <fr-col cols="12" md="6">
       <fr-color-field id="disabled" model-value="#ff9800" label="Disabled" disabled />
+    </fr-col>
+  </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
+  <p class="text-medium-emphasis mb-4">
+    <code>label-position="inside"</code> puts the label in the field: in place of the value while it
+    is empty, and at the top edge once it holds one. The icon and required mark go with it; the
+    description stays above. <code>FrFieldDefaultsProvider</code> or the plugin's
+    <code>labelPosition</code> sets it for many fields.
+  </p>
+  <fr-row>
+    <fr-col cols="12" md="6">
+      <fr-color-field
+        id="inside-hue"
+        v-model="insideHue"
+        label="Bed colour"
+        label-position="inside"
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-color-field
+        id="inside-empty"
+        v-model="insideEmpty"
+        label="Path colour"
+        label-position="inside"
+        required
+      />
     </fr-col>
   </fr-row>
 </template>

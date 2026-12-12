@@ -11,6 +11,8 @@ const filter = ref('');
 const short: FrFieldRule[] = [
   (value: string) => !value || value.length <= 8 || 'At most 8 letters',
 ];
+const insideName = ref<string | null>('Genovese basil');
+const insideEmpty = ref<string | null>(null);
 </script>
 
 <template>
@@ -68,6 +70,63 @@ const short: FrFieldRule[] = [
         <fr-text-field label="Unset" width="140" />
         <fr-text-field label="Large" size="large" width="140" />
         <fr-text-field label="Disabled" disabled model-value="Basil" width="140" />
+      </fr-inline>
+    </fr-col>
+  </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
+  <p class="text-medium-emphasis mb-4">
+    <code>label-position="inside"</code> puts the label in the field: in place of the value while it
+    is empty, and at the top edge once it holds one. The icon and required mark go with it; the
+    description stays above. <code>FrFieldDefaultsProvider</code> or the plugin's
+    <code>labelPosition</code> sets it for many fields.
+  </p>
+  <fr-row>
+    <fr-col cols="12" md="6">
+      <fr-text-field
+        id="inside-empty"
+        v-model="insideEmpty"
+        label="Seed source"
+        label-position="inside"
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-text-field
+        id="inside-name"
+        v-model="insideName"
+        label="Name"
+        label-position="inside"
+        label-icon="mdi-sprout"
+        label-icon-color="success"
+        required
+        clearable
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-text-field
+        label="Price"
+        label-position="inside"
+        description="Per packet"
+        prefix="$"
+        model-value="4.50"
+      />
+    </fr-col>
+    <fr-col cols="12">
+      <fr-inline align="end" wrap>
+        <fr-text-field
+          label="Small"
+          label-position="inside"
+          size="small"
+          model-value="Small"
+          width="140"
+        />
+        <fr-text-field label="Unset" label-position="inside" model-value="Unset" width="140" />
+        <fr-text-field
+          label="Large"
+          label-position="inside"
+          size="large"
+          model-value="Large"
+          width="140"
+        />
       </fr-inline>
     </fr-col>
   </fr-row>

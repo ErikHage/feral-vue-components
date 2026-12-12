@@ -13,6 +13,8 @@ const slotted = ref<number | null>(3);
 const several = ref<number[]>([1, 3]);
 const scale = ref('1x');
 const notSquash: FrFieldRule[] = [(value: number) => value !== 4 || 'Squash is out of season'];
+const insidePlant = ref<number | null>(2);
+const insideEmpty = ref<number | null>(null);
 </script>
 
 <template>
@@ -110,6 +112,38 @@ const notSquash: FrFieldRule[] = [(value: number) => value !== 4 || 'Squash is o
         />
         <fr-text-field label="Beside a text field" width="180" />
       </fr-inline>
+    </fr-col>
+  </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
+  <p class="text-medium-emphasis mb-4">
+    <code>label-position="inside"</code> puts the label in the field: in place of the value while it
+    is empty, and at the top edge once it holds one. The icon and required mark go with it; the
+    description stays above. <code>FrFieldDefaultsProvider</code> or the plugin's
+    <code>labelPosition</code> sets it for many fields.
+  </p>
+  <fr-row>
+    <fr-col cols="12" md="6">
+      <fr-select
+        id="inside-plant"
+        v-model="insidePlant"
+        label="Plant"
+        label-position="inside"
+        :options="plants"
+        option-label="friendlyName"
+        option-value="plantId"
+        clearable
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-select
+        id="inside-empty"
+        v-model="insideEmpty"
+        label="Bed"
+        label-position="inside"
+        label-icon="mdi-sprout"
+        :options="['North bed', 'South bed']"
+        required
+      />
     </fr-col>
   </fr-row>
 </template>

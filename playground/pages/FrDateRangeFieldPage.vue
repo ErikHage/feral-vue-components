@@ -9,6 +9,8 @@ const presets: FrDateRangePreset[] = [
   { label: 'Last 7 days', range: ['2026-11-29', '2026-12-05'] },
   { label: 'Next month', range: ['2027-01-01', '2027-01-31'] },
 ];
+const insideSeason = ref<FrDateRange>(['2026-04-01', '2026-06-30']);
+const insideEmpty = ref<FrDateRange>([]);
 </script>
 
 <template>
@@ -52,6 +54,32 @@ const presets: FrDateRangePreset[] = [
     </fr-col>
     <fr-col cols="12" md="6">
       <fr-date-range-field label="Disabled" disabled size="small" />
+    </fr-col>
+  </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
+  <p class="text-medium-emphasis mb-4">
+    <code>label-position="inside"</code> puts the label in the field: in place of the value while it
+    is empty, and at the top edge once it holds one. The icon and required mark go with it; the
+    description stays above. <code>FrFieldDefaultsProvider</code> or the plugin's
+    <code>labelPosition</code> sets it for many fields.
+  </p>
+  <fr-row>
+    <fr-col cols="12" md="6">
+      <fr-date-range-field
+        id="inside-season"
+        v-model="insideSeason"
+        label="Season"
+        label-position="inside"
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-date-range-field
+        id="inside-empty"
+        v-model="insideEmpty"
+        label="Report"
+        label-position="inside"
+        clearable
+      />
     </fr-col>
   </fr-row>
 </template>

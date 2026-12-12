@@ -28,6 +28,8 @@ const searched = ref('');
 function loadMore() {
   setTimeout(() => (loaded.value = Math.min(loaded.value + 20, 100)), 400);
 }
+const insidePlant = ref<number | null>(3);
+const insideEmpty = ref<number | null>(null);
 </script>
 
 <template>
@@ -122,6 +124,39 @@ function loadMore() {
         <fr-autocomplete label="Error" :options="['Tomato']" error="Not in stock" width="160" />
         <fr-select label="Beside a select" :options="['Tomato', 'Basil']" width="160" />
       </fr-inline>
+    </fr-col>
+  </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
+  <p class="text-medium-emphasis mb-4">
+    <code>label-position="inside"</code> puts the label in the field: in place of the value while it
+    is empty, and at the top edge once it holds one. The icon and required mark go with it; the
+    description stays above. <code>FrFieldDefaultsProvider</code> or the plugin's
+    <code>labelPosition</code> sets it for many fields.
+  </p>
+  <fr-row>
+    <fr-col cols="12" md="6">
+      <fr-autocomplete
+        id="inside-plant"
+        v-model="insidePlant"
+        label="Plant"
+        label-position="inside"
+        :options="plants"
+        option-label="friendlyName"
+        option-value="plantId"
+        clearable
+      />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-autocomplete
+        id="inside-empty"
+        v-model="insideEmpty"
+        label="Companion"
+        label-position="inside"
+        description="Start typing a name"
+        :options="plants"
+        option-label="friendlyName"
+        option-value="plantId"
+      />
     </fr-col>
   </fr-row>
 </template>

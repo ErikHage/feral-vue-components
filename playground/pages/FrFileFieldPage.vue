@@ -7,6 +7,7 @@ const several = ref<File[]>([]);
 const small: FrFieldRule[] = [
   (value: File[]) => value.every((file) => file.size < 1_000_000) || 'At most 1 MB a file',
 ];
+const insideOne = ref<File | null>(null);
 </script>
 
 <template>
@@ -56,6 +57,21 @@ const small: FrFieldRule[] = [
         <fr-file-field label="Disabled" disabled width="200" />
         <fr-text-field label="Beside a text field" width="200" />
       </fr-inline>
+    </fr-col>
+  </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
+  <p class="text-medium-emphasis mb-4">
+    <code>label-position="inside"</code> puts the label in the field: in place of the value while it
+    is empty, and at the top edge once it holds one. The icon and required mark go with it; the
+    description stays above. <code>FrFieldDefaultsProvider</code> or the plugin's
+    <code>labelPosition</code> sets it for many fields.
+  </p>
+  <fr-row>
+    <fr-col cols="12" md="6">
+      <fr-file-field id="inside-one" v-model="insideOne" label="Photo" label-position="inside" />
+    </fr-col>
+    <fr-col cols="12" md="6">
+      <fr-file-field label="Seed packets" label-position="inside" multiple required />
     </fr-col>
   </fr-row>
 </template>
