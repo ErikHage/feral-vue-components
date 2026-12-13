@@ -247,13 +247,13 @@ function pressable() {
 }
 
 /*
-  wrap-title: the header's title and subtitle wrap rather than end in an ellipsis, and a word too
-  long for the card breaks. In Vuetify's components layer, so a caller's utility classes still win
+  wrap-title: the header's title and subtitle wrap rather than end in an ellipsis. A word breaks
+  only when it can't fit on a line by itself. In Vuetify's components layer, so a caller's utility classes still win
 */
 @layer vuetify-components {
   .fr-card--wrap-title > .v-card-item :is(.v-card-title, .v-card-subtitle) {
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
 

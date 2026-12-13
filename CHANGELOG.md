@@ -8,6 +8,18 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **FrBtn `wrap` now makes the button taller in every app.** Its height rule had the same
+  specificity as Vuetify's own fixed height, so the stylesheet that loaded last won. Where an app
+  loads Vuetify's button styles after the library's, the button stayed one line tall and cut off
+  the wrapped lines. The rule is now more specific, so it wins in either order.
+- **FrBtn `wrap` and FrCard `wrap-title` break a word only when it can't fit on a line by
+  itself.** Before, a button in an auto-width table column could make the column narrower than
+  its longest word, and then each long word broke ("Fertilizatio / n").
+
 ## [1.5.0] - 2026-12-13
 
 ### Added

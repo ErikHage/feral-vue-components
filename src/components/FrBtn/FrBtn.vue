@@ -263,26 +263,28 @@ onMounted(() => {
 }
 
 /*
-  Wrapping: the button grows from its usual height, with 6px above and below the lines, and a
-  word too long for the button breaks. In Vuetify's components layer, after VBtn's own height, so
-  a caller's utility classes still win
+  Wrapping: the button grows from its usual height, with 6px above and below the lines. A word
+  breaks only when it can't fit on a line by itself (break-word, not anywhere, which would let a
+  table column shrink below its longest word). In Vuetify's components layer, so a caller's
+  utility classes still win. .fr-btn makes each rule more specific than VBtn's own height
+  (.v-btn.v-btn--density-default), which an app may load after these
 */
 @layer vuetify-components {
-  .v-btn.fr-btn--wrap {
+  .v-btn.fr-btn.fr-btn--wrap {
     height: auto;
     min-height: var(--v-btn-height);
     padding-block: 6px;
   }
 
-  .v-btn.fr-btn--wrap .v-btn__content {
+  .v-btn.fr-btn.fr-btn--wrap .v-btn__content {
     flex: 0 1 auto;
     min-width: 0;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     text-align: center;
   }
 
-  .v-btn.fr-btn--wrap.fr-btn--start .v-btn__content {
+  .v-btn.fr-btn.fr-btn--wrap.fr-btn--start .v-btn__content {
     flex: 1 1 auto;
     text-align: start;
   }

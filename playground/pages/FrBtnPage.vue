@@ -4,6 +4,7 @@ import { ref } from 'vue';
 const clicks = ref(0);
 const loading = ref(false);
 const unread = ref(3);
+const schedules = ['Sweet Pepper Schedule', 'Fertilization', 'Watering'];
 
 function load() {
   loading.value = true;
@@ -100,6 +101,24 @@ function load() {
       wrap
       label="With wrap, centred text wraps too, as in a narrow table cell"
     />
+  </div>
+  <p class="text-body-medium text-medium-emphasis mb-2">
+    <code>wrap</code> in an auto-width table column, 240px wide: a word breaks only when it can't
+    fit on a line by itself, so the column stays as wide as its longest word.
+  </p>
+  <div style="max-width: 240px" class="mb-6">
+    <fr-table id="btn-wrap-table" label="Schedules">
+      <template #head>
+        <th>Schedule</th>
+        <th>Plants</th>
+      </template>
+      <tbody>
+        <tr v-for="name in schedules" :key="name">
+          <td><fr-btn variant="text" align="start" wrap :label="name" /></td>
+          <td>Tomato, Basil, Sweet Pepper</td>
+        </tr>
+      </tbody>
+    </fr-table>
   </div>
   <div class="d-flex align-start ga-4">
     <fr-text-field label="Search" placeholder="Tomato" width="240" />
