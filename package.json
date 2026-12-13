@@ -1,6 +1,6 @@
 {
   "name": "@feral-auth/vue-components",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Fr* wrappers around Vuetify components, with one shared design and theme.",
   "keywords": [
     "vue",
