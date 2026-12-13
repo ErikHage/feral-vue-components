@@ -3,6 +3,8 @@
 `Fr*` wrappers around [Vuetify](https://vuetifyjs.com) 4 components, sharing one design and theme
 across the feral apps.
 
+Choosing a component? Read [USAGE.md](USAGE.md) first. It says which component meets each need.
+
 ## Install
 
 ```sh

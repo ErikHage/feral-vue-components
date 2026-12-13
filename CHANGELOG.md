@@ -16,6 +16,11 @@ major version**. Changes users will see without the app changing anything are li
   FrAppSettingsMenu, FrAppLogo, FrThemeMenu, FrCommandPalette, FrCopyField, FrCheckboxGroup,
   FrConfirmationDialog and FrContainer each have an entry, and the table at the top of
   "Components" lists all of them. A new "Toasts" section under "Helpers" describes `useToast`.
+- **USAGE.md, a guide to choosing a component**, ships in the package. It groups the components
+  by need (lay out a page, show many records, pick from options...) and says when to use each
+  one and when to use its neighbour. It also gives the rules for every screen, five short
+  recipes and the helpers to use in place of local code. An app's `CLAUDE.md` can point agents
+  to `node_modules/@feral-auth/vue-components/USAGE.md`.
 
 ## [1.5.1] - 2026-12-13
 
