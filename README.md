@@ -561,7 +561,7 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
     @confirm="save().then(() => (open = false))"
   >
     <template #activator="{ props }"><fr-btn v-bind="props" label="Edit" /></template>
-    <fr-autocomplete v-model="plantId" :items="plants" label="Plant" />
+    <fr-autocomplete v-model="plantId" :options="plants" label="Plant" />
     <template #actions><fr-btn label="Reset" @click="reset" /></template>
   </fr-dialog>
   ```
@@ -827,7 +827,7 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   ```vue
   <fr-page title="Manage Plants">
     <template #actions><fr-btn label="Add" @click="add" /></template>
-    <fr-card padding="none"><fr-data-table :headers="headers" :items="plants" /></fr-card>
+    <fr-card padding="none"><fr-data-table :columns="columns" :items="plants" /></fr-card>
   </fr-page>
   ```
 
@@ -992,11 +992,11 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   follows it to the far end. It sets no defaults and holds nothing; `tag` passes through.
 
   ```vue
-  <div class="d-flex">
+  <fr-inline>
     <fr-btn label="Back" />
     <fr-spacer />
     <fr-btn color="primary" label="Save" />
-  </div>
+  </fr-inline>
   ```
 
 - **`FrSpinner`**: shows that something is loading: a spinning ring, `primary` unless `color`
@@ -1274,10 +1274,10 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 
   ```vue
   <fr-field-group label="Sowing time" description="24-hour clock">
-    <div class="d-flex ga-2">
-      <fr-select v-model="hour" :items="hours" class="fr-field-group--field" />
-      <fr-select v-model="minute" :items="minutes" class="fr-field-group--field" />
-    </div>
+    <fr-inline>
+      <fr-select v-model="hour" :options="hours" class="fr-field-group--field" />
+      <fr-select v-model="minute" :options="minutes" class="fr-field-group--field" />
+    </fr-inline>
   </fr-field-group>
   ```
 

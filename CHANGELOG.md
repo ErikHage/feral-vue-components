@@ -22,6 +22,13 @@ major version**. Changes users will see without the app changing anything are li
   recipes and the helpers to use in place of local code. An app's `CLAUDE.md` can point agents
   to `node_modules/@feral-auth/vue-components/USAGE.md`.
 
+### Fixed
+
+- **README examples use the current props.** The FrDialog and FrFieldGroup examples gave FrSelect
+  and FrAutocomplete `items`, where the prop is `options`, and the FrPage example gave
+  FrDataTable `headers`, where the prop is `columns`. The FrFieldGroup and FrSpacer examples lay
+  out their row with `FrInline` in place of a `div` with utility classes.
+
 ## [1.5.1] - 2026-12-13
 
 ### Fixed
