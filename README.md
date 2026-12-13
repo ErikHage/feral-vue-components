@@ -97,79 +97,94 @@ root carries a class named after it (`fr-card`, `fr-accordion-panel`...) to styl
 The wrapper's defaults are structural (how it looks, never how it behaves), and anything the
 caller passes wins.
 
-| Component                 | Wraps                               | Slots                                                          | Defaults                                                                    |
-| ------------------------- | ----------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `FrAccordion`             | `VExpansionPanels`                  | default, holding the panels                                    | `FrCard`'s look, fixed: flat, `rounded="lg"`                                |
-| `FrAccordionPanel`        | `VExpansionPanel`                   | `title`, default                                               | none: it takes its look from `FrAccordion`                                  |
-| `FrAlert`                 | `VAlert`                            | `title`, default, `action`                                     | tonal, `rounded="lg"`, fixed; standard height unless `size="small"`         |
-| `FrAutocomplete`          | `FrFieldGroup` + `VAutocomplete`    | `option`                                                       | as `FrTextField`; menu `<id>-menu`                                          |
-| `FrAvatar`                | `VAvatar`                           | default, in place of `image`, `icon` or `text`                 | a see-through circle; `square` rounds it `lg`                               |
-| `FrBackToTop`             | `FrFab`                             | none                                                           | an arrow up, bottom-end; shown past 400px                                   |
-| `FrBadge`                 | `VBadge`                            | default, what it sits on                                       | `color="danger"`; inline when it wraps nothing                              |
-| `FrBreadcrumbs`           | a `<nav>` + `VBreadcrumbs`          | none                                                           | compact, one line, chevrons, flush with the content                         |
-| `FrBtn`                   | `VBtn`                              | default, `icon`                                                | primary, filled, raised, `rounded="lg"`, fixed; text in action bars         |
-| `FrButtonGroup`           | `VBtnGroup`                         | default, the `FrBtn`s                                          | divided, `rounded="lg"`, as tall as a lone `FrBtn`; flat buttons            |
-| `FrCard`                  | `VCard`                             | `title`, `title-end`, `header-end`, default, `actions`...      | flat, `rounded="lg"`, padded 24px, fixed; text action buttons               |
-| `FrChartFrame`            | a `<div>`                           | default, the chart; `summary`                                  | full width at `height`; an image named by `label`                           |
-| `FrCheckbox`              | `VCheckbox`                         | `label`                                                        | compact, primary, fixed; a message takes space only when shown              |
-| `FrChip`                  | `VChip`                             | default, in place of `label`                                   | a tonal pill, standard size, neutral unless `color` is set; fixed           |
-| `FrChipGroup`             | `VChipGroup` + a `VChip` per option | `option`                                                       | small tonal filter chips; one always picked unless `clearable`              |
-| `FrCodeBlock`             | a `<pre>`                           | default, the code                                              | fixed-width, tinted, bordered, rounded; long lines wrap                     |
-| `FrCol`                   | `VCol`                              | default, the content                                           | shares the row equally unless given a span                                  |
-| `FrColorField`            | `FrFieldGroup` + `VTextField`       | none                                                           | as `FrTextField`; a swatch opening a hex picker                             |
-| `FrContainer`             | `VContainer`                        | default, the content                                           | fluid; `max-width` centres it; `fill-height`                                |
-| `FrDataTable`             | `VDataTable`                        | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; bold headings; 10 rows a page; a padded header bar |
-| `FrDateField`             | `FrTextField` + `VMenu`             | none                                                           | a calendar icon; a click on a day picks it and closes the calendar          |
-| `FrDateRangeField`        | `FrTextField` + `VMenu`             | none                                                           | a calendar icon; presets beside the calendar                                |
-| `FrDialog`                | `VDialog` + `VCard`                 | `activator`, default, `actions`                                | `size="medium"` (560px); primary action buttons                             |
-| `FrDiary`                 | built from Fr parts                 | `day`, `actions`, `empty`                                      | none                                                                        |
-| `FrDivider`               | `VDivider`                          | default, a label in the middle of the line                     | Vuetify's line, fixed; a small, quieter label                               |
-| `FrFab`                   | `VBtn`, fixed in a corner           | none                                                           | large, raised, `rounded="lg"`, primary; 24px from the corner                |
-| `FrFadeIn`                | `VFadeTransition`                   | default, what fades                                            | `appear`: it fades in on first render too                                   |
-| `FrFieldDefaultsProvider` | renders only its slot               | default, the fields it gives defaults                          | labels above; nested providers keep what they don't set                     |
-| `FrFieldGroup`            | a `<label>` + content               | `description`, default, the field(s)                           | `size="default"`                                                            |
-| `FrFileDropZone`          | `FrFieldGroup` + a file `<input>`   | default, the chosen files                                      | a dashed area, 160px tall; an upload icon                                   |
-| `FrFileField`             | `FrFieldGroup` + `VFileInput`       | none                                                           | as `FrTextField`; a paperclip icon; clearable                               |
-| `FrGrid`                  | a CSS grid `<div>`                  | default, each child a cell                                     | 240px columns, 12px gap, stretched                                          |
-| `FrForm`                  | `VForm`                             | default, the fields, given the form's state                    | none: it never submits the page                                             |
-| `FrIcon`                  | `VIcon`                             | none                                                           | sized by the text, in its colour; `label` names it                          |
-| `FrIconBtn`               | `FrBtn` with `icon`                 | none                                                           | text, neutral, small; `label` names it                                      |
-| `FrImage`                 | `VImg`                              | none                                                           | shown whole; fills its width, up to `width`                                 |
-| `FrLabelsProvider`        | renders only its slot               | default, the components it labels                              | English labels; nested providers merge                                      |
-| `FrList`                  | `VList`                             | default, the rows                                              | compact, fixed; `nav` rounds and insets the rows                            |
-| `FrListHeader`            | `VListSubheader`                    | default, the heading's text                                    | Vuetify's; a `<div>` unless `heading-level` makes it a heading              |
-| `FrListItem`              | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`              | compact; `detail` small and quieter; `highlighted` a primary edge           |
-| `FrMenu`                  | `VMenu` + `FrList`                  | `activator`, default, in place of the list of `items`          | `location="bottom-start"`; closes on a click inside unless `keep-open`      |
-| `FrOverlay`               | a fixed `<div>`                     | default, what it holds over the page                           | centred, `z-index: 2000`; clicks pass through                               |
-| `FrPage`                  | `FrContainer` + `FrPageTitle`       | `subtitle`, `actions`, default                                 | fluid; the title 24px above the content                                     |
-| `FrPageTitle`             | a `<div>` + an `<h1>`               | `subtitle`, `actions`                                          | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                     |
-| `FrProgressBar`           | `VProgressLinear`, or a `<div>`     | default, on a pill over the bar                                | primary, 4px, rounded unless `pinned`; fixed                                |
-| `FrProse`                 | a `<div>`                           | default, the markup, in place of `html`                        | 14px body text, document spacing; links primary                             |
-| `FrRow`                   | `VRow`                              | default, the columns                                           | columns 12px apart; `spacing="none"` puts them edge to edge                 |
-| `FrScrollArea`            | a `<div>`                           | default, what scrolls                                          | scrolls past `max-height` or `height`; a region when labelled               |
-| `FrSegmentedControl`      | `FrFieldGroup` + `VBtnToggle`       | `option`                                                       | bordered, divided, as tall as an `FrBtn`; picked filled primary             |
-| `FrSelect`                | `FrFieldGroup` + `VSelect`          | `option`, `selection`                                          | as `FrTextField`; menu `<id>-menu`                                          |
-| `FrSkeleton`              | `VSkeletonLoader`                   | none                                                           | a line of text; a status named Loading; fixed                               |
-| `FrSlider`                | `FrFieldGroup` + `VSlider`          | none                                                           | compact, primary, label above; fixed                                        |
-| `FrSnackbarQueue`         | `VSnackbarQueue`                    | `text`, `header`, `actions`, `item`, given the message         | `rounded="lg"`, `closable`                                                  |
-| `FrSpacer`                | `VSpacer`                           | none                                                           | none                                                                        |
-| `FrSurface`               | `VSheet`                            | default, the content                                           | `rounded="lg"`, 24px padding, 12px from the last surface; fixed             |
-| `FrStamp`                 | a `<span>`, over an `FrImage`       | default, the words                                             | danger, tilted 8deg, 72px words shrinking on a phone; fixed                 |
-| `FrSteps`                 | a list `<div>` of step buttons      | none                                                           | in a row, centred; 40px markers, done green, current primary; English words |
-| `FrSpinner`               | `VProgressCircular`                 | none                                                           | spinning, primary, 32px with a 4px ring; named Loading; fixed               |
-| `FrSidebar`               | a wrapping flex `<div>`             | `aside`, default, the main content                             | a 240px aside, 12px gap; wraps once the main content is under half the row  |
-| `FrSplitter`              | a three-track grid `<div>`          | `first`, `second`, the panes                                   | half each, from 10% to 90%; a 12px handle; fills what holds it              |
-| `FrStack`                 | a flex column `<div>`               | default, the children                                          | 12px gap, children stretched to its width                                   |
-| `FrTable`                 | `VTable` in a `<div>`               | `top`, `actions`, `head`, `row`, `loading`, `empty`, `pager-*` | compact; header kept in view under a `height`; bold headings; English pager |
-| `FrTabs`                  | `VTabs` in a `<div>`                | `option`, default, on the panel, given the selected `tab`      | folder tabs on a surface panel, the picked one in primary; 48px, small 36px |
-| `FrTile`                  | `VCard`                             | default, the content                                           | filled, padded 12px, `rounded="lg"`; brightens on hover only when it acts   |
-| `FrTileActions`           | a `<span>`                          | default, the buttons                                           | see-through until the tile is hovered or focused; text `FrBtn`s             |
-| `FrTextField`             | `FrFieldGroup` + `VTextField`       | `action`                                                       | solo, compact, rounded; label above, or inside                              |
-| `FrTextarea`              | `FrFieldGroup` + `VTextarea`        | none                                                           | as `FrTextField`; `rows="3"`                                                |
-| `FrToggleSwitch`          | `VSwitch`                           | `label`                                                        | compact, primary, inset; fixed                                              |
-| `FrTooltip`               | `VTooltip` + a `<span>`             | default, what it describes; `content`, in place of `text`      | on top; opens on hover and on focus inside it                               |
-| `FrTimeline`              | `VTimeline`                         | `item`, given the item and its index                           | all on one side, from the start; small dots, grey unless `color` says       |
-| `FrTree`                  | `VTreeview`                         | none                                                           | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`  |
+| Component                 | Wraps                                  | Slots                                                          | Defaults                                                                    |
+| ------------------------- | -------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `FrAccordion`             | `VExpansionPanels`                     | default, holding the panels                                    | `FrCard`'s look, fixed: flat, `rounded="lg"`                                |
+| `FrAccordionPanel`        | `VExpansionPanel`                      | `title`, default                                               | none: it takes its look from `FrAccordion`                                  |
+| `FrAlert`                 | `VAlert`                               | `title`, default, `action`                                     | tonal, `rounded="lg"`, fixed; standard height unless `size="small"`         |
+| `FrAppFrame`              | `VApp` + `VAppBar`                     | default, the view; `toolbar`                                   | `FrAppShell`'s bar; a theme menu only with `storage-prefix`                 |
+| `FrAppLogo`               | an `<svg>`                             | none                                                           | 18px; decorative, hidden from screen readers                                |
+| `FrAppNavigationDrawer`   | `VNavigationDrawer`                    | `footer`                                                       | the logo and name over the links; a 64px rail of icons                      |
+| `FrAppSettingsMenu`       | `VMenu` + a cog button                 | default, the rows                                              | stays open on a click inside                                                |
+| `FrAppShell`              | `VApp` + a drawer, a bar, a palette    | default, the view; `toolbar`, `settings`...                    | choices kept in localStorage; the command palette on Ctrl+K                 |
+| `FrAppUserMenu`           | `VMenu` + an `FrAvatar`                | default, the rows                                              | the user's initials; opens below, headed by the name                        |
+| `FrAutocomplete`          | `FrFieldGroup` + `VAutocomplete`       | `option`                                                       | as `FrTextField`; menu `<id>-menu`                                          |
+| `FrAvatar`                | `VAvatar`                              | default, in place of `image`, `icon` or `text`                 | a see-through circle; `square` rounds it `lg`                               |
+| `FrBackToTop`             | `FrFab`                                | none                                                           | an arrow up, bottom-end; shown past 400px                                   |
+| `FrBadge`                 | `VBadge`                               | default, what it sits on                                       | `color="danger"`; inline when it wraps nothing                              |
+| `FrBreadcrumbs`           | a `<nav>` + `VBreadcrumbs`             | none                                                           | compact, one line, chevrons, flush with the content                         |
+| `FrBtn`                   | `VBtn`                                 | default, `icon`                                                | primary, filled, raised, `rounded="lg"`, fixed; text in action bars         |
+| `FrButtonGroup`           | `VBtnGroup`                            | default, the `FrBtn`s                                          | divided, `rounded="lg"`, as tall as a lone `FrBtn`; flat buttons            |
+| `FrCard`                  | `VCard`                                | `title`, `title-end`, `header-end`, default, `actions`...      | flat, `rounded="lg"`, padded 24px, fixed; text action buttons               |
+| `FrChartFrame`            | a `<div>`                              | default, the chart; `summary`                                  | full width at `height`; an image named by `label`                           |
+| `FrCheckbox`              | `VCheckbox`                            | `label`                                                        | compact, primary, fixed; a message takes space only when shown              |
+| `FrCheckboxGroup`         | `FrFieldGroup` + an `FrCheckbox` each  | `append`                                                       | a row that wraps; `v-model` the ticked values                               |
+| `FrChip`                  | `VChip`                                | default, in place of `label`                                   | a tonal pill, standard size, neutral unless `color` is set; fixed           |
+| `FrChipGroup`             | `VChipGroup` + a `VChip` per option    | `option`                                                       | small tonal filter chips; one always picked unless `clearable`              |
+| `FrCodeBlock`             | a `<pre>`                              | default, the code                                              | fixed-width, tinted, bordered, rounded; long lines wrap                     |
+| `FrCol`                   | `VCol`                                 | default, the content                                           | shares the row equally unless given a span                                  |
+| `FrColorField`            | `FrFieldGroup` + `VTextField`          | none                                                           | as `FrTextField`; a swatch opening a hex picker                             |
+| `FrCommandPalette`        | `VDialog` + `VCard`                    | none                                                           | at the top of the page; every typed word must match                         |
+| `FrConfirmationDialog`    | `FrDialog`                             | `activator`, default, in place of `message`                    | `size="small"`; Cancel and a primary confirm; closes on confirm             |
+| `FrContainer`             | `VContainer`                           | default, the content                                           | fluid; `max-width` centres it; `fill-height`                                |
+| `FrCopyField`             | a `<span>` + an `FrIconBtn`            | none                                                           | the whole text; the button shown on hover                                   |
+| `FrDataTable`             | `VDataTable`                           | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; bold headings; 10 rows a page; a padded header bar |
+| `FrDateField`             | `FrTextField` + `VMenu`                | none                                                           | a calendar icon; a click on a day picks it and closes the calendar          |
+| `FrDateRangeField`        | `FrTextField` + `VMenu`                | none                                                           | a calendar icon; presets beside the calendar                                |
+| `FrDialog`                | `VDialog` + `VCard`                    | `activator`, default, `actions`                                | `size="medium"` (560px); primary action buttons                             |
+| `FrDiary`                 | built from Fr parts                    | `day`, `actions`, `empty`                                      | none                                                                        |
+| `FrDisplayScale`          | a `<div>`                              | default, what grows                                            | `size="large"`: body text from 1.1rem to 1.6rem                             |
+| `FrDivider`               | `VDivider`                             | default, a label in the middle of the line                     | Vuetify's line, fixed; a small, quieter label                               |
+| `FrFab`                   | `VBtn`, fixed in a corner              | none                                                           | large, raised, `rounded="lg"`, primary; 24px from the corner                |
+| `FrFadeIn`                | `VFadeTransition`                      | default, what fades                                            | `appear`: it fades in on first render too                                   |
+| `FrFieldDefaultsProvider` | renders only its slot                  | default, the fields it gives defaults                          | labels above; nested providers keep what they don't set                     |
+| `FrFieldGroup`            | a `<label>` + content                  | `description`, default, the field(s)                           | `size="default"`                                                            |
+| `FrFileDropZone`          | `FrFieldGroup` + a file `<input>`      | default, the chosen files                                      | a dashed area, 160px tall; an upload icon                                   |
+| `FrFileField`             | `FrFieldGroup` + `VFileInput`          | none                                                           | as `FrTextField`; a paperclip icon; clearable                               |
+| `FrGrid`                  | a CSS grid `<div>`                     | default, each child a cell                                     | 240px columns, 12px gap, stretched                                          |
+| `FrForm`                  | `VForm`                                | default, the fields, given the form's state                    | none: it never submits the page                                             |
+| `FrIcon`                  | `VIcon`                                | none                                                           | sized by the text, in its colour; `label` names it                          |
+| `FrIconBtn`               | `FrBtn` with `icon`                    | none                                                           | text, neutral, small; `label` names it                                      |
+| `FrImage`                 | `VImg`                                 | none                                                           | shown whole; fills its width, up to `width`                                 |
+| `FrImageGallery`          | `FrGrid` + `FrDialog`                  | none                                                           | square thumbnails, 160px or wider; a large dialog                           |
+| `FrInline`                | a flex row `<div>`                     | default, the children                                          | 12px gap, centred vertically                                                |
+| `FrLabelsProvider`        | renders only its slot                  | default, the components it labels                              | English labels; nested providers merge                                      |
+| `FrList`                  | `VList`                                | default, the rows                                              | compact, fixed; `nav` rounds and insets the rows                            |
+| `FrListHeader`            | `VListSubheader`                       | default, the heading's text                                    | Vuetify's; a `<div>` unless `heading-level` makes it a heading              |
+| `FrListItem`              | `VListItem`                            | `prepend`, `title`, `subtitle`, default, `append`              | compact; `detail` small and quieter; `highlighted` a primary edge           |
+| `FrMenu`                  | `VMenu` + `FrList`                     | `activator`, default, in place of the list of `items`          | `location="bottom-start"`; closes on a click inside unless `keep-open`      |
+| `FrOverlay`               | a fixed `<div>`                        | default, what it holds over the page                           | centred, `z-index: 2000`; clicks pass through                               |
+| `FrPage`                  | `FrContainer` + `FrPageTitle`          | `subtitle`, `actions`, default                                 | fluid; the title 24px above the content                                     |
+| `FrPageTitle`             | a `<div>` + an `<h1>`                  | `subtitle`, `actions`                                          | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                     |
+| `FrProgressBar`           | `VProgressLinear`, or a `<div>`        | default, on a pill over the bar                                | primary, 4px, rounded unless `pinned`; fixed                                |
+| `FrProse`                 | a `<div>`                              | default, the markup, in place of `html`                        | 14px body text, document spacing; links primary                             |
+| `FrRow`                   | `VRow`                                 | default, the columns                                           | columns 12px apart; `spacing="none"` puts them edge to edge                 |
+| `FrScrollArea`            | a `<div>`                              | default, what scrolls                                          | scrolls past `max-height` or `height`; a region when labelled               |
+| `FrSegmentedControl`      | `FrFieldGroup` + `VBtnToggle`          | `option`                                                       | bordered, divided, as tall as an `FrBtn`; picked filled primary             |
+| `FrSelect`                | `FrFieldGroup` + `VSelect`             | `option`, `selection`                                          | as `FrTextField`; menu `<id>-menu`                                          |
+| `FrSkeleton`              | `VSkeletonLoader`                      | none                                                           | a line of text; a status named Loading; fixed                               |
+| `FrSlider`                | `FrFieldGroup` + `VSlider`             | none                                                           | compact, primary, label above; fixed                                        |
+| `FrSnackbarQueue`         | `VSnackbarQueue`                       | `text`, `header`, `actions`, `item`, given the message         | `rounded="lg"`, `closable`                                                  |
+| `FrSpacer`                | `VSpacer`                              | none                                                           | none                                                                        |
+| `FrSurface`               | `VSheet`                               | default, the content                                           | `rounded="lg"`, 24px padding, 12px from the last surface; fixed             |
+| `FrStamp`                 | a `<span>`, over an `FrImage`          | default, the words                                             | danger, tilted 8deg, 72px words shrinking on a phone; fixed                 |
+| `FrSteps`                 | a list `<div>` of step buttons         | none                                                           | in a row, centred; 40px markers, done green, current primary; English words |
+| `FrSpinner`               | `VProgressCircular`                    | none                                                           | spinning, primary, 32px with a 4px ring; named Loading; fixed               |
+| `FrSidebar`               | a wrapping flex `<div>`                | `aside`, default, the main content                             | a 240px aside, 12px gap; wraps once the main content is under half the row  |
+| `FrSplitter`              | a three-track grid `<div>`             | `first`, `second`, the panes                                   | half each, from 10% to 90%; a 12px handle; fills what holds it              |
+| `FrStack`                 | a flex column `<div>`                  | default, the children                                          | 12px gap, children stretched to its width                                   |
+| `FrTable`                 | `VTable` in a `<div>`                  | `top`, `actions`, `head`, `row`, `loading`, `empty`, `pager-*` | compact; header kept in view under a `height`; bold headings; English pager |
+| `FrTabs`                  | `VTabs` in a `<div>`                   | `option`, default, on the panel, given the selected `tab`      | folder tabs on a surface panel, the picked one in primary; 48px, small 36px |
+| `FrText`                  | the variant's element, or `RouterLink` | default, the text                                              | `body1`; links primary and underlined                                       |
+| `FrTile`                  | `VCard`                                | default, the content                                           | filled, padded 12px, `rounded="lg"`; brightens on hover only when it acts   |
+| `FrTileActions`           | a `<span>`                             | default, the buttons                                           | see-through until the tile is hovered or focused; text `FrBtn`s             |
+| `FrTextField`             | `FrFieldGroup` + `VTextField`          | `action`                                                       | solo, compact, rounded; label above, or inside                              |
+| `FrTextarea`              | `FrFieldGroup` + `VTextarea`           | none                                                           | as `FrTextField`; `rows="3"`                                                |
+| `FrThemeMenu`             | `VMenu` + a button                     | none                                                           | the picked theme's icon; System follows the device                          |
+| `FrToggleSwitch`          | `VSwitch`                              | `label`                                                        | compact, primary, inset; fixed                                              |
+| `FrTooltip`               | `VTooltip` + a `<span>`                | default, what it describes; `content`, in place of `text`      | on top; opens on hover and on focus inside it                               |
+| `FrTimeline`              | `VTimeline`                            | `item`, given the item and its index                           | all on one side, from the start; small dots, grey unless `color` says       |
+| `FrTree`                  | `VTreeview`                            | none                                                           | `size` unset: standard rows; `activatable`, `mandatory`, `color="primary"`  |
 
 Use them by name, or everywhere once `FeralComponents` is installed:
 
@@ -251,6 +266,48 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
     <router-view />
   </fr-app-frame>
   ```
+
+- **`FrAppLogo`**: the Feral logo, a rooster drawn in one filled path, `size` pixels square (18
+  unless set), black on a light theme and white on a dark one. It is decorative and hidden from
+  screen readers, since it sits beside the app's name or in a button that names itself.
+  `FrAppShell`'s drawer and `FrAppFrame`'s bar show it already.
+
+- **`FrAppNavigationDrawer`**: the app's main navigation. `FrAppShell` holds one already: use it
+  alone only in a frame of your own. The logo, `title` and `subtitle` sit over the links of
+  `sections`, each a group under a `label` that collapses it (`collapsed-sections` lists the
+  collapsed labels). An item is `{ value, title, subtitle?, icon?, to?, href? }`: `to` routes,
+  `href` opens a new tab, and an item with neither reports its `value` through
+  `update:active-view`. `active-view` marks the current item. On a wide screen the drawer is
+  always there and collapses to a 64px rail of icons (`v-model:rail`, unless `collapsible` is
+  off). With `mobile` it slides over the page while `open` (`v-model:open`), and closes on a pick,
+  on Escape or on a click outside it. The `footer` slot sits at its foot, told whether it is a
+  rail.
+
+- **`FrAppSettingsMenu`**: a cog button that opens a menu of the default slot's rows, usually
+  `FrListItem`s. It stays open on a click inside, so a row can open a dialog or toggle a setting
+  in place. `FrAppShell` shows one when its `settings` slot is given: use it alone only in a
+  toolbar of your own.
+
+- **`FrAppShell`**: the frame of a signed-in app. It renders its own `v-app`, so it goes at the
+  root of the app (`FrAppFrame` frames the pages before sign-in). It holds an
+  `FrAppNavigationDrawer` of `sections` under `title` and `subtitle`, a toolbar with the theme
+  menu, the default slot as the view, an optional `footer` (after the content, or at the foot of
+  the window with `pinned-footer`), the app's toasts (`useToast`) and an `FrCommandPalette` on
+  Ctrl+K. The palette searches the links, the app's `commands` (a pick is reported through
+  `command`) and the `search-sources`. `active-view` (`v-model:active-view`) is the `value` of the
+  view shown, and a link without `to` or `href` sets it. The window is titled after the view
+  (`view-title` in place of its link's title), and the view takes focus at its h1 when it
+  changes. Given `search` (`v-model:search`), the toolbar holds a search box for the view to
+  filter by, and `/` focuses it; left out, the toolbar has a button that opens the palette. The
+  drawer's rail, its collapsed sections, the theme and the `/` shortcut are kept in localStorage
+  under `storage-prefix`. `rail-locked` keeps the drawer a rail, `fixed-drawer` never makes it one,
+  and `default-rail` starts it as one. Its other slots: `toolbar-start`, `toolbar-center`,
+  `toolbar-actions` (before the theme menu), `toolbar` (at the end), `settings` (the rows of an
+  `FrAppSettingsMenu`, shown only when given) and `drawer-footer`.
+
+- **`FrAppUserMenu`**: the signed-in user as an avatar of their initials, for the toolbar (in
+  `FrAppShell`'s `toolbar` slot). It opens below, headed by `name` and `detail` (such as their
+  role), over the default slot's rows, usually `FrListItem`s: Profile, Sign out.
 
 - **`FrAutocomplete`**: a field that narrows its `options` as you type, with its label above
   it as `FrTextField`'s, and the same label, `required`, `rules`, `error`, `invalid`, `hint`,
@@ -336,6 +393,15 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   `disabled` and `readonly` work as on VCheckbox. Its look is fixed: a caller's `density` or
   `color` is ignored.
 
+- **`FrCheckboxGroup`**: a labelled row of `FrCheckbox`es, one per option, wrapping when they don't
+  fit. `v-model` is the array of the ticked options' values. `options` are plain values, each its
+  own label, or objects whose label and value are read from `option-label` and `option-value`
+  (`label` and `value` unless set). `label`, `description`, `required` (an asterisk only: it
+  checks nothing), `label-icon` and `label-icon-color` are `FrFieldGroup`'s. `id-prefix` gives
+  each checkbox an id of the prefix and its option's value. `empty-text` shows when there are no
+  options, and `disabled` disables every checkbox. The `append` slot sits after the checkboxes in
+  the same row, such as a Select all link.
+
 - **`FrChip`**: a small, tinted label. `label` is its text, or the default slot in its place.
   `color` is a tone (`primary`, `success`, `info`, `warning`, `danger`, `neutral`) or a hue (`red`
   ... `grey`); none is neutral. `variant` is `tonal` (the default), `filled` or `text`, and `size`
@@ -381,6 +447,25 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   ```vue
   <fr-code-block>npm install @feral-auth/vue-components</fr-code-block>
   ```
+
+- **`FrCommandPalette`**: a search in a dialog at the top of the page, over `items` (each
+  `{ value, title, description?, icon?, section? }`, grouped by `section`) and `sources`, which
+  give results as the user types, such as a server's records. Every typed word must match an
+  item's title, description or section. Up and Down move the highlight, Enter picks it and Escape
+  closes. A pick is reported through `select` and closes the palette (`v-model:open`), and focus
+  goes back to what opened it. A source is `{ section, suggest?, search?, select? }`: `suggest`
+  gives what shows while nothing is typed, `search` what matches the words, and `select` handles
+  a pick of one of its results. `FrAppShell` has one on Ctrl+K already.
+
+- **`FrCopyField`**: `text` and a small button that copies it. The button shows on hover on a
+  device that can hover, and always on a touch screen. `truncate` shortens the text to its first
+  `start-length` (6) and last `end-length` (4) characters, and `tooltip` then shows the whole text
+  on hover. A screen reader hears the whole text, and hears whether the copy worked.
+
+- **`FrContainer`**: holds a page's content, full width unless `:fluid="false"` stops it at
+  Vuetify's width for the screen (1000px from 1145px). `max-width` (pixels or any CSS length)
+  centres the content at no wider than that, such as a form. `fill-height` makes it at least as
+  tall as the window below the app bar, its content centred down it. `FrPage` holds one already.
 
 - **`FrDataTable`**: a sortable table of `items` in pages, laid out by its `columns`, each
   `{ key, label, sortable?, width?, align? }` (`sortable` is true unless false; `align` is
@@ -478,6 +563,16 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
     <template #actions><fr-btn label="Reset" @click="reset" /></template>
   </fr-dialog>
   ```
+
+- **`FrConfirmationDialog`**: an `FrDialog` (`size="small"` unless set) that asks one question:
+  `title`, an optional `subtitle`, `message` (or the default slot), a Cancel button
+  (`cancel-text`) and a confirm button (`confirm-text`, and `confirm-color`: `danger` for a
+  delete). It emits `confirm`, or `cancel` when the user closes it any other way: Cancel, the
+  close button, Esc or a click outside. It closes on confirm unless `auto-close` is off: then
+  close it yourself (`v-model`) once the work is done, with `confirm-loading` on meanwhile, which
+  also keeps it open. `confirm-disabled` disables the confirm button. The `activator` slot opens
+  it, as `FrDialog`'s does. Given an `id`, its buttons are `<id>-close`, `<id>-cancel` and
+  `<id>-confirm`.
 
 - **`FrDivider`**: a thin line between sections, across, or upright with `vertical`. Its default
   slot is a label set in the middle of the line in small, quieter text
@@ -1006,6 +1101,11 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   `auto-grow`. Class and style go on the labelled group; other attributes, such as `counter`, go
   on to VTextarea.
 
+- **`FrThemeMenu`**: a button showing the picked theme's icon, opening a menu of the app's themes
+  and System. It only reports the pick through `v-model` (a theme's id, or `system` to follow the
+  device): the app applies it. `FrAppShell` and `FrAppFrame` have one already: use it alone only
+  in a frame of your own.
+
 - **`FrDisplayScale`**: shows everything in its default slot larger, for a screen read from
   across a room, such as a wallboard. The text, from `FrText`'s variants to Vuetify's type
   classes and card titles, the icons and progress bars grow with the window's width, from 1.1rem up to 1.6rem for
@@ -1370,6 +1470,25 @@ is that day wherever the viewer is. A missing value (`null`, `undefined` or `''`
 | `formatAge(days)`                     | 12d, 5mo, 2y 3mo                                          |
 | `truncateMiddle(value, head?, tail?)` | 0x12ab…9f3e: the first 6 and last 4 characters by default |
 | `formatJson(text)`                    | JSON indented by two spaces, or the text as it was        |
+
+### Toasts
+
+`useToast()` puts short messages, such as Saved, on the app's one queue of toasts. `FrAppShell`
+and `FrAppFrame` show them. Without a frame, put one `FrSnackbarQueue` with no `v-model` at the
+root of the app to show them.
+
+- `show(text, options?)` shows `text`. `options` are `color` (a tone or any Vuetify colour),
+  `timeout` (in milliseconds; -1 keeps the toast until it is dismissed) and `action`
+  (`{ label, onClick }`, a button such as Undo, which also keeps the toast until it is dismissed).
+- `success`, `info`, `warning` and `danger` take `text` and the same options except `color`,
+  and set the colour.
+- `clear()` dismisses the toast that shows and drops those waiting.
+
+```ts
+const toast = useToast();
+toast.success('Planting saved');
+toast.show('Bed deleted', { action: { label: 'Undo', onClick: restore } });
+```
 
 ### The screen
 

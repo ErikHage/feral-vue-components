@@ -8,6 +8,15 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Added
+
+- **The README now covers every component.** FrAppShell, FrAppNavigationDrawer, FrAppUserMenu,
+  FrAppSettingsMenu, FrAppLogo, FrThemeMenu, FrCommandPalette, FrCopyField, FrCheckboxGroup,
+  FrConfirmationDialog and FrContainer each have an entry, and the table at the top of
+  "Components" lists all of them. A new "Toasts" section under "Helpers" describes `useToast`.
+
 ## [1.5.1] - 2026-12-13
 
 ### Fixed
