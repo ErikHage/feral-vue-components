@@ -191,6 +191,16 @@ describe('FrCard', () => {
     ).toBe('DIV');
   });
 
+  it('lets the title and subtitle wrap with wrap-title, and not by default', () => {
+    const plain = mountWithVuetify(FrCard, { props: { title: 'Plants' } });
+    const wrapping = mountWithVuetify(FrCard, {
+      props: { title: 'Cherokee Purple', subtitle: 'Heirloom tomato', wrapTitle: true },
+    });
+
+    expect(cardOf(plain).classes()).not.toContain('fr-card--wrap-title');
+    expect(cardOf(wrapping).classes()).toContain('fr-card--wrap-title');
+  });
+
   it('shrinks the title with title-size small', () => {
     const title = mountWithVuetify(FrCard, {
       props: { title: 'Section', titleSize: 'small' },

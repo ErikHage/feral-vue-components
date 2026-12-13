@@ -72,7 +72,7 @@ function load() {
     <fr-btn label="One more" variant="text" @click="unread++" />
     <fr-btn label="Read all (0 hides it)" variant="text" @click="unread = 0" />
   </div>
-  <h3 class="text-body-large mb-2">full-width, align start, field-height</h3>
+  <h3 class="text-body-large mb-2">full-width, align start, wrap, field-height</h3>
   <div style="max-width: 320px" class="mb-4">
     <fr-btn id="btn-full" full-width label="Full width" />
     <fr-btn
@@ -83,6 +83,22 @@ function load() {
       variant="tonal"
       icon="mdi-sprout"
       label="A long choice that lines up at the start and ends in an ellipsis"
+    />
+    <fr-btn
+      id="btn-start-wrap"
+      class="mt-2"
+      full-width
+      align="start"
+      wrap
+      variant="tonal"
+      icon="mdi-sprout"
+      label="With wrap, a long choice wraps onto more lines and the button grows taller"
+    />
+    <fr-btn
+      id="btn-wrap"
+      class="mt-2"
+      wrap
+      label="With wrap, centred text wraps too, as in a narrow table cell"
     />
   </div>
   <div class="d-flex align-start ga-4">

@@ -83,6 +83,28 @@ const starred = ref(false);
   <fr-card id="card-accent-hue" title="Ticket 4022" accent="amber" bordered>
     Cards stacked one after another are 12px apart.
   </fr-card>
+  <h3 class="text-body-large mt-6 mb-2">wrap-title</h3>
+  <fr-grid :min-item-width="220" class="mb-6">
+    <fr-card
+      id="card-truncated"
+      title="Cherokee Purple heirloom tomato, bed 4"
+      subtitle="Sown March 14, transplanted April 20, first harvest July"
+      bordered
+      style="max-width: 260px"
+    >
+      By default the title and subtitle end in an ellipsis.
+    </fr-card>
+    <fr-card
+      id="card-wrap-title"
+      title="Cherokee Purple heirloom tomato, bed 4"
+      subtitle="Sown March 14, transplanted April 20, first harvest July"
+      wrap-title
+      bordered
+      style="max-width: 260px"
+    >
+      With wrap-title they wrap onto more lines.
+    </fr-card>
+  </fr-grid>
   <h3 class="text-body-large mt-6 mb-2">fill, and sticky</h3>
   <fr-grid :min-item-width="220" class="mb-6">
     <fr-card id="card-fill" title="Held at 160px" fill bordered style="height: 160px">

@@ -178,6 +178,29 @@ describe('FrBtn', () => {
     );
   });
 
+  it('wraps long text with wrap, at any alignment, and never ends it in an ellipsis', () => {
+    const centred = mountWithVuetify(FrBtn, { props: { label: 'Cherokee Purple', wrap: true } });
+    const start = mountWithVuetify(FrBtn, {
+      props: { label: 'Cherokee Purple', wrap: true, align: 'start' },
+    });
+
+    expect(centred.classes()).toContain('fr-btn--wrap');
+    expect(start.classes()).toEqual(expect.arrayContaining(['fr-btn--wrap', 'fr-btn--start']));
+    expect(start.find('.fr-btn__label').classes()).not.toContain('text-truncate');
+    expect(start.find('.fr-btn__label').text()).toBe('Cherokee Purple');
+  });
+
+  it('does not wrap by default, nor an icon button, which has no text', () => {
+    const plain = mountWithVuetify(FrBtn, { props: { label: 'Go' } });
+    const icon = mountWithVuetify(FrBtn, {
+      props: { icon: 'mdi-plus', wrap: true },
+      attrs: { 'aria-label': 'Add' },
+    });
+
+    expect(plain.classes()).not.toContain('fr-btn--wrap');
+    expect(icon.classes()).not.toContain('fr-btn--wrap');
+  });
+
   it('sits under a blank line as tall as a field label with field-height', () => {
     const wrapper = mountWithVuetify(FrBtn, {
       props: { label: 'Search', fieldHeight: true },

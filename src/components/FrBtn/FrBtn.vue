@@ -71,6 +71,11 @@ const props = defineProps({
     default: 'center',
     validator: (value: string) => ['center', 'start'].includes(value),
   },
+  /**
+   * Lets long text wrap onto more lines, the button growing taller, rather than run past the
+   * button or, with align start, end in an ellipsis; such as a name in a narrow table cell
+   */
+  wrap: { type: Boolean, default: false },
   /** A count, or true for a dot, on the button's corner; 0, null or '' show none */
   badge: { type: [Boolean, Number, String], default: undefined },
   /** Counts above this show as max+, such as 99+ */
@@ -179,6 +184,7 @@ onMounted(() => {
         :class="{
           'fr-btn--start': props.align === 'start',
           'fr-btn--field-height': props.fieldHeight,
+          'fr-btn--wrap': props.wrap && !iconOnly,
         }"
         :color="vuetifyColor(props.color)"
         :variant="vuetifyVariant"
@@ -197,7 +203,11 @@ onMounted(() => {
       >
         <template v-if="!iconOnly" #default>
           <!-- Text straight in VBtn's flex content can't end in an ellipsis: a span can -->
-          <span v-if="props.align === 'start'" class="fr-btn__label text-truncate">
+          <span
+            v-if="props.align === 'start'"
+            class="fr-btn__label"
+            :class="{ 'text-truncate': !props.wrap }"
+          >
             <slot>{{ props.label }}</slot>
           </span>
           <slot v-else>{{ props.label }}</slot>
@@ -250,5 +260,31 @@ onMounted(() => {
   flex: 1 1 auto;
   min-width: 0;
   justify-content: flex-start;
+}
+
+/*
+  Wrapping: the button grows from its usual height, with 6px above and below the lines, and a
+  word too long for the button breaks. In Vuetify's components layer, after VBtn's own height, so
+  a caller's utility classes still win
+*/
+@layer vuetify-components {
+  .v-btn.fr-btn--wrap {
+    height: auto;
+    min-height: var(--v-btn-height);
+    padding-block: 6px;
+  }
+
+  .v-btn.fr-btn--wrap .v-btn__content {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .v-btn.fr-btn--wrap.fr-btn--start .v-btn__content {
+    flex: 1 1 auto;
+    text-align: start;
+  }
 }
 </style>

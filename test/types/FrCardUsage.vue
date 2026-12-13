@@ -33,6 +33,7 @@ import { FrCard } from '../../src';
     <template #actions-start>Delete</template>
   </fr-card>
   <fr-card width="20rem" sticky />
+  <fr-card title="Cherokee Purple" wrap-title />
 
   <!-- @vue-expect-error padding is none, small, medium or large -->
   <fr-card padding="huge" />
@@ -40,6 +41,8 @@ import { FrCard } from '../../src';
   <fr-card title="Harvest" :heading-level="1" />
   <!-- @vue-expect-error title-size is small or unset -->
   <fr-card title="Harvest" title-size="large" />
+  <!-- @vue-expect-error wrap-title is a switch -->
+  <fr-card title="Harvest" wrap-title="yes" />
   <!-- @vue-expect-error raised is a switch, not a depth -->
   <fr-card :raised="8" />
 </template>

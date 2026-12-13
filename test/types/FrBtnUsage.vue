@@ -38,11 +38,14 @@ const variant: FrBtnVariant = 'tonal';
   </fr-btn>
   <fr-btn aria-label="Sprout"><template #icon>🌱</template></fr-btn>
   <fr-btn :badge="true" label="Inbox" />
+  <fr-btn label="Cherokee Purple" align="start" wrap />
 
   <!-- @vue-expect-error error is Vuetify's name: a button is danger -->
   <fr-btn color="error" />
   <!-- @vue-expect-error outlined is not a button variant -->
   <fr-btn variant="outlined" />
+  <!-- @vue-expect-error wrap is a switch -->
+  <fr-btn label="Go" wrap="normal" />
   <!-- @vue-expect-error icon-position is start or end -->
   <fr-btn icon-position="left" />
 </template>

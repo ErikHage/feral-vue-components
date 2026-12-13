@@ -45,6 +45,11 @@ const props = defineProps({
     default: 'medium',
     validator: (value: string) => ['none', 'x-small', 'small', 'medium', 'large'].includes(value),
   },
+  /**
+   * Lets a long title and subtitle wrap onto more lines rather than end in an ellipsis, such as a
+   * long title on a phone
+   */
+  wrapTitle: { type: Boolean, default: false },
   /** A thin border */
   bordered: { type: Boolean, default: false },
   /** A shadow, lifting the card off the page, such as a dialog's */
@@ -176,6 +181,7 @@ function pressable() {
         'fr-card--accented': accentColor,
         'fr-card--fill': props.fill,
         'fr-card--sticky': props.sticky !== false,
+        'fr-card--wrap-title': props.wrapTitle,
       },
     ]"
     :variant="vuetifyVariant"
@@ -237,6 +243,17 @@ function pressable() {
 @layer vuetify-components {
   .fr-card > .v-card-item .v-card-title {
     margin: 0;
+  }
+}
+
+/*
+  wrap-title: the header's title and subtitle wrap rather than end in an ellipsis, and a word too
+  long for the card breaks. In Vuetify's components layer, so a caller's utility classes still win
+*/
+@layer vuetify-components {
+  .fr-card--wrap-title > .v-card-item :is(.v-card-title, .v-card-subtitle) {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

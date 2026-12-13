@@ -20,6 +20,11 @@ major version**. Changes users will see without the app changing anything are li
 - **A subtitle on FrPageTitle and FrPage**: a `subtitle` prop or slot shows one quieter line
   under the title, such as a plant's category. The actions sit beside the title and the
   subtitle. On a phone, FrPage insets the subtitle with the title, in line with the cards below.
+- **FrBtn `wrap`** lets long text wrap onto more lines, and the button grows taller. It works
+  with `align="start"`, where the text otherwise ends in an ellipsis, and with centred text.
+- **FrCard `wrap-title`** lets a long title and subtitle wrap onto more lines rather than end in
+  an ellipsis. An app no longer needs scoped CSS on Vuetify's `.v-btn__content` or
+  `.v-card-title` for either.
 
 ### Fixed
 

@@ -206,6 +206,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   stripe down its start edge in a tone or a hue. `fill` stretches its content to its height,
   scrolling within it when the card is held to one; `width` holds it at a width, narrower when there
   is less room; `sticky` (or a number of pixels from the top) keeps it in view as the page scrolls.
+  The title and subtitle end in an ellipsis; `wrap-title` lets them wrap onto more lines instead,
+  such as a long title on a phone.
   Cards one after another are 12px apart, except in a flex container, `FrStack`, `FrInline` or
   `FrGrid`, which space their own children. Its look is fixed: a caller's `rounded` or `elevation`
   is ignored.
@@ -305,7 +307,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   `x-small`, `small` or `large`. `icon` sits before the label, or after it with
   `icon-position="end"`; an icon with no label makes an icon button, which needs an `aria-label`
   (it warns while developing). `full-width` fills its row; `align="start"` lines its content up at
-  the start and ends long text in an ellipsis; `field-height` makes it exactly as tall as a
+  the start and ends long text in an ellipsis; `wrap` lets long text wrap onto more lines instead,
+  at either alignment, the button growing taller; `field-height` makes it exactly as tall as a
   labelled field beside it. `badge` puts a count (or, `true`, a dot) on its corner through
   `FrBadge`, with `badge-max`, `badge-color` (`danger` by default) and `badge-label`. `loading`,
   `disabled`, `href`, `target`, `to` and `type` do what they say; `type` is bound only when set, so
