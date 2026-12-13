@@ -8,6 +8,14 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **FrSelect and FrAutocomplete: the combobox's `aria-controls` now names its menu,
+  `<id>-menu`.** Before, it named `menu-v-<n>`, the id Vuetify makes for its own menu. No element
+  has that id, so a test or a screen reader that followed `aria-controls` found nothing.
+
 ## [1.4.0] - 2026-12-12
 
 ### Added

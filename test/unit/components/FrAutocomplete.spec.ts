@@ -126,6 +126,19 @@ describe('FrAutocomplete', () => {
     expect(list?.getAttribute('aria-label')).toBe('Plant');
   });
 
+  it.each([false, true])(
+    'with allowCustom %s, points the combobox at its menu through aria-controls',
+    async (allowCustom) => {
+      const wrapper = mountField({ label: 'Plant', id: 'plant', allowCustom });
+
+      await open(wrapper);
+      const menuId = input(wrapper).attributes('aria-controls');
+
+      expect(menuId).toBe('plant-menu');
+      expect(document.getElementById(menuId!)?.querySelector('.v-list')).not.toBeNull();
+    },
+  );
+
   it.each([
     [{ placeholder: 'Type a plant' }, 'Type a plant'],
     [{}, 'Options'],

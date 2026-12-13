@@ -96,7 +96,8 @@ defineExpose({
   The label, description and required mark go above the field through FrFieldGroup, and the
   menu's list is labelled by that label too: Vuetify points it at <id>-label, which is the
   group's label, or Vuetify's own when the label is inside. The caller's class and style land on the group; its other attributes go on to
-  VSelect, before the look, so the look always wins. The menu is <id>-menu
+  VSelect, before the look, so the look always wins. The menu is <id>-menu, and the combobox's
+  aria-controls names it: Vuetify's own points at menu-<uid>, an id no element has
 -->
 <template>
   <fr-field-group v-bind="groupAttrs" class="fr-select">
@@ -125,6 +126,7 @@ defineExpose({
       :error="invalid"
       :rules="[...requiredRules(required), ...rules]"
       :menu-props="{ id: `${fieldId}-menu` }"
+      :aria-controls="`${fieldId}-menu`"
       :list-props="listProps"
       :no-data-text="emptyText"
       hide-details="auto"

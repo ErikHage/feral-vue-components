@@ -91,6 +91,16 @@ describe('FrSelect', () => {
     expect(list?.getAttribute('aria-label')).toBe('Plant');
   });
 
+  it('points the combobox at its menu through aria-controls', async () => {
+    const wrapper = mountSelect({ label: 'Plant', id: 'plant' });
+
+    await open(wrapper);
+    const menuId = input(wrapper).attributes('aria-controls');
+
+    expect(menuId).toBe('plant-menu');
+    expect(document.getElementById(menuId!)?.querySelector('.v-list')).not.toBeNull();
+  });
+
   it.each([
     [{ placeholder: 'Pick one' }, 'Pick one'],
     [{}, 'Options'],
