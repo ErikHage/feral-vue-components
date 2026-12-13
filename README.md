@@ -141,8 +141,8 @@ caller passes wins.
 | `FrListItem`              | `VListItem`                         | `prepend`, `title`, `subtitle`, default, `append`              | compact; `detail` small and quieter; `highlighted` a primary edge           |
 | `FrMenu`                  | `VMenu` + `FrList`                  | `activator`, default, in place of the list of `items`          | `location="bottom-start"`; closes on a click inside unless `keep-open`      |
 | `FrOverlay`               | a fixed `<div>`                     | default, what it holds over the page                           | centred, `z-index: 2000`; clicks pass through                               |
-| `FrPage`                  | `FrContainer` + `FrPageTitle`       | `actions`, default                                             | fluid; the title 24px above the content                                     |
-| `FrPageTitle`             | a `<div>` + an `<h1>`               | `actions`                                                      | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                     |
+| `FrPage`                  | `FrContainer` + `FrPageTitle`       | `subtitle`, `actions`, default                                 | fluid; the title 24px above the content                                     |
+| `FrPageTitle`             | a `<div>` + an `<h1>`               | `subtitle`, `actions`                                          | bold, `clamp(1.25rem, 2vw, 2rem)`, actions on the right                     |
 | `FrProgressBar`           | `VProgressLinear`, or a `<div>`     | default, on a pill over the bar                                | primary, 4px, rounded unless `pinned`; fixed                                |
 | `FrProse`                 | a `<div>`                           | default, the markup, in place of `html`                        | 14px body text, document spacing; links primary                             |
 | `FrRow`                   | `VRow`                              | default, the columns                                           | columns 12px apart; `spacing="none"` puts them edge to edge                 |
@@ -713,10 +713,13 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 - **`FrPageTitle`**: a page's title, bold and scaled with the window (`clamp(1.25rem, 2vw, 2rem)`),
   never too small on a phone or too big on a wide screen. It is an `h1` unless `tag` says
   otherwise, with its margin reset. The `actions` slot sits on the right, and wraps below the title
-  when there isn't room. `FrPage` puts one at the top of a page for you.
+  when there isn't room. A `subtitle` (prop or slot) shows as one quieter line under the title,
+  such as a plant's category; the actions sit beside the title and subtitle together. `FrPage`
+  puts one at the top of a page for you.
 
 - **`FrPage`**: a whole page: a fluid `FrContainer`, then an `FrPageTitle` given a `title` (with the
-  `actions` slot beside it), then the default slot across the full width, 24px below the title.
+  `actions` slot beside it, and its `subtitle` prop or slot under it), then the default slot
+  across the full width, 24px below the title.
   FrContainer's props (`max-width`, `:fluid="false"`, `fill-height`) go to the container. On a phone (below
   600px) neither the page nor `FrAppShell` leaves space at the sides: cards run to the edges of
   the window, and the title is inset 24px, in line with their content. Keep text in cards there.

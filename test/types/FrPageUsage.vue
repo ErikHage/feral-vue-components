@@ -7,7 +7,8 @@ import { FrPage } from '../../src';
 </script>
 
 <template>
-  <fr-page title="Manage Plants" :max-width="1200">
+  <fr-page title="Manage Plants" subtitle="Herbs" :max-width="1200">
+    <template #subtitle>Herb / Mint</template>
     <template #actions>Add</template>
     Content
   </fr-page>
@@ -16,4 +17,6 @@ import { FrPage } from '../../src';
   <fr-page :fluid="'yes'" />
   <!-- @vue-expect-error title is a string -->
   <fr-page :title="3" />
+  <!-- @vue-expect-error subtitle is a string -->
+  <fr-page title="Plants" :subtitle="3" />
 </template>

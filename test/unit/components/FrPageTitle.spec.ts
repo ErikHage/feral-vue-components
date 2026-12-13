@@ -30,6 +30,40 @@ describe('FrPageTitle', () => {
     expect(wrapper.find('h1').exists()).toBe(false);
   });
 
+  it('shows no subtitle without one, the title alone in the row', () => {
+    const wrapper = mountWithVuetify(FrPageTitle, { props: { title: 'Plants' } });
+
+    expect(wrapper.find('.fr-page-title__subtitle').exists()).toBe(false);
+    expect(wrapper.find('.fr-page-title__heading').exists()).toBe(false);
+    expect(wrapper.element.firstElementChild?.tagName).toBe('H1');
+  });
+
+  it('stacks the subtitle under the title, quieter, with the actions beside both', () => {
+    const wrapper = mountWithVuetify(FrPageTitle, {
+      props: { title: 'Tomato', subtitle: 'Vegetable / Nightshade' },
+      slots: { actions: () => h(FrBtn, { class: 'edit' }, () => 'Edit') },
+    });
+    const heading = wrapper.find('.fr-page-title > .fr-page-title__heading');
+    const subtitle = heading.find('h1 + p.fr-page-title__subtitle');
+
+    expect(heading.find('h1.fr-page-title__title').text()).toBe('Tomato');
+    expect(subtitle.text()).toBe('Vegetable / Nightshade');
+    expect(subtitle.classes()).toEqual(
+      expect.arrayContaining(['text-body-medium', 'text-medium-emphasis']),
+    );
+    expect(heading.element.nextElementSibling?.classList).toContain('fr-page-title__actions');
+  });
+
+  it('takes the subtitle from its slot over the prop', () => {
+    const wrapper = mountWithVuetify(FrPageTitle, {
+      props: { title: 'Tomato', subtitle: 'Prop' },
+      slots: { subtitle: () => h('a', { href: '#/plants' }, 'Vegetable') },
+    });
+
+    expect(wrapper.find('.fr-page-title__subtitle a').text()).toBe('Vegetable');
+    expect(wrapper.find('.fr-page-title__subtitle').text()).toBe('Vegetable');
+  });
+
   it('puts the actions on the right, wrapping, and only when given', () => {
     const bare = mountWithVuetify(FrPageTitle, { props: { title: 'Plants' } });
     expect(bare.find('.fr-page-title__actions').exists()).toBe(false);

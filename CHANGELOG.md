@@ -17,6 +17,9 @@ major version**. Changes users will see without the app changing anything are li
   YYYY-MM-DD day, or `null`. It takes `min`, `max`, `clearable`, `hint` and the other props of
   `FrDateRangeField` except `presets`, and `label-position="inside"` too. Given an `id`, the
   calendar is `<id>-menu` and its days `<id>-day-<YYYY-MM-DD>`, as in `FrDateRangeField`.
+- **A subtitle on FrPageTitle and FrPage**: a `subtitle` prop or slot shows one quieter line
+  under the title, such as a plant's category. The actions sit beside the title and the
+  subtitle. On a phone, FrPage insets the subtitle with the title, in line with the cards below.
 
 ### Fixed
 

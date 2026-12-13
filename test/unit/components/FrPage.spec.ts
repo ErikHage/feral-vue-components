@@ -44,6 +44,26 @@ describe('FrPage', () => {
     expect(children[1]?.classList).toContain('body');
   });
 
+  it('passes the subtitle, as a prop or a slot, on to the title', () => {
+    const prop = mountWithVuetify(FrPage, { props: { title: 'Tomato', subtitle: 'Vegetable' } });
+    const slot = mountWithVuetify(FrPage, {
+      props: { title: 'Tomato' },
+      slots: { subtitle: () => h('span', { class: 'kind' }, 'Herb') },
+    });
+
+    expect(prop.find('.fr-page-title .fr-page-title__subtitle').text()).toBe('Vegetable');
+    expect(slot.find('.fr-page-title__subtitle .kind').text()).toBe('Herb');
+  });
+
+  it('shows no subtitle without a title', () => {
+    const wrapper = mountWithVuetify(FrPage, {
+      props: { subtitle: 'Vegetable' },
+      slots: { subtitle: () => 'Herb' },
+    });
+
+    expect(wrapper.find('.fr-page-title__subtitle').exists()).toBe(false);
+  });
+
   it('shows no title without one, nor an actions area without the slot', () => {
     expect(mountWithVuetify(FrPage).find('.fr-page-title').exists()).toBe(false);
     expect(
