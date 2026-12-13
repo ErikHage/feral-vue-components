@@ -84,6 +84,7 @@ import { FrText } from './components/FrText';
 import { FrCopyField } from './components/FrCopyField';
 import { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import { FrDateRangeField } from './components/FrDateRangeField';
+import { FrDateField } from './components/FrDateField';
 import { FR_FIELD_DEFAULTS, type FrFieldDefaults } from './utils/field-defaults';
 import { vFrTooltip } from './utils/tooltip-directive';
 
@@ -193,6 +194,7 @@ const registerAll = createComponentsPlugin(
     FrCopyField,
     FrCheckboxGroup,
     FrDateRangeField,
+    FrDateField,
   },
   { 'fr-tooltip': vFrTooltip as Directive },
 );

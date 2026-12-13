@@ -19,6 +19,7 @@ export interface FrLabels {
   colorField: { pick: (label?: string) => string };
   commandPalette: { title: string; results: string; count: (count: number) => string };
   confirmationDialog: { confirm: string };
+  dateField: { choose: string };
   dateRangeField: { choose: string; presets: string };
   diary: { days: string; older: string; newer: string };
   fileDropZone: { prompt: string };
@@ -68,6 +69,7 @@ export const frDefaultLabels: FrLabels = {
       count === 0 ? 'No matches found' : `${count} ${count === 1 ? 'result' : 'results'}`,
   },
   confirmationDialog: { confirm: 'Confirm' },
+  dateField: { choose: 'Choose a date' },
   dateRangeField: { choose: 'Choose dates', presets: 'Preset ranges' },
   diary: { days: 'Days', older: 'Older', newer: 'Newer' },
   fileDropZone: { prompt: 'Click or drag files here' },

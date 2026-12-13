@@ -119,6 +119,7 @@ caller passes wins.
 | `FrColorField`            | `FrFieldGroup` + `VTextField`       | none                                                           | as `FrTextField`; a swatch opening a hex picker                             |
 | `FrContainer`             | `VContainer`                        | default, the content                                           | fluid; `max-width` centres it; `fill-height`                                |
 | `FrDataTable`             | `VDataTable`                        | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; bold headings; 10 rows a page; a padded header bar |
+| `FrDateField`             | `FrTextField` + `VMenu`             | none                                                           | a calendar icon; a click on a day picks it and closes the calendar          |
 | `FrDateRangeField`        | `FrTextField` + `VMenu`             | none                                                           | a calendar icon; presets beside the calendar                                |
 | `FrDialog`                | `VDialog` + `VCard`                 | `activator`, default, `actions`                                | `size="medium"` (560px); primary action buttons                             |
 | `FrDiary`                 | built from Fr parts                 | `day`, `actions`, `empty`                                      | none                                                                        |
@@ -415,6 +416,16 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   </fr-data-table>
   ```
 
+- **`FrDateField`**: a field showing one day in the app's locale (Dec 1, 2026), picked from a
+  calendar that opens under it. A click on a day picks it and closes the calendar. Its v-model is
+  a YYYY-MM-DD day, or `null`. `min` and `max` bound the calendar. It takes `FrTextField`'s label
+  props, `hint`, `persistent-hint`, `required`, `clearable`, `error`, `invalid`, `size` and
+  `icon`. Given an `id`, the calendar is `<id>-menu` and its days `<id>-day-<YYYY-MM-DD>`.
+
+  ```vue
+  <fr-date-field v-model="sown" label="Sown" min="2026-01-01" clearable />
+  ```
+
 - **`FrDateRangeField`**: a field showing a range of days in the app's locale (Dec 1, 2026 –
   Dec 5, 2026), picked from a calendar that opens under it. The first click starts the range,
   the second ends it and closes the calendar, and closing it after one click makes that day the
@@ -496,8 +507,9 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 
 - **`FrFieldDefaultsProvider`**: gives the fields in its slot their defaults. It renders only its
   slot. `label-position="inside"` puts the label inside `FrTextField`, `FrTextarea`, `FrSelect`,
-  `FrAutocomplete`, `FrColorField`, `FrFileField` and `FrDateRangeField`, as Vuetify's floating
-  label: in place of the value while the field is empty, and at the top edge once it holds one.
+  `FrAutocomplete`, `FrColorField`, `FrFileField`, `FrDateField` and `FrDateRangeField`, as
+  Vuetify's floating label: in place of the value while the field is empty, and at the top edge
+  once it holds one.
   The field stays as tall, the label still names the input, and the label icon and the required
   asterisk go inside with it; the `description` stays above. A field's own `label-position` wins,
   and a nested provider keeps what it does not set. `FrSlider`, `FrSegmentedControl`,
@@ -969,7 +981,7 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   `label-position="inside"` puts the label inside the field instead, floating to its top edge
   once it holds a value; unset, it follows `FrFieldDefaultsProvider` or the plugin's
   `labelPosition`, else `above`. `FrTextarea`, `FrSelect`, `FrAutocomplete`, `FrColorField`,
-  `FrFileField` and `FrDateRangeField` take it too.
+  `FrFileField`, `FrDateField` and `FrDateRangeField` take it too.
 
   ```vue
   <fr-text-field

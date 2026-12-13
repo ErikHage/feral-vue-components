@@ -2,6 +2,7 @@ import { type Component, defineComponent, h } from 'vue';
 import {
   FrAutocomplete,
   FrColorField,
+  FrDateField,
   FrDateRangeField,
   FrFieldDefaultsProvider,
   FrFileField,
@@ -23,6 +24,7 @@ const fields: [string, Component][] = [
   ['FrColorField', FrColorField],
   ['FrFileField', FrFileField],
   ['FrDateRangeField', FrDateRangeField],
+  ['FrDateField', FrDateField],
 ];
 
 /** Mounts a field, within a provider when given its label position */

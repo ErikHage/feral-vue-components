@@ -10,6 +10,14 @@ major version**. Changes users will see without the app changing anything are li
 
 ## [Unreleased]
 
+### Added
+
+- **FrDateField**, a field for one day. It shows the day in the app's locale, and a click opens a
+  calendar under it. A click on a day picks it and closes the calendar. Its v-model is a
+  YYYY-MM-DD day, or `null`. It takes `min`, `max`, `clearable`, `hint` and the other props of
+  `FrDateRangeField` except `presets`, and `label-position="inside"` too. Given an `id`, the
+  calendar is `<id>-menu` and its days `<id>-day-<YYYY-MM-DD>`, as in `FrDateRangeField`.
+
 ### Fixed
 
 - **FrSelect and FrAutocomplete: the combobox's `aria-controls` now names its menu,
