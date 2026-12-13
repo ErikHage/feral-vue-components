@@ -25,6 +25,12 @@ major version**. Changes users will see without the app changing anything are li
 - **FrCard `wrap-title`** lets a long title and subtitle wrap onto more lines rather than end in
   an ellipsis. An app no longer needs scoped CSS on Vuetify's `.v-btn__content` or
   `.v-card-title` for either.
+- **Hooks for tests**, listed in the README under "Finding parts in tests". Tests can find a
+  field (`.fr-field`), a shown toast (`.fr-snackbar-queue__toast`), whether a dialog is open
+  (`.fr-dialog--open`), a breadcrumb (`.fr-breadcrumbs__item`) and `FrDataTable`'s paging
+  footer (`.fr-data-table__footer`) without Vuetify's classes. A field's hint, a menu, a toast's
+  text and a dialog's title are found through the ARIA attributes that already name them. The
+  README lists these hooks as a contract.
 
 ### Fixed
 

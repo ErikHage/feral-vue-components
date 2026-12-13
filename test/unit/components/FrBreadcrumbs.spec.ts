@@ -37,6 +37,12 @@ describe('FrBreadcrumbs', () => {
     expect(wrapper.findAllComponents(VBreadcrumbs)).toHaveLength(1);
   });
 
+  it('marks each crumb fr-breadcrumbs__item, the current page too', () => {
+    const crumbs = mountTrail().findAll('.fr-breadcrumbs__item');
+
+    expect(crumbs.map((crumb) => crumb.text())).toEqual(items.map((item) => item.title));
+  });
+
   it('is compact, in the body type at medium weight, whatever the caller passes', () => {
     const wrapper = mountTrail(items, { density: 'comfortable' });
     const trail = wrapper.findComponent(VBreadcrumbs);

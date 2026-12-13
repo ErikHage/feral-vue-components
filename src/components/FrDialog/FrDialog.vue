@@ -163,6 +163,7 @@ function cancel() {
   <v-dialog
     v-model="model"
     class="fr-dialog"
+    :class="{ 'fr-dialog--open': model }"
     :width="width.width"
     :max-width="width.maxWidth"
     :persistent="props.persistent || props.confirmLoading"

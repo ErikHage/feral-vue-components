@@ -113,6 +113,7 @@ defineExpose({
       v-bind="{ ...fieldAttrs, ...fieldLook(size) }"
       :id="fieldId"
       ref="field"
+      class="fr-field"
       :model-value="modelValue"
       :type="type"
       :min="min"

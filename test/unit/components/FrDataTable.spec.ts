@@ -174,7 +174,26 @@ describe('FrDataTable', () => {
       const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: many } });
 
       expect(wrapper.findAll('tbody tr')).toHaveLength(10);
-      expect(wrapper.find('.v-data-table-footer').exists()).toBe(true);
+      expect(wrapper.find('.fr-data-table__footer > .v-data-table-footer').exists()).toBe(true);
+    });
+
+    it("passes the caller's footer settings on to the footer", () => {
+      const wrapper = mountWithVuetify(FrDataTable, {
+        props: { columns, items: many },
+        attrs: { 'items-per-page-text': 'Plants a page', pageText: '{0}-{1} from {2}' },
+      });
+      const footer = wrapper.get('.fr-data-table__footer');
+
+      expect(footer.text()).toContain('Plants a page');
+      expect(footer.text()).toContain('1-10 from 12');
+    });
+
+    it('turns to the next page from the footer', async () => {
+      const wrapper = mountWithVuetify(FrDataTable, { props: { columns, items: many } });
+
+      await wrapper.get('.fr-data-table__footer button[aria-label="Next page"]').trigger('click');
+
+      expect(wrapper.findAll('tbody tr')).toHaveLength(2);
     });
 
     it('hides the footer when the rows fit on one page', () => {
@@ -184,6 +203,7 @@ describe('FrDataTable', () => {
 
       expect(wrapper.findAll('tbody tr')).toHaveLength(10);
       expect(wrapper.find('.v-data-table-footer').exists()).toBe(false);
+      expect(wrapper.find('.fr-data-table__footer').exists()).toBe(false);
     });
 
     it('shows page-size rows a page', () => {

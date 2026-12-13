@@ -1325,6 +1325,31 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 </fr-accordion>
 ```
 
+### Finding parts in tests
+
+Tests can find the parts below by these hooks. The hooks are a contract: they stay the same
+when Vuetify changes what it renders inside a component. A test that uses a Vuetify class
+(`.v-input`, `.v-overlay--active`...) can break with any Vuetify update.
+
+| Part                                          | Hook                                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------------------- |
+| A field's element around its input            | `.fr-field`, on every field with an input (`input.closest('.fr-field')`)         |
+| A field's hint, or its error                  | the element that the input's `aria-describedby` names: `<id>-messages`           |
+| A select's or an autocomplete's menu          | the element that the combobox's `aria-controls` names: `<id>-menu`               |
+| A shown toast (`FrSnackbarQueue`)             | a visible `.fr-snackbar-queue__toast`                                            |
+| A toast's text                                | `[role="status"]` in the toast                                                   |
+| A dialog (`FrDialog`, `FrConfirmationDialog`) | `[role="dialog"]`, with `aria-modal="true"`                                      |
+| Whether a dialog is open                      | `.fr-dialog--open`, on the dialog                                                |
+| A dialog's title                              | `.fr-dialog__title`, which the dialog's `aria-labelledby` names                  |
+| A breadcrumb                                  | `.fr-breadcrumbs__item`                                                          |
+| `FrDataTable`'s paging footer                 | `.fr-data-table__footer`, in the page only while the rows do not fit on one page |
+
+A toast or a dialog that closes stays in the page until its exit animation ends, about 200ms
+in a browser. A dismissed toast is hidden at once, so check that the toast is visible. Role
+queries, such as Testing Library's `getByRole`, skip hidden elements. A closed dialog loses
+`.fr-dialog--open` at once. In unit tests, Vue Test Utils stubs the animations, so a closed
+toast or dialog stays in the page, hidden or unmarked.
+
 ## Helpers
 
 ### Formatting

@@ -63,7 +63,7 @@ const ariaInvalid = computed(() =>
     v-bind="$attrs"
     :id="props.id"
     ref="toggle"
-    class="fr-toggle-switch flex-grow-0"
+    class="fr-toggle-switch fr-field flex-grow-0"
     :class="{ 'fr-toggle-switch--small': props.size === 'small' }"
     :model-value="props.modelValue"
     :label="props.label"

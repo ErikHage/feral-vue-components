@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="Item">
-import { computed, onMounted, ref, watch } from 'vue';
-import { VDataTable } from 'vuetify/components/VDataTable';
+import { camelize, computed, onMounted, ref, useAttrs, watch } from 'vue';
+import { VDataTable, VDataTableFooter } from 'vuetify/components/VDataTable';
+import { VDivider } from 'vuetify/components/VDivider';
 import type {
   FrDataTableColumn,
   FrDataTablePageSize,
@@ -79,6 +80,20 @@ const fitsOnOnePage = computed(
 );
 
 /** The keys of the columns whose cells the caller fills */
+// The footer is drawn here, inside fr-data-table__footer, so tests find it without Vuetify's
+// class. It takes the caller's footer settings (items-per-page-options, page-text...) as
+// VDataTable would. A function, not a computed: the attributes aren't reactive, but the template
+// re-renders when they change
+const attrs = useAttrs();
+function footerProps() {
+  const camelized = Object.fromEntries(
+    Object.entries(attrs).map(([name, value]) => [camelize(name), value]),
+  );
+  return VDataTableFooter.filterProps(
+    camelized as Parameters<typeof VDataTableFooter.filterProps>[0],
+  );
+}
+
 const cellKeys = computed(() =>
   Object.keys(slots)
     .filter((name) => name.startsWith('cell.'))
@@ -139,6 +154,12 @@ watch(() => props.label, nameTable);
     </template>
     <template v-if="slots.empty" #no-data>
       <slot name="empty" />
+    </template>
+    <template v-if="!fitsOnOnePage" #bottom>
+      <div class="fr-data-table__footer">
+        <v-divider />
+        <v-data-table-footer v-bind="footerProps()" />
+      </div>
     </template>
   </v-data-table>
 </template>

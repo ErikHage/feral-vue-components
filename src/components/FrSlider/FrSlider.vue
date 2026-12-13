@@ -60,6 +60,7 @@ function valueText({ value }: { value: number }): string {
     <v-slider
       v-bind="fieldAttrs"
       :id="fieldId"
+      class="fr-field"
       :model-value="props.modelValue"
       :name="props.label"
       :min="props.min"

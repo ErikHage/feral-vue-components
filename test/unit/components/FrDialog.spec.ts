@@ -162,6 +162,23 @@ describe('FrDialog', () => {
     ).toEqual(['Close']);
   });
 
+  it('is a modal dialog named by fr-dialog__title, marked fr-dialog--open only while open', async () => {
+    const wrapper = await mountOpen({ title: 'Edit planting', subtitle: 'Bed 3' });
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+    const titleId = dialog.getAttribute('aria-labelledby')!;
+
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(dialog.classList).toContain('fr-dialog--open');
+    expect(document.getElementById(titleId)!.classList).toContain('fr-dialog__title');
+    expect(document.getElementById(titleId)!.textContent).toContain('Edit planting');
+
+    await wrapper.setProps({ modelValue: false } as never);
+    await nextTick();
+
+    // At once: the dialog itself leaves the page only after its exit animation
+    expect(dialog.classList).not.toContain('fr-dialog--open');
+  });
+
   it('closes on Cancel, emitting cancel and then close', async () => {
     const calls: string[] = [];
     const wrapper = await mountOpen(

@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, useTemplateRef, watch, type PropType } from 'vue';
+import {
+  computed,
+  mergeProps,
+  nextTick,
+  onMounted,
+  ref,
+  useAttrs,
+  useTemplateRef,
+  watch,
+  type PropType,
+} from 'vue';
 import { VBtn } from 'vuetify/components/VBtn';
 import { VSnackbarQueue } from 'vuetify/components/VSnackbarQueue';
 import { toastAction, toastClears, toastQueue } from '../../utils/toast';
@@ -25,6 +35,18 @@ const slotNames = ['item', 'header', 'text', 'actions'];
 function forwarded(slots: Record<string, unknown>): string[] {
   return slotNames.filter((name) => name in slots);
 }
+
+/**
+ * Each shown toast is marked fr-snackbar-queue__toast, so tests find it without Vuetify's classes.
+ * The class goes on the toast's box, which is in the page only while the toast shows. The
+ * caller's own content-props are kept
+ */
+const attrs = useAttrs();
+const contentProps = computed(() =>
+  mergeProps((attrs.contentProps ?? attrs['content-props'] ?? {}) as Record<string, unknown>, {
+    class: 'fr-snackbar-queue__toast',
+  }),
+);
 
 const queue = useTemplateRef<InstanceType<typeof VSnackbarQueue>>('queue');
 const shared = toastQueue();
@@ -124,6 +146,7 @@ defineExpose({
     ref="queue"
     v-model="messages"
     v-bind="{ ...frSnackbarQueueDefaults, ...$attrs }"
+    :content-props="contentProps"
   >
     <template v-for="name in forwarded($slots)" #[name]="scope">
       <slot :name="name" v-bind="scope" />

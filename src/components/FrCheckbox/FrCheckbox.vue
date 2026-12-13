@@ -60,7 +60,7 @@ const ariaInvalid = computed(() =>
     v-bind="$attrs"
     :id="props.id"
     ref="checkbox"
-    class="fr-checkbox flex-grow-0"
+    class="fr-checkbox fr-field flex-grow-0"
     :model-value="props.modelValue"
     :value="props.value"
     :multiple="Array.isArray(props.modelValue)"

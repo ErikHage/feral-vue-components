@@ -18,11 +18,16 @@ const props = defineProps({
 
 defineSlots<Record<never, never>>();
 
+// Each item is marked, so tests find the crumbs without Vuetify's class
+const ITEM_CLASS = 'fr-breadcrumbs__item';
+
 // The last item is the current page; the others are only matched exactly, so a route a crumb
 // leads to is not mistaken for the current page
 const trail = computed(() =>
   props.items.map((item, index) =>
-    index === props.items.length - 1 ? { ...item, active: true } : { ...item, exact: true },
+    index === props.items.length - 1
+      ? { ...item, active: true, class: ITEM_CLASS }
+      : { ...item, exact: true, class: ITEM_CLASS },
   ),
 );
 </script>

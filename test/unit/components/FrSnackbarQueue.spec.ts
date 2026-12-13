@@ -112,6 +112,28 @@ describe('FrSnackbarQueue', () => {
     expect(onDismiss).toHaveBeenCalledWith('dismissed');
   });
 
+  it('marks a shown toast fr-snackbar-queue__toast, its text in role status, hidden once dismissed', async () => {
+    await mountQueue(['Saved']);
+    const toast = document.querySelector<HTMLElement>('.fr-snackbar-queue__toast')!;
+
+    expect(toast.querySelector('[role="status"]')!.textContent!.trim()).toBe('Saved');
+    expect(toast.style.display).toBe('');
+
+    (toast.querySelector('.fr-snackbar-queue__close') as HTMLElement).click();
+    await settle();
+
+    // Hidden at once; a browser removes it after the exit animation, which tests stub
+    expect(toast.style.display).toBe('none');
+  });
+
+  it("keeps the caller's content-props beside the toast's mark", async () => {
+    await mountQueue(['Saved'], {}, {}, { contentProps: { class: 'mine', 'data-test': 'toast' } });
+    const toast = document.querySelector('.fr-snackbar-queue__toast')!;
+
+    expect(toast.classList).toContain('mine');
+    expect(toast.getAttribute('data-test')).toBe('toast');
+  });
+
   it('gives the text and header slots the message, in place of its text', async () => {
     await mountQueue(
       [{ text: 'Saved', title: 'Tomato' }],
