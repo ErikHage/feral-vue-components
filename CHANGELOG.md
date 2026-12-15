@@ -8,6 +8,16 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **FrDiary `fill` scrolls again.** Its one-line rule tied with VRow's `flex-wrap: wrap` in
+  specificity, so where Vuetify's grid CSS loads after the library's, the row wrapped, each column
+  grew to its content, and the page scrolled instead. The rule now has two classes and wins in
+  every order. A caller's single class no longer overrides the filled row's height; set
+  `--fr-diary-min-height` as before.
+
 ## [1.5.2] - 2026-12-13
 
 ### Added

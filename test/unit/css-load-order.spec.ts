@@ -57,6 +57,39 @@ describe('the CSS wins whatever order it loads in', () => {
   });
 });
 
+describe('FrDiary fill', () => {
+  // The rules on the root, a VRow. The columns' rules have no Vuetify rival
+  const ours = cssRules(libraryCss('components/FrDiary/FrDiary.vue')).filter((rule) =>
+    subjectClasses(rule.selector).includes('fr-diary--fill'),
+  );
+  const theirs = cssRules(vuetifyCss('VGrid/VGrid')).filter((rule) =>
+    subjectClasses(rule.selector).includes('v-row'),
+  );
+
+  it('has rules to check', () => {
+    expect(ours.length).toBeGreaterThanOrEqual(1);
+  });
+
+  // Losing to .v-row's flex-wrap lets the columns wrap to their content's height, so they
+  // never scroll
+  it.each(ours.map((rule) => [rule.selector, rule]))(
+    '%s is more specific than each VRow rule it overrides',
+    (_, rule) => {
+      const rivals = theirs.filter((theirRule) =>
+        theirRule.properties.some((property) => rule.properties.includes(property)),
+      );
+      expect(rivals.length).toBeGreaterThanOrEqual(1);
+
+      for (const rival of rivals) {
+        expect(
+          compareSpecificity(specificity(rule.selector), specificity(rival.selector)),
+          `${rule.selector} against ${rival.selector}`,
+        ).toBeGreaterThan(0);
+      }
+    },
+  );
+});
+
 describe('specificity', () => {
   it.each([
     ['.v-btn', [0, 1, 0]],

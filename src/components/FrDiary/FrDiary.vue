@@ -219,8 +219,9 @@ watch(
     overflow: hidden;
   }
 
-  /* One line, or the columns would take their content's height, not the row's */
-  .fr-diary--fill {
+  /* One line, or the columns would take their content's height, not the row's. Two classes, to
+     beat .v-row's flex-wrap in the same layer whatever order the CSS loads in */
+  .fr-diary.fr-diary--fill {
     flex-wrap: nowrap;
     height: var(--fr-diary-height, auto);
     min-height: var(--fr-diary-min-height, 300px);
