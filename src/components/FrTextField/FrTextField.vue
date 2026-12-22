@@ -86,6 +86,8 @@ const emit = defineEmits<{
 }>();
 
 defineSlots<{
+  /** Inside the field before the value, in place of the icon, such as a button */
+  start?: () => VNode[];
   /** Beside the input, lined up with it rather than with its message, such as a remove button */
   action?: () => VNode[];
 }>();
@@ -136,9 +138,12 @@ defineExpose({
       @click:append-inner="(event: MouseEvent) => emit('endIconClick', event)"
     >
       <!-- Vuetify draws this slot in place of the start icon, so the icon is drawn here too -->
-      <template v-if="prefix" #prepend-inner>
-        <v-icon v-if="icon" :icon="icon" class="me-2" />
+      <template v-if="prefix || $slots.start" #prepend-inner>
+        <slot name="start">
+          <v-icon v-if="icon" :icon="icon" class="me-2" />
+        </slot>
         <span
+          v-if="prefix"
           class="fr-text-field__prefix text-body-medium text-medium-emphasis font-weight-medium"
         >
           {{ prefix }}

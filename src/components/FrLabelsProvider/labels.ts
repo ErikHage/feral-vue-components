@@ -33,6 +33,14 @@ export interface FrLabels {
   table: { first: string; previous: string; next: string; last: string; pageSize: string };
   tabs: { close: string };
   themeMenu: { theme: string };
+  timeField: {
+    choose: string;
+    open: (label?: string) => string;
+    invalid: (example: string) => string;
+    between: (min: string, max: string) => string;
+    from: (min: string) => string;
+    until: (max: string) => string;
+  };
 }
 
 /** Some of the labels: a group's own labels can be given in part */
@@ -89,6 +97,14 @@ export const frDefaultLabels: FrLabels = {
   },
   tabs: { close: 'Close' },
   themeMenu: { theme: 'Theme' },
+  timeField: {
+    choose: 'Choose a time',
+    open: (label) => (label ? `Choose ${label}` : 'Choose a time'),
+    invalid: (example) => `Enter a time such as ${example}`,
+    between: (min, max) => `Choose a time between ${min} and ${max}`,
+    from: (min) => `Choose a time from ${min}`,
+    until: (max) => `Choose a time until ${max}`,
+  },
 };
 
 export const FR_LABELS: InjectionKey<ComputedRef<FrLabels>> = Symbol('FrLabels');

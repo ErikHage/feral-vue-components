@@ -8,6 +8,22 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Added
+
+- **FrTimeField**, a field for a time of day, beside FrDateField. It takes typing (`930`, `9:30`,
+  `9.30pm`...), which takes effect on Enter or on leaving the field, and its clock button or
+  ArrowDown opens a clock: pick the hour, then the minutes. v-model is a local `HH:mm` on a
+  24-hour clock, or `null`. `format="ampm"` shows `2:30 PM`; `min`, `max` and `step` bound what
+  the clock offers. Text that is no time, or outside `min` and `max`, stays as typed with an error,
+  and the model is `null` until it is fixed. Given an `id`, the clock button is `<id>-open` and the
+  clock `<id>-menu`.
+- **FrTextField's `start` slot** takes the place of the start icon, inside the field before the
+  value, such as for a button.
+- **`timeField` labels** in FrLabelsProvider: the clock's name, the button's, and FrTimeField's
+  error messages.
+
 ## [1.5.3] - 2026-12-15
 
 ### Fixed

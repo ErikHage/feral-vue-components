@@ -11,6 +11,7 @@ import {
   FrSlider,
   FrTextarea,
   FrTextField,
+  FrTimeField,
   type FrLabelPosition,
 } from '../../src';
 import { FeralComponents } from '../../src/plugin';
@@ -25,6 +26,7 @@ const fields: [string, Component][] = [
   ['FrFileField', FrFileField],
   ['FrDateRangeField', FrDateRangeField],
   ['FrDateField', FrDateField],
+  ['FrTimeField', FrTimeField],
 ];
 
 /** Mounts a field, within a provider when given its label position */

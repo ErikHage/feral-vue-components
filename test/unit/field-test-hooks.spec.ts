@@ -10,6 +10,7 @@ import {
   FrSlider,
   FrTextarea,
   FrTextField,
+  FrTimeField,
   FrToggleSwitch,
 } from '../../src';
 import { mountWithVuetify } from './helpers/mount';
@@ -24,6 +25,7 @@ const fields: [string, Component][] = [
   ['FrFileField', FrFileField],
   ['FrDateField', FrDateField],
   ['FrDateRangeField', FrDateRangeField],
+  ['FrTimeField', FrTimeField],
   ['FrSlider', FrSlider],
   ['FrCheckbox', FrCheckbox],
   ['FrToggleSwitch', FrToggleSwitch],
@@ -43,7 +45,7 @@ describe.each(fields)('%s test hooks', (_, field) => {
   });
 });
 
-describe.each(fields.slice(0, 8))('%s hint', (_, field) => {
+describe.each(fields.slice(0, 9))('%s hint', (_, field) => {
   it("points the input's aria-describedby at the messages, which hold the hint", () => {
     const wrapper = mountWithVuetify(field, {
       props: { id: 'name', label: 'Name', hint: 'Your first name', persistentHint: true },

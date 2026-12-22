@@ -130,6 +130,7 @@ import {
   FrCheckboxGroup,
   FrDateRangeField,
   FrDateField,
+  FrTimeField,
 } from '../../src';
 import { createComponentsPlugin, FeralComponents } from '../../src/plugin';
 import { mountWithVuetify } from './helpers/mount';
@@ -762,6 +763,12 @@ describe('FeralComponents', () => {
     expect(wrapper.find('.fr-date-field label').text()).toBe('Global');
   });
 
+  it('registers FrTimeField globally, so <fr-time-field> resolves in templates', () => {
+    const wrapper = mountGlobal('<fr-time-field label="Global" />');
+
+    expect(wrapper.find('.fr-time-field label').text()).toBe('Global');
+  });
+
   it.each([
     ['FrAccordion', FrAccordion],
     ['FrAccordionPanel', FrAccordionPanel],
@@ -848,6 +855,7 @@ describe('FeralComponents', () => {
     ['FrCheckboxGroup', FrCheckboxGroup],
     ['FrDateRangeField', FrDateRangeField],
     ['FrDateField', FrDateField],
+    ['FrTimeField', FrTimeField],
   ])('registers it under the name %s', (name, component) => {
     const app = createApp({ render: () => null }).use(FeralComponents);
 

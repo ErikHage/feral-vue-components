@@ -294,6 +294,18 @@ describe('FrTextField', () => {
     expect(wrapper.find('.v-field__prepend-inner .v-icon').exists()).toBe(false);
   });
 
+  it('draws the start slot in place of the start icon, before the prefix', () => {
+    const wrapper = mountWithVuetify(FrTextField, {
+      props: { icon: 'mdi-leaf', prefix: '$' },
+      slots: { start: () => h('button', { class: 'pick' }, 'Pick') },
+    });
+    const start = wrapper.find('.v-field__prepend-inner');
+
+    expect(start.find('.mdi-leaf').exists()).toBe(false);
+    expect(start.element.firstElementChild!.className).toBe('pick');
+    expect(start.find('.fr-text-field__prefix').text()).toBe('$');
+  });
+
   it('emits end-icon-click when the end icon is clicked', async () => {
     const wrapper = mountWithVuetify(FrTextField, { props: { endIcon: 'mdi-eye' } });
 

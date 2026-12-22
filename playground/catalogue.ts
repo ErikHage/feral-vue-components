@@ -99,6 +99,7 @@ const catalogue: CatalogueSection[] = [
       FrCopyField: 'mdi-content-copy',
       FrDateField: 'mdi-calendar',
       FrDateRangeField: 'mdi-calendar-range',
+      FrTimeField: 'mdi-clock-outline',
       FrColorField: 'mdi-palette-outline',
       FrSelect: 'mdi-form-dropdown',
       FrAutocomplete: 'mdi-text-search',

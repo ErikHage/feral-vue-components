@@ -84,6 +84,7 @@ import type { FrCopyField } from './components/FrCopyField';
 import type { FrCheckboxGroup } from './components/FrCheckboxGroup';
 import type { FrDateRangeField } from './components/FrDateRangeField';
 import type { FrDateField } from './components/FrDateField';
+import type { FrTimeField } from './components/FrTimeField';
 import type { vFrTooltip } from './utils/tooltip-directive';
 
 export {
@@ -310,6 +311,7 @@ export {
   type FrDateRangePreset,
 } from './components/FrDateRangeField';
 export { FrDateField } from './components/FrDateField';
+export { FrTimeField, type FrTimeFormat } from './components/FrTimeField';
 export { FeralComponents, type FeralComponentsOptions } from './plugin';
 export {
   createFeralVuetifyOptions,
@@ -430,6 +432,7 @@ declare module 'vue' {
     FrCheckboxGroup: typeof FrCheckboxGroup;
     FrDateRangeField: typeof FrDateRangeField;
     FrDateField: typeof FrDateField;
+    FrTimeField: typeof FrTimeField;
   }
 
   interface GlobalDirectives {

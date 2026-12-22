@@ -161,6 +161,7 @@ X is the correct choice. "Not for" names a need that another component meets.
 | A colour                                         | `FrColorField`            |                                 |
 | One day                                          | `FrDateField`             | a range of days                 |
 | A range of days                                  | `FrDateRangeField`        | one day                         |
+| A time of day                                    | `FrTimeField`             |                                 |
 | Files, as one field among others                 | `FrFileField`             | a form that is mainly an upload |
 | Files, when adding them is the main task         | `FrFileDropZone`          | one field among others          |
 | A label and help text over a control of your own | `FrFieldGroup`            | a field that has its own label  |

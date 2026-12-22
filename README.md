@@ -180,7 +180,8 @@ caller passes wins.
 | `FrText`                  | the variant's element, or `RouterLink` | default, the text                                              | `body1`; links primary and underlined                                       |
 | `FrTile`                  | `VCard`                                | default, the content                                           | filled, padded 12px, `rounded="lg"`; brightens on hover only when it acts   |
 | `FrTileActions`           | a `<span>`                             | default, the buttons                                           | see-through until the tile is hovered or focused; text `FrBtn`s             |
-| `FrTextField`             | `FrFieldGroup` + `VTextField`          | `action`                                                       | solo, compact, rounded; label above, or inside                              |
+| `FrTextField`             | `FrFieldGroup` + `VTextField`          | `start`, `action`                                              | solo, compact, rounded; label above, or inside                              |
+| `FrTimeField`             | `FrTextField` + `VMenu`                | none                                                           | takes typing; a clock button opens the clock                                |
 | `FrTextarea`              | `FrFieldGroup` + `VTextarea`           | none                                                           | as `FrTextField`; `rows="3"`                                                |
 | `FrThemeMenu`             | `VMenu` + a button                     | none                                                           | the picked theme's icon; System follows the device                          |
 | `FrToggleSwitch`          | `VSwitch`                              | `label`                                                        | compact, primary, inset; fixed                                              |
@@ -516,6 +517,22 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   <fr-date-field v-model="sown" label="Sown" min="2026-01-01" clearable />
   ```
 
+- **`FrTimeField`**: a field holding a time of day. It takes typing: `9`, `930`, `9:30`, `9.30`,
+  `21 30` and `9:30pm` all work, and the text takes effect on Enter or on leaving the field. The
+  clock button at its start, or ArrowDown, opens a clock that picks the hour, then the minutes,
+  and closes. Its v-model is a local `HH:mm` on a 24-hour clock, or `null`. `format="ampm"` shows
+  `2:30 PM` instead of `14:30`; the model stays `HH:mm`. `min` and `max` (`HH:mm`) bound it, and
+  `step` sets the minutes the clock offers (1 unless set; a typed time off the step is kept).
+  Text that is no time, or outside `min` and `max`, stays as typed with an error under the field,
+  and the model is `null` until it is fixed. It takes `FrTextField`'s label props, `hint`,
+  `persistent-hint`, `required`, `clearable`, `error`, `invalid`, `size` and `icon`. Given an
+  `id`, the clock button is `<id>-open` and the clock `<id>-menu`, whose `data-view` is `hour` or
+  `minute`. Tests can set a time by typing it into the input.
+
+  ```vue
+  <fr-time-field v-model="weighedAt" label="Weighed at" :step="5" clearable />
+  ```
+
 - **`FrDateRangeField`**: a field showing a range of days in the app's locale (Dec 1, 2026 –
   Dec 5, 2026), picked from a calendar that opens under it. The first click starts the range,
   the second ends it and closes the calendar, and closing it after one click makes that day the
@@ -607,7 +624,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
 
 - **`FrFieldDefaultsProvider`**: gives the fields in its slot their defaults. It renders only its
   slot. `label-position="inside"` puts the label inside `FrTextField`, `FrTextarea`, `FrSelect`,
-  `FrAutocomplete`, `FrColorField`, `FrFileField`, `FrDateField` and `FrDateRangeField`, as
+  `FrAutocomplete`, `FrColorField`, `FrFileField`, `FrDateField`, `FrDateRangeField` and
+  `FrTimeField`, as
   Vuetify's floating label: in place of the value while the field is empty, and at the top edge
   once it holds one.
   The field stays as tall, the label still names the input, and the label icon and the required
@@ -1078,13 +1096,14 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   the label small. `required` says "This field is required" under it once it is left empty, and
   `rules` (`FrFieldRule[]`) run after that. `error` shows a message and `invalid` marks it without
   one. `hint`, `prefix`, `suffix`, `icon` and `end-icon` (which emits `end-icon-click`) sit
-  around the value, and the `action` slot holds a button beside it. `width` holds it at a width.
+  around the value; the `start` slot takes the icon's place, and the `action` slot holds a button
+  beside it. `width` holds it at a width.
   Given an `id`, the input takes it and `<id>-box` wraps the field. Class and style go on the
   labelled group; other attributes, such as `counter`, go on to VTextField.
   `label-position="inside"` puts the label inside the field instead, floating to its top edge
   once it holds a value; unset, it follows `FrFieldDefaultsProvider` or the plugin's
   `labelPosition`, else `above`. `FrTextarea`, `FrSelect`, `FrAutocomplete`, `FrColorField`,
-  `FrFileField`, `FrDateField` and `FrDateRangeField` take it too.
+  `FrFileField`, `FrDateField`, `FrDateRangeField` and `FrTimeField` take it too.
 
   ```vue
   <fr-text-field
