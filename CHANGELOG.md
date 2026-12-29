@@ -8,6 +8,13 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **FrCopyField wraps long text** where it is wider than its space, such as a key in a dialog on a
+  phone. It used to run past the edge and take the copy button out of view.
+
 ## [1.6.0] - 2026-12-22
 
 ### Added

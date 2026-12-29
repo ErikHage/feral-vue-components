@@ -24,5 +24,11 @@
     truncate
     :start-length="10"
     :end-length="0"
+    class="mb-6"
   />
+
+  <h3 class="text-body-large mb-2">Long text in a narrow space: it wraps</h3>
+  <div style="max-width: 280px">
+    <fr-copy-field id="narrow" text="feral_cs_aB3dE6gH9kL2mN5pQ8rS1tU4vW7xY0zA3bC6dE9fG2h" />
+  </div>
 </template>

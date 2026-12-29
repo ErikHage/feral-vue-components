@@ -68,6 +68,27 @@ const showTooltip = computed(() => props.tooltip && shortened.value);
 -->
 <style src="../../styles/tokens.css"></style>
 <style>
+/* In Vuetify's components layer, so a caller's utility classes win */
+@layer vuetify-components {
+  /*
+    Long text wraps rather than push the button out of view. break-word, not anywhere, which would
+    let a table squeeze a column of ids
+  */
+  .fr-copy-field {
+    max-width: 100%;
+  }
+
+  .fr-copy-field__text,
+  .fr-copy-field > .fr-tooltip__target {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .fr-copy-field__button {
+    flex-shrink: 0;
+  }
+}
+
 @media (hover: hover) {
   .fr-copy-field__button {
     opacity: 0;
