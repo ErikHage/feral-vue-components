@@ -32,6 +32,22 @@
     padding-block: 6px;
   }
 
+  /*
+    A cell of nothing but icon buttons, each alone or in its FrTooltip, keeps them on one line. A
+    table sized to fit its width squeezes such a column first, and its buttons broke onto two
+    lines. A cell holding anything else, such as an FrCopyField's text, still wraps
+  */
+  .v-table:is(.fr-table__table, .fr-data-table)
+    > .v-table__wrapper
+    > table
+    > tbody
+    > tr
+    > td:has(> .fr-icon-btn, > .fr-tooltip__target > .fr-icon-btn):not(
+      :has(> :not(.fr-icon-btn, .fr-tooltip__target), > .fr-tooltip__target > :not(.fr-icon-btn))
+    ) {
+    white-space: nowrap;
+  }
+
   /* A cell marked shrink keeps its column as narrow as its content, leaving the rest to the others */
   .v-table.fr-table__table > .v-table__wrapper > table > * > tr > [shrink] {
     width: 1%;

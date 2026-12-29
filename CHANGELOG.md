@@ -8,6 +8,15 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **A table's row of icon buttons stays on one line.** In an FrDataTable or FrTable, a cell of
+  nothing but `FrIconBtn`s, each alone or in an `FrTooltip`, no longer breaks them onto two lines
+  when the table is narrow. The other columns wrap their text instead. A cell holding anything
+  else still wraps.
+
 ## [1.7.0] - 2026-12-29
 
 ### Added

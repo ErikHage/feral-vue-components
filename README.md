@@ -486,8 +486,10 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   is padded as a card's title is, so the heading lines up with the cells below and with the cards
   around it, and it is built only when one of the three is given. It is compact, its
   headings bold as FrTable's are, and rows highlight under the mouse; `size="large"` spaces them out. Inside an `FrCard`, give the card
-  `padding="none"` so the table runs to its edges. VDataTable's other props, such as `show-select`
-  and `@click:row`, still reach it but are not typed.
+  `padding="none"` so the table runs to its edges. A cell of nothing but `FrIconBtn`s, each alone
+  or in an `FrTooltip`, keeps them on one line, so a narrow table squeezes the other columns
+  instead. VDataTable's other props, such as `show-select` and `@click:row`, still reach it but
+  are not typed.
 
   ```vue
   <fr-data-table
@@ -1041,7 +1043,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   Previous, Next and Last buttons below, driven by `has-next` and `has-previous` (ids
   `paginated-table`, `page-rows-tbody` and `<pager-id>-next-page`...), and `page-sizes` a picker
   for `v-model:page-size`. The `title`, `top` and `actions` share a padded header bar, as on
-  `FrDataTable`. Cells take `shrink` and `data-align="end"` or `"center"`; rows take
+  `FrDataTable`, and a cell of nothing but `FrIconBtn`s keeps them on one line, as there. Cells
+  take `shrink` and `data-align="end"` or `"center"`; rows take
   `aria-selected`, `aria-disabled`, `data-details`, `data-tone` (`primary` ... `danger`, with
   `data-tone-level` 2–4 and `data-tone-filled`) and `data-depth` (0–100 in steps of 2, with
   `data-depth-from="end"`). For a share that is not a step of 2, keep `data-depth` and set
