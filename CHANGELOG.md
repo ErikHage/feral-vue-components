@@ -10,6 +10,12 @@ major version**. Changes users will see without the app changing anything are li
 
 ## [Unreleased]
 
+### Added
+
+- **FrCopyField's `show-button`** says when its copy button shows, on a device that can hover:
+  `hover`, the default and as before, or `always`, for a value the user is there to copy, such as
+  a secret shown once.
+
 ### Fixed
 
 - **FrCopyField wraps long text** where it is wider than its space, such as a key in a dialog on a

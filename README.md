@@ -129,7 +129,7 @@ caller passes wins.
 | `FrCommandPalette`        | `VDialog` + `VCard`                    | none                                                           | at the top of the page; every typed word must match                         |
 | `FrConfirmationDialog`    | `FrDialog`                             | `activator`, default, in place of `message`                    | `size="small"`; Cancel and a primary confirm; closes on confirm             |
 | `FrContainer`             | `VContainer`                           | default, the content                                           | fluid; `max-width` centres it; `fill-height`                                |
-| `FrCopyField`             | a `<span>` + an `FrIconBtn`            | none                                                           | the whole text; the button shown on hover                                   |
+| `FrCopyField`             | a `<span>` + an `FrIconBtn`            | none                                                           | the whole text; `show-button="hover"`                                       |
 | `FrDataTable`             | `VDataTable`                           | `top`, `actions`, `cell.<key>`, `empty`                        | compact, `hover`, fixed; bold headings; 10 rows a page; a padded header bar |
 | `FrDateField`             | `FrTextField` + `VMenu`                | none                                                           | a calendar icon; a click on a day picks it and closes the calendar          |
 | `FrDateRangeField`        | `FrTextField` + `VMenu`                | none                                                           | a calendar icon; presets beside the calendar                                |
@@ -461,7 +461,8 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   a pick of one of its results. `FrAppShell` has one on Ctrl+K already.
 
 - **`FrCopyField`**: `text` and a small button that copies it. The button shows on hover on a
-  device that can hover, and always on a touch screen. `truncate` shortens the text to its first
+  device that can hover, and always on a touch screen. `show-button="always"` keeps it in view
+  everywhere, for a value the user is there to copy. `truncate` shortens the text to its first
   `start-length` (6) and last `end-length` (4) characters, and `tooltip` then shows the whole text
   on hover. A screen reader hears the whole text, and hears whether the copy worked.
 

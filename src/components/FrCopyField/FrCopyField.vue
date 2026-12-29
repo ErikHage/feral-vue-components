@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, type PropType } from 'vue';
 import { useCopy } from '../../utils/copy';
 import { FrIconBtn } from '../FrIconBtn';
 import { FrTooltip } from '../FrTooltip';
@@ -17,6 +17,11 @@ const props = defineProps({
   endLength: { type: Number, default: 4 },
   /** Show the whole text in a tooltip when it is shortened */
   tooltip: { type: Boolean, default: false },
+  /**
+   * When the copy button shows, on a device that can hover: while the field is hovered or the
+   * button has keyboard focus, or always. A touch screen always shows it
+   */
+  showButton: { type: String as PropType<'hover' | 'always'>, default: 'hover' },
 });
 
 const { status, state, copy } = useCopy(() => props.text);
@@ -32,6 +37,8 @@ const displayText = computed(() => {
 });
 
 const shortened = computed(() => displayText.value !== props.text);
+// The outcome of a copy stays in view, even once the pointer has left
+const buttonShown = computed(() => props.showButton === 'always' || status.value !== 'idle');
 const showTooltip = computed(() => props.tooltip && shortened.value);
 </script>
 
@@ -52,7 +59,7 @@ const showTooltip = computed(() => props.tooltip && shortened.value);
     <span class="d-sr-only" aria-live="polite">{{ state.announce }}</span>
     <fr-icon-btn
       class="fr-copy-field__button"
-      :class="{ 'fr-copy-field__button--shown': status !== 'idle' }"
+      :class="{ 'fr-copy-field__button--shown': buttonShown }"
       :icon="state.icon"
       :label="state.label"
       :color="state.color"
@@ -63,8 +70,8 @@ const showTooltip = computed(() => props.tooltip && shortened.value);
 </template>
 
 <!--
-  The button stays hidden until the field is hovered, on devices that can hover. A touch screen
-  can't, so there it always shows
+  Unless show-button is always, the button stays hidden until the field is hovered, on devices
+  that can hover. A touch screen can't, so there it always shows
 -->
 <style src="../../styles/tokens.css"></style>
 <style>

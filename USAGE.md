@@ -105,6 +105,8 @@ X is the correct choice. "Not for" names a need that another component meets.
 
 - Use `FrText` for headings and text. Do not use Vuetify type classes (`text-h5`) on a `div`.
 - Do not use `v-html` for content that the app holds as data. Render it with `FrText`.
+- Give `FrCopyField` `show-button="always"` when the user is there to copy the value, such as a
+  secret shown once. Leave it off for ids in a table or among other details.
 - Give `FrChartFrame` a `label` that says what the chart shows.
 
 ## 6. Show many records

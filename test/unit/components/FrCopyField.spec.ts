@@ -56,6 +56,29 @@ describe('FrCopyField', () => {
     expect(button(wrapper).classes()).toContain('v-btn--size-x-small');
   });
 
+  it('keeps the button for a hover by default, and in view with show-button always', () => {
+    const always = mountField({ showButton: 'always' });
+
+    expect(button(mountField()).classes()).not.toContain('fr-copy-field__button--shown');
+    expect(button(mountField({ showButton: 'hover' })).classes()).not.toContain(
+      'fr-copy-field__button--shown',
+    );
+    expect(button(always).classes()).toContain('fr-copy-field__button--shown');
+  });
+
+  it('keeps the button in view after a copy, with show-button always', async () => {
+    vi.useFakeTimers();
+    stubClipboard();
+    const wrapper = mountField({ showButton: 'always' });
+
+    await click(wrapper);
+    vi.advanceTimersByTime(2000);
+    await nextTick();
+
+    expect(button(wrapper).attributes('aria-label')).toBe('Copy to clipboard');
+    expect(button(wrapper).classes()).toContain('fr-copy-field__button--shown');
+  });
+
   it('copies the whole text, then shows and announces that it did, for 2 seconds', async () => {
     vi.useFakeTimers();
     const writeText = stubClipboard();

@@ -2,11 +2,14 @@
   <h2 class="text-headline-small mb-4">FrCopyField</h2>
   <p class="text-medium-emphasis mb-6">
     Custom: text with a button that copies it. On a device that can hover, the button shows when the
-    field is hovered or the button has keyboard focus.
+    field is hovered or the button has keyboard focus, unless show-button is always.
   </p>
 
   <h3 class="text-body-large mb-2">Defaults: the whole text</h3>
   <fr-copy-field id="plain" text="north-bed-2026" class="mb-6" />
+
+  <h3 class="text-body-large mb-2">show-button always: in view without a hover</h3>
+  <fr-copy-field id="always" text="north-bed-2026" show-button="always" class="mb-6" />
 
   <h3 class="text-body-large mb-2">truncate and tooltip: hover the text for the whole hash</h3>
   <fr-copy-field
