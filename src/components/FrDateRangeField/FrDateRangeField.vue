@@ -7,6 +7,7 @@ import { VDatePicker } from 'vuetify/components/VDatePicker';
 import { VList, VListItem } from 'vuetify/components/VList';
 import { VMenu } from 'vuetify/components/VMenu';
 import { FrTextField } from '../FrTextField';
+import { FrTooltip } from '../FrTooltip';
 import { type FrFieldSize, LABEL_POSITION_PROP, LABEL_PROPS } from '../../utils/field-labelling';
 import type { FrDateRange, FrDateRangePreset } from './types';
 import { useFrLabels } from '../FrLabelsProvider/labels';
@@ -45,7 +46,8 @@ const props = defineProps({
   readonly: { type: Boolean, default: false },
   /**
    * Lands on the input. The calendar is <id>-menu, each day in it <id>-day-<YYYY-MM-DD>, and each
-   * preset <id>-preset-<n>, carrying its label as data-label
+   * preset <id>-preset-<n>, carrying its label as data-label. The range written above the calendar
+   * is <id>-range
    */
   id: { type: String, default: undefined },
   /** 'small' and unset are compact, 'small' with a small label; 'large' is comfortable */
@@ -76,12 +78,63 @@ const year = ref(0);
 const day = (iso: string | undefined) => (iso ? adapter.parseISO(iso) : undefined);
 const iso = (date: unknown) => adapter.toISO(date);
 
-/** The range in the app's locale, such as Dec 1, 2026 – Dec 5, 2026 */
-const display = computed(() =>
-  props.modelValue.length === 2
-    ? props.modelValue.map((value) => adapter.format(day(value), 'fullDate')).join(' – ')
-    : '',
+/** The range in the app's locale, saying what both days share once, such as Dec 1 – 5, 2026 */
+const display = computed(() => {
+  if (props.modelValue.length !== 2) {
+    return '';
+  }
+  const days = props.modelValue.map(day);
+  return shortRange(days) ?? days.map((value) => adapter.format(value, 'fullDate')).join(' – ');
+});
+
+// The adapter can't write a range, so Intl does, in the adapter's locale and with the parts its
+// fullDate has. Another date library's locale may not be a language code: then there is none
+function shortRange([start, end]: unknown[]) {
+  const locale: unknown = adapter.locale;
+  if (typeof locale !== 'string') {
+    return undefined;
+  }
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    }).formatRange(adapter.toJsDate(start), adapter.toJsDate(end));
+  } catch {
+    return undefined;
+  }
+}
+
+/** Whether the field is too narrow for the range, as last measured */
+const cutOff = ref(false);
+const hovered = ref(false);
+const focused = ref(false);
+/** What the tooltip opens over */
+const input = ref<HTMLElement>();
+
+// Measured as the pointer, focus or calendar arrives, which is when it matters
+function measure() {
+  input.value = document.getElementById(fieldId.value) ?? undefined;
+  cutOff.value = !!input.value && input.value.scrollWidth > input.value.clientWidth;
+}
+
+// A tap has no hover to end, so it would leave the tooltip open
+function onPointerEnter(event: PointerEvent) {
+  if (event.pointerType !== 'touch') {
+    measure();
+    hovered.value = true;
+  }
+}
+
+function onFocusIn() {
+  measure();
+  focused.value = true;
+}
+
+const showTooltip = computed(
+  () => (hovered.value || focused.value) && cutOff.value && !open.value && !!display.value,
 );
+
 const shownMonth = computed(() => `${year.value}-${String(month.value + 1).padStart(2, '0')}`);
 const pickedIso = computed(() => picked.value.map(iso));
 
@@ -96,6 +149,10 @@ function openCalendar() {
 // there is none)
 watch(open, (isOpen) => {
   if (isOpen) {
+    measure();
+    // The tooltip stays shut after the calendar closes, until the field is reached again
+    hovered.value = false;
+    focused.value = false;
     const [start, end] = props.modelValue;
     picked.value = start && end ? [day(start), day(end)] : [];
     const shown = day(end) ?? adapter.date();
@@ -147,7 +204,8 @@ function choose(start: unknown, end: unknown) {
   An FrTextField that opens a menu holding the presets (above the calendar on narrow screens,
   beside it otherwise) and a range calendar, which draws the hovered range itself. The caller's
   attributes go on to the FrTextField, so class and style land on its labelled group. The field
-  is read-only: its only update is the clear button's, which empties the range
+  is read-only: its only update is the clear button's, which empties the range. A range too long
+  for the field is written whole in a tooltip, and above the calendar for touch, which can't hover
 -->
 <template>
   <v-menu
@@ -182,7 +240,13 @@ function choose(start: unknown, end: unknown) {
         @update:model-value="emit('update:modelValue', [])"
         @keydown.enter.prevent="openCalendar"
         @keydown.space.prevent="openCalendar"
+        @pointerenter="onPointerEnter"
+        @pointerleave="hovered = false"
+        @focusin="onFocusIn"
+        @focusout="focused = false"
       />
+      <!-- It repeats the input's value, which is read out whole, so it doesn't describe it -->
+      <fr-tooltip :model-value="showTooltip" :target="input" :text="display" />
     </template>
     <v-card
       :id="`${fieldId}-menu`"
@@ -190,6 +254,13 @@ function choose(start: unknown, end: unknown) {
       role="dialog"
       :aria-label="label || labels.dateRangeField.choose"
     >
+      <div
+        v-if="cutOff && display"
+        :id="`${fieldId}-range`"
+        class="text-body-medium font-weight-medium px-4 pt-3"
+      >
+        {{ display }}
+      </div>
       <div class="d-flex flex-column flex-sm-row">
         <v-list
           v-if="presets.length"
@@ -232,3 +303,10 @@ function choose(start: unknown, end: unknown) {
     </v-card>
   </v-menu>
 </template>
+
+<!-- Not scoped: the input is FrTextField's -->
+<style>
+.fr-date-range-field input {
+  text-overflow: ellipsis;
+}
+</style>

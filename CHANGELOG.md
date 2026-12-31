@@ -8,6 +8,21 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Added
+
+- **FrDateRangeField shows when a range is cut off.** A range too long for the field ends in an
+  ellipsis. The whole of it is in a tooltip, on hover and keyboard focus, and above the open
+  calendar, for touch screens. Given an `id`, that line is `<id>-range`.
+
+### Changed
+
+- **FrDateRangeField writes a range in less space**, saying what both days share once: "Dec 4 – 21,
+  2026" rather than "Dec 4, 2026 – Dec 21, 2026", in the order of the app's language. A range of one
+  day shows that day once. A test that reads the field's text needs the new one, whose dash may
+  have thin spaces around it. An app's own `fullDate` format no longer changes the field.
+
 ## [1.7.1] - 2026-12-29
 
 ### Fixed

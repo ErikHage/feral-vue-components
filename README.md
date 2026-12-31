@@ -536,15 +536,18 @@ FrSnackbarQueue's defaults are exported too (`frSnackbarQueueDefaults`), for any
   <fr-time-field v-model="weighedAt" label="Weighed at" :step="5" clearable />
   ```
 
-- **`FrDateRangeField`**: a field showing a range of days in the app's locale (Dec 1, 2026 –
-  Dec 5, 2026), picked from a calendar that opens under it. The first click starts the range,
+- **`FrDateRangeField`**: a field showing a range of days in the app's locale, picked from a
+  calendar that opens under it. The range says what both days share once: Dec 1 – 5, 2026, or
+  Sep 28 – Nov 30, 2026. A `fullDate` format of the app's own, in Vuetify's date options, doesn't
+  change it. A range too long for the field ends in an ellipsis, and shows whole in a tooltip and
+  above the open calendar. The first click starts the range,
   the second ends it and closes the calendar, and closing it after one click makes that day the
   whole range. Its v-model is `[start, end]` as YYYY-MM-DD days, or `[]`. `presets`
   (`FrDateRangePreset[]`, `{ label, range }`) sit beside the calendar, or above it on narrow
   screens; `min` and `max` bound the calendar and turn off presets outside them. It takes
   `FrTextField`'s label props, `required`, `clearable`, `error`, `invalid`, `size` and `icon`.
-  Given an `id`, the calendar is `<id>-menu`, its days `<id>-day-<YYYY-MM-DD>` and the presets
-  `<id>-preset-<n>`.
+  Given an `id`, the calendar is `<id>-menu`, its days `<id>-day-<YYYY-MM-DD>`, the presets
+  `<id>-preset-<n>` and a cut-off range above the calendar `<id>-range`.
 
   ```vue
   <fr-date-range-field v-model="period" label="Report period" :presets="presets" clearable />

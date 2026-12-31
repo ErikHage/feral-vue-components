@@ -1,6 +1,11 @@
 import { flushPromises, type VueWrapper } from '@vue/test-utils';
-import { VDatePicker } from 'vuetify/components';
-import { FrDateRangeField, type FrDateRangePreset, FrTextField } from '../../../src';
+import { VDatePicker, VTooltip } from 'vuetify/components';
+import {
+  type FrDateRange,
+  FrDateRangeField,
+  type FrDateRangePreset,
+  FrTextField,
+} from '../../../src';
 import { mountWithVuetify } from '../helpers/mount';
 
 /** The calendar renders in an overlay Vuetify moves to document.body, so mount there and read it */
@@ -15,6 +20,14 @@ function mountField(props: Record<string, unknown> = {}, attrs: Record<string, u
 const byId = (id: string) => document.getElementById(id);
 const menu = () => byId('season-menu');
 const input = () => byId('season') as HTMLInputElement;
+/** The field's text, with Intl's thin spaces as plain ones */
+const shown = () => input().value.replace(/\s/g, ' ');
+
+/** The field's own date adapter, to change its locale */
+function adapterOf(wrapper: VueWrapper) {
+  return (wrapper.vm.$ as unknown as { setupState: { adapter: Record<string, unknown> } })
+    .setupState.adapter;
+}
 
 async function openCalendar(wrapper: VueWrapper) {
   await wrapper.find('.v-field').trigger('click');
@@ -59,9 +72,120 @@ describe('FrDateRangeField', () => {
   it('shows the range in the locale, and nothing without one', async () => {
     const wrapper = mountField({ modelValue: ['2026-03-01', '2026-05-15'] });
 
-    expect(input().value).toBe('Mar 1, 2026 – May 15, 2026');
+    expect(shown()).toBe('Mar 1 – May 15, 2026');
     await wrapper.setProps({ modelValue: [] });
     expect(input().value).toBe('');
+  });
+
+  it.each([
+    ['one month', ['2026-12-04', '2026-12-21'], 'Dec 4 – 21, 2026'],
+    ['two years', ['2025-11-28', '2026-11-30'], 'Nov 28, 2025 – Nov 30, 2026'],
+    ['one day', ['2026-12-04', '2026-12-04'], 'Dec 4, 2026'],
+  ])('writes a range within %s without repeating what its days share', (_, modelValue, text) => {
+    mountField({ modelValue });
+
+    expect(shown()).toBe(text);
+  });
+
+  it("follows the date adapter's locale", async () => {
+    const wrapper = mountField({ modelValue: ['2026-12-04', '2026-12-21'] });
+
+    adapterOf(wrapper).locale = 'en-GB';
+    await flushPromises();
+
+    expect(shown()).toBe('4 – 21 Dec 2026');
+  });
+
+  it.each([
+    ['an object', { code: 'en' }],
+    ['no language code', 'not_a_locale'],
+  ])('writes both days in full when the locale is %s', async (_, locale) => {
+    const wrapper = mountField({ modelValue: ['2026-12-04', '2026-12-21'] });
+    const adapter = adapterOf(wrapper);
+    adapter.format = (date: Date) => `day ${date.getDate()}`;
+
+    adapter.locale = locale;
+    await flushPromises();
+
+    expect(shown()).toBe('day 4 – day 21');
+  });
+
+  describe('when the range is cut off', () => {
+    const modelValue: FrDateRange = ['2026-12-04', '2026-12-21'];
+    const tooltip = (wrapper: VueWrapper) => wrapper.findComponent(VTooltip).props('modelValue');
+    const field = (wrapper: VueWrapper) => wrapper.find('.v-text-field');
+
+    // jsdom lays nothing out, so every element is 0 wide unless told otherwise
+    function setWidths(text: number, room: number) {
+      Object.defineProperty(input(), 'scrollWidth', { value: text, configurable: true });
+      Object.defineProperty(input(), 'clientWidth', { value: room, configurable: true });
+    }
+
+    it('shows the whole of it in a tooltip on hover', async () => {
+      const wrapper = mountField({ modelValue });
+      setWidths(138, 100);
+      expect(tooltip(wrapper)).toBe(false);
+
+      await field(wrapper).trigger('pointerenter');
+      expect(tooltip(wrapper)).toBe(true);
+      expect(wrapper.findComponent(VTooltip).props('text')).toBe(input().value);
+      expect(wrapper.findComponent(VTooltip).props('target')).toBe(input());
+
+      await field(wrapper).trigger('pointerleave');
+      expect(tooltip(wrapper)).toBe(false);
+    });
+
+    it('shows the tooltip on focus', async () => {
+      const wrapper = mountField({ modelValue });
+      setWidths(138, 100);
+
+      await wrapper.find('input').trigger('focusin');
+      expect(tooltip(wrapper)).toBe(true);
+      await wrapper.find('input').trigger('focusout');
+      expect(tooltip(wrapper)).toBe(false);
+    });
+
+    it('shows no tooltip for a touch, or when the range fits', async () => {
+      const wrapper = mountField({ modelValue });
+      setWidths(138, 100);
+      await field(wrapper).trigger('pointerenter', { pointerType: 'touch' });
+      expect(tooltip(wrapper)).toBe(false);
+
+      setWidths(100, 100);
+      await field(wrapper).trigger('pointerenter');
+      expect(tooltip(wrapper)).toBe(false);
+    });
+
+    it('writes it above the open calendar, in place of the tooltip', async () => {
+      const wrapper = mountField({ modelValue });
+      setWidths(138, 100);
+      await field(wrapper).trigger('pointerenter');
+
+      await openCalendar(wrapper);
+      expect(byId('season-range')!.textContent!.trim()).toBe(input().value);
+      expect(tooltip(wrapper)).toBe(false);
+
+      await openCalendar(wrapper);
+      expect(tooltip(wrapper)).toBe(false);
+    });
+
+    it('counts as fitting while the field is not in the page, as when a test mounts it apart', async () => {
+      const wrapper = mountWithVuetify(FrDateRangeField, { props: { id: 'season', modelValue } });
+
+      await field(wrapper).trigger('pointerenter');
+
+      expect(tooltip(wrapper)).toBe(false);
+    });
+
+    it('writes nothing above the calendar when the range fits', async () => {
+      const wrapper = mountField({ modelValue });
+      setWidths(100, 100);
+
+      await openCalendar(wrapper);
+
+      expect(menu()).not.toBeNull();
+      expect(byId('season-range')).toBeNull();
+    });
   });
 
   it('passes the label props, the look and the states on to the field', () => {

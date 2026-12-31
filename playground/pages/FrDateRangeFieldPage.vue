@@ -11,6 +11,7 @@ const presets: FrDateRangePreset[] = [
 ];
 const insideSeason = ref<FrDateRange>(['2026-04-01', '2026-06-30']);
 const insideEmpty = ref<FrDateRange>([]);
+const narrow = ref<FrDateRange>(['2025-11-28', '2026-11-30']);
 </script>
 
 <template>
@@ -56,6 +57,12 @@ const insideEmpty = ref<FrDateRange>([]);
       <fr-date-range-field label="Disabled" disabled size="small" />
     </fr-col>
   </fr-row>
+  <h3 class="text-title-medium mt-8 mb-2">Too narrow for the range</h3>
+  <p class="text-medium-emphasis mb-4">
+    A range that doesn't fit ends in an ellipsis. The whole of it is in a tooltip, and above the
+    open calendar.
+  </p>
+  <fr-date-range-field id="narrow" v-model="narrow" label="Dates" :width="200" clearable />
   <h3 class="text-title-medium mt-8 mb-2">Label inside</h3>
   <p class="text-medium-emphasis mb-4">
     <code>label-position="inside"</code> puts the label in the field: in place of the value while it
