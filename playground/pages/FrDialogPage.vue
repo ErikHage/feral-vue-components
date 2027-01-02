@@ -8,6 +8,8 @@ const saving = ref(false);
 const picking = ref(false);
 const search = ref('');
 const closes = ref(0);
+const scrolled = ref(false);
+const presses = ref({ confirm: 0, cancel: 0, close: 0 });
 const plants = [
   { plantId: 1, friendlyName: 'Tomato' },
   { plantId: 2, friendlyName: 'Basil' },
@@ -103,4 +105,36 @@ function save() {
       <template #actions><fr-btn label="Done" @click="picking = false" /></template>
     </fr-dialog>
   </div>
+
+  <h3 class="text-title-large mt-8 mb-2">On a scrolled page</h3>
+  <p class="text-medium-emphasis mb-4">
+    Scroll down to the button and open the dialog. The page stays where it is, and each button takes
+    its own taps. Check it in Safari on an iPhone, where a dialog once took them in the wrong place.
+  </p>
+  <div class="d-flex flex-column justify-space-between" style="height: 250vh">
+    <span v-for="n in 20" :key="n" class="text-medium-emphasis">Row {{ n }}</span>
+  </div>
+  <div class="d-flex flex-wrap align-center ga-4 my-4">
+    <fr-btn color="primary" label="Open on a scrolled page" @click="scrolled = true" />
+    <span>
+      Confirm {{ presses.confirm }}, Cancel {{ presses.cancel }}, closed {{ presses.close }}
+    </span>
+  </div>
+  <div style="height: 100vh" />
+  <fr-dialog
+    v-model="scrolled"
+    title="Retire the bed?"
+    closable
+    confirm-text="Retire"
+    confirm-color="danger"
+    @confirm="
+      presses.confirm++;
+      scrolled = false;
+    "
+    @cancel="presses.cancel++"
+    @close="presses.close++"
+  >
+    Confirm, Cancel and the close button each count what they do, beside the button that opened
+    this.
+  </fr-dialog>
 </template>

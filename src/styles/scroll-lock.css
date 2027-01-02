@@ -1,0 +1,12 @@
+/*
+  Keeps the page where it is while a dialog is open. Vuetify stops the page's scroll by fixing <html>
+  and moving it up by the distance scrolled. The page is then one screen tall, and Safari on an
+  iPhone resizes its window as the dialog opens; taps were once seen to miss the dialog's buttons
+  there. Hiding the overflow stops the scroll without any of that. Vuetify still puts the class on,
+  allows for the scrollbar's width, and takes both away. Unlayered, so it beats Vuetify's rule
+*/
+html.v-overlay-scroll-blocked {
+  position: static;
+  height: auto;
+  overflow-y: hidden;
+}

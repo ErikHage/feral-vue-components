@@ -8,6 +8,16 @@ A major version lists its **breaking changes** first, then the steps to **upgrad
 major version**. Changes users will see without the app changing anything are listed under
 **Changed**.
 
+## [Unreleased]
+
+### Fixed
+
+- **The page stays where it is while a dialog is open.** Opening an FrDialog, FrConfirmationDialog
+  or FrCommandPalette on a scrolled page no longer moves the page or makes Safari on an iPhone
+  resize its window. This is a precaution: a dialog's buttons were once seen to miss their taps
+  there, and a tap on the close button confirmed instead. That comes and goes, so it is not proven
+  that this cures it. The page behind still doesn't scroll, and nothing looks different.
+
 ## [1.8.0] - 2026-12-31
 
 ### Added

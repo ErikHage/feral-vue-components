@@ -240,3 +240,5 @@ function cancel() {
     </v-card>
   </v-dialog>
 </template>
+
+<style src="../../styles/scroll-lock.css"></style>
